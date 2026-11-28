@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "30";
+    const APP_VERSION = "31";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -792,8 +792,15 @@
             }
         }
 
+        let lastUrgent = 0;
+        const BLOCK_PAUSE = 20 * 60 * 1000;
+
         async function google(text, withDictionary, urgent = false) {
-            if (!urgent && Date.now() < googleBlockedUntil) throw new Error("google paused");
+            if (Date.now() < googleBlockedUntil) {
+                // A tap may try once in a while; background work never does.
+                if (!urgent || Date.now() - lastUrgent < 90 * 1000) throw new Error("google paused");
+            }
+            if (urgent) lastUrgent = Date.now();
             const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t"
                 + (withDictionary ? "&dt=bd" : "")
                 + "&q=" + encodeURIComponent(text);
@@ -801,11 +808,13 @@
             try {
                 response = await fetchWithTimeout(url);
             } catch (error) {
-                googleBlockedUntil = Date.now() + 60 * 1000;        // no connection: pause a minute
+                // Online but the request failed: Google answered with its
+                // "unusual traffic" page (unreadable here). Leave it alone a while.
+                googleBlockedUntil = Date.now() + (navigator.onLine ? BLOCK_PAUSE : 60 * 1000);
                 throw error;
             }
             if (!response.ok) {
-                if (response.status === 429 || response.status >= 500) googleBlockedUntil = Date.now() + 5 * 60 * 1000;
+                if (response.status === 429 || response.status >= 500) googleBlockedUntil = Date.now() + BLOCK_PAUSE;
                 throw new Error(`google ${response.status}`);
             }
             const data = await response.json();
@@ -815,6 +824,22 @@
                 : [];
             if (!translation) throw new Error("empty");
             return { translation, dictionary };
+        }
+
+        const MIRRORS = ["lingva.ml", "lingva.lunar.icu", "translate.plausibility.cloud", "lingva.garudalinux.org"];
+        const mirrorDown = new Map();
+
+        async function mirror(text) {
+            for (const host of MIRRORS) {
+                if ((mirrorDown.get(host) || 0) > Date.now()) continue;
+                try {
+                    const response = await fetchWithTimeout(`https://${host}/api/v1/en/pt/${encodeURIComponent(text.slice(0, 900))}`, 5000);
+                    const data = response.ok ? await response.json() : null;
+                    if (data?.translation) return String(data.translation).trim();
+                } catch (error) { /* next mirror */ }
+                mirrorDown.set(host, Date.now() + 60 * 60 * 1000);
+            }
+            throw new Error("no mirror");
         }
 
         async function myMemory(text) {
@@ -846,6 +871,9 @@
                 }
                 if (!result) {
                     try { result = (await google(key, false, urgent)).translation; } catch (error) { result = null; }
+                }
+                if (!result) {
+                    try { result = await mirror(key); } catch (error) { result = null; }
                 }
                 if (!result) {
                     try { result = await myMemory(key); } catch (error) { result = null; }
@@ -880,6 +908,27 @@
             });
         }
 
+        /** Several sentences with one request; each is cached on its own. */
+        const inFlight = new Map();
+        async function batch(texts) {
+            const wanted = texts.map(t => t.trim());
+            const waits = [...new Set(wanted.filter(t => inFlight.has(t)).map(t => inFlight.get(t)))];
+            const todo = [...new Set(wanted.filter(t => t && !cache.has("s:" + t) && !inFlight.has(t)))];
+            if (todo.length) {
+                const request = lines(todo).catch(() => null);
+                todo.forEach(t => inFlight.set(t, request));
+                const parts = await request;
+                todo.forEach(t => inFlight.delete(t));
+                if (parts) {
+                    todo.forEach((text, i) => {
+                        if (parts[i] && !same(parts[i], text)) remember("s:" + text, parts[i]);
+                    });
+                }
+            }
+            if (waits.length) await Promise.all(waits);
+            return texts.map(t => cache.get("s:" + t.trim()) || null);
+        }
+
         function cached(text) {
             return cache.get("s:" + text.trim()) || null;
         }
@@ -893,7 +942,9 @@
                 try {
                     result = (await google(text, false)).translation;
                 } catch (error) {
-                    try { result = await myMemory(text); } catch (e) { result = null; }
+                    try { result = await mirror(text); } catch (e) {
+                        try { result = await myMemory(text); } catch (e2) { result = null; }
+                    }
                 }
                 if (result) remember(key, result);
                 return result;
@@ -921,8 +972,9 @@
 
         /** Background work only runs when Google answers; the backup is kept for taps. */
         const googleAvailable = () => Date.now() >= googleBlockedUntil;
+        const pausedMinutes = () => Math.max(0, Math.ceil((googleBlockedUntil - Date.now()) / 60000));
 
-        return { prepareOnDevice, sentence, word, cached, marked, lines, googleAvailable };
+        return { prepareOnDevice, sentence, word, cached, marked, lines, batch, googleAvailable, pausedMinutes };
     })();
 
 
@@ -1575,6 +1627,7 @@
         if (refreshing || !navigator.onLine) return;
         refreshing = true;
         let changed = false;
+        let checked = 0;
         try {
             const all = await Store.all();
             for (const record of all) {
@@ -1584,7 +1637,10 @@
                     const improvable = context.net === false && network && (context.tries || 0) < 2;
                     if (!outdated && !improvable) continue;
                     if (!network && context.gloss && !((context.mv || 1) < MEANING_VERSION)) continue;
-                    if (network) await sleep(700);
+                    if (network) {
+                        if (++checked > 8) break;                 // a few per visit: never flood the translator
+                        await sleep(2500);
+                    }
                     const done = saveChain.then(() => refreshContext(record.key, context.sentence, network));
                     saveChain = done.catch(() => {});
                     if (await done.catch(() => false)) changed = true;
@@ -3316,7 +3372,21 @@
             updateCount();
             jump(0);
             savePosition();
-            if (mode !== "en") translateUnit(node);
+            if (mode !== "en") {
+                // Close to the end of what is translated: fetch the next 15 at once.
+                const ahead = units.slice(unit, unit + 15).map(item => item.text);
+                if (ahead.slice(0, 4).some(text => !Translate.cached(text))) {
+                    node.dataset.translating = "1";
+                    node.querySelector(".book-pt").textContent = "…";
+                    Translate.batch(ahead).finally(() => {
+                        delete node.dataset.translating;
+                        node.querySelector(".book-pt").textContent = "";
+                        translateUnit(node);
+                    });
+                } else {
+                    translateUnit(node);
+                }
+            }
         }
 
         function renderScript() {
@@ -3391,10 +3461,38 @@
             if (!("IntersectionObserver" in window)) return;
             observer = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting && mode !== "en") translateUnit(entry.target);
+                    if (entry.isIntersecting && mode !== "en") queueUnit(entry.target);
                 });
             }, { root: els.captions, rootMargin: "200px 0px" });
             els.bookView.querySelectorAll(".book-script .book-unit").forEach(node => observer.observe(node));
+        }
+
+        // Visible sentences are translated together (one request for many).
+        const queued = new Set();
+        let queueTimer = null;
+        function queueUnit(node) {
+            if (node.dataset.translated || node.dataset.translating) return;
+            const hit = Translate.cached(node.dataset.text);
+            if (hit) return translateUnit(node);
+            queued.add(node);
+            clearTimeout(queueTimer);
+            queueTimer = setTimeout(flushQueue, 200);
+        }
+
+        async function flushQueue() {
+            const nodes = [...queued].filter(n => n.isConnected).slice(0, 12);
+            nodes.forEach(n => queued.delete(n));
+            if (!nodes.length) return;
+            nodes.forEach(n => { n.dataset.translating = "1"; n.querySelector(".book-pt").textContent = "…"; });
+            await Translate.batch(nodes.map(n => n.dataset.text));
+            nodes.forEach(n => {
+                delete n.dataset.translating;
+                const pt = n.querySelector(".book-pt");
+                const hit = Translate.cached(n.dataset.text);
+                if (hit) { pt.textContent = hit; pt.classList.remove("failed"); n.dataset.translated = "1"; }
+                else pt.textContent = "";
+            });
+            if (queued.size) queueTimer = setTimeout(flushQueue, 400);
         }
 
         async function translateUnit(node, asked = false) {
@@ -3417,7 +3515,10 @@
                 pt.textContent = translation;
                 node.dataset.translated = "1";
             } else if (asked || node.classList.contains("shown")) {
-                pt.textContent = "Não consegui traduzir agora. Toque para tentar de novo.";
+                const wait = Translate.pausedMinutes();
+                pt.textContent = wait
+                    ? `O tradutor grátis pausou por excesso de pedidos (volta em até ${wait} min). Toque para tentar de novo.`
+                    : "Não consegui traduzir agora. Toque para tentar de novo.";
                 pt.classList.add("failed");
             } else {
                 pt.textContent = "";
@@ -3437,7 +3538,7 @@
             const box = els.captions.getBoundingClientRect();
             els.bookView.querySelectorAll(".book-unit").forEach(node => {
                 const rect = node.getBoundingClientRect();
-                if (rect.bottom > box.top - 200 && rect.top < box.bottom + 200) translateUnit(node);
+                if (rect.bottom > box.top - 200 && rect.top < box.bottom + 200) queueUnit(node);
             });
         }
 
