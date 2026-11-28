@@ -1228,6 +1228,158 @@ function recordWordLookup(
 }
 
 
+// ============================================================
+// LEVELS (by how common the word is in English)
+//
+// Same thresholds as tools/build_listen_index.py and listen.js:
+// the zipf frequency of the 1,000th / 3,000th / 6,000th / 12,000th /
+// 25,000th most common ZWords word. Words and irregular verbs use the
+// card's own zipf_frequency; phrases and phrasal verbs use
+// data/levels.json (one level above their rarest meaningful word).
+// ============================================================
+
+const LEVEL_ZIPF =
+    [4.87, 4.19, 3.66, 3.03, 2.03];
+
+const LEVEL_NAMES = [
+    "Basic",
+    "Pre-intermediate",
+    "Intermediate",
+    "Upper-intermediate",
+    "Advanced",
+    "Rare"
+];
+
+let phraseLevels =
+    null;
+
+async function loadPhraseLevels() {
+
+    if (
+        !phraseLevels
+    ) {
+
+        try {
+            phraseLevels =
+                await loadJson(
+                    "data/levels.json?lv=1"
+                );
+        } catch (
+            error
+        ) {
+            console.error(
+                "Could not load levels:",
+                error
+            );
+            phraseLevels =
+                {};
+        }
+
+    }
+
+    return phraseLevels;
+
+}
+
+function levelFromZipf(
+    zipf
+) {
+
+    const index =
+        LEVEL_ZIPF.findIndex(
+            limit =>
+                zipf >= limit
+        );
+
+    return index === -1
+        ? 6
+        : index + 1;
+
+}
+
+function getCardLevel(
+    deck,
+    card
+) {
+
+    if (
+        deck === "words"
+        ||
+        deck === "irregulars"
+    ) {
+        return levelFromZipf(
+            Number(
+                card.zipf_frequency
+            ) || 0
+        );
+    }
+
+    return phraseLevels?.[deck]?.[
+        String(
+            card.word || ""
+        ).toLowerCase()
+    ] || 6;
+
+}
+
+function getSelectedLevel(
+    deck
+) {
+
+    const level =
+        Number(
+            localStorage.getItem(
+                `zwords_level_${deck}`
+            )
+        );
+
+    return level >= 1 && level <= 6
+        ? level
+        : 0;
+
+}
+
+function setSelectedLevel(
+    deck,
+    level
+) {
+
+    try {
+        localStorage.setItem(
+            `zwords_level_${deck}`,
+            String(level)
+        );
+    } catch (
+        error
+    ) {
+        // best effort
+    }
+
+}
+
+function filterByLevel(
+    deck,
+    deckCards
+) {
+
+    const level =
+        getSelectedLevel(
+            deck
+        );
+
+    return level
+        ? deckCards.filter(
+            card =>
+                getCardLevel(
+                    deck,
+                    card
+                ) === level
+        )
+        : deckCards;
+
+}
+
+
 function getStudyModeCards(
     deck,
     deckCards,
@@ -1572,6 +1724,34 @@ async function openStudyMenu(
             );
 
 
+        await loadPhraseLevels();
+
+        const selectedLevel =
+            getSelectedLevel(
+                deck
+            );
+
+        const levelCounts =
+            [0, 0, 0, 0, 0, 0, 0];
+
+        for (
+            const card
+            of deckCards
+        ) {
+            levelCounts[
+                getCardLevel(
+                    deck,
+                    card
+                )
+            ]++;
+        }
+
+        const levelCards =
+            filterByLevel(
+                deck,
+                deckCards
+            );
+
         const counts = {
             new:
                 0,
@@ -1586,7 +1766,7 @@ async function openStudyMenu(
 
         for (
             const card
-            of deckCards
+            of levelCards
         ) {
 
             const status =
@@ -1649,6 +1829,40 @@ async function openStudyMenu(
                     <p>
                         Choose a deck
                     </p>
+
+                </div>
+
+
+                <div
+                    class="level-chips"
+                    role="radiogroup"
+                    aria-label="Level"
+                >
+
+                    ${
+                        [0, 1, 2, 3, 4, 5, 6]
+                            .filter(
+                                level =>
+                                    level === 0
+                                    ||
+                                    levelCounts[level] > 0
+                            )
+                            .map(
+                                level => `
+                                    <button
+                                        class="level-chip${level === selectedLevel ? " is-selected" : ""}"
+                                        data-level="${level}"
+                                        type="button"
+                                        role="radio"
+                                        aria-checked="${level === selectedLevel}"
+                                    >
+                                        <span>${level ? LEVEL_NAMES[level - 1] : "All levels"}</span>
+                                        <small>${(level ? levelCounts[level] : deckCards.length).toLocaleString("en-US")}</small>
+                                    </button>
+                                `
+                            )
+                            .join("")
+                    }
 
                 </div>
 
@@ -1749,6 +1963,35 @@ async function openStudyMenu(
             ?.addEventListener(
                 "click",
                 goHome
+            );
+
+
+        document
+            .querySelectorAll(
+                ".level-chip"
+            )
+            .forEach(
+                chip => {
+
+                    chip.addEventListener(
+                        "click",
+                        () => {
+
+                            setSelectedLevel(
+                                deck,
+                                Number(
+                                    chip.dataset.level
+                                )
+                            );
+
+                            openStudyMenu(
+                                deck
+                            );
+
+                        }
+                    );
+
+                }
             );
 
 
@@ -2654,11 +2897,15 @@ async function openDeck(
             currentStudyMode =
                 requestedStudyMode;
 
+            await loadPhraseLevels();
 
             cards =
                 getStudyModeCards(
                     deck,
-                    deckCards,
+                    filterByLevel(
+                        deck,
+                        deckCards
+                    ),
                     requestedStudyMode
                 );
 

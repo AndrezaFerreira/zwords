@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen21";
+    "zwords-static-v20261128-listen22";
 
 const MEDIA_CACHE =
     "zwords-media-v1";

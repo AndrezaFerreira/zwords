@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "21";
+    const APP_VERSION = "22";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -258,7 +258,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "3";
+    const DICT_VERSION = "4";
 
     const Dict = (() => {
         const shards = new Map();
@@ -442,7 +442,8 @@
             const inflected = verb !== word;                                  // "dug", "freaked", "walking"
             if (!(senses[0] === "verb" || (inflected && senses.includes("verb")))) return null;
             const particle = tokens[verbAt + 1].w;
-            return { score: 0, display: `${verb} ${particle}`, pattern: [verb, particle], senses: [], positions: [verbAt, verbAt + 1] };
+            const level = Math.min((entry[3] || 6) + 1, 6);            // an expression is one level above its verb
+            return { score: 0, display: `${verb} ${particle}`, pattern: [verb, particle], senses: [], positions: [verbAt, verbAt + 1], level };
         }
 
         /** The longest known expression that includes the tapped word, or null. */
@@ -457,12 +458,12 @@
                 const firsts = new Set([word, lemma]);
                 const candidates = [];
                 firsts.forEach(first => (table[first] || []).forEach(c => candidates.push(c)));
-                for (const [display, pattern, senses] of candidates) {
+                for (const [display, pattern, senses, level] of candidates) {
                     const positions = matchAt(tokens, start, pattern);
                     if (!positions || !positions.includes(index)) continue;
                     const literals = pattern.filter(item => !"~@#".includes(item)).length;
                     const score = literals * 10 - (positions[positions.length - 1] - positions[0]);
-                    if (!best || score > best.score) best = { score, display, pattern, senses, positions };
+                    if (!best || score > best.score) best = { score, display, pattern, senses, positions, level };
                 }
             }
             if (!best) best = await looseMatch(tokens, index);
@@ -476,6 +477,7 @@
                 form: tokens.slice(first, last + 1).map(t => t.w || t.t).join(" "),
                 lookup: best.pattern.filter(item => !"~@#".includes(item)).map(item => item.split("/")[0]).join(" "),
                 senses: best.senses,
+                level: best.level || null,
                 positions: best.positions
             };
         }
@@ -950,9 +952,15 @@
         return !pos || pos === "verb" || pos === "phrasal verb" ? "phrasal verb" : pos;
     }
 
-    function headerLabel(headword, pos) {
-        const label = posLabel(pos);
-        return label ? `${headword} · ${label}` : headword;
+    // Same levels as the ZWords decks (see LEVEL_ZIPF in tools/build_listen_index.py).
+    const LEVEL_NAMES = ["Básico", "Pré-intermediário", "Intermediário", "Intermediário avançado", "Avançado", "Raro"];
+
+    function levelLabel(level) {
+        return level >= 1 && level <= 6 ? LEVEL_NAMES[level - 1] : "";
+    }
+
+    function headerLabel(headword, pos, level) {
+        return [headword, posLabel(pos), levelLabel(level)].filter(Boolean).join(" · ");
     }
 
     /** Everything a saved word shows, computed the same way everywhere. */
@@ -968,9 +976,10 @@
             top = [...new Set([...record.contexts].reverse().map(c => cleanGloss(c.gloss)).filter(Boolean))].slice(0, 3);
         }
         const allSenses = [...senses, ...(record.extra?.senses || [])];
+        const level = own?.[3] || record.level || null;
         // Same rule as the balloon: translations, else the first definition.
         const summary = joinTop(top) || cleanDefinition(allSenses[0]?.[1]) || "";
-        return { headword: record.headword, pos, top, summary, translations, senses: allSenses };
+        return { headword: record.headword, pos, level, top, summary, translations, senses: allSenses };
     }
 
     const SUBJECTS = new Set(["i", "you", "we", "they", "he", "she", "it", "who", "people"]);
@@ -1052,6 +1061,7 @@
             lookup: key,
             senses: entry ? entry[1] : [],
             translations,
+            level: entry?.[3] || formEntry?.[3] || null,
             positions: [index],
             tokens
         };
@@ -1221,6 +1231,7 @@
         saveChain = saveChain.then(async () => {
             const now = new Date().toISOString();
             const record = (await Store.get(target.key)) || newRecord(target, now);
+            if (target.level && !record.level) record.level = target.level;
             record.updatedAt = now;
             if (!record.contexts.some(c => c.sentence === sentence)) {
                 record.contexts.push({
@@ -1685,7 +1696,7 @@
     function showDictionaryFallback(bubble, target) {
         const senses = target.senses || [];
         const sense = senses.find(([pos]) => target.posHint && String(pos).toLowerCase() === target.posHint) || senses[0];
-        Bubble.label(bubble, headerLabel(target.headword, targetPos(target)));
+        Bubble.label(bubble, headerLabel(target.headword, targetPos(target), target.level));
         Bubble.fill(bubble, sense ? cleanDefinition(sense[1]) : "Salva na biblioteca.");
     }
 
@@ -1719,7 +1730,7 @@
 
         // Instant and offline: the 3 most used translations.
         const pick = pickTranslations(target, translation || Translate.cached(sentence));
-        Bubble.label(bubble, headerLabel(target.headword, targetPos(target, pick)));
+        Bubble.label(bubble, headerLabel(target.headword, targetPos(target, pick), target.level));
         if (pick.top.length) {
             Bubble.fillWords(bubble, pick.top, Boolean(pick.contextual));
         } else {
@@ -2070,7 +2081,7 @@
             <li>
                 <button type="button" class="word-item" data-key="${escapeHtml(record.key)}">
                     <span class="word-main">
-                        <span class="word-head">${escapeHtml(record.headword)}${profile.pos ? ` <span class="word-pos">${escapeHtml(posLabel(profile.pos))}</span>` : ""}</span>
+                        <span class="word-head">${escapeHtml(record.headword)}${profile.pos ? ` <span class="word-pos">${escapeHtml(posLabel(profile.pos))}</span>` : ""}${profile.level ? ` <span class="level-pill level-${profile.level}">${escapeHtml(levelLabel(profile.level))}</span>` : ""}</span>
                         <span class="word-gloss">${escapeHtml(profile.summary || "…")}</span>
                     </span>
                     ${record.contexts.length > 1 ? `<span class="word-count">${record.contexts.length}</span>` : ""}
@@ -2157,7 +2168,7 @@
             <div class="detail-head">
                 <div>
                     <h3>${escapeHtml(record.headword)}</h3>
-                    ${profile.pos ? `<p class="detail-pos">${escapeHtml(posLabel(profile.pos))}</p>` : ""}
+                    ${profile.pos || profile.level ? `<p class="detail-pos">${escapeHtml([posLabel(profile.pos), levelLabel(profile.level)].filter(Boolean).join(" · "))}</p>` : ""}
                 </div>
                 <button type="button" class="speak" data-speak="${escapeHtml(record.headword)}" aria-label="Ouvir pronúncia">🔊</button>
             </div>
@@ -2319,7 +2330,7 @@
                 <div class="detail-head">
                     <div>
                         <h3>${escapeHtml(record.headword)}</h3>
-                        ${profile.pos ? `<p class="detail-pos">${escapeHtml(posLabel(profile.pos))}</p>` : ""}
+                        ${profile.pos || profile.level ? `<p class="detail-pos">${escapeHtml([posLabel(profile.pos), levelLabel(profile.level)].filter(Boolean).join(" · "))}</p>` : ""}
                     </div>
                     <button type="button" class="speak" data-speak="${escapeHtml(record.headword)}" aria-label="Ouvir pronúncia">🔊</button>
                 </div>

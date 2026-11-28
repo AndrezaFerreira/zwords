@@ -187,6 +187,62 @@ def load_freedict(ranks: dict) -> dict:
     return out
 
 
+# ---------------------------------------------------------------
+# LEVELS (1 Básico … 6 Raro), by how common the word is in English.
+# Thresholds are the zipf frequencies of ZWords' own words ranked
+# 1,000 / 3,000 / 6,000 / 12,000 / 25,000. The page and the app use
+# exactly the same numbers (LEVEL_ZIPF in listen.js and app.js).
+# ---------------------------------------------------------------
+LEVEL_ZIPF = [4.87, 4.19, 3.66, 3.03, 2.03]
+EN_FUNCTION = set((
+    "a an the of to in on at by for with from up down out off over into onto upon about around round away back "
+    "along through across together apart aside forward ahead behind after and or but as so be is are was were "
+    "it its one one's your yourself oneself his her him them their my me i you we they he she this that "
+    "somebody something someone somewhere sb sth anyone anything no not all how what"
+).split())
+
+try:
+    from wordfreq import zipf_frequency as _zipf
+except ImportError:                      # pip install wordfreq
+    _zipf = None
+_zipf_cache: dict[str, float] = {}
+
+
+def _deck_zipf() -> None:
+    """Prefer the zipf values stored in ZWords' own decks (same numbers as the app)."""
+    for filename in ("02_cards_words.json", "04_cards_irregular_verbs.json"):
+        with open(os.path.join(DATA, filename), encoding="utf-8") as f:
+            for card in json.load(f):
+                z = card.get("zipf_frequency")
+                if isinstance(z, (int, float)) and card.get("word"):
+                    _zipf_cache.setdefault(card["word"].lower(), float(z))
+
+
+def word_zipf(word: str) -> float:
+    if not _zipf_cache:
+        _deck_zipf()
+    if word not in _zipf_cache:
+        _zipf_cache[word] = _zipf(word, "en") if _zipf else 0.0
+    return _zipf_cache[word]
+
+
+def level_from_zipf(z: float) -> int:
+    for i, limit in enumerate(LEVEL_ZIPF):
+        if z >= limit:
+            return i + 1
+    return 6
+
+
+def phrase_level(text: str) -> int:
+    """An expression is one level above its rarest meaningful word ("put up with" → 2)."""
+    groups = re.findall(r"[a-z'’]+(?:/[a-z'’]+)*", text.lower())
+    words = [g.split("/")[0].replace("’", "'") for g in groups]
+    content = [w for w in words if w not in EN_FUNCTION] or words
+    if not content:
+        return 6
+    return min(level_from_zipf(min(word_zipf(w) for w in content)) + 1, 6)
+
+
 def main() -> None:
     with open(os.path.join(DATA, "word_lookup_index.json"), encoding="utf-8") as f:
         index = json.load(f)
@@ -202,7 +258,8 @@ def main() -> None:
         if not senses:
             continue
         k = key.lower()
-        shards.setdefault(shard_of(k), {})[k] = [entry.get("word") or key, senses, []]
+        level = phrase_level(k) if " " in k else level_from_zipf(word_zipf(k))
+        shards.setdefault(shard_of(k), {})[k] = [entry.get("word") or key, senses, [], level]
 
     ranks = load_frequency()
     freedict = load_freedict(ranks)
@@ -213,7 +270,8 @@ def main() -> None:
         if key in shard:
             shard[key][2] = items
         else:
-            shard[key] = [word, [], items]
+            level = phrase_level(key) if " " in key else level_from_zipf(word_zipf(key))
+            shard[key] = [word, [], items, level]
 
     forms = {}
     with open(os.path.join(DATA, "04_cards_irregular_verbs.json"), encoding="utf-8") as f:
@@ -235,6 +293,14 @@ def main() -> None:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(content, f, ensure_ascii=False, separators=(",", ":"))
         total += os.path.getsize(path)
+    # Levels of the expression decks (words/irregular verbs carry zipf already).
+    levels = {}
+    for deck, filename in (("phrases", "03_cards_phrases.json"), ("phrasalVerbs", "05_cards_phrasal_verbs.json")):
+        with open(os.path.join(DATA, filename), encoding="utf-8") as f:
+            levels[deck] = {c["word"].lower(): phrase_level(c["word"]) for c in json.load(f) if c.get("word")}
+    with open(os.path.join(DATA, "levels.json"), "w", encoding="utf-8") as f:
+        json.dump(levels, f, ensure_ascii=False, separators=(",", ":"))
+
     # Portuguese word frequency (rank = position), used by the page to rank
     # translations fetched on demand (Wiktionary) the same way as FreeDict's.
     with open(os.path.join(OUT, "pt_freq.json"), "w", encoding="utf-8") as f:
@@ -242,13 +308,16 @@ def main() -> None:
     with open(os.path.join(OUT, "forms.json"), "w", encoding="utf-8") as f:
         json.dump(forms, f, ensure_ascii=False, separators=(",", ":"))
     phrasal = build_phrasal()
+    for group in phrasal.values():
+        for item in group:
+            item.append(phrase_level(item[0]))
     # FreeDict's own multi-word verbs ("look for") become recognizable expressions too.
     known = {" ".join(item[1]) for group in phrasal.values() for item in group}
     for key, (word, items) in freedict.items():
         parts = key.split()
         if 2 <= len(parts) <= 4 and items and all(p in PARTICLES for p in parts[1:]) \
                 and re.fullmatch(r"[a-z]+", parts[0]) and key not in known:
-            phrasal.setdefault(parts[0], []).append([word, parts, []])
+            phrasal.setdefault(parts[0], []).append([word, parts, [], phrase_level(word)])
     with open(os.path.join(OUT, "phrasal.json"), "w", encoding="utf-8") as f:
         json.dump(phrasal, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{sum(len(v) for v in phrasal.values())} phrasal patterns, "
