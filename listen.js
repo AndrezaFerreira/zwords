@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "32";
+    const APP_VERSION = "33";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -826,6 +826,39 @@
             return { translation, dictionary };
         }
 
+        // Our own translator (tools/translate-worker): used when Google blocks this phone.
+        const TRANSLATE_API = "https://zwords-translate.zwords-api.workers.dev/translate";
+        let workerDownUntil = 0;
+
+        async function viaWorker(texts) {
+            if (Date.now() < workerDownUntil) throw new Error("worker paused");
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 15000);
+            try {
+                const response = await fetch(TRANSLATE_API, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain" },         // simple request: no preflight
+                    body: JSON.stringify({ texts }),
+                    signal: controller.signal
+                });
+                if (!response.ok) throw new Error(`worker ${response.status}`);
+                const data = await response.json();
+                if (!Array.isArray(data.translations)) throw new Error("worker body");
+                return data.translations.map(t => (t ? String(t).trim() : null));
+            } catch (error) {
+                workerDownUntil = Date.now() + 5 * 60 * 1000;
+                throw error;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function workerOne(text) {
+            const [out] = await viaWorker([text]);
+            if (!out) throw new Error("worker empty");
+            return out;
+        }
+
         const MIRRORS = ["lingva.ml", "lingva.lunar.icu", "translate.plausibility.cloud", "lingva.garudalinux.org"];
         const mirrorDown = new Map();
 
@@ -873,6 +906,9 @@
                     try { result = (await google(key, false, urgent)).translation; } catch (error) { result = null; }
                 }
                 if (!result) {
+                    try { result = await workerOne(key); } catch (error) { result = null; }
+                }
+                if (!result) {
                     try { result = await mirror(key); } catch (error) { result = null; }
                 }
                 if (!result) {
@@ -896,6 +932,9 @@
                     let translation = null;
                     if (onDevice) {
                         try { translation = await onDevice.translate(text); } catch (e) { translation = null; }
+                    }
+                    if (!translation) {
+                        try { translation = await workerOne(text); } catch (e) { translation = null; }
                     }
                     if (!translation) {
                         try { translation = await myMemory(text); } catch (e) { translation = null; }
@@ -942,8 +981,10 @@
                 try {
                     result = (await google(text, false)).translation;
                 } catch (error) {
-                    try { result = await mirror(text); } catch (e) {
-                        try { result = await myMemory(text); } catch (e2) { result = null; }
+                    try { result = await workerOne(text); } catch (e) {
+                        try { result = await mirror(text); } catch (e2) {
+                            try { result = await myMemory(text); } catch (e3) { result = null; }
+                        }
                     }
                 }
                 if (result) remember(key, result);
@@ -965,13 +1006,22 @@
             } catch (error) {
                 result = null;
             }
+            if (!result) {
+                try {
+                    const parts = [];
+                    for (let i = 0; i < texts.length; i += 20) parts.push(...await viaWorker(texts.slice(i, i + 20)));
+                    if (parts.length === texts.length && parts.every(Boolean)) result = parts;
+                } catch (error) {
+                    result = null;
+                }
+            }
             if (!result) return null;                 // try again later, when Google answers
             remember(key, result);
             return result;
         }
 
         /** Background work only runs when Google answers; the backup is kept for taps. */
-        const googleAvailable = () => Date.now() >= googleBlockedUntil;
+        const googleAvailable = () => Date.now() >= googleBlockedUntil || Date.now() >= workerDownUntil;
         const pausedMinutes = () => Math.max(0, Math.ceil((googleBlockedUntil - Date.now()) / 60000));
 
         return { prepareOnDevice, sentence, word, cached, marked, lines, batch, googleAvailable, pausedMinutes };
