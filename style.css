@@ -2439,3 +2439,42 @@ a.collection-listen {
 .collection-listen .collection-icon {
     background: rgba(109, 69, 224, 0.12);
 }
+
+
+
+/* ============================================================
+   HEARD IN OUVIR (real sentences saved on the Ouvir page)
+   ============================================================ */
+
+.heard-in-ouvir {
+    margin-top: 14px;
+    padding: 10px 14px;
+
+    border-radius: 14px;
+
+    background: rgba(109, 69, 224, 0.07);
+}
+
+.heard-label {
+    margin: 0 0 4px;
+
+    color: #6d45e0;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.heard-in-ouvir ul {
+    margin: 0;
+    padding-left: 18px;
+
+    color: #4a2a53;
+
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.heard-in-ouvir strong {
+    color: #6d45e0;
+}
