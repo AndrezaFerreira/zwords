@@ -1367,6 +1367,69 @@ input {
     font-size: 14px;
 }
 
+.level-chips {
+    display: flex;
+    gap: 8px;
+
+    margin:
+        0
+        -24px
+        18px;
+
+    padding:
+        2px
+        24px
+        6px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.level-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.level-chip {
+    flex: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 8px 14px;
+
+    border: 1px solid rgba(74, 42, 83, 0.08);
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.96);
+    color: #371044;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.level-chip small {
+    color: #8a7190;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.level-chip.is-selected {
+    border-color: #6d45e0;
+
+    background: #6d45e0;
+    color: #fff;
+}
+
+.level-chip.is-selected small {
+    color: rgba(255, 255, 255, 0.8);
+}
+
 .study-menu-grid {
     width: 100%;
 

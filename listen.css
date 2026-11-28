@@ -954,3 +954,20 @@ button {
 .video-tab .empty {
     display: none;
 }
+
+/* Level pills (same levels as the ZWords decks) */
+.level-pill {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: 0.68rem;
+    font-weight: 700;
+    vertical-align: 2px;
+}
+
+.level-pill.level-1, .level-pill.level-2 { background: rgba(47, 158, 93, 0.14); color: #2f9e5d; }
+.level-pill.level-3, .level-pill.level-4 { background: rgba(232, 131, 58, 0.16); color: #c96a1f; }
+.level-pill.level-5, .level-pill.level-6 { background: rgba(229, 72, 77, 0.14); color: #d23b40; }
