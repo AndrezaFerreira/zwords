@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "23";
+    const APP_VERSION = "24";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -304,30 +304,49 @@
             return data[key] || null;
         }
 
+        // Candidates that only make sense if the base is a verb ("willing" is not "will").
+        const verbOnly = new Set();
+
         function candidates(w) {
             const list = [w];
-            const add = c => { if (c && c.length > 1 && !list.includes(c)) list.push(c); };
+            verbOnly.clear();
+            const add = (c, verb = false) => {
+                if (c && c.length > 1 && !list.includes(c)) {
+                    list.push(c);
+                    if (verb) verbOnly.add(c);
+                }
+            };
             const doubled = s => (s.length > 2 && s[s.length - 1] === s[s.length - 2] ? s.slice(0, -1) : null);
             if (w.endsWith("'s")) add(w.slice(0, -2));
             if (w.endsWith("s'")) add(w.slice(0, -1));
             if (w.endsWith("ies")) add(w.slice(0, -3) + "y");
             if (w.endsWith("es")) add(w.slice(0, -2));
             if (w.endsWith("s") && !w.endsWith("ss")) add(w.slice(0, -1));
-            if (w.endsWith("ied")) add(w.slice(0, -3) + "y");
+            if (w.endsWith("ied")) add(w.slice(0, -3) + "y", true);
             if (w.endsWith("ed")) {
                 const base = w.slice(0, -2);
-                add(base); add(base + "e"); add(doubled(base)); add(w.slice(0, -1));
+                add(base, true); add(base + "e", true); add(doubled(base), true); add(w.slice(0, -1), true);
             }
             if (w.endsWith("ing")) {
                 const base = w.slice(0, -3);
-                add(base); add(base + "e"); add(doubled(base));
-                if (base.endsWith("y")) add(base.slice(0, -1) + "ie");
+                add(base, true); add(base + "e", true); add(doubled(base), true);
+                if (base.endsWith("y")) add(base.slice(0, -1) + "ie", true);
             }
             if (w.endsWith("ier")) add(w.slice(0, -3) + "y");
             if (w.endsWith("iest")) add(w.slice(0, -4) + "y");
             if (w.endsWith("er")) { add(w.slice(0, -2)); add(w.slice(0, -1)); add(doubled(w.slice(0, -2))); }
             if (w.endsWith("est")) { add(w.slice(0, -3)); add(w.slice(0, -2)); add(doubled(w.slice(0, -3))); }
             return list;
+        }
+
+        const PT_ADJECTIVE_END = /(?:ado|ada|ido|ida|oso|osa|ente|ante|ável|ível|eo|ea|ivo|iva|ório|ória)$/;
+
+        function adjectiveLike(found) {
+            const translations = found?.[2] || [];
+            if (translations.some(([, pos]) => pos === "adjective")) return true;
+            if (found?.[1]?.some(([pos]) => String(pos).toLowerCase() === "adjective")) return true;
+            const first = String(translations[0]?.[0] || "").toLowerCase().split(/[\s,]/)[0];
+            return PT_ADJECTIVE_END.test(first);
         }
 
         /** Dictionary form of a word ("ran" → "run", "studies" → "study"). */
@@ -342,9 +361,16 @@
             // First choice: a form with ZWords senses (the real dictionary form);
             // translation-only entries like "thriving" must not split "thrive".
             let fallback = null;
+            const onlyVerbs = new Set(verbOnly);
+            const isVerb = found => found[1].some(([pos]) => String(pos).toLowerCase() === "verb")
+                || (found[2] || []).some(([, pos]) => pos === "verb");
             for (const candidate of list) {
                 const found = await entry(candidate);
                 if (!found || !(candidate === w || candidate === irregular || candidate.length >= 3)) continue;
+                if (onlyVerbs.has(candidate) && !isVerb(found)) continue;      // "willing" ≠ "will"
+                // "boring", "tired", "thriving": an -ing/-ed adjective with its own
+                // entry is a word of its own; "making" (fabricação) is just "make".
+                if (candidate === w && /(?:ing|ed)$/.test(w) && adjectiveLike(found)) return { key: w, entry: found };
                 if (found[1].length) return { key: candidate, entry: found };
                 fallback = fallback || { key: candidate, entry: found };
             }
@@ -1044,8 +1070,12 @@
             return { ...phrase, tokens, translations: translationsFor(phrase.lookup || phrase.key, own) };
         }
         const form = tokens[index].w;
-        const { key, entry } = await Dict.lemma(form);
+        let { key, entry } = await Dict.lemma(form);
         const hint = contextHint(tokens, index);
+        if (key !== form && hint.pos === "noun" && /(?:ing|ed)$/.test(form)) {
+            const own = await Dict.entry(form).catch(() => null);      // "the meeting", "a painting"
+            if (own) { key = form; entry = own; }
+        }
         // "thriving": its own translations ("próspero") first, then those of "thrive".
         const formEntry = form !== key ? await Dict.entry(form).catch(() => null) : null;
         const seen = new Set();
@@ -1312,7 +1342,7 @@
     // Bump whenever the way meanings/phrasal verbs are chosen improves: every
     // word already in the library is then re-checked automatically, so nobody
     // keeps studying a meaning the old logic got wrong.
-    const MEANING_VERSION = 6;   // (unchanged: gloss-less contexts are retried anyway)
+    const MEANING_VERSION = 7;
 
     function newRecord(target, now) {
         return {
@@ -1484,7 +1514,7 @@
                     const outdated = (context.mv || 1) < MEANING_VERSION || !context.gloss;
                     const improvable = context.net === false && network && (context.tries || 0) < 2;
                     if (!outdated && !improvable) continue;
-                    if (!network && context.gloss) continue;          // keep it; improve when Google answers
+                    if (!network && context.gloss && !((context.mv || 1) < MEANING_VERSION)) continue;
                     if (network) await sleep(700);
                     const done = saveChain.then(() => refreshContext(record.key, context.sentence, network));
                     saveChain = done.catch(() => {});
@@ -1554,6 +1584,12 @@
             : (context.translation || (network ? await Translate.sentence(sentence) : ""));
         if (shortened && !translation) return false;                 // offline: try again later
         const meaning = await explainTarget(target, translation, { network });
+        // A contextual meaning found earlier online is never replaced by a
+        // dictionary guess (e.g. when the translator fails during a re-check).
+        if (!meaning.viaNetwork && context.gloss && context.net) {
+            meaning.gloss = context.gloss;
+            meaning.viaNetwork = true;
+        }
         if (!meaning.gloss) {
             // Translator unavailable: try again later, but stop showing a wrong
             // "meaning" that is only the English word itself.
@@ -2150,13 +2186,48 @@
     // SPEECH SYNTHESIS
     // ============================================================
 
-    function speak(text) {
+    // ZWords' own recordings (data/audio_map.json → R2) play even with the
+    // iPhone's silent switch on, unlike the browser's synthetic voice.
+    let audioMapPromise = null;
+    let currentAudio = null;
+
+    function audioMap() {
+        if (!audioMapPromise) {
+            audioMapPromise = fetchWithTimeout("data/audio_map.json", 15000)
+                .then(r => (r.ok ? r.json() : {}))
+                .catch(() => { audioMapPromise = null; return {}; });
+        }
+        return audioMapPromise;
+    }
+    audioMap();                                     // warm up, so the tap plays at once
+
+    function synthetic(text) {
         if (!("speechSynthesis" in window)) return;
-        speechSynthesis.cancel();
+        if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = "en-US";
         utterance.rate = 0.9;
+        const voice = speechSynthesis.getVoices().find(v => /^en[-_]US/i.test(v.lang));
+        if (voice) utterance.voice = voice;
+        speechSynthesis.resume();
         speechSynthesis.speak(utterance);
+    }
+
+    async function speak(text) {
+        const map = await audioMap();
+        const file = map[text] || map[String(text).toLowerCase()];
+        const url = file && window.ZWordsSharedStatus?.buildAudioUrl(file);
+        if (!url) {
+            synthetic(text);
+            return;
+        }
+        try {
+            currentAudio?.pause();
+            currentAudio = new Audio(url);
+            await currentAudio.play();
+        } catch (error) {
+            synthetic(text);
+        }
     }
 
 
