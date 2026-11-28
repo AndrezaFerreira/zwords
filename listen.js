@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "25";
+    const APP_VERSION = "26";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -3001,23 +3001,67 @@
             };
         }
 
-        // ---------- positions (light, kept apart from the heavy book) ----------
+        // ---------- sentences (the unit of reading) ----------
+
+        const ABBREV = /(?:^|[\s(“"])(?:Mr|Mrs|Ms|Mx|Dr|St|Jr|Sr|Prof|Mt|Ft|vs|etc|No|Nos|Vol|Ch|Fig|Gen|Col|Capt|Lt|Sgt|Rev|Hon|Gov|Sen|Rep|Inc|Ltd|Co|Corp|Ave|Rd|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|e\.g|i\.e|a\.m|p\.m)\.$/i;
+
+        /** Breaks only at sentence-final punctuation (. ! ? …), never at commas. */
+        function bookSentences(text) {
+            const out = [];
+            const re = /(?:[.!?]+|…)["”’')\]]*(?=\s|$)/g;
+            let start = 0;
+            let m;
+            while ((m = re.exec(text))) {
+                const end = m.index + m[0].length;
+                const piece = text.slice(start, end);
+                if (/^\.["”’')\]]*$/.test(m[0])) {
+                    const bare = piece.replace(/["”’')\]]+$/, "");
+                    if (ABBREV.test(bare) || /(?:^|[\s(“"])[A-Z]\.$/.test(bare)) continue; // Mr. / J. K.
+                }
+                const next = text.slice(end).trimStart()[0];
+                if (next && /[a-z,;:)]/.test(next)) continue; // "Stop!" she said.
+                const sentence = piece.trim();
+                if (sentence) out.push(sentence);
+                start = end;
+            }
+            const rest = text.slice(start).trim();
+            if (rest) out.push(rest);
+            return out;
+        }
+
+        const unitCache = new Map();
+        function unitsOf(index) {
+            const key = `${book.id}:${index}`;
+            if (!unitCache.has(key)) {
+                const units = [];
+                book.chapters[index].blocks.forEach(block => {
+                    if (block.h) units.push({ text: block.text, h: true });
+                    else bookSentences(block.text).forEach(text => units.push({ text }));
+                });
+                unitCache.set(key, units);
+            }
+            return unitCache.get(key);
+        }
+
+        // ---------- view + position (light, kept apart from the heavy book) ----------
+
+        let view = "focus";
+        let unit = 0;
+        try { if (localStorage.getItem("zwl_book_view") === "script") view = "script"; } catch (error) { /* ignore */ }
 
         function readPosition(id) {
-            try { return JSON.parse(localStorage.getItem(`zwl_book_pos_${id}`) || "null") || { chapter: 0, ratio: 0 }; }
-            catch (error) { return { chapter: 0, ratio: 0 }; }
+            try { return JSON.parse(localStorage.getItem(`zwl_book_pos_${id}`) || "null") || { chapter: 0, index: 0 }; }
+            catch (error) { return { chapter: 0, index: 0 }; }
         }
 
         function savePosition() {
             if (!book) return;
             clearTimeout(saveTimer);
             saveTimer = setTimeout(() => {
-                const max = els.captions.scrollHeight - els.captions.clientHeight;
-                const ratio = max > 0 ? els.captions.scrollTop / max : 0;
                 try {
-                    localStorage.setItem(`zwl_book_pos_${book.id}`, JSON.stringify({ chapter, ratio, at: Date.now() }));
+                    localStorage.setItem(`zwl_book_pos_${book.id}`, JSON.stringify({ chapter, index: unit, at: Date.now() }));
                 } catch (error) { /* ignore */ }
-            }, 400);
+            }, 300);
         }
 
         // ---------- screens ----------
@@ -3063,14 +3107,38 @@
             if (!found) return showLibrary();
             book = found;
             const pos = readPosition(id);
-            renderChapter(Math.min(pos.chapter, book.chapters.length - 1), pos.ratio);
+            const ch = Math.min(pos.chapter || 0, book.chapters.length - 1);
+            const total = unitsOf(ch).length;
+            const index = Number.isInteger(pos.index) ? pos.index : Math.round((pos.ratio || 0) * (total - 1));
+            renderChapter(ch, index);
         }
 
-        function renderChapter(index, ratio = 0) {
+        function unitHtml(item, i) {
+            return `<div class="book-unit${item.h ? " book-heading" : ""}" data-i="${i}">
+                    <p class="en book-en"></p>
+                    <p class="pt book-pt"></p>
+                    <button type="button" class="book-show-pt" data-act="showpt">Mostrar tradução</button>
+                </div>`;
+        }
+
+        function fillUnit(node, item) {
+            node.dataset.text = item.text;
+            const en = node.querySelector(".book-en");
+            const span = document.createElement("span");
+            span.className = "book-s";
+            span.dataset.text = item.text;
+            fillWords(span, item.text);
+            en.append(span);
+        }
+
+        function renderChapter(index, at = 0) {
             chapter = Math.max(0, Math.min(index, book.chapters.length - 1));
+            const units = unitsOf(chapter);
+            unit = Math.max(0, Math.min(at, units.length - 1));
             const current = book.chapters[chapter];
             observer?.disconnect();
-            const bar = `
+            Bubble.hide();
+            els.bookView.innerHTML = `
                 <div class="book-bar">
                     <button type="button" data-act="library">‹ Livros</button>
                     <span class="book-bar-title">${escapeHtml(current.title)}</span>
@@ -3079,37 +3147,88 @@
                         <span>${chapter + 1}/${book.chapters.length}</span>
                         <button type="button" data-act="next" ${chapter === book.chapters.length - 1 ? "disabled" : ""} aria-label="Próximo capítulo">›</button>
                     </span>
+                </div>
+                <div class="book-tools">
+                    <div class="book-views" role="radiogroup" aria-label="Modo de leitura">
+                        <button type="button" data-view="focus" role="radio" aria-checked="${view === "focus"}">Foco</button>
+                        <button type="button" data-view="script" role="radio" aria-checked="${view === "script"}">Roteiro</button>
+                    </div>
+                    <span class="book-count"></span>
+                </div>
+                <div class="book-body"></div>`;
+            if (view === "focus") renderFocus();
+            else renderScript();
+        }
+
+        function updateCount() {
+            const node = els.bookView.querySelector(".book-count");
+            if (node) node.textContent = `Trecho ${unit + 1} de ${unitsOf(chapter).length}`;
+        }
+
+        function renderFocus() {
+            const units = unitsOf(chapter);
+            const last = unit === units.length - 1;
+            const lastChapter = chapter === book.chapters.length - 1;
+            const body = els.bookView.querySelector(".book-body");
+            body.innerHTML = `
+                <div class="book-card book-focus">
+                    <div class="book-progress"><span style="width:${((unit + 1) / units.length) * 100}%"></span></div>
+                    ${unitHtml(units[unit], unit)}
+                    <div class="book-focus-nav">
+                        <button type="button" data-act="back" ${unit === 0 && chapter === 0 ? "disabled" : ""}>Anterior</button>
+                        <button type="button" class="primary" data-act="fwd" ${last && lastChapter ? "disabled" : ""}>${last ? (lastChapter ? "Fim do livro" : "Próximo capítulo ›") : "Próximo trecho"}</button>
+                    </div>
                 </div>`;
-            els.bookView.innerHTML = bar + `<article class="book-text"></article>` + (chapter < book.chapters.length - 1
-                ? `<button type="button" class="book-next" data-act="next">Próximo capítulo ›</button>` : "");
-            const article = els.bookView.querySelector(".book-text");
-            const fragment = document.createDocumentFragment();
-            current.blocks.forEach((block, b) => {
-                const wrap = document.createElement("div");
-                wrap.className = "book-block" + (block.h ? " book-heading" : "");
-                wrap.dataset.text = block.text;
-                const en = document.createElement("p");
-                en.className = "en book-en";
-                splitSentences(block.text).forEach((sentence, k) => {
-                    if (k) en.append(" ");
-                    const span = document.createElement("span");
-                    span.className = "book-s";
-                    span.dataset.text = sentence;
-                    fillWords(span, sentence);
-                    en.append(span);
-                });
-                const pt = document.createElement("p");
-                pt.className = "pt book-pt";
-                wrap.append(en, pt);
-                fragment.append(wrap);
-            });
-            article.append(fragment);
+            const node = body.querySelector(".book-unit");
+            fillUnit(node, units[unit]);
+            updateCount();
+            els.captions.scrollTo({ top: 0, behavior: "instant" });
+            savePosition();
+            if (mode !== "en") translateUnit(node);
+        }
+
+        function renderScript() {
+            const units = unitsOf(chapter);
+            const body = els.bookView.querySelector(".book-body");
+            body.innerHTML = `<div class="book-script">${units.map(unitHtml).join("")}</div>` +
+                (chapter < book.chapters.length - 1 ? `<button type="button" class="book-next" data-act="next">Próximo capítulo ›</button>` : "");
+            body.querySelectorAll(".book-unit").forEach((node, i) => fillUnit(node, units[i]));
+            updateCount();
+            const start = unit;
+            const place = () => {
+                if (view !== "script" || unit !== start) return;
+                const target = body.querySelector(`.book-unit[data-i="${start}"]`);
+                if (!target || start === 0) { els.captions.scrollTo({ top: 0, behavior: "instant" }); return; }
+                const bar = els.bookView.querySelector(".book-bar").offsetHeight;
+                els.captions.scrollTo({ top: els.captions.scrollTop + target.getBoundingClientRect().top - els.captions.getBoundingClientRect().top - bar - 8, behavior: "instant" });
+                unit = start;
+                updateCount();
+            };
+            restoring = true;
             requestAnimationFrame(() => {
-                const max = els.captions.scrollHeight - els.captions.clientHeight;
-                els.captions.scrollTop = ratio > 0 ? Math.round(max * ratio) : 0;
-                savePosition();
-                watchVisible();
+                place();
+                setTimeout(() => { place(); restoring = false; savePosition(); watchVisible(); }, 150);
             });
+        }
+
+        function step(delta) {
+            const units = unitsOf(chapter);
+            const next = unit + delta;
+            if (next >= 0 && next < units.length) {
+                unit = next;
+                renderFocus();
+            } else if (next < 0 && chapter > 0) {
+                renderChapter(chapter - 1, unitsOf(chapter - 1).length - 1);
+            } else if (next >= units.length && chapter < book.chapters.length - 1) {
+                renderChapter(chapter + 1, 0);
+            }
+        }
+
+        function setView(next) {
+            if (next === view) return;
+            view = next;
+            try { localStorage.setItem("zwl_book_view", view); } catch (error) { /* ignore */ }
+            renderChapter(chapter, unit);
         }
 
         // Translate only what is on screen (and only in PT / EN+PT).
@@ -3118,41 +3237,67 @@
             if (!("IntersectionObserver" in window)) return;
             observer = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) translateBlock(entry.target);
+                    if (entry.isIntersecting && mode !== "en") translateUnit(entry.target);
                 });
             }, { root: els.captions, rootMargin: "200px 0px" });
-            els.bookView.querySelectorAll(".book-block").forEach(block => observer.observe(block));
+            els.bookView.querySelectorAll(".book-script .book-unit").forEach(node => observer.observe(node));
         }
 
-        async function translateBlock(block) {
-            if (mode === "en" || block.dataset.translated || block.dataset.translating) return;
-            const pt = block.querySelector(".book-pt");
-            const text = block.dataset.text;
+        async function translateUnit(node) {
+            if (node.dataset.translated || node.dataset.translating) return;
+            const pt = node.querySelector(".book-pt");
+            const text = node.dataset.text;
             const hit = Translate.cached(text);
             if (hit) {
                 pt.textContent = hit;
-                block.dataset.translated = "1";
+                node.dataset.translated = "1";
                 return;
             }
-            block.dataset.translating = "1";
+            node.dataset.translating = "1";
             pt.textContent = "…";
             const translation = await Translate.sentence(text);
-            delete block.dataset.translating;
+            delete node.dataset.translating;
             if (translation) {
                 pt.textContent = translation;
-                block.dataset.translated = "1";
+                node.dataset.translated = "1";
             } else {
                 pt.textContent = "";
+                node.classList.remove("shown");
             }
         }
 
         function translateVisible() {
             if (!active || !book || mode === "en") return;
-            const view = els.captions.getBoundingClientRect();
-            els.bookView.querySelectorAll(".book-block").forEach(block => {
-                const rect = block.getBoundingClientRect();
-                if (rect.bottom > view.top - 200 && rect.top < view.bottom + 200) translateBlock(block);
+            const box = els.captions.getBoundingClientRect();
+            els.bookView.querySelectorAll(".book-unit").forEach(node => {
+                const rect = node.getBoundingClientRect();
+                if (rect.bottom > box.top - 200 && rect.top < box.bottom + 200) translateUnit(node);
             });
+        }
+
+        // In Roteiro the position is the first sentence still on screen.
+        let restoring = false;
+        function trackScript() {
+            if (view !== "script" || restoring) return;
+            const bar = els.bookView.querySelector(".book-bar")?.offsetHeight || 0;
+            const box = els.captions.getBoundingClientRect();
+            const top = box.top + bar;
+            // At the very end of a short chapter the page can't scroll any further:
+            // keep the sentence the reader was on if it is still on screen.
+            const atEnd = els.captions.scrollTop >= els.captions.scrollHeight - els.captions.clientHeight - 2;
+            const kept = els.bookView.querySelector(`.book-script .book-unit[data-i="${unit}"]`)?.getBoundingClientRect();
+            if (atEnd && kept && kept.top >= top - 2 && kept.bottom <= box.bottom) {
+                updateCount();
+                return savePosition();
+            }
+            for (const node of els.bookView.querySelectorAll(".book-script .book-unit")) {
+                if (node.getBoundingClientRect().bottom > top + 24) {
+                    unit = Number(node.dataset.i);
+                    break;
+                }
+            }
+            updateCount();
+            savePosition();
         }
 
         // ---------- events ----------
@@ -3165,10 +3310,19 @@
                 if (sentence) onWordTap(word, sentenceEl, sentence, Translate.cached(sentence));
                 return;
             }
+            const pick = event.target.closest("[data-view]")?.dataset.view;
+            if (pick) return setView(pick);
             const act = event.target.closest("[data-act]")?.dataset.act;
             if (act === "library") return showLibrary();
             if (act === "prev") return renderChapter(chapter - 1);
             if (act === "next") return renderChapter(chapter + 1);
+            if (act === "back") return step(-1);
+            if (act === "fwd") return step(1);
+            if (act === "showpt") {
+                const node = event.target.closest(".book-unit");
+                node.classList.add("shown");
+                return translateUnit(node);
+            }
             const open = event.target.closest("[data-open]")?.dataset.open;
             if (open) return openBook(open);
             const remove = event.target.closest("[data-remove]")?.dataset.remove;
@@ -3201,8 +3355,14 @@
 
         els.captions.addEventListener("scroll", () => {
             if (!active || !book) return;
-            savePosition();
+            trackScript();
         }, { passive: true });
+
+        document.addEventListener("keydown", event => {
+            if (!active || !book || view !== "focus" || event.target.closest?.("input, textarea")) return;
+            if (event.key === "ArrowRight") step(1);
+            if (event.key === "ArrowLeft") step(-1);
+        });
 
         function open() {
             active = true;
@@ -3210,7 +3370,7 @@
             els.app.classList.add("book-tab");
             els.booksButton.setAttribute("aria-pressed", "true");
             if (listening) stopListening();
-            if (book) renderChapter(chapter, readPosition(book.id).ratio);
+            if (book) renderChapter(chapter, unit);
             else showLibrary();
         }
 
@@ -3224,7 +3384,7 @@
         }
 
         return {
-            open, close, translateVisible, parseEpub,
+            open, close, translateVisible, parseEpub, bookSentences,
             get active() { return active; }
         };
     })();

@@ -1125,16 +1125,92 @@ button {
     font-variant-numeric: tabular-nums;
 }
 
-.book-block {
-    margin-bottom: 14px;
+.book-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 14px;
+}
+
+.book-views {
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.book-views button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--text-2);
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.book-views button[aria-checked="true"] {
+    background: var(--accent);
+    color: #fff;
+}
+
+.book-count {
+    color: var(--text-3);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.book-card,
+.book-script {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.book-progress {
+    height: 4px;
+    margin: 18px 20px 0;
+    border-radius: 2px;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+
+.book-progress span {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: #2f9e5d;
+    transition: width 0.2s ease;
+}
+
+.book-unit {
+    padding: 18px 20px;
+}
+
+.book-script .book-unit + .book-unit {
+    border-top: 1px solid var(--line);
 }
 
 .book-view .book-en {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 400;
-    line-height: 1.65;
+    line-height: 1.6;
     letter-spacing: 0;
+}
+
+.book-focus .book-unit {
+    padding: 22px 20px 26px;
+}
+
+.book-focus .book-en {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+    line-height: 1.4;
 }
 
 .book-view .book-heading .book-en {
@@ -1142,20 +1218,81 @@ button {
     font-weight: 700;
 }
 
+.book-focus .book-heading .book-en {
+    font-size: 1.9rem;
+}
+
 .book-view .book-pt {
-    margin: 4px 0 0;
+    margin: 8px 0 0;
     color: var(--text-2);
-    font-size: 0.98rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
-.mode-pt .book-view .book-pt {
-    color: var(--text);
-    font-size: 1.1rem;
+.book-focus .book-pt {
+    font-size: 1.15rem;
 }
 
-.mode-en .book-view .book-pt:empty {
+.mode-pt .book-view .book-pt {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.2rem;
+}
+
+.mode-pt .book-focus .book-pt {
+    font-size: 1.6rem;
+}
+
+.mode-en .book-view .book-unit.shown .book-pt {
+    display: block;
+}
+
+.book-show-pt {
     display: none;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--accent-text);
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.mode-en .book-show-pt {
+    display: inline-block;
+}
+
+.mode-en .book-unit.shown .book-show-pt {
+    display: none;
+}
+
+.book-focus-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--line);
+}
+
+.book-focus-nav button {
+    padding: 13px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: none;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.book-focus-nav button.primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: #fff;
+}
+
+.book-focus-nav button:disabled {
+    opacity: 0.4;
 }
 
 .book-next {
