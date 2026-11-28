@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "19";
+    const APP_VERSION = "20";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2487,8 +2487,86 @@
             return apiPromise;
         }
 
+        // ---- Source 1: public Invidious servers (open YouTube front-ends whose
+        // API allows other sites). No setup; servers come and go, so the
+        // live public list is used and several are tried in turn.
+        const INVIDIOUS_FALLBACK = ["https://yt.chocolatemoo53.com"];
+        let invidiousList = null;
+
+        async function invidiousServers() {
+            if (invidiousList) return invidiousList;
+            let servers = [];
+            try {
+                const response = await fetchWithTimeout("https://api.invidious.io/instances.json?sort_by=health", 8000);
+                const list = await response.json();
+                servers = list
+                    .filter(([, info]) => info?.type === "https" && info?.api === true && info?.cors === true)
+                    .map(([, info]) => String(info.uri).replace(/\/$/, ""));
+            } catch (error) {
+                servers = [];
+            }
+            invidiousList = [...new Set([...servers, ...INVIDIOUS_FALLBACK])].slice(0, 6);
+            return invidiousList;
+        }
+
+        /** WebVTT → [{ start, dur, text }], cleaning YouTube's rolling auto-captions. */
+        function parseVtt(vtt) {
+            const toSeconds = stamp => {
+                const parts = stamp.trim().split(":").map(Number);
+                return parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts[0] * 60 + parts[1];
+            };
+            const cues = [];
+            let previous = "";
+            for (const block of String(vtt).replace(/\r/g, "").split(/\n\n+/)) {
+                const lines = block.split("\n");
+                const timing = lines.findIndex(line => line.includes("-->"));
+                if (timing < 0) continue;
+                const [from, to] = lines[timing].split("-->").map(part => part.trim().split(" ")[0]);
+                const textLines = lines.slice(timing + 1)
+                    .map(line => line.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<")
+                        .replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim())
+                    .filter(Boolean)
+                    .filter(line => line !== previous);               // auto-captions repeat the last line
+                if (!textLines.length) continue;
+                previous = textLines[textLines.length - 1];
+                const start = toSeconds(from);
+                cues.push({ start, dur: Math.max(0, toSeconds(to) - start), text: textLines.join(" ") });
+            }
+            return cues;
+        }
+
+        async function fromInvidious(id) {
+            for (const server of await invidiousServers()) {
+                try {
+                    const list = await (await fetchWithTimeout(`${server}/api/v1/captions/${id}`, 12000)).json();
+                    const tracks = list?.captions || [];
+                    const english = tracks.filter(t => String(t.languageCode || "").startsWith("en"));
+                    const track = english.find(t => !/auto/i.test(t.label)) || english[0];
+                    if (!tracks.length) continue;
+                    if (!track) return { problem: "Este vídeo não tem legenda em inglês no YouTube." };
+                    const vtt = await (await fetchWithTimeout(server + track.url, 20000)).text();
+                    const cues = parseVtt(vtt);
+                    if (cues.length) return { data: { cues, auto: /auto/i.test(track.label) } };
+                } catch (error) {
+                    /* next server */
+                }
+            }
+            return null;
+        }
+
         /** { data } on success, or { problem } with a message for the user. */
         async function fetchTranscript(id) {
+            const open = await fromInvidious(id);
+            if (open) return open;
+            const viaWorker = await fromWorker(id);
+            if (viaWorker.data) return viaWorker;
+            return { problem: viaWorker.problem.startsWith("O serviço de legendas")
+                ? "Não consegui buscar a legenda deste vídeo agora (os servidores públicos não responderam). Tente de novo em alguns minutos."
+                : viaWorker.problem };
+        }
+
+        // ---- Source 2: our own Cloudflare Worker, if it has been deployed.
+        async function fromWorker(id) {
             let response;
             try {
                 response = await fetchWithTimeout(`${TRANSCRIPT_API}?v=${encodeURIComponent(id)}&lang=en`, 25000);
@@ -2617,7 +2695,7 @@
         }
 
         return {
-            open, close, seek, translateNearby,
+            open, close, seek, translateNearby, parseVtt,
             get active() { return active; },
             currentLine: () => current
         };
