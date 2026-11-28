@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "18";
+    const APP_VERSION = "19";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2487,15 +2487,25 @@
             return apiPromise;
         }
 
+        /** { data } on success, or { problem } with a message for the user. */
         async function fetchTranscript(id) {
+            let response;
             try {
-                const response = await fetchWithTimeout(`${TRANSCRIPT_API}?v=${encodeURIComponent(id)}&lang=en`, 25000);
-                if (!response.ok) return null;
-                const data = await response.json();
-                return data?.cues?.length ? data : null;
+                response = await fetchWithTimeout(`${TRANSCRIPT_API}?v=${encodeURIComponent(id)}&lang=en`, 25000);
             } catch (error) {
-                return null;
+                return { problem: navigator.onLine
+                    ? "O serviço de legendas não respondeu. Ele já foi publicado na Cloudflare (zwords-transcript)?"
+                    : "Sem internet para buscar a legenda do YouTube." };
             }
+            let data = null;
+            try { data = await response.json(); } catch (error) { data = null; }
+            if (response.ok && data?.cues?.length) return { data };
+            if (!data) {
+                return { problem: "O serviço de legendas ainda não foi publicado na Cloudflare (zwords-transcript). Veja as instruções em tools/transcript-worker/README.md." };
+            }
+            const reason = String(data.error || "");
+            if (/no .*captions|empty captions/.test(reason)) return { problem: "Este vídeo não tem legenda em inglês no YouTube." };
+            return { problem: `O YouTube não entregou a legenda deste vídeo (${reason || response.status}).` };
         }
 
         async function open(text) {
@@ -2526,10 +2536,10 @@
                 status("Não foi possível carregar o player do YouTube (precisa de internet).");
                 return;
             }
-            const data = await fetchTranscript(id);
+            const { data, problem } = await fetchTranscript(id);
             if (!active) return;
             if (!data) {
-                status("A legenda do YouTube não está disponível para este vídeo. Toque no microfone para legendar pelo áudio.");
+                status(`${problem} (O microfone não serve aqui: o iPhone não deixa ele ouvir o som do próprio celular.)`);
                 return;
             }
             addCueLines(groupCues(data.cues));
