@@ -996,3 +996,193 @@ button {
 
 .zw-pill.zw-learning { background: rgba(232, 131, 58, 0.16); color: #c96a1f; }
 .zw-pill.zw-known { background: rgba(47, 158, 93, 0.14); color: #2f9e5d; }
+
+/* ---------- books ---------- */
+
+.book-view {
+    position: relative;
+    padding-bottom: 40px;
+}
+
+.book-tab .lines,
+.book-tab .empty,
+.book-tab .controls,
+.book-tab .live-pill {
+    display: none !important;
+}
+
+.book-library h2 {
+    margin: 4px 0 6px;
+    font-size: 1.5rem;
+}
+
+.book-hint {
+    margin: 0 0 16px;
+    color: var(--text-2);
+    line-height: 1.45;
+}
+
+.book-upload {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.book-status {
+    margin: 12px 0 0;
+    color: var(--text-2);
+    font-size: 0.9rem;
+}
+
+.book-list {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.book-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.book-item {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 2px;
+    border: 0;
+    background: none;
+    text-align: left;
+}
+
+.book-item-title {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.book-item-meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-3);
+    font-size: 0.82rem;
+}
+
+.book-remove {
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: var(--text-3);
+}
+
+.book-bar {
+    position: sticky;
+    top: -8px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -8px -22px 12px;
+    padding: 10px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+
+.book-bar button {
+    padding: 4px 8px;
+    border: 0;
+    background: none;
+    color: var(--accent-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.book-bar button:disabled {
+    color: var(--text-3);
+}
+
+.book-bar-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-2);
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.book-bar-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--text-3);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.book-block {
+    margin-bottom: 14px;
+}
+
+.book-view .book-en {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: 0;
+}
+
+.book-view .book-heading .book-en {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.book-view .book-pt {
+    margin: 4px 0 0;
+    color: var(--text-2);
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.mode-pt .book-view .book-pt {
+    color: var(--text);
+    font-size: 1.1rem;
+}
+
+.mode-en .book-view .book-pt:empty {
+    display: none;
+}
+
+.book-next {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+/* five header controls on a phone */
+.top {
+    gap: 8px;
+}
+
+.modes {
+    min-width: 0;
+}
+
+.mode {
+    font-size: 0.8rem;
+}
+
+.icon-button {
+    width: 36px;
+}

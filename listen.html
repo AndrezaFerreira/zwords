@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="listen.css?v=11">
+    <link rel="stylesheet" href="listen.css?v=12">
 </head>
 
 <body>
@@ -31,6 +31,10 @@
 
             <button type="button" class="icon-button" id="openVideo" aria-label="Vídeo do YouTube" aria-pressed="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zm6 2.2v6.6a.6.6 0 0 0 .9.5l5.2-3.3a.6.6 0 0 0 0-1L10.9 8.2a.6.6 0 0 0-.9.5z"/></svg>
+            </button>
+
+            <button type="button" class="icon-button" id="openBooks" aria-label="Livros" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3A2.5 2.5 0 0 0 3 5.5v13A2.5 2.5 0 0 0 5.5 21H20a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm0 2H19v11H5.5a2.5 2.5 0 0 0-.5.05V5.5a.5.5 0 0 1 .5-.5zM5.5 18H19v1H5.5a.5.5 0 0 1 0-1zM8 7.5a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"/></svg>
             </button>
 
             <button type="button" class="icon-button" id="openLibrary" aria-label="Minhas palavras">
@@ -54,7 +58,8 @@
                 <p>Toque no microfone e deixe o celular ouvir o inglês ao redor: conversas, aulas, vídeos em outro aparelho.</p>
                 <p>As legendas aparecem aqui. <strong>Toque em qualquer palavra</strong> para salvá-la com a frase, o significado e a tradução.</p>
             </div>
-            <div class="lines" id="lines"></div>
+            <div class="lines bubble-host" id="lines"></div>
+            <div class="book-view bubble-host" id="bookView" hidden></div>
         </section>
 
         <button type="button" class="live-pill" id="jumpLive" hidden>↓ Ao vivo</button>
@@ -134,8 +139,9 @@
     </section>
 
 
+    <script src="libs/fflate.min.js"></script>
     <script src="shared/word-status.js?v=1"></script>
-    <script src="listen.js?v=24"></script>
+    <script src="listen.js?v=25"></script>
 
 </body>
 
