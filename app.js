@@ -1229,6 +1229,201 @@ function recordWordLookup(
 
 
 // ============================================================
+// OUVIR CONTEXTS (same device)
+//
+// Words saved on the "Ouvir" page (listen.html) live in their own
+// IndexedDB (zwords_listen_db). Cards of the same word show those real
+// sentences: English on the front, the Portuguese translation on the
+// back. Opening it here must create the exact same schema, since this
+// may be the first page to open that database.
+// ============================================================
+
+let listenContexts =
+    {};
+
+function loadListenContexts() {
+
+    return new Promise(
+        resolve => {
+
+            try {
+
+                const request =
+                    indexedDB.open(
+                        "zwords_listen_db",
+                        1
+                    );
+
+                request.onupgradeneeded =
+                    () => {
+                        request.result.createObjectStore(
+                            "vocab",
+                            {
+                                keyPath:
+                                    "key"
+                            }
+                        );
+                    };
+
+                request.onerror =
+                    () => resolve(
+                        listenContexts
+                    );
+
+                request.onsuccess =
+                    () => {
+
+                        const db =
+                            request.result;
+
+                        const getAll =
+                            db.transaction(
+                                "vocab",
+                                "readonly"
+                            )
+                                .objectStore(
+                                    "vocab"
+                                )
+                                .getAll();
+
+                        getAll.onsuccess =
+                            () => {
+
+                                const map =
+                                    {};
+
+                                for (
+                                    const record
+                                    of getAll.result || []
+                                ) {
+                                    map[
+                                        ZWordsSharedStatus.normalizeSharedWord(
+                                            record.key
+                                        )
+                                    ] =
+                                        [...(record.contexts || [])]
+                                            .reverse();
+                                }
+
+                                listenContexts =
+                                    map;
+
+                                db.close();
+
+                                resolve(
+                                    map
+                                );
+
+                            };
+
+                        getAll.onerror =
+                            () => {
+                                db.close();
+                                resolve(
+                                    listenContexts
+                                );
+                            };
+
+                    };
+
+            } catch (
+                error
+            ) {
+                resolve(
+                    listenContexts
+                );
+            }
+
+        }
+    );
+
+}
+
+function renderListenContexts(
+    card,
+    isBack
+) {
+
+    const contexts =
+        (
+            listenContexts[
+                ZWordsSharedStatus.normalizeSharedWord(
+                    card.word || ""
+                )
+            ] || []
+        ).slice(
+            0,
+            2
+        );
+
+    if (
+        !contexts.length
+    ) {
+        return "";
+    }
+
+    const items =
+        contexts.map(
+            context => {
+
+                if (
+                    isBack
+                ) {
+                    return `<li>${escapeHtml(context.translation || context.sentence)}</li>`;
+                }
+
+                const form =
+                    String(
+                        context.form || ""
+                    ).replace(
+                        /[.*+?^${}()|[\]\\]/g,
+                        "\\$&"
+                    );
+
+                const sentence =
+                    escapeHtml(
+                        context.sentence
+                    );
+
+                return `<li>${
+                    form
+                        ? sentence.replace(
+                            new RegExp(
+                                `\\b(${form})\\b`,
+                                "i"
+                            ),
+                            "<strong>$1</strong>"
+                        )
+                        : sentence
+                }</li>`;
+
+            }
+        );
+
+    return `
+        <div class="heard-in-ouvir">
+            <p class="heard-label">🎧 Heard in Ouvir</p>
+            <ul>${items.join("")}</ul>
+        </div>
+    `;
+
+}
+
+loadListenContexts();
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+        if (
+            !document.hidden
+        ) {
+            loadListenContexts();
+        }
+    }
+);
+
+
+// ============================================================
 // LEVELS (by how common the word is in English)
 //
 // Same thresholds as tools/build_listen_index.py and listen.js:
@@ -3943,6 +4138,13 @@ function showCard({
                         }
 
                     </div>
+
+                    ${
+                        renderListenContexts(
+                            card,
+                            isBack
+                        )
+                    }
 
                 </div>
 

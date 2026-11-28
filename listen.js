@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "22";
+    const APP_VERSION = "23";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1176,6 +1176,107 @@
 
 
     // ============================================================
+    // ZWORDS LINK (same device): word status shared with the decks
+    // (shared/word-status.js, the store ZBooks also uses).
+    // ============================================================
+
+    const ZWordsLink = (() => {
+        const shared = () => window.ZWordsSharedStatus || null;
+        let statuses = new Map();                 // word → "learning" | "known"
+
+        async function refresh() {
+            const S = shared();
+            if (!S) return;
+            try {
+                const records = await S.loadAllWordStatus();
+                statuses = new Map(records
+                    .filter(r => r.explicitStatus === "learning" || r.explicitStatus === "known")
+                    .map(r => [r.word, r.explicitStatus]));
+                paintCaptions();
+                if (!els.library.hidden) renderLibrary();
+            } catch (error) {
+                console.error("Could not read ZWords status:", error);
+            }
+        }
+
+        /** Status of a caption word, trying a few cheap dictionary forms. */
+        function statusOf(word) {
+            if (!statuses.size || !word) return null;
+            const w = word.toLowerCase();
+            const tries = [w];
+            if (w.endsWith("'s")) tries.push(w.slice(0, -2));
+            if (w.endsWith("ies")) tries.push(w.slice(0, -3) + "y");
+            if (w.endsWith("es")) tries.push(w.slice(0, -2));
+            if (w.endsWith("s")) tries.push(w.slice(0, -1));
+            if (w.endsWith("ied")) tries.push(w.slice(0, -3) + "y");
+            if (w.endsWith("ed")) tries.push(w.slice(0, -2), w.slice(0, -1));
+            if (w.endsWith("ing")) tries.push(w.slice(0, -3), w.slice(0, -3) + "e");
+            for (const t of tries) if (statuses.has(t)) return statuses.get(t);
+            return null;
+        }
+
+        function statusOfKey(key) {
+            return statuses.get(String(key || "").toLowerCase()) || null;
+        }
+
+        function paintCaptions() {
+            els.lines.querySelectorAll(".w").forEach(span => {
+                const status = statusOf(span.dataset.w);
+                span.classList.toggle("st-learning", status === "learning");
+                span.classList.toggle("st-known", status === "known");
+            });
+        }
+
+        /**
+         * A word saved here becomes "Learning" in ZWords (never downgrading
+         * "Known"); words ZWords does not have go to its "New Words" list.
+         */
+        async function sync(target, sentence) {
+            const S = shared();
+            if (!S) return;
+            const key = S.normalizeSharedWord(target.key);
+            if (!key) return;
+            const own = await Dict.entry(target.key).catch(() => null);
+            const inZWords = target.isPhrase
+                ? (target.senses || []).some(sense => sense[2] && sense[2] !== "wiktionary")
+                : Boolean(own?.[1]?.length);
+            try {
+                if (inZWords) {
+                    const records = await S.loadAllWordStatus();
+                    const record = records.find(r => r.word === key) || { word: key };
+                    if (record.explicitStatus === "known" || record.explicitStatus === "learning") return;
+                    record.explicitStatus = "learning";
+                    record.updatedAt = new Date().toISOString();
+                    record.updatedFrom = "ouvir";
+                    await S.putWordStatusRecord(record);
+                    statuses.set(key, "learning");
+                    paintCaptions();
+                } else if (target.translations?.length || target.isPhrase) {
+                    // Only real words/expressions (with a translation), not misheard noise.
+                    await S.putPendingWord({
+                        word: key,
+                        displayWord: target.headword,
+                        source: "Ouvir",
+                        addedAt: new Date().toISOString(),
+                        example: sentence
+                    });
+                }
+            } catch (error) {
+                console.error("Could not sync with ZWords:", error);
+            }
+        }
+
+        // ZWords (or ZBooks) changed a status in another tab: refresh.
+        window.addEventListener("storage", event => {
+            if (event.key === shared()?.WORD_STATUS_UPDATED_KEY) refresh();
+        });
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+
+        return { refresh, sync, statusOf, statusOfKey };
+    })();
+
+
+    // ============================================================
     // VOCABULARY
     // ============================================================
 
@@ -1249,6 +1350,7 @@
             await Store.put(record);
             savedForms.add(target.key);
             updateLibraryBadge((await Store.all()).length);
+            ZWordsLink.sync(target, sentence);
         }).catch(error => console.error("save failed", error));
 
         Promise.all([translationPromise, meaningPromise.catch(() => null)])
@@ -1540,7 +1642,9 @@
             if (index > 0) fragment.append(" ");
             if (token.w) {
                 const span = document.createElement("span");
-                span.className = "w" + (savedForms.has(token.w) ? " saved" : "");
+                const zw = ZWordsLink.statusOf(token.w);
+                span.className = "w" + (savedForms.has(token.w) ? " saved" : "")
+                    + (zw ? ` st-${zw}` : "");
                 span.dataset.w = token.w;
                 span.dataset.i = String(index);
                 span.textContent = token.t;
@@ -2081,7 +2185,7 @@
             <li>
                 <button type="button" class="word-item" data-key="${escapeHtml(record.key)}">
                     <span class="word-main">
-                        <span class="word-head">${escapeHtml(record.headword)}${profile.pos ? ` <span class="word-pos">${escapeHtml(posLabel(profile.pos))}</span>` : ""}${profile.level ? ` <span class="level-pill level-${profile.level}">${escapeHtml(levelLabel(profile.level))}</span>` : ""}</span>
+                        <span class="word-head">${escapeHtml(record.headword)}${profile.pos ? ` <span class="word-pos">${escapeHtml(posLabel(profile.pos))}</span>` : ""}${profile.level ? ` <span class="level-pill level-${profile.level}">${escapeHtml(levelLabel(profile.level))}</span>` : ""}${ZWordsLink.statusOfKey(record.key) ? ` <span class="zw-pill zw-${ZWordsLink.statusOfKey(record.key)}">${ZWordsLink.statusOfKey(record.key) === "known" ? "conhecida" : "aprendendo"}</span>` : ""}</span>
                         <span class="word-gloss">${escapeHtml(profile.summary || "…")}</span>
                     </span>
                     ${record.contexts.length > 1 ? `<span class="word-count">${record.contexts.length}</span>` : ""}
@@ -2740,6 +2844,7 @@
 
     setMode(mode);
     checkSupport();
+    ZWordsLink.refresh();
     loadSavedForms().then(enrichPending).then(refreshOutdated);
     window.addEventListener("online", () => enrichPending().then(refreshOutdated));
 
@@ -2779,6 +2884,6 @@
     ensureLatestVersion();
 
     // Exposed for automated tests only.
-    window.__zwordsListen = { Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
+    window.__zwordsListen = { ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
 
 })();
