@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "29";
+    const APP_VERSION = "30";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -3526,69 +3526,6 @@
             if (!active || !book) return;
             trackScript();
         }, { passive: true });
-
-        // Select several words: their translation, saved like a tap.
-        let selTimer = null;
-        let lastSelection = null;
-        document.addEventListener("selectionchange", () => {
-            if (!active || !book) return;
-            clearTimeout(selTimer);
-            selTimer = setTimeout(onSelection, 650);
-        });
-
-        async function onSelection() {
-            const selection = window.getSelection();
-            if (!selection || selection.isCollapsed || !selection.rangeCount) return;
-            const range = selection.getRangeAt(0);
-            const start = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
-            const sentenceEl = start?.closest(".book-s");
-            if (!sentenceEl || !els.bookView.contains(sentenceEl)) return;
-            const spans = [...sentenceEl.querySelectorAll(".w")].filter(span => selection.containsNode(span, true));
-            if (spans.length < 2) return;                           // one word: a tap already does it
-            const sentence = sentenceEl.dataset.text;
-            const from = Number(spans[0].dataset.i);
-            const to = Number(spans[spans.length - 1].dataset.i);
-            const signature = `${sentence}|${from}|${to}`;
-            if (lastSelection?.signature === signature) return;
-            const tokens = tokenize(sentence);
-            const target = await selectionTarget(tokens, from, to);
-
-            // Adjusting the selection replaces the entry it just created.
-            const previous = lastSelection;
-            if (previous && previous.sentence === sentence && previous.created && Date.now() - previous.at < 30000 && previous.key !== target.key) {
-                await saveChain;
-                const record = await Store.get(previous.key);
-                if (record && record.contexts.length === 1) {
-                    await Store.del(previous.key);
-                    previous.spans.forEach(span => span.classList.remove("saved"));
-                    await loadSavedForms();
-                }
-            }
-            const created = !(await Store.get(target.key));
-            lastSelection = { signature, sentence, key: target.key, created, at: Date.now(), spans };
-
-            const anchor = spans[Math.floor((spans.length - 1) / 2)];
-            const bubble = Bubble.show(anchor, { below: true });
-            const label = target.headword.length > 42 ? target.headword.slice(0, 40) + "…" : target.headword;
-            Bubble.label(bubble, target.level ? headerLabel(label, "", target.level) : label);
-            flash(spans);
-            spans.forEach(span => {
-                span.classList.add("saved");
-                if (target.level) span.dataset.lv = String(target.level);
-            });
-
-            const own = pickTranslations(target, Translate.cached(sentence));
-            const standalone = Translate.sentence(target.form, { urgent: true }).catch(() => null);
-            if (own.top.length) Bubble.fillWords(bubble, own.top, Boolean(own.contextual));
-            standalone.then(text => {
-                if (!own.top.length) Bubble.fill(bubble, text || "Sem tradução agora.");
-            });
-            const translationPromise = Translate.sentence(sentence).catch(() => null);
-            const meaningPromise = translationPromise
-                .then(tr => explainTarget(target, tr))
-                .then(async meaning => (meaning.gloss ? meaning : { ...meaning, gloss: cleanGloss((await standalone) || "") }));
-            saveTarget(target, sentence, translationPromise, meaningPromise);
-        }
 
         // Foco: swipe left = next sentence, swipe right = previous.
         let touch = null;
