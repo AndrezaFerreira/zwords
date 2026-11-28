@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen26";
+    "zwords-static-v20261128-listen27";
 
 const MEDIA_CACHE =
     "zwords-media-v1";
@@ -200,12 +200,12 @@ self.addEventListener(
 
 
         // ====================================================
-        // "OUVIR" CODE: network first, so fixes reach phones
+        // APP CODE (ZWords + Ouvir): network first, so fixes reach phones
         // right away; the cached copy is only an offline fallback.
         // ====================================================
 
         if (
-            /\/listen\.(js|css|webmanifest)$/.test(
+            /\/(listen\.(js|css|webmanifest)|app\.js|style\.css|shared\/[^/]+\.js)$/.test(
                 pathname
             )
             ||
