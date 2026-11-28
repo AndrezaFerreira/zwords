@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "26";
+    const APP_VERSION = "27";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -3131,7 +3131,7 @@
             en.append(span);
         }
 
-        function renderChapter(index, at = 0) {
+        function renderChapter(index, at = 0, direction = 0) {
             chapter = Math.max(0, Math.min(index, book.chapters.length - 1));
             const units = unitsOf(chapter);
             unit = Math.max(0, Math.min(at, units.length - 1));
@@ -3141,7 +3141,7 @@
             els.bookView.innerHTML = `
                 <div class="book-bar">
                     <button type="button" data-act="library">‹ Livros</button>
-                    <span class="book-bar-title">${escapeHtml(current.title)}</span>
+                    <button type="button" class="book-bar-title" data-act="chapters" aria-label="Escolher capítulo">${escapeHtml(current.title)} <span aria-hidden="true">▾</span></button>
                     <span class="book-bar-nav">
                         <button type="button" data-act="prev" ${chapter === 0 ? "disabled" : ""} aria-label="Capítulo anterior">‹</button>
                         <span>${chapter + 1}/${book.chapters.length}</span>
@@ -3156,7 +3156,7 @@
                     <span class="book-count"></span>
                 </div>
                 <div class="book-body"></div>`;
-            if (view === "focus") renderFocus();
+            if (view === "focus") renderFocus(direction);
             else renderScript();
         }
 
@@ -3165,22 +3165,25 @@
             if (node) node.textContent = `Trecho ${unit + 1} de ${unitsOf(chapter).length}`;
         }
 
-        function renderFocus() {
+        function renderFocus(direction = 0) {
             const units = unitsOf(chapter);
-            const last = unit === units.length - 1;
-            const lastChapter = chapter === book.chapters.length - 1;
             const body = els.bookView.querySelector(".book-body");
             body.innerHTML = `
                 <div class="book-card book-focus">
                     <div class="book-progress"><span style="width:${((unit + 1) / units.length) * 100}%"></span></div>
                     ${unitHtml(units[unit], unit)}
-                    <div class="book-focus-nav">
-                        <button type="button" data-act="back" ${unit === 0 && chapter === 0 ? "disabled" : ""}>Anterior</button>
-                        <button type="button" class="primary" data-act="fwd" ${last && lastChapter ? "disabled" : ""}>${last ? (lastChapter ? "Fim do livro" : "Próximo capítulo ›") : "Próximo trecho"}</button>
-                    </div>
                 </div>`;
             const node = body.querySelector(".book-unit");
             fillUnit(node, units[unit]);
+            if (direction) node.classList.add(direction > 0 ? "from-right" : "from-left");
+            if (unit === units.length - 1 && chapter < book.chapters.length - 1) {
+                body.querySelector(".book-card").insertAdjacentHTML("beforeend", `<p class="book-end-hint">Arraste para o próximo capítulo ›</p>`);
+            } else if (unit === units.length - 1) {
+                body.querySelector(".book-card").insertAdjacentHTML("beforeend", `<p class="book-end-hint">Fim do livro</p>`);
+            }
+            let swiped = false;
+            try { swiped = localStorage.getItem("zwl_book_swiped") === "1"; } catch (error) { /* ignore */ }
+            if (!swiped) body.insertAdjacentHTML("beforeend", `<p class="book-swipe-hint">‹ Arraste para os lados para mudar de frase ›</p>`);
             updateCount();
             els.captions.scrollTo({ top: 0, behavior: "instant" });
             savePosition();
@@ -3211,16 +3214,38 @@
             });
         }
 
+        function showChapters() {
+            if (els.bookView.querySelector(".book-chapters")) return hideChapters();
+            Bubble.hide();
+            const panel = document.createElement("div");
+            panel.className = "book-chapters";
+            panel.innerHTML = `<ol>${book.chapters.map((c, i) => `
+                <li><button type="button" data-chapter="${i}" ${i === chapter ? 'aria-current="true"' : ""}>
+                    <span class="book-ch-n">${i + 1}</span><span class="book-ch-t">${escapeHtml(c.title)}</span>
+                </button></li>`).join("")}</ol>`;
+            els.bookView.querySelector(".book-bar").after(panel);
+            panel.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "center" });
+        }
+
+        function hideChapters() {
+            els.bookView.querySelector(".book-chapters")?.remove();
+        }
+
         function step(delta) {
             const units = unitsOf(chapter);
             const next = unit + delta;
             if (next >= 0 && next < units.length) {
                 unit = next;
-                renderFocus();
+                renderFocus(delta);
             } else if (next < 0 && chapter > 0) {
-                renderChapter(chapter - 1, unitsOf(chapter - 1).length - 1);
+                renderChapter(chapter - 1, unitsOf(chapter - 1).length - 1, delta);
             } else if (next >= units.length && chapter < book.chapters.length - 1) {
-                renderChapter(chapter + 1, 0);
+                renderChapter(chapter + 1, 0, delta);
+            } else {
+                const card = els.bookView.querySelector(".book-card");
+                card?.classList.remove("bump");
+                void card?.offsetWidth;
+                card?.classList.add("bump");
             }
         }
 
@@ -3316,8 +3341,9 @@
             if (act === "library") return showLibrary();
             if (act === "prev") return renderChapter(chapter - 1);
             if (act === "next") return renderChapter(chapter + 1);
-            if (act === "back") return step(-1);
-            if (act === "fwd") return step(1);
+            if (act === "chapters") return showChapters();
+            const pickChapter = event.target.closest("[data-chapter]")?.dataset.chapter;
+            if (pickChapter != null) return renderChapter(Number(pickChapter), 0);
             if (act === "showpt") {
                 const node = event.target.closest(".book-unit");
                 node.classList.add("shown");
@@ -3356,6 +3382,25 @@
         els.captions.addEventListener("scroll", () => {
             if (!active || !book) return;
             trackScript();
+        }, { passive: true });
+
+        // Foco: swipe left = next sentence, swipe right = previous.
+        let touch = null;
+        els.captions.addEventListener("touchstart", event => {
+            if (!active || !book || view !== "focus" || event.touches.length !== 1) { touch = null; return; }
+            if (event.target.closest(".book-bar, .book-tools, .book-chapters")) { touch = null; return; }
+            touch = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        }, { passive: true });
+        els.captions.addEventListener("touchend", event => {
+            if (!touch) return;
+            const t = event.changedTouches[0];
+            const dx = t.clientX - touch.x;
+            const dy = t.clientY - touch.y;
+            touch = null;
+            if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            Bubble.hide();
+            try { localStorage.setItem("zwl_book_swiped", "1"); } catch (error) { /* ignore */ }
+            step(dx < 0 ? 1 : -1);
         }, { passive: true });
 
         document.addEventListener("keydown", event => {
