@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "31";
+    const APP_VERSION = "32";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -3368,7 +3368,7 @@
             }
             let swiped = false;
             try { swiped = localStorage.getItem("zwl_book_swiped") === "1"; } catch (error) { /* ignore */ }
-            if (!swiped) body.insertAdjacentHTML("beforeend", `<p class="book-swipe-hint">‹ Arraste para os lados para mudar de frase ›</p>`);
+            if (!swiped) body.insertAdjacentHTML("beforeend", `<p class="book-swipe-hint">‹ Arraste ou toque nas bordas para mudar de frase ›</p>`);
             updateCount();
             jump(0);
             savePosition();
@@ -3627,6 +3627,17 @@
             if (!active || !book) return;
             trackScript();
         }, { passive: true });
+
+        // Foco: a tap near the right edge = next sentence, near the left edge = previous.
+        els.captions.addEventListener("click", event => {
+            if (!active || !book || view !== "focus") return;
+            if (event.target.closest(".w, button, a, input, .bubble, .book-bar, .book-tools, .book-chapters, .book-pt.failed")) return;
+            if (!window.getSelection()?.isCollapsed) return;
+            const box = els.captions.getBoundingClientRect();
+            const x = (event.clientX - box.left) / box.width;
+            if (x <= 0.22) { Bubble.hide(); step(-1); }
+            else if (x >= 0.78) { Bubble.hide(); step(1); }
+        });
 
         // Foco: swipe left = next sentence, swipe right = previous.
         let touch = null;
