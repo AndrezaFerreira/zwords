@@ -948,3 +948,9 @@ button {
 .video-mode .mic-label {
     display: none;
 }
+
+/* Video tab: the captions come from the video itself, no microphone. */
+.video-tab .controls,
+.video-tab .empty {
+    display: none;
+}

@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "20";
+    const APP_VERSION = "21";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2617,7 +2617,7 @@
             const { data, problem } = await fetchTranscript(id);
             if (!active) return;
             if (!data) {
-                status(`${problem} (O microfone não serve aqui: o iPhone não deixa ele ouvir o som do próprio celular.)`);
+                status(problem);
                 return;
             }
             addCueLines(groupCues(data.cues));
@@ -2705,6 +2705,9 @@
         const opening = els.videoPanel.hidden;
         els.videoPanel.hidden = !opening;
         els.videoButton.setAttribute("aria-pressed", String(opening));
+        // The video brings its own captions: no microphone on this tab.
+        els.app.classList.toggle("video-tab", opening);
+        if (opening && listening) stopListening();
         if (opening) {
             try { els.videoUrl.value = els.videoUrl.value || localStorage.getItem("zwl_last_video") || ""; } catch (error) { /* ignore */ }
             if (!els.videoUrl.value) els.videoUrl.focus();
