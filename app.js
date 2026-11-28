@@ -480,7 +480,7 @@ async function hasDeckInDatabase(
 wordsButton?.addEventListener(
     "click",
     () =>
-        openStudyMenu(
+        openLevelList(
             "words"
         )
 );
@@ -489,7 +489,7 @@ wordsButton?.addEventListener(
 phrasesButton?.addEventListener(
     "click",
     () =>
-        openStudyMenu(
+        openLevelList(
             "phrases"
         )
 );
@@ -498,7 +498,7 @@ phrasesButton?.addEventListener(
 irregularsButton?.addEventListener(
     "click",
     () =>
-        openStudyMenu(
+        openLevelList(
             "irregulars"
         )
 );
@@ -507,7 +507,7 @@ irregularsButton?.addEventListener(
 phrasalVerbsButton?.addEventListener(
     "click",
     () =>
-        openStudyMenu(
+        openLevelList(
             "phrasalVerbs"
         )
 );
@@ -1883,6 +1883,242 @@ const sharedWordStatusReady =
 // STUDY MENU
 // ============================================================
 
+// ============================================================
+// LEVEL LIST (first screen of every deck)
+// Each level opens its own New / Learning / Known menu.
+// ============================================================
+
+async function openLevelList(
+    deck
+) {
+
+    try {
+
+        await sharedWordStatusReady;
+
+        currentDeck =
+            deck;
+
+        currentStudyMode =
+            null;
+
+        stopCurrentAudio();
+
+        hideSearch();
+
+        app.innerHTML =
+            "<p>Loading...</p>";
+
+        const deckCards =
+            await loadDeck(
+                deck
+            );
+
+        await loadPhraseLevels();
+
+        // index 0 = all levels
+        const stats =
+            Array.from(
+                { length: 7 },
+                () => ({
+                    total: 0,
+                    learning: 0,
+                    known: 0
+                })
+            );
+
+        for (
+            const card
+            of deckCards
+        ) {
+
+            const level =
+                getCardLevel(
+                    deck,
+                    card
+                );
+
+            const status =
+                getCardStatus(
+                    deck,
+                    card
+                );
+
+            for (
+                const index
+                of [0, level]
+            ) {
+
+                stats[index].total++;
+
+                if (
+                    status === "learning"
+                    ||
+                    status === "known"
+                ) {
+                    stats[index][status]++;
+                }
+
+            }
+
+        }
+
+        const deckTitle =
+            DECK_TITLES[
+                deck
+            ] ||
+            deck;
+
+        const levelCard =
+            level => {
+
+                const stat =
+                    stats[level];
+
+                const progress =
+                    [
+                        stat.learning
+                            ? `${stat.learning.toLocaleString("en-US")} learning`
+                            : "",
+                        stat.known
+                            ? `${stat.known.toLocaleString("en-US")} known`
+                            : ""
+                    ]
+                        .filter(Boolean)
+                        .join(" · ");
+
+                return `
+                    <button
+                        class="study-menu-card level-card level-card-${level}"
+                        data-level="${level}"
+                        type="button"
+                    >
+
+                        <span class="level-card-main">
+
+                            <span class="study-menu-card-title">
+                                ${level ? LEVEL_NAMES[level - 1] : "All levels"}
+                            </span>
+
+                            ${
+                                progress
+                                    ? `<span class="level-card-progress">${progress}</span>`
+                                    : ""
+                            }
+
+                        </span>
+
+                        <span class="study-menu-card-count">
+                            ${stat.total.toLocaleString("en-US")} cards
+                        </span>
+
+                    </button>
+                `;
+
+            };
+
+        app.innerHTML = `
+
+            <div class="card-header">
+
+                <button
+                    id="levelListBackButton"
+                    type="button"
+                >
+                    ← Back
+                </button>
+
+            </div>
+
+
+            <section class="study-menu">
+
+                <div class="study-menu-header">
+
+                    <h1>
+                        ${escapeHtml(deckTitle)}
+                    </h1>
+
+                    <p>
+                        Choose a level
+                    </p>
+
+                </div>
+
+
+                <div class="study-menu-grid">
+
+                    ${
+                        [1, 2, 3, 4, 5, 6, 0]
+                            .filter(
+                                level =>
+                                    stats[level].total > 0
+                            )
+                            .map(levelCard)
+                            .join("")
+                    }
+
+                </div>
+
+            </section>
+        `;
+
+
+        document
+            .getElementById(
+                "levelListBackButton"
+            )
+            ?.addEventListener(
+                "click",
+                goHome
+            );
+
+
+        document
+            .querySelectorAll(
+                ".level-card"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        () => {
+
+                            setSelectedLevel(
+                                deck,
+                                Number(
+                                    button.dataset.level
+                                )
+                            );
+
+                            openStudyMenu(
+                                deck
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+    } catch (
+        error
+    ) {
+
+        console.error(
+            error
+        );
+
+        app.innerHTML =
+            "<p>Error loading collection.</p>";
+
+    }
+
+}
+
+
 async function openStudyMenu(
     deck
 ) {
@@ -2022,44 +2258,17 @@ async function openStudyMenu(
                     </h1>
 
                     <p>
-                        Choose a deck
+                        ${
+                            selectedLevel
+                                ? LEVEL_NAMES[selectedLevel - 1]
+                                : "All levels"
+                        }
                     </p>
 
                 </div>
 
 
-                <div
-                    class="level-chips"
-                    role="radiogroup"
-                    aria-label="Level"
-                >
 
-                    ${
-                        [0, 1, 2, 3, 4, 5, 6]
-                            .filter(
-                                level =>
-                                    level === 0
-                                    ||
-                                    levelCounts[level] > 0
-                            )
-                            .map(
-                                level => `
-                                    <button
-                                        class="level-chip${level === selectedLevel ? " is-selected" : ""}"
-                                        data-level="${level}"
-                                        type="button"
-                                        role="radio"
-                                        aria-checked="${level === selectedLevel}"
-                                    >
-                                        <span>${level ? LEVEL_NAMES[level - 1] : "All levels"}</span>
-                                        <small>${(level ? levelCounts[level] : deckCards.length).toLocaleString("en-US")}</small>
-                                    </button>
-                                `
-                            )
-                            .join("")
-                    }
-
-                </div>
 
 
                 <div class="study-menu-grid">
@@ -2157,36 +2366,10 @@ async function openStudyMenu(
             )
             ?.addEventListener(
                 "click",
-                goHome
-            );
-
-
-        document
-            .querySelectorAll(
-                ".level-chip"
-            )
-            .forEach(
-                chip => {
-
-                    chip.addEventListener(
-                        "click",
-                        () => {
-
-                            setSelectedLevel(
-                                deck,
-                                Number(
-                                    chip.dataset.level
-                                )
-                            );
-
-                            openStudyMenu(
-                                deck
-                            );
-
-                        }
-                    );
-
-                }
+                () =>
+                    openLevelList(
+                        deck
+                    )
             );
 
 

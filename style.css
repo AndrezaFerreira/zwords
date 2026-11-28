@@ -675,7 +675,8 @@ input {
 }
 
 #backButton,
-#studyMenuBackButton {
+#studyMenuBackButton,
+#levelListBackButton {
     appearance: none;
     -webkit-appearance: none;
 
@@ -702,7 +703,8 @@ input {
 }
 
 #backButton:hover,
-#studyMenuBackButton:hover {
+#studyMenuBackButton:hover,
+#levelListBackButton:hover {
     opacity: 0.75;
 }
 
@@ -2241,7 +2243,8 @@ input {
 
 
     #backButton,
-    #studyMenuBackButton {
+    #studyMenuBackButton,
+    #levelListBackButton {
         font-size: 14px;
     }
 
@@ -2477,4 +2480,47 @@ a.collection-listen {
 
 .heard-in-ouvir strong {
     color: #6d45e0;
+}
+
+
+
+/* ============================================================
+   LEVEL LIST
+   ============================================================ */
+
+.level-card {
+    border-left: 5px solid transparent;
+}
+
+.level-card-1,
+.level-card-2 {
+    border-left-color: #2f9e5d;
+}
+
+.level-card-3,
+.level-card-4 {
+    border-left-color: #e8833a;
+}
+
+.level-card-5,
+.level-card-6 {
+    border-left-color: #e5484d;
+}
+
+.level-card-0 {
+    border-left-color: #6d45e0;
+}
+
+.level-card-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.level-card-progress {
+    color: #8a7190;
+
+    font-size: 13px;
+    font-weight: 600;
 }
