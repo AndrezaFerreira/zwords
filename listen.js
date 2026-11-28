@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "24";
+    const APP_VERSION = "25";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -49,7 +49,9 @@
         videoForm: $("videoForm"),
         videoUrl: $("videoUrl"),
         videoFrame: $("videoFrame"),
-        videoStatus: $("videoStatus")
+        videoStatus: $("videoStatus"),
+        booksButton: $("openBooks"),
+        bookView: $("bookView")
     };
 
 
@@ -1250,7 +1252,7 @@
         }
 
         function paintCaptions() {
-            els.lines.querySelectorAll(".w").forEach(span => {
+            els.captions.querySelectorAll(".w").forEach(span => {
                 const status = statusOf(span.dataset.w);
                 span.classList.toggle("st-learning", status === "learning");
                 span.classList.toggle("st-known", status === "known");
@@ -1331,7 +1333,7 @@
     function markSaved(form) {
         savedForms.add(form);
         const selector = `.w[data-w="${CSS.escape(form)}"]`;
-        els.lines.querySelectorAll(selector).forEach(el => el.classList.add("saved"));
+        els.captions.querySelectorAll(selector).forEach(el => el.classList.add("saved"));
     }
 
     function refreshOpenViews(key) {
@@ -1909,7 +1911,7 @@
         function place(state) {
             const { el, anchor } = state;
             if (!anchor.isConnected) return;
-            const host = els.lines.getBoundingClientRect();
+            const host = (anchor.closest(".bubble-host") || els.lines).getBoundingClientRect();
             const view = els.captions.getBoundingClientRect();
             const rect = anchor.getBoundingClientRect();
             const width = el.offsetWidth;
@@ -1939,7 +1941,7 @@
             el.className = "bubble";
             el.setAttribute("role", "status");
             el.innerHTML = `<span class="bubble-label" hidden></span><span class="bubble-text loading">…</span>`;
-            els.lines.append(el);
+            (anchor.closest(".bubble-host") || els.lines).append(el);
             current = { el, anchor };
             place(current);
             timer = setTimeout(hide, 8000);
@@ -1994,6 +1996,7 @@
             if (!line.translation && mode !== "en" && !("start" in line)) translateLine(line);
         });
         Video.translateNearby();
+        Books.translateVisible();
         if (interim.el && interim.text) setPt(interim.el, interim.text, interim.translation);
     }
 
@@ -2887,8 +2890,366 @@
         };
     })();
 
+
+    // ============================================================
+    // BOOKS (EPUB read on the phone, every word tappable)
+    // Books are kept on this device (IndexedDB "zwords_books_db");
+    // words go to the same library and ZWords link as the captions.
+    // ============================================================
+
+    const Books = (() => {
+        let dbPromise = null;
+        let book = null;
+        let chapter = 0;
+        let active = false;
+        let observer = null;
+        let saveTimer = null;
+
+        function db() {
+            if (!dbPromise) {
+                dbPromise = new Promise((resolve, reject) => {
+                    const request = indexedDB.open("zwords_books_db", 1);
+                    request.onupgradeneeded = () => request.result.createObjectStore("books", { keyPath: "id" });
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => { dbPromise = null; reject(request.error); };
+                });
+            }
+            return dbPromise;
+        }
+
+        async function store(mode, fn) {
+            const database = await db();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction("books", mode);
+                const request = fn(tx.objectStore("books"));
+                tx.oncomplete = () => resolve(request?.result);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        const allBooks = () => store("readonly", s => s.getAll()).then(r => r || []);
+        const getBook = id => store("readonly", s => s.get(id));
+        const putBook = item => store("readwrite", s => s.put(item));
+        const deleteBook = id => store("readwrite", s => s.delete(id));
+
+        // ---------- EPUB → chapters of text blocks ----------
+
+        const CONTAINERS = new Set(["div", "section", "article", "body", "main", "blockquote", "ul", "ol", "table",
+            "tbody", "tr", "figure", "aside", "header", "footer", "dl"]);
+        const TEXT_BLOCKS = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "td", "th", "dd", "dt", "pre",
+            "figcaption", "blockquote", "div"]);
+        const SKIP = new Set(["script", "style", "head", "nav", "svg", "img", "aside"]);
+
+        function resolvePath(base, href) {
+            const parts = (base + href).split("/");
+            const out = [];
+            for (const part of parts) {
+                if (part === "..") out.pop();
+                else if (part && part !== ".") out.push(part);
+            }
+            return out.join("/");
+        }
+
+        function collect(node, out) {
+            for (const el of node.children) {
+                const tag = el.localName.toLowerCase();
+                if (SKIP.has(tag)) continue;
+                const hasBlockChild = [...el.children].some(child => {
+                    const t = child.localName.toLowerCase();
+                    return CONTAINERS.has(t) || TEXT_BLOCKS.has(t);
+                });
+                if (TEXT_BLOCKS.has(tag) && !hasBlockChild) {
+                    const text = el.textContent.replace(/\s+/g, " ").trim();
+                    if (text) out.push({ h: /^h[1-6]$/.test(tag), text });
+                } else {
+                    collect(el, out);
+                }
+            }
+        }
+
+        function parseEpub(buffer, fileName) {
+            const files = fflate.unzipSync(new Uint8Array(buffer));
+            const read = path => (files[path] ? fflate.strFromU8(files[path]) : null);
+            const container = read("META-INF/container.xml");
+            const opfPath = container?.match(/full-path="([^"]+)"/)?.[1];
+            if (!opfPath || !read(opfPath)) throw new Error("not an epub");
+            const opf = new DOMParser().parseFromString(read(opfPath), "application/xml");
+            const base = opfPath.includes("/") ? opfPath.slice(0, opfPath.lastIndexOf("/") + 1) : "";
+            const meta = name => opf.getElementsByTagNameNS("*", name)[0]?.textContent?.trim() || "";
+            const items = {};
+            for (const item of opf.getElementsByTagNameNS("*", "item")) items[item.getAttribute("id")] = item.getAttribute("href");
+            const spine = [...opf.getElementsByTagNameNS("*", "itemref")].map(r => items[r.getAttribute("idref")]).filter(Boolean);
+            const chapters = [];
+            for (const href of spine) {
+                const html = read(resolvePath(base, decodeURIComponent(href.split("#")[0])));
+                if (!html) continue;
+                let doc = new DOMParser().parseFromString(html, "application/xhtml+xml");
+                if (doc.getElementsByTagName("parsererror").length) doc = new DOMParser().parseFromString(html, "text/html");
+                const blocks = [];
+                collect(doc.body || doc.documentElement, blocks);
+                if (!blocks.length) continue;
+                const heading = blocks.find(b => b.h)?.text;
+                chapters.push({ title: (heading || `Capítulo ${chapters.length + 1}`).slice(0, 90), blocks });
+            }
+            if (!chapters.length) throw new Error("empty book");
+            return {
+                id: `b${Date.now().toString(36)}`,
+                title: meta("title") || fileName.replace(/\.epub$/i, ""),
+                author: meta("creator"),
+                chapters,
+                addedAt: new Date().toISOString()
+            };
+        }
+
+        // ---------- positions (light, kept apart from the heavy book) ----------
+
+        function readPosition(id) {
+            try { return JSON.parse(localStorage.getItem(`zwl_book_pos_${id}`) || "null") || { chapter: 0, ratio: 0 }; }
+            catch (error) { return { chapter: 0, ratio: 0 }; }
+        }
+
+        function savePosition() {
+            if (!book) return;
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                const max = els.captions.scrollHeight - els.captions.clientHeight;
+                const ratio = max > 0 ? els.captions.scrollTop / max : 0;
+                try {
+                    localStorage.setItem(`zwl_book_pos_${book.id}`, JSON.stringify({ chapter, ratio, at: Date.now() }));
+                } catch (error) { /* ignore */ }
+            }, 400);
+        }
+
+        // ---------- screens ----------
+
+        async function showLibrary() {
+            book = null;
+            observer?.disconnect();
+            const books = (await allBooks().catch(() => []))
+                .map(b => ({ ...b, pos: readPosition(b.id) }))
+                .sort((a, b) => (b.pos.at || 0) - (a.pos.at || 0));
+            els.bookView.innerHTML = `
+                <div class="book-library">
+                    <h2>Livros</h2>
+                    <p class="book-hint">Abra um EPUB e toque em qualquer palavra para ver a tradução e salvá-la.</p>
+                    <label class="book-upload">
+                        Abrir EPUB
+                        <input type="file" accept=".epub,application/epub+zip" hidden>
+                    </label>
+                    <p class="book-status" hidden></p>
+                    <ul class="book-list">
+                        ${books.map(b => `
+                            <li>
+                                <button type="button" class="book-item" data-open="${escapeHtml(b.id)}">
+                                    <span class="book-item-title">${escapeHtml(b.title)}</span>
+                                    <span class="book-item-meta">${escapeHtml([b.author, `capítulo ${b.pos.chapter + 1} de ${b.chapters.length}`].filter(Boolean).join(" · "))}</span>
+                                </button>
+                                <button type="button" class="book-remove" data-remove="${escapeHtml(b.id)}" aria-label="Remover livro">✕</button>
+                            </li>`).join("")}
+                    </ul>
+                </div>`;
+            els.captions.scrollTop = 0;
+        }
+
+        function status(message) {
+            const node = els.bookView.querySelector(".book-status");
+            if (!node) return;
+            node.textContent = message || "";
+            node.hidden = !message;
+        }
+
+        async function openBook(id) {
+            const found = await getBook(id);
+            if (!found) return showLibrary();
+            book = found;
+            const pos = readPosition(id);
+            renderChapter(Math.min(pos.chapter, book.chapters.length - 1), pos.ratio);
+        }
+
+        function renderChapter(index, ratio = 0) {
+            chapter = Math.max(0, Math.min(index, book.chapters.length - 1));
+            const current = book.chapters[chapter];
+            observer?.disconnect();
+            const bar = `
+                <div class="book-bar">
+                    <button type="button" data-act="library">‹ Livros</button>
+                    <span class="book-bar-title">${escapeHtml(current.title)}</span>
+                    <span class="book-bar-nav">
+                        <button type="button" data-act="prev" ${chapter === 0 ? "disabled" : ""} aria-label="Capítulo anterior">‹</button>
+                        <span>${chapter + 1}/${book.chapters.length}</span>
+                        <button type="button" data-act="next" ${chapter === book.chapters.length - 1 ? "disabled" : ""} aria-label="Próximo capítulo">›</button>
+                    </span>
+                </div>`;
+            els.bookView.innerHTML = bar + `<article class="book-text"></article>` + (chapter < book.chapters.length - 1
+                ? `<button type="button" class="book-next" data-act="next">Próximo capítulo ›</button>` : "");
+            const article = els.bookView.querySelector(".book-text");
+            const fragment = document.createDocumentFragment();
+            current.blocks.forEach((block, b) => {
+                const wrap = document.createElement("div");
+                wrap.className = "book-block" + (block.h ? " book-heading" : "");
+                wrap.dataset.text = block.text;
+                const en = document.createElement("p");
+                en.className = "en book-en";
+                splitSentences(block.text).forEach((sentence, k) => {
+                    if (k) en.append(" ");
+                    const span = document.createElement("span");
+                    span.className = "book-s";
+                    span.dataset.text = sentence;
+                    fillWords(span, sentence);
+                    en.append(span);
+                });
+                const pt = document.createElement("p");
+                pt.className = "pt book-pt";
+                wrap.append(en, pt);
+                fragment.append(wrap);
+            });
+            article.append(fragment);
+            requestAnimationFrame(() => {
+                const max = els.captions.scrollHeight - els.captions.clientHeight;
+                els.captions.scrollTop = ratio > 0 ? Math.round(max * ratio) : 0;
+                savePosition();
+                watchVisible();
+            });
+        }
+
+        // Translate only what is on screen (and only in PT / EN+PT).
+        function watchVisible() {
+            observer?.disconnect();
+            if (!("IntersectionObserver" in window)) return;
+            observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) translateBlock(entry.target);
+                });
+            }, { root: els.captions, rootMargin: "200px 0px" });
+            els.bookView.querySelectorAll(".book-block").forEach(block => observer.observe(block));
+        }
+
+        async function translateBlock(block) {
+            if (mode === "en" || block.dataset.translated || block.dataset.translating) return;
+            const pt = block.querySelector(".book-pt");
+            const text = block.dataset.text;
+            const hit = Translate.cached(text);
+            if (hit) {
+                pt.textContent = hit;
+                block.dataset.translated = "1";
+                return;
+            }
+            block.dataset.translating = "1";
+            pt.textContent = "…";
+            const translation = await Translate.sentence(text);
+            delete block.dataset.translating;
+            if (translation) {
+                pt.textContent = translation;
+                block.dataset.translated = "1";
+            } else {
+                pt.textContent = "";
+            }
+        }
+
+        function translateVisible() {
+            if (!active || !book || mode === "en") return;
+            const view = els.captions.getBoundingClientRect();
+            els.bookView.querySelectorAll(".book-block").forEach(block => {
+                const rect = block.getBoundingClientRect();
+                if (rect.bottom > view.top - 200 && rect.top < view.bottom + 200) translateBlock(block);
+            });
+        }
+
+        // ---------- events ----------
+
+        els.bookView.addEventListener("click", async event => {
+            const word = event.target.closest(".w");
+            if (word) {
+                const sentenceEl = word.closest(".book-s");
+                const sentence = sentenceEl?.dataset.text;
+                if (sentence) onWordTap(word, sentenceEl, sentence, Translate.cached(sentence));
+                return;
+            }
+            const act = event.target.closest("[data-act]")?.dataset.act;
+            if (act === "library") return showLibrary();
+            if (act === "prev") return renderChapter(chapter - 1);
+            if (act === "next") return renderChapter(chapter + 1);
+            const open = event.target.closest("[data-open]")?.dataset.open;
+            if (open) return openBook(open);
+            const remove = event.target.closest("[data-remove]")?.dataset.remove;
+            if (remove) {
+                const item = (await allBooks()).find(b => b.id === remove);
+                if (item && confirm(`Remover “${item.title}” deste aparelho? As palavras salvas continuam na biblioteca.`)) {
+                    await deleteBook(remove);
+                    try { localStorage.removeItem(`zwl_book_pos_${remove}`); } catch (error) { /* ignore */ }
+                    showLibrary();
+                }
+            }
+        });
+
+        els.bookView.addEventListener("change", async event => {
+            const input = event.target.closest('input[type="file"]');
+            const file = input?.files?.[0];
+            if (!file) return;
+            status("Abrindo o livro…");
+            try {
+                if (typeof fflate === "undefined") throw new Error("unzip unavailable");
+                const parsed = parseEpub(await file.arrayBuffer(), file.name);
+                await putBook(parsed);
+                await openBook(parsed.id);
+            } catch (error) {
+                console.error(error);
+                status("Não consegui abrir esse arquivo. Ele precisa ser um EPUB sem proteção (DRM).");
+            }
+            input.value = "";
+        });
+
+        els.captions.addEventListener("scroll", () => {
+            if (!active || !book) return;
+            savePosition();
+        }, { passive: true });
+
+        function open() {
+            active = true;
+            els.bookView.hidden = false;
+            els.app.classList.add("book-tab");
+            els.booksButton.setAttribute("aria-pressed", "true");
+            if (listening) stopListening();
+            if (book) renderChapter(chapter, readPosition(book.id).ratio);
+            else showLibrary();
+        }
+
+        function close() {
+            active = false;
+            observer?.disconnect();
+            els.bookView.hidden = true;
+            els.app.classList.remove("book-tab");
+            els.booksButton.setAttribute("aria-pressed", "false");
+            Bubble.hide();
+        }
+
+        return {
+            open, close, translateVisible, parseEpub,
+            get active() { return active; }
+        };
+    })();
+
+    function closeVideoTab() {
+        if (els.videoPanel.hidden) return;
+        els.videoPanel.hidden = true;
+        els.videoButton.setAttribute("aria-pressed", "false");
+        els.app.classList.remove("video-tab");
+        Video.close();
+    }
+
+    els.booksButton.addEventListener("click", () => {
+        if (Books.active) {
+            Books.close();
+            history.replaceState(null, "", location.pathname);
+        } else {
+            closeVideoTab();
+            Books.open();
+        }
+    });
+
     els.videoButton.addEventListener("click", () => {
         const opening = els.videoPanel.hidden;
+        if (opening && Books.active) Books.close();
         els.videoPanel.hidden = !opening;
         els.videoButton.setAttribute("aria-pressed", String(opening));
         // The video brings its own captions: no microphone on this tab.
@@ -2916,6 +3277,7 @@
     setMode(mode);
     checkSupport();
     ZWordsLink.refresh();
+    if (location.hash === "#books") Books.open();
     loadSavedForms().then(enrichPending).then(refreshOutdated);
     window.addEventListener("online", () => enrichPending().then(refreshOutdated));
 
@@ -2955,6 +3317,6 @@
     ensureLatestVersion();
 
     // Exposed for automated tests only.
-    window.__zwordsListen = { ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
+    window.__zwordsListen = { Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
 
 })();
