@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "28";
+    const APP_VERSION = "29";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1333,16 +1333,58 @@
     // ============================================================
 
     const savedForms = new Set();
+    const savedLevels = new Map();          // caption word → level (1–6) of the saved entry
+    const phraseMarks = new Map();          // sentence → saved expressions in it ("gave up", selections)
     let saveChain = Promise.resolve();
 
     async function loadSavedForms() {
         const all = await Store.all();
         savedForms.clear();
+        savedLevels.clear();
+        phraseMarks.clear();
+        const missing = [];
         all.forEach(record => {
+            record.contexts.forEach(c => {
+                const words = String(c.form || "").split(/\s+/).map(normalizeWord).filter(Boolean);
+                if (words.length < 2) return;
+                const sentence = c.full || c.sentence;
+                const tap = c.full ? c.fullTap : c.tap;
+                if (!phraseMarks.has(sentence)) phraseMarks.set(sentence, []);
+                phraseMarks.get(sentence).push({ tap: Number.isInteger(tap) ? tap : -1, words: new Set(words), level: record.level || null });
+            });
             savedForms.add(record.key);
+            const words = [record.key, ...record.contexts.map(c => normalizeWord(c.form))];
+            if (record.level) words.forEach(w => savedLevels.set(w, record.level));
             record.contexts.forEach(c => savedForms.add(normalizeWord(c.form)));
+            if (!record.level && !record.levelChecked) missing.push(record);
         });
         updateLibraryBadge(all.length);
+        paintLevels();
+        if (missing.length) fillMissingLevels(missing);
+    }
+
+    /** Older entries saved before levels existed: look the level up once. */
+    async function fillMissingLevels(records) {
+        for (const record of records) {
+            const own = await Dict.entry(record.phrase ? (record.lookup || record.key) : record.key).catch(() => null);
+            const latest = await Store.get(record.key);
+            if (!latest) continue;
+            if (own?.[3]) latest.level = own[3];
+            latest.levelChecked = true;
+            await Store.put(latest);
+            if (latest.level) {
+                [latest.key, ...latest.contexts.map(c => normalizeWord(c.form))].forEach(w => savedLevels.set(w, latest.level));
+            }
+        }
+        paintLevels();
+    }
+
+    /** Saved words are underlined in the color of their level. */
+    function paintLevels() {
+        els.captions.querySelectorAll(".w.saved").forEach(el => {
+            const level = savedLevels.get(el.dataset.w);
+            if (level && !el.dataset.lv) el.dataset.lv = String(level);
+        });
     }
 
     function updateLibraryBadge(count) {
@@ -1350,10 +1392,14 @@
         els.libraryCount.textContent = count > 99 ? "99+" : String(count);
     }
 
-    function markSaved(form) {
+    function markSaved(form, level) {
         savedForms.add(form);
+        if (level) savedLevels.set(form, level);
         const selector = `.w[data-w="${CSS.escape(form)}"]`;
-        els.captions.querySelectorAll(selector).forEach(el => el.classList.add("saved"));
+        els.captions.querySelectorAll(selector).forEach(el => {
+            el.classList.add("saved");
+            if (level) el.dataset.lv = String(level);
+        });
     }
 
     function refreshOpenViews(key) {
@@ -1742,15 +1788,25 @@
 
     function fillWords(container, text) {
         const fragment = document.createDocumentFragment();
+        // Words of saved expressions in this very sentence ("gave … up").
+        const marked = new Map();
+        (phraseMarks.get(text) || []).forEach(mark => {
+            const tokens = tokenize(text);
+            const from = mark.tap >= 0 ? Math.max(0, mark.tap - 6) : 0;
+            const to = mark.tap >= 0 ? Math.min(tokens.length - 1, mark.tap + 8) : tokens.length - 1;
+            for (let i = from; i <= to; i++) if (mark.words.has(tokens[i].w)) marked.set(i, mark.level);
+        });
         tokenize(text).forEach((token, index) => {
             if (index > 0) fragment.append(" ");
             if (token.w) {
                 const span = document.createElement("span");
                 const zw = ZWordsLink.statusOf(token.w);
-                span.className = "w" + (savedForms.has(token.w) ? " saved" : "")
+                span.className = "w" + (savedForms.has(token.w) || marked.has(index) ? " saved" : "")
                     + (zw ? ` st-${zw}` : "");
                 span.dataset.w = token.w;
                 span.dataset.i = String(index);
+                if (marked.get(index)) span.dataset.lv = String(marked.get(index));
+                else if (savedForms.has(token.w) && savedLevels.has(token.w)) span.dataset.lv = String(savedLevels.get(token.w));
                 span.textContent = token.t;
                 fragment.append(span);
             } else {
@@ -1933,8 +1989,11 @@
             .map(position => lineEl.querySelector(`.w[data-i="${position + offset}"]`))
             .filter(Boolean);
         flash(spans);
-        spans.forEach(el => el.classList.add("saved"));
-        if (!target.isPhrase) markSaved(target.form);
+        spans.forEach(el => {
+            el.classList.add("saved");
+            if (target.level) el.dataset.lv = String(target.level);
+        });
+        if (!target.isPhrase) markSaved(target.form, target.level);
 
         // Instant and offline: the 3 most used translations.
         const pick = pickTranslations(target, translation || Translate.cached(sentence));
@@ -2483,7 +2542,10 @@
         closeSheet(els.detail);
         await loadSavedForms();
         els.captions.querySelectorAll(".w.saved").forEach(el => {
-            if (!savedForms.has(el.dataset.w)) el.classList.remove("saved");
+            if (!savedForms.has(el.dataset.w)) {
+                el.classList.remove("saved");
+                delete el.dataset.lv;
+            }
         });
         renderLibrary();
         if (!(await Store.all()).some(r => r.key === key)) await ZWordsLink.unsync(key);
@@ -3510,7 +3572,10 @@
             const label = target.headword.length > 42 ? target.headword.slice(0, 40) + "…" : target.headword;
             Bubble.label(bubble, target.level ? headerLabel(label, "", target.level) : label);
             flash(spans);
-            spans.forEach(span => span.classList.add("saved"));
+            spans.forEach(span => {
+                span.classList.add("saved");
+                if (target.level) span.dataset.lv = String(target.level);
+            });
 
             const own = pickTranslations(target, Translate.cached(sentence));
             const standalone = Translate.sentence(target.form, { urgent: true }).catch(() => null);

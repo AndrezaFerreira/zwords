@@ -973,12 +973,10 @@ button {
 .level-pill.level-5, .level-pill.level-6 { background: rgba(229, 72, 77, 0.14); color: #d23b40; }
 
 /* Status in ZWords: learning = orange underline, known = green */
-.w.st-learning {
-    text-decoration: underline;
-    text-decoration-color: rgba(232, 131, 58, 0.75);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-}
+/* saved words: underline in the color of their level (green → orange → red) */
+.w.saved[data-lv="1"], .w.saved[data-lv="2"] { text-decoration-color: rgba(47, 158, 93, 0.8); }
+.w.saved[data-lv="3"], .w.saved[data-lv="4"] { text-decoration-color: rgba(232, 131, 58, 0.85); }
+.w.saved[data-lv="5"], .w.saved[data-lv="6"] { text-decoration-color: rgba(229, 72, 77, 0.8); }
 
 .w.st-known {
     color: #2f9e5d;
