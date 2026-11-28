@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "27";
+    const APP_VERSION = "28";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -792,8 +792,8 @@
             }
         }
 
-        async function google(text, withDictionary) {
-            if (Date.now() < googleBlockedUntil) throw new Error("google paused");
+        async function google(text, withDictionary, urgent = false) {
+            if (!urgent && Date.now() < googleBlockedUntil) throw new Error("google paused");
             const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t"
                 + (withDictionary ? "&dt=bd" : "")
                 + "&q=" + encodeURIComponent(text);
@@ -833,18 +833,19 @@
             return result.trim();
         }
 
-        async function sentence(text) {
+        async function sentence(text, { urgent = false } = {}) {
             const key = text.trim();
             if (!key) return null;
             if (cache.has("s:" + key)) return cache.get("s:" + key);
-            return limited(async () => {
+            const run = urgent ? (task => task()) : limited;
+            return run(async () => {
                 if (cache.has("s:" + key)) return cache.get("s:" + key);
                 let result = null;
                 if (onDevice) {
                     try { result = await onDevice.translate(key); } catch (error) { result = null; }
                 }
                 if (!result) {
-                    try { result = (await google(key, false)).translation; } catch (error) { result = null; }
+                    try { result = (await google(key, false, urgent)).translation; } catch (error) { result = null; }
                 }
                 if (!result) {
                     try { result = await myMemory(key); } catch (error) { result = null; }
@@ -1283,7 +1284,7 @@
                     await S.putWordStatusRecord(record);
                     statuses.set(key, "learning");
                     paintCaptions();
-                } else if (target.translations?.length || target.isPhrase) {
+                } else if (!target.selection && (target.translations?.length || target.isPhrase)) {
                     // Only real words/expressions (with a translation), not misheard noise.
                     await S.putPendingWord({
                         word: key,
@@ -1304,7 +1305,26 @@
         });
         document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 
-        return { refresh, sync, statusOf, statusOfKey };
+        /** The word was deleted here: undo the "Learning" that Ouvir set (never what ZWords set). */
+        async function unsync(word) {
+            const S = shared();
+            if (!S) return;
+            const key = S.normalizeSharedWord(word);
+            try {
+                const record = (await S.loadAllWordStatus()).find(r => r.word === key);
+                if (record && record.explicitStatus === "learning" && record.updatedFrom === "ouvir") {
+                    delete record.explicitStatus;
+                    record.updatedAt = new Date().toISOString();
+                    record.updatedFrom = "ouvir-removed";
+                    await S.putWordStatusRecord(record);
+                }
+            } catch (error) {
+                console.error("Could not update ZWords:", error);
+            }
+            await refresh();
+        }
+
+        return { refresh, sync, unsync, statusOf, statusOfKey };
     })();
 
 
@@ -1375,6 +1395,7 @@
                     definition: "",
                     pos: "",
                     tap: target.tap,
+                    ...(target.sel ? { sel: target.sel } : {}),
                     ...(target.full ? { full: target.full, fullTap: target.fullTap } : {}),
                     at: now
                 });
@@ -1534,6 +1555,50 @@
         scheduleRetry();
     }
 
+    /** A context saved by selecting several words keeps exactly those words. */
+    async function refreshSelection(record, context, network) {
+        const tokens = tokenize(context.sentence);
+        const target = await selectionTarget(tokens, context.tap, context.tap + context.sel - 1);
+        const translation = context.translation || (network ? await Translate.sentence(context.sentence) : "");
+        const meaning = await explainTarget(target, translation, { network });
+        if (!meaning.gloss && !context.gloss) return false;
+        Object.assign(context, {
+            translation: translation || context.translation || "",
+            gloss: meaning.viaNetwork || !context.net ? (meaning.gloss || context.gloss) : context.gloss,
+            net: Boolean(meaning.viaNetwork || context.net),
+            tries: (context.tries || 0) + (network ? 1 : 0),
+            mv: MEANING_VERSION
+        });
+        await Store.put(record);
+        return true;
+    }
+
+    /** Target for words the reader selected (any length, kept as selected). */
+    async function selectionTarget(tokens, from, to) {
+        const words = tokens.slice(from, to + 1).filter(t => t.w);
+        const display = tokens.slice(from, to + 1).map(t => t.t).join(" ").replace(/\s+([,.;:!?])/g, "$1").trim()
+            .replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
+        const key = words.map(t => t.w).join(" ");
+        const own = await Dict.entry(key).catch(() => null);
+        const positions = [];
+        for (let i = from; i <= to; i++) if (tokens[i]?.w) positions.push(i);
+        return {
+            isPhrase: true,
+            selection: true,
+            key,
+            headword: own?.[0] || display,
+            form: display,
+            lookup: key,
+            senses: own?.[1] || [],
+            translations: own?.[2] || [],
+            level: own?.[3] || null,
+            positions,
+            tokens,
+            tap: from,
+            sel: to - from + 1
+        };
+    }
+
     let retryTimer = null;
 
     async function pendingCount() {
@@ -1562,6 +1627,7 @@
         const record = await Store.get(key);
         const context = record?.contexts.find(c => c.sentence === sentence);
         if (!context) return false;
+        if (context.sel) return refreshSelection(record, context, network);
         const original = context.full || sentence;
         const fullTokens = tokenize(original);
         const first = normalizeWord(String(context.form).split(" ")[0]);
@@ -1918,7 +1984,7 @@
             const center = rect.left - host.left + rect.width / 2;
             const left = Math.max(0, Math.min(center - width / 2, host.width - width));
             let top = rect.top - host.top - el.offsetHeight - 10;
-            const below = rect.top - el.offsetHeight - 10 < view.top;
+            const below = state.below || rect.top - el.offsetHeight - 10 < view.top;
             if (below) top = rect.bottom - host.top + 10;
             el.classList.toggle("below", below);
             el.style.left = `${left}px`;
@@ -1935,14 +2001,14 @@
             current = null;
         }
 
-        function show(anchor) {
+        function show(anchor, { below = false } = {}) {
             hide();
             const el = document.createElement("div");
             el.className = "bubble";
             el.setAttribute("role", "status");
             el.innerHTML = `<span class="bubble-label" hidden></span><span class="bubble-text loading">…</span>`;
             (anchor.closest(".bubble-host") || els.lines).append(el);
-            current = { el, anchor };
+            current = { el, anchor, below };
             place(current);
             timer = setTimeout(hide, 8000);
             return el;
@@ -2416,10 +2482,11 @@
         await Store.del(key);
         closeSheet(els.detail);
         await loadSavedForms();
-        els.lines.querySelectorAll(".w.saved").forEach(el => {
+        els.captions.querySelectorAll(".w.saved").forEach(el => {
             if (!savedForms.has(el.dataset.w)) el.classList.remove("saved");
         });
         renderLibrary();
+        if (!(await Store.all()).some(r => r.key === key)) await ZWordsLink.unsync(key);
     });
 
     $("exportLibrary").addEventListener("click", async () => {
@@ -3185,7 +3252,7 @@
             try { swiped = localStorage.getItem("zwl_book_swiped") === "1"; } catch (error) { /* ignore */ }
             if (!swiped) body.insertAdjacentHTML("beforeend", `<p class="book-swipe-hint">‹ Arraste para os lados para mudar de frase ›</p>`);
             updateCount();
-            els.captions.scrollTo({ top: 0, behavior: "instant" });
+            jump(0);
             savePosition();
             if (mode !== "en") translateUnit(node);
         }
@@ -3201,9 +3268,9 @@
             const place = () => {
                 if (view !== "script" || unit !== start) return;
                 const target = body.querySelector(`.book-unit[data-i="${start}"]`);
-                if (!target || start === 0) { els.captions.scrollTo({ top: 0, behavior: "instant" }); return; }
+                if (!target || start === 0) { jump(0); return; }
                 const bar = els.bookView.querySelector(".book-bar").offsetHeight;
-                els.captions.scrollTo({ top: els.captions.scrollTop + target.getBoundingClientRect().top - els.captions.getBoundingClientRect().top - bar - 8, behavior: "instant" });
+                jump(els.captions.scrollTop + target.getBoundingClientRect().top - els.captions.getBoundingClientRect().top - bar - 8);
                 unit = start;
                 updateCount();
             };
@@ -3268,27 +3335,39 @@
             els.bookView.querySelectorAll(".book-script .book-unit").forEach(node => observer.observe(node));
         }
 
-        async function translateUnit(node) {
+        async function translateUnit(node, asked = false) {
             if (node.dataset.translated || node.dataset.translating) return;
             const pt = node.querySelector(".book-pt");
             const text = node.dataset.text;
             const hit = Translate.cached(text);
             if (hit) {
                 pt.textContent = hit;
+                pt.classList.remove("failed");
                 node.dataset.translated = "1";
                 return;
             }
             node.dataset.translating = "1";
-            pt.textContent = "…";
-            const translation = await Translate.sentence(text);
+            pt.classList.remove("failed");
+            pt.textContent = "Traduzindo…";
+            const translation = await Translate.sentence(text, { urgent: asked }).catch(() => null);
             delete node.dataset.translating;
             if (translation) {
                 pt.textContent = translation;
                 node.dataset.translated = "1";
+            } else if (asked || node.classList.contains("shown")) {
+                pt.textContent = "Não consegui traduzir agora. Toque para tentar de novo.";
+                pt.classList.add("failed");
             } else {
                 pt.textContent = "";
-                node.classList.remove("shown");
             }
+        }
+
+        // Instant jumps (the captions area scrolls smoothly for live captions).
+        function jump(top) {
+            const box = els.captions;
+            box.style.scrollBehavior = "auto";
+            box.scrollTop = top;
+            box.style.scrollBehavior = "";
         }
 
         function translateVisible() {
@@ -3347,8 +3426,10 @@
             if (act === "showpt") {
                 const node = event.target.closest(".book-unit");
                 node.classList.add("shown");
-                return translateUnit(node);
+                return translateUnit(node, true);
             }
+            const failed = event.target.closest(".book-pt.failed");
+            if (failed) return translateUnit(failed.closest(".book-unit"), true);
             const open = event.target.closest("[data-open]")?.dataset.open;
             if (open) return openBook(open);
             const remove = event.target.closest("[data-remove]")?.dataset.remove;
@@ -3384,11 +3465,72 @@
             trackScript();
         }, { passive: true });
 
+        // Select several words: their translation, saved like a tap.
+        let selTimer = null;
+        let lastSelection = null;
+        document.addEventListener("selectionchange", () => {
+            if (!active || !book) return;
+            clearTimeout(selTimer);
+            selTimer = setTimeout(onSelection, 650);
+        });
+
+        async function onSelection() {
+            const selection = window.getSelection();
+            if (!selection || selection.isCollapsed || !selection.rangeCount) return;
+            const range = selection.getRangeAt(0);
+            const start = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+            const sentenceEl = start?.closest(".book-s");
+            if (!sentenceEl || !els.bookView.contains(sentenceEl)) return;
+            const spans = [...sentenceEl.querySelectorAll(".w")].filter(span => selection.containsNode(span, true));
+            if (spans.length < 2) return;                           // one word: a tap already does it
+            const sentence = sentenceEl.dataset.text;
+            const from = Number(spans[0].dataset.i);
+            const to = Number(spans[spans.length - 1].dataset.i);
+            const signature = `${sentence}|${from}|${to}`;
+            if (lastSelection?.signature === signature) return;
+            const tokens = tokenize(sentence);
+            const target = await selectionTarget(tokens, from, to);
+
+            // Adjusting the selection replaces the entry it just created.
+            const previous = lastSelection;
+            if (previous && previous.sentence === sentence && previous.created && Date.now() - previous.at < 30000 && previous.key !== target.key) {
+                await saveChain;
+                const record = await Store.get(previous.key);
+                if (record && record.contexts.length === 1) {
+                    await Store.del(previous.key);
+                    previous.spans.forEach(span => span.classList.remove("saved"));
+                    await loadSavedForms();
+                }
+            }
+            const created = !(await Store.get(target.key));
+            lastSelection = { signature, sentence, key: target.key, created, at: Date.now(), spans };
+
+            const anchor = spans[Math.floor((spans.length - 1) / 2)];
+            const bubble = Bubble.show(anchor, { below: true });
+            const label = target.headword.length > 42 ? target.headword.slice(0, 40) + "…" : target.headword;
+            Bubble.label(bubble, target.level ? headerLabel(label, "", target.level) : label);
+            flash(spans);
+            spans.forEach(span => span.classList.add("saved"));
+
+            const own = pickTranslations(target, Translate.cached(sentence));
+            const standalone = Translate.sentence(target.form, { urgent: true }).catch(() => null);
+            if (own.top.length) Bubble.fillWords(bubble, own.top, Boolean(own.contextual));
+            standalone.then(text => {
+                if (!own.top.length) Bubble.fill(bubble, text || "Sem tradução agora.");
+            });
+            const translationPromise = Translate.sentence(sentence).catch(() => null);
+            const meaningPromise = translationPromise
+                .then(tr => explainTarget(target, tr))
+                .then(async meaning => (meaning.gloss ? meaning : { ...meaning, gloss: cleanGloss((await standalone) || "") }));
+            saveTarget(target, sentence, translationPromise, meaningPromise);
+        }
+
         // Foco: swipe left = next sentence, swipe right = previous.
         let touch = null;
         els.captions.addEventListener("touchstart", event => {
             if (!active || !book || view !== "focus" || event.touches.length !== 1) { touch = null; return; }
             if (event.target.closest(".book-bar, .book-tools, .book-chapters")) { touch = null; return; }
+            if (!window.getSelection()?.isCollapsed) { touch = null; return; }
             touch = { x: event.touches[0].clientX, y: event.touches[0].clientY };
         }, { passive: true });
         els.captions.addEventListener("touchend", event => {

@@ -1281,8 +1281,12 @@ button {
 
 .book-focus {
     touch-action: pan-y;
-    user-select: none;
-    -webkit-user-select: none;
+}
+
+.book-view .book-pt.failed {
+    color: var(--text-3);
+    font-size: 0.85rem;
+    cursor: pointer;
 }
 
 .book-focus .book-unit.from-right { animation: book-in-right 0.22s ease-out; }
@@ -1382,4 +1386,10 @@ button {
 
 .icon-button {
     width: 36px;
+}
+
+/* books: words can be selected (several words → their translation) */
+.book-view .w {
+    -webkit-user-select: text;
+    user-select: text;
 }
