@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen56";
+    "zwords-static-v20261128-listen57";
 
 const MEDIA_CACHE =
     "zwords-media-v1";
@@ -310,17 +310,18 @@ async function mediaRequest(
                 ? url.pathname.slice("/api/media/".length)
                 : null;
 
+    // Exact lookups only: with ~300,000 saved files, `ignoreSearch` makes the
+    // phone scan them one by one (seconds per image on older phones).
+    const plainUrl =
+        url.origin + url.pathname;
+
     const cached =
         await cache.match(
-            request,
-            {
-                ignoreSearch:
-                    true
-            }
+            plainUrl
         )
         ||
         (backupPath
-            ? await cache.match(MEDIA_BASE_URL + backupPath, { ignoreSearch: true })
+            ? await cache.match(MEDIA_BASE_URL + backupPath)
             : null);
 
 
@@ -346,7 +347,7 @@ async function mediaRequest(
         ) {
 
             await cache.put(
-                request,
+                plainUrl,
                 response.clone()
             );
 
