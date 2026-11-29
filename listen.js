@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "41";
+    const APP_VERSION = "42";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -51,6 +51,9 @@
         videoFrame: $("videoFrame"),
         videoStatus: $("videoStatus"),
         booksButton: $("openBooks"),
+        radioButton: $("openRadio"),
+        radioPanel: $("radioPanel"),
+        radioStatus: $("radioStatus"),
         bookView: $("bookView")
     };
 
@@ -2107,14 +2110,16 @@
 
     function markCurrent() {
         els.lines.querySelectorAll(".line.current").forEach(el => el.classList.remove("current"));
-        const target = Video.active && Video.currentLine()
-            ? Video.currentLine().el
+        const timed = (Video.active && Video.currentLine()) || (typeof Radio !== "undefined" && Radio.currentLine());
+        const target = timed
+            ? timed.el
             : (interim.text ? interim.el : lines[lines.length - 1]?.el);
         target?.classList.add("current");
     }
 
     function scrollToLive(force = false) {
         if (Video.active && Video.currentLine()) return;          // the video keeps its own position
+        if (typeof Radio !== "undefined" && Radio.active) return;  // so does the radio
         if (!followLive && !force) return;
         requestAnimationFrame(() => {
             els.captions.scrollTop = els.captions.scrollHeight;
@@ -2188,7 +2193,7 @@
         const tokens = tokenize(sentence);
         // The voice starts inside the tap (iPhone requires it) and says the
         // whole expression once it is known ("gave up", not just "gave").
-        if (!els.app.classList.contains("video-tab")) {
+        if (!els.app.classList.contains("video-tab") && !els.app.classList.contains("radio-tab")) {
             const plain = text => String(text || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
             const positions = Phrasal.quick(tokens, index);
             const words = positions
@@ -3838,6 +3843,483 @@
         };
     })();
 
+
+    // ============================================================
+    // RADIO (live English radio, captioned ON THE DEVICE: no server, no credits)
+    // ============================================================
+
+    /** MPEG-TS → raw ADTS AAC (the audio stream of the first audio PID). */
+    function tsToAdts(bytes) {
+        const out = [];
+        let pmtPid = -1;
+        let audioPid = -1;
+        let pes = null;
+        const flush = () => {
+            if (!pes || !pes.length) return;
+            const total = pes.reduce((n, c) => n + c.length, 0);
+            const buf = new Uint8Array(total);
+            let o = 0;
+            pes.forEach(c => { buf.set(c, o); o += c.length; });
+            if (buf[0] === 0 && buf[1] === 0 && buf[2] === 1) {
+                const headerLen = 9 + buf[8];
+                out.push(buf.subarray(headerLen));
+            }
+            pes = null;
+        };
+        for (let i = 0; i + 188 <= bytes.length; i += 188) {
+            if (bytes[i] !== 0x47) { while (i < bytes.length && bytes[i] !== 0x47) i++; i -= 188; continue; }
+            const start = (bytes[i + 1] & 0x40) !== 0;
+            const pid = ((bytes[i + 1] & 0x1f) << 8) | bytes[i + 2];
+            const afc = (bytes[i + 3] >> 4) & 3;
+            let p = i + 4;
+            if (afc === 2 || afc === 3) p += 1 + bytes[p];
+            if (afc === 2 || p >= i + 188) continue;
+            const payload = bytes.subarray(p, i + 188);
+            if (pid === 0 && start) {                       // PAT
+                const s = payload.subarray(1 + payload[0]);
+                pmtPid = ((s[10] & 0x1f) << 8) | s[11];
+            } else if (pid === pmtPid && start) {           // PMT: first AAC (0x0f) stream
+                const s = payload.subarray(1 + payload[0]);
+                const sectionEnd = 3 + (((s[1] & 0x0f) << 8) | s[2]) - 4;
+                let q = 12 + (((s[10] & 0x0f) << 8) | s[11]);
+                while (q + 5 <= sectionEnd) {
+                    const type = s[q];
+                    const epid = ((s[q + 1] & 0x1f) << 8) | s[q + 2];
+                    if (type === 0x0f && audioPid < 0) audioPid = epid;
+                    q += 5 + (((s[q + 3] & 0x0f) << 8) | s[q + 4]);
+                }
+            } else if (pid === audioPid) {
+                if (start) { flush(); pes = []; }
+                if (pes) pes.push(payload);
+            }
+        }
+        flush();
+        const total = out.reduce((n, c) => n + c.length, 0);
+        const adts = new Uint8Array(total);
+        let o = 0;
+        out.forEach(c => { adts.set(c, o); o += c.length; });
+        return adts;
+    }
+
+    const Radio = (() => {
+        const STATIONS = {
+            bbc: {
+                name: "BBC World Service",
+                sources: [
+                    "https://as-hls-ww-live.akamaized.net/pool_87948813/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio%3d96000.norewind.m3u8",
+                    "https://as-hls-ww-live.akamaized.net/pool_904/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio%3d96000.norewind.m3u8"
+                ]
+            },
+            abc: {
+                name: "ABC Radio National",
+                sources: [
+                    "https://streaming.abc-cdn.net.au/audio/hls/rnnsw.m3u8",
+                    "https://mediaserviceslive.akamaized.net/hls/live/2038318/rnnsw/index.m3u8"
+                ]
+            }
+        };
+        const RATE = 16000;
+        const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js";
+
+        let active = false;          // the Radio tab is open
+        let station = null;          // key of the station playing
+        let run = 0;                 // increases on every start/stop: stale async work stops
+        let audio = null;
+        let hls = null;
+        let mediaUrl = null;
+        let pollTimer = null;
+        let syncTimer = null;
+        let worker = null;
+        let workerReady = null;
+        let jobSeq = 0;
+        const jobs = new Map();
+        const seen = new Set();
+        const queue = [];
+        let working = false;
+        let buffer = null;           // { pcm: Float32Array, startMs }
+        let liveEdgeMs = null;
+        let current = null;
+        let lastManualScroll = 0;
+
+        ["touchmove", "wheel"].forEach(type => els.captions.addEventListener(type, () => {
+            lastManualScroll = Date.now();
+        }, { passive: true }));
+
+        function status(message) {
+            els.radioStatus.textContent = message || "";
+            els.radioStatus.hidden = !message;
+        }
+
+        function paintStations() {
+            els.radioPanel.querySelectorAll("[data-station]").forEach(button => {
+                const on = button.dataset.station === station;
+                button.setAttribute("aria-pressed", String(on));
+                button.querySelector(".station-state").textContent = on ? "● ao vivo · tocar para parar" : "Ouvir ao vivo";
+            });
+        }
+
+        // ---------- recognizer (Web Worker, on the device) ----------
+
+        function recognizer() {
+            if (!worker) {
+                worker = new Worker("asr-worker.js?v=1", { type: "module" });
+                worker.onmessage = event => {
+                    const data = event.data || {};
+                    if (data.type === "progress" && active) {
+                        const mb = n => (n / 1048576).toFixed(0);
+                        status(`Baixando o reconhecedor de voz para o seu celular: ${mb(data.loaded)} de ${mb(data.total)} MB (só na primeira vez)…`);
+                    } else if (data.type === "text" || data.type === "error") {
+                        const job = jobs.get(data.id);
+                        jobs.delete(data.id);
+                        if (job) data.type === "text" ? job.resolve(data.text) : job.reject(new Error(data.message));
+                    }
+                };
+                workerReady = new Promise((resolve, reject) => {
+                    const onReady = event => {
+                        if (event.data?.type === "ready") { worker.removeEventListener("message", onReady); resolve(); }
+                        if (event.data?.type === "error" && event.data.id === undefined) { worker.removeEventListener("message", onReady); reject(new Error(event.data.message)); }
+                    };
+                    worker.addEventListener("message", onReady);
+                    worker.addEventListener("error", event => reject(new Error(event.message || "worker")));
+                });
+                worker.postMessage({ type: "load" });
+            }
+            return workerReady;
+        }
+
+        function transcribe(pcm) {
+            const id = ++jobSeq;
+            return new Promise((resolve, reject) => {
+                jobs.set(id, { resolve, reject });
+                worker.postMessage({ type: "transcribe", id, pcm, seconds: pcm.length / RATE }, [pcm.buffer]);
+            });
+        }
+
+        // ---------- HLS playlists (both stations allow other sites to read them) ----------
+
+        async function getText(url) {
+            const response = await fetchWithTimeout(url, 10000);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return { text: (await response.text()).replace(/\r/g, ""), url: response.url || url };
+        }
+
+        /** The media playlist (AAC-LC variant when there is a choice). */
+        async function resolveMedia(source) {
+            const { text, url } = await getText(source);
+            if (!text.includes("#EXT-X-STREAM-INF")) return url;
+            const lines = text.split("\n");
+            let first = null;
+            let lc = null;
+            lines.forEach((line, i) => {
+                if (!line.startsWith("#EXT-X-STREAM-INF")) return;
+                const uri = lines.slice(i + 1).find(l => l && !l.startsWith("#"));
+                if (!uri) return;
+                const href = new URL(uri, url).href;
+                first = first || href;
+                if (!lc && /mp4a\.40\.2"/.test(line)) lc = href;
+            });
+            return lc || first;
+        }
+
+        function parseMedia(text, base) {
+            const segments = [];
+            let seq = 0;
+            let pdt = null;
+            let duration = 0;
+            let target = 6;
+            text.split("\n").forEach(line => {
+                if (line.startsWith("#EXT-X-MEDIA-SEQUENCE:")) seq = Number(line.split(":")[1]);
+                else if (line.startsWith("#EXT-X-TARGETDURATION:")) target = Number(line.split(":")[1]) || 6;
+                else if (line.startsWith("#EXT-X-PROGRAM-DATE-TIME:")) pdt = Date.parse(line.slice(25));
+                else if (line.startsWith("#EXTINF:")) duration = parseFloat(line.slice(8));
+                else if (line && !line.startsWith("#")) {
+                    segments.push({ seq, url: new URL(line, base).href, duration, pdt });
+                    if (pdt !== null) pdt += duration * 1000;
+                    seq++;
+                }
+            });
+            return { segments, target, edge: pdt };
+        }
+
+        // ---------- the player (the phone's own, for the best sound) ----------
+
+        function loadHlsJs() {
+            if (window.Hls) return Promise.resolve();
+            return new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = HLS_JS;
+                script.onload = resolve;
+                script.onerror = () => reject(new Error("hls.js"));
+                document.head.append(script);
+            });
+        }
+
+        async function startPlayer(source) {
+            audio = new Audio();
+            audio.preload = "auto";
+            if (audio.canPlayType("application/vnd.apple.mpegurl")) {
+                audio.src = source;                              // iPhone / Safari: native HLS
+            } else {
+                await loadHlsJs();
+                hls = new window.Hls({ liveSyncDurationCount: 4 });
+                hls.loadSource(source);
+                hls.attachMedia(audio);
+            }
+            return audio.play();
+        }
+
+        /** Wall-clock time (broadcast time) of what is being heard now. */
+        function playingMs() {
+            if (!audio) return null;
+            if (hls?.playingDate) return hls.playingDate.getTime();
+            const start = audio.getStartDate?.();
+            if (start && !Number.isNaN(start.getTime())) return start.getTime() + audio.currentTime * 1000;
+            if (liveEdgeMs && audio.seekable?.length) {
+                return liveEdgeMs - (audio.seekable.end(audio.seekable.length - 1) - audio.currentTime) * 1000;
+            }
+            return null;
+        }
+
+        // ---------- captions: download the same pieces, cut at pauses, transcribe ----------
+
+        async function poll(myRun) {
+            if (myRun !== run) return;
+            let next = 3000;
+            try {
+                const { text } = await getText(mediaUrl);
+                const { segments, target, edge } = parseMedia(text, mediaUrl);
+                next = Math.max(2000, target * 500);
+                if (edge) liveEdgeMs = edge;
+                const now = playingMs();
+                const fresh = segments.filter(seg => !seen.has(seg.seq));
+                // Start with what is about to be heard; never go back in time.
+                const useful = now !== null
+                    ? fresh.filter(seg => seg.pdt === null || seg.pdt + seg.duration * 1000 > now - 1000)
+                    : fresh.slice(-3);
+                fresh.forEach(seg => seen.add(seg.seq));
+                queue.push(...useful);
+                work(myRun);
+            } catch (error) {
+                if (myRun === run) status("A rádio não respondeu. Tentando de novo…");
+            }
+            if (myRun === run) pollTimer = setTimeout(() => poll(myRun), next);
+        }
+
+        async function decodeTo16k(adts) {
+            const ctx = new OfflineAudioContext(1, RATE * 30, RATE);
+            const decoded = await ctx.decodeAudioData(adts.buffer.slice(adts.byteOffset, adts.byteOffset + adts.byteLength));
+            if (decoded.numberOfChannels === 1) return decoded.getChannelData(0).slice();
+            const a = decoded.getChannelData(0);
+            const b = decoded.getChannelData(1);
+            const mono = new Float32Array(a.length);
+            for (let i = 0; i < a.length; i++) mono[i] = (a[i] + b[i]) / 2;
+            return mono;
+        }
+
+        /** Index of the quietest 0.3 s between 4 s and 12 s: a pause between words. */
+        function cutPoint(pcm) {
+            const win = Math.round(RATE * 0.3);
+            const from = RATE * 4;
+            const to = Math.min(pcm.length - win, RATE * 12);
+            let best = to;
+            let bestEnergy = Infinity;
+            for (let i = from; i <= to; i += Math.round(RATE * 0.05)) {
+                let e = 0;
+                for (let k = i; k < i + win; k += 4) e += pcm[k] * pcm[k];
+                if (e < bestEnergy) { bestEnergy = e; best = i + Math.round(win / 2); }
+            }
+            return best;
+        }
+
+        async function work(myRun) {
+            if (working) return;
+            working = true;
+            try {
+                while (queue.length && myRun === run) {
+                    // Too far behind what is being heard: skip ahead (never pile up).
+                    const now = playingMs();
+                    while (now !== null && queue.length > 1 && queue[0].pdt !== null && queue[0].pdt + queue[0].duration * 1000 < now - 4000) {
+                        queue.shift();
+                        buffer = null;
+                    }
+                    const seg = queue.shift();
+                    const response = await fetchWithTimeout(seg.url, 15000);
+                    if (!response.ok) continue;
+                    const bytes = new Uint8Array(await response.arrayBuffer());
+                    const decode = window.__zwordsRadioDecode || decodeTo16k;
+                    const pcm = await decode(tsToAdts(bytes), seg);
+                    if (myRun !== run) return;
+                    const startMs = seg.pdt !== null ? seg.pdt : Date.now();
+                    if (!buffer || Math.abs(buffer.startMs + (buffer.pcm.length / RATE) * 1000 - startMs) > 1500) {
+                        buffer = { pcm, startMs };                          // (re)start after a gap
+                    } else {
+                        const joined = new Float32Array(buffer.pcm.length + pcm.length);
+                        joined.set(buffer.pcm);
+                        joined.set(pcm, buffer.pcm.length);
+                        buffer.pcm = joined;
+                    }
+                    while (buffer && buffer.pcm.length >= RATE * 8 && myRun === run) {
+                        const cut = cutPoint(buffer.pcm);
+                        const piece = buffer.pcm.slice(0, cut);
+                        const pieceStart = buffer.startMs;
+                        buffer = { pcm: buffer.pcm.slice(cut), startMs: buffer.startMs + (cut / RATE) * 1000 };
+                        await recognizer();
+                        const text = await transcribe(piece);
+                        if (myRun !== run) return;
+                        if (text) addLines(text, pieceStart, (piece.length / RATE) * 1000);
+                        status("");
+                    }
+                }
+            } catch (error) {
+                console.error("radio captions", error);
+                if (myRun === run) {
+                    status(/decode|EncodingError|Unable/i.test(String(error?.message || error) + String(error?.name))
+                        ? "Não consegui ler o áudio desta rádio para fazer a legenda neste aparelho. O som continua."
+                        : "O reconhecedor de voz não conseguiu rodar neste aparelho. O som continua.");
+                }
+            } finally {
+                working = false;
+            }
+        }
+
+        function addLines(text, startMs, durationMs) {
+            els.empty.hidden = true;
+            const pieces = splitSentences(text).flatMap(chunkSentence);
+            const total = pieces.reduce((n, p) => n + p.length, 0) || 1;
+            let offset = 0;
+            pieces.forEach(sentence => {
+                const line = {
+                    id: ++lineSeq,
+                    text: sentence,
+                    translation: Translate.cached(sentence),
+                    el: null,
+                    start: startMs + (offset / total) * durationMs
+                };
+                offset += sentence.length;
+                line.el = lineElement(sentence, "cue radio-line");
+                line.el.dataset.id = line.id;
+                line.el.classList.add("ahead");
+                els.lines.insertBefore(line.el, ensureInterimElement());
+                lines.push(line);
+            });
+            while (lines.length > MAX_LINES) lines.shift().el.remove();
+            sync();
+        }
+
+        /** Captions appear when their words are heard, the current one highlighted. */
+        function sync() {
+            if (!active) return;
+            const now = playingMs();
+            let latest = null;
+            lines.forEach(line => {
+                const heard = now === null || line.start <= now + 300;
+                line.el.classList.toggle("ahead", !heard);
+                if (heard) latest = line;
+            });
+            if (latest && latest !== current) {
+                current = latest;
+                markCurrent();
+                if (Date.now() - lastManualScroll > 5000) latest.el.scrollIntoView({ block: "center", behavior: "smooth" });
+            }
+        }
+
+        // ---------- start / stop ----------
+
+        async function start(key) {
+            stop();
+            const myRun = ++run;
+            station = key;
+            paintStations();
+            resetCaptions();
+            status(`Conectando à ${STATIONS[key].name}…`);
+            let source = null;
+            for (const candidate of STATIONS[key].sources) {
+                try {
+                    mediaUrl = await resolveMedia(candidate);
+                    source = candidate;
+                    break;
+                } catch (error) { /* next address */ }
+            }
+            if (myRun !== run) return;
+            if (!source) {
+                status("Não consegui conectar a essa rádio agora. Tente de novo em alguns minutos.");
+                station = null;
+                paintStations();
+                return;
+            }
+            try {
+                await startPlayer(source);
+            } catch (error) {
+                if (myRun === run) status("Toque de novo na rádio para começar a tocar.");
+            }
+            if (myRun !== run) return;
+            status("Preparando a legenda no seu celular…");
+            recognizer().catch(() => {
+                if (myRun === run) status("O reconhecedor de voz não conseguiu rodar neste aparelho. O som continua.");
+            });
+            syncTimer = setInterval(sync, 250);
+            poll(myRun);
+        }
+
+        function stop() {
+            run++;
+            clearTimeout(pollTimer);
+            clearInterval(syncTimer);
+            pollTimer = null;
+            syncTimer = null;
+            queue.length = 0;
+            seen.clear();
+            buffer = null;
+            current = null;
+            liveEdgeMs = null;
+            try { hls?.destroy(); } catch (error) { /* ignore */ }
+            hls = null;
+            if (audio) {
+                audio.pause();
+                audio.removeAttribute("src");
+                audio.load();
+            }
+            audio = null;
+            station = null;
+            paintStations();
+        }
+
+        els.radioPanel.addEventListener("click", event => {
+            const button = event.target.closest("[data-station]");
+            if (!button) return;
+            if (station === button.dataset.station) {
+                stop();
+                status("");
+            } else {
+                start(button.dataset.station);
+            }
+        });
+
+        function open() {
+            active = true;
+            els.radioPanel.hidden = false;
+            els.app.classList.add("radio-tab");
+            if (listening) stopListening();
+            if (!station) resetCaptions();
+            paintStations();
+        }
+
+        function close() {
+            active = false;
+            stop();
+            status("");
+            els.radioPanel.hidden = true;
+            els.app.classList.remove("radio-tab");
+        }
+
+        return {
+            open, close,
+            get active() { return active; },
+            currentLine: () => (active ? current : null),
+            parseMedia
+        };
+    })();
+
     function closeVideoTab() {
         if (els.videoPanel.hidden) return;
         els.videoPanel.hidden = true;
@@ -3849,13 +4331,14 @@
 
     /** Header tabs: Ouvir (microphone), Vídeo, Livros. */
     function syncTabs() {
-        const current = Books.active ? "books" : (!els.videoPanel.hidden ? "video" : "listen");
-        [[listenButton, "listen"], [els.videoButton, "video"], [els.booksButton, "books"]].forEach(([button, name]) => {
+        const current = Books.active ? "books" : (!els.videoPanel.hidden ? "video" : (Radio.active ? "radio" : "listen"));
+        [[listenButton, "listen"], [els.videoButton, "video"], [els.radioButton, "radio"], [els.booksButton, "books"]].forEach(([button, name]) => {
             button.setAttribute("aria-selected", String(name === current));
         });
     }
 
     listenButton.addEventListener("click", () => {
+        if (Radio.active) Radio.close();
         if (Books.active) {
             Books.close();
             history.replaceState(null, "", location.pathname);
@@ -3866,6 +4349,7 @@
 
     els.booksButton.addEventListener("click", () => {
         if (!Books.active) {
+            if (Radio.active) Radio.close();
             closeVideoTab();
             Books.open();
         }
@@ -3874,6 +4358,7 @@
 
     els.videoButton.addEventListener("click", () => {
         if (els.videoPanel.hidden) {
+            if (Radio.active) Radio.close();
             if (Books.active) Books.close();
             els.videoPanel.hidden = false;
             // The video brings its own captions: no microphone on this tab.
@@ -3881,6 +4366,18 @@
             if (listening) stopListening();
             try { els.videoUrl.value = els.videoUrl.value || localStorage.getItem("zwl_last_video") || ""; } catch (error) { /* ignore */ }
             if (!els.videoUrl.value) els.videoUrl.focus();
+        }
+        syncTabs();
+    });
+
+    els.radioButton.addEventListener("click", () => {
+        if (!Radio.active) {
+            if (Books.active) {
+                Books.close();
+                history.replaceState(null, "", location.pathname);
+            }
+            closeVideoTab();
+            Radio.open();
         }
         syncTabs();
     });
@@ -3940,6 +4437,6 @@
     ensureLatestVersion();
 
     // Exposed for automated tests only.
-    window.__zwordsListen = { Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
+    window.__zwordsListen = { Radio, tsToAdts, Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
 
 })();
