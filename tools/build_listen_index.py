@@ -98,6 +98,103 @@ SUPPLEMENT = [
 ]
 
 
+# Discourse markers: link ideas and show the speaker's attitude ("but still",
+# "even so", "on the other hand"). Very common in speech and books but mostly
+# missing from the decks. First translation = the usual one. Ambiguous ones
+# ("I mean", "you know", "kind of") are left out on purpose.
+DISCOURSE = [
+    ("but still", ["mas mesmo assim", "ainda assim", "mas ainda"]),
+    ("and yet", ["e mesmo assim", "e no entanto"]),
+    ("even so", ["mesmo assim", "ainda assim"]),
+    ("all the same", ["mesmo assim", "ainda assim"]),
+    ("then again", ["por outro lado", "pensando bem"]),
+    ("on the other hand", ["por outro lado"]),
+    ("on the one hand", ["por um lado"]),
+    ("by contrast", ["em contraste", "por outro lado"]),
+    ("in contrast", ["em contraste", "ao contrário"]),
+    ("on the contrary", ["pelo contrário", "muito pelo contrário"]),
+    ("in any case", ["de qualquer forma", "em todo caso"]),
+    ("at any rate", ["de qualquer forma", "pelo menos"]),
+    ("as a matter of fact", ["na verdade", "aliás"]),
+    ("in fact", ["na verdade", "de fato"]),
+    ("by the way", ["a propósito", "aliás"]),
+    ("not to mention", ["sem falar em", "sem contar"]),
+    ("let alone", ["muito menos", "quanto mais"]),
+    ("in other words", ["em outras palavras", "ou seja"]),
+    ("that is to say", ["ou seja", "quer dizer"]),
+    ("for example", ["por exemplo"]),
+    ("for instance", ["por exemplo"]),
+    ("such as", ["como", "tal como"]),
+    ("as well as", ["assim como", "além de"]),
+    ("in addition", ["além disso"]),
+    ("on top of that", ["além disso", "ainda por cima"]),
+    ("what's more", ["além disso", "e mais"]),
+    ("as a result", ["como resultado", "por isso"]),
+    ("as a consequence", ["como consequência"]),
+    ("in that case", ["nesse caso"]),
+    ("in the end", ["no fim", "afinal"]),
+    ("at the end of the day", ["no fim das contas"]),
+    ("at last", ["finalmente", "enfim"]),
+    ("first of all", ["antes de tudo", "em primeiro lugar"]),
+    ("in the first place", ["em primeiro lugar"]),
+    ("to begin with", ["para começar"]),
+    ("last but not least", ["por último, mas não menos importante"]),
+    ("in short", ["em resumo", "resumindo"]),
+    ("in brief", ["em resumo"]),
+    ("to sum up", ["resumindo", "em suma"]),
+    ("all in all", ["no geral", "de modo geral"]),
+    ("on the whole", ["no geral", "em geral"]),
+    ("in general", ["em geral"]),
+    ("generally speaking", ["de modo geral"]),
+    ("as far as i know", ["que eu saiba"]),
+    ("as far as i'm concerned", ["no que me diz respeito", "na minha opinião"]),
+    ("in my opinion", ["na minha opinião"]),
+    ("to be honest", ["para ser sincero"]),
+    ("to tell the truth", ["para falar a verdade"]),
+    ("no doubt", ["sem dúvida"]),
+    ("without a doubt", ["sem dúvida"]),
+    ("sooner or later", ["mais cedo ou mais tarde"]),
+    ("after a while", ["depois de um tempo"]),
+    ("in the meantime", ["enquanto isso", "nesse meio-tempo"]),
+    ("as soon as", ["assim que"]),
+    ("as long as", ["desde que", "contanto que"]),
+    ("even though", ["mesmo que", "embora"]),
+    ("even if", ["mesmo se", "mesmo que"]),
+    ("as if", ["como se"]),
+    ("as though", ["como se"]),
+    ("so that", ["para que", "de modo que"]),
+    ("in order to", ["para", "a fim de"]),
+    ("rather than", ["em vez de", "ao invés de"]),
+    ("instead of", ["em vez de"]),
+    ("apart from", ["além de", "exceto"]),
+    ("except for", ["exceto", "com exceção de"]),
+    ("regardless of", ["independentemente de"]),
+    ("in spite of", ["apesar de"]),
+    ("due to", ["devido a"]),
+    ("thanks to", ["graças a"]),
+    ("according to", ["de acordo com", "segundo"]),
+    ("in terms of", ["em termos de"]),
+    ("when it comes to", ["quando se trata de"]),
+    ("more or less", ["mais ou menos"]),
+    ("or else", ["senão", "ou então"]),
+    ("so far", ["até agora"]),
+    ("up to now", ["até agora"]),
+    ("from now on", ["de agora em diante"]),
+    ("once again", ["mais uma vez"]),
+    ("all of a sudden", ["de repente"]),
+    ("right away", ["imediatamente", "agora mesmo"]),
+    ("in a way", ["de certa forma"]),
+    ("in a sense", ["de certo modo"]),
+    ("to some extent", ["até certo ponto"]),
+    ("in particular", ["em particular"]),
+    ("above all", ["acima de tudo"]),
+    ("not only", ["não só"]),
+    ("as usual", ["como sempre"]),
+    ("just in case", ["só por precaução"]),
+    ("in case", ["caso", "no caso de"]),
+]
+
+
 def build_phrasal() -> dict:
     groups: dict[str, dict] = {}
     sources = [("05_cards_phrasal_verbs.json", None), ("03_cards_phrases.json", PHRASE_POS)]
@@ -135,6 +232,13 @@ def build_phrasal() -> dict:
         if rest_key not in groups:
             groups[rest_key] = {"display": groups[key]["display"], "pattern": rest, "senses": groups[key]["senses"],
                                 "seen": set(), "variant_of": key}
+
+    for phrase, translations in DISCOURSE:
+        pattern = phrase.split()
+        key = " ".join(pattern)
+        if key not in groups:
+            groups[key] = {"display": phrase, "pattern": pattern, "seen": set(),
+                           "senses": [["expressão", "; ".join(translations).capitalize() + ".", "discourse", ""]]}
 
     for phrase in SUPPLEMENT:
         pattern = phrase.split()
@@ -304,6 +408,16 @@ def main() -> None:
         else:
             level = phrase_level(key) if " " in key else level_from_zipf(word_zipf(key))
             shard[key] = [word, [], items, level]
+
+    # Short translations of the discourse markers (balloon, offline).
+    for phrase, translations in DISCOURSE:
+        shard = shards.setdefault(shard_of(phrase), {})
+        items = [[t, "expressão"] for t in translations]
+        if phrase in shard:
+            if not shard[phrase][2]:
+                shard[phrase][2] = items
+        else:
+            shard[phrase] = [phrase, [], items, phrase_level(phrase)]
 
     forms = {}
     with open(os.path.join(DATA, "04_cards_irregular_verbs.json"), encoding="utf-8") as f:
