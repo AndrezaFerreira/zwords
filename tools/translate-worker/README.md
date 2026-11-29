@@ -3,7 +3,7 @@
 Todo o ZWords traduz por este Worker gratuito da Cloudflare, sem Google.
 Ele usa a IA da própria Cloudflare (Workers AI):
 
-- `POST /translate {texts: [...]}`: tradução de frases (Llama 3.1 8B; reserva: m2m100);
+- `POST /translate {texts: [...]}`: tradução de frases (Llama 3.3 70B; reservas: Llama 3.1 8B e m2m100);
 - `POST /meaning {sentence, phrase}`: como a palavra ou expressão se traduz **naquela frase**
   (Llama 3.3 70B; reserva: Llama 3.1 8B), com até 3 traduções e a classe gramatical.
 

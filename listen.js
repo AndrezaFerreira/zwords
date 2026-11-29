@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "36";
+    const APP_VERSION = "37";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -734,7 +734,7 @@
     // ============================================================
 
     const Translate = (() => {
-        const CACHE_KEY = "zwl_translation_cache_v2";
+        const CACHE_KEY = "zwl_translation_cache_v3";        // v3: translations from our AI translator
         const cache = new Map();
         let onDevice = null;
         let memoryBlockedUntil = Number(localStorage.getItem("zwl_mymemory_blocked") || 0);
