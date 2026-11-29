@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen43";
+    "zwords-static-v20261128-listen44";
 
 const MEDIA_CACHE =
     "zwords-media-v1";
@@ -205,7 +205,7 @@ self.addEventListener(
         // ====================================================
 
         if (
-            /\/(listen\.(js|css|webmanifest)|app\.js|style\.css|shared\/[^/]+\.js)$/.test(
+            /\/(listen\.(js|css|webmanifest)|app\.js|asr-worker\.js|style\.css|shared\/[^/]+\.js)$/.test(
                 pathname
             )
             ||
