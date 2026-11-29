@@ -1,6 +1,6 @@
 // ZWords translator (Cloudflare Worker) — English → Brazilian Portuguese.
 //
-//   POST /translate {texts: [...]}          sentence translations
+//   POST /translate {texts: [...]}          sentence translations (Llama 3.3 70B)
 //   POST /meaning   {sentence, phrase}      how the word/expression is translated IN that sentence
 //
 // Uses only Cloudflare Workers AI (binding named AI). Every answer is cached
@@ -13,16 +13,17 @@ const ALLOWED_ORIGINS = [
 const MAX_TEXTS = 20;
 const MAX_CHARS = 1200;
 const CACHE_SECONDS = 30 * 24 * 60 * 60;
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v3";
 
-const SENTENCE_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
-const MEANING_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const MAIN_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const BACKUP_CHAT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
 const BACKUP_TRANSLATION_MODEL = "@cf/meta/m2m100-1.2b";
 
-const SENTENCE_PROMPT = "You translate English into natural Brazilian Portuguese. "
+const SENTENCE_PROMPT = "You translate English into natural Brazilian Portuguese (pt-BR), never European Portuguese "
+    + "(say trem, ônibus, celular, você; never comboio, autocarro, telemóvel, tu). "
     + "Reply with the translation only: no quotes, no notes, no explanations. "
-    + "Keep names as they are. Translate idioms and phrasal verbs by meaning, not word by word.";
+    + "Keep names as they are. Translate idioms, collocations and phrasal verbs by their meaning, not word by word "
+    + "(for example 'a warm spell' is 'um período de calor', 'dig into' is 'investigar').";
 
 const MEANING_PROMPT = "You are an English to Brazilian Portuguese dictionary for language learners. "
     + "You get an English sentence and a word or expression taken from it. "
@@ -31,7 +32,8 @@ const MEANING_PROMPT = "You are an English to Brazilian Portuguese dictionary fo
     + "classe | tradução 1 | tradução 2 | tradução 3\n"
     + "classe is one of: verbo, substantivo, adjetivo, advérbio, phrasal verb, expressão, preposição, conjunção, pronome. "
     + "Translation 1 is the best one for this sentence; 2 and 3 are close synonyms with the same meaning (optional). "
-    + "Each translation has at most 4 words, in lowercase, in the dictionary form (infinitive for verbs, masculine singular for adjectives).";
+    + "Each translation has at most 4 words, in lowercase, ALWAYS in the dictionary form: infinitive for verbs and phrasal verbs "
+    + "(parar de, not parou de; exercer, not exerce), masculine singular for adjectives and nouns.";
 
 function cors(origin) {
     return {
@@ -86,10 +88,13 @@ function cleanSentence(out) {
 
 async function translateSentence(env, text) {
     let out = "";
-    try {
-        out = cleanSentence(await chat(env, SENTENCE_MODEL, SENTENCE_PROMPT, text, Math.min(800, 60 + text.length)));
-    } catch (error) {
-        out = "";
+    for (const model of [MAIN_MODEL, BACKUP_CHAT_MODEL]) {
+        try {
+            out = cleanSentence(await chat(env, model, SENTENCE_PROMPT, text, Math.min(800, 60 + text.length)));
+        } catch (error) {
+            out = "";
+        }
+        if (out) break;
     }
     if (!out) {
         try {
@@ -121,7 +126,7 @@ function parseMeaning(out) {
 
 async function meaningOf(env, sentence, phrase) {
     const user = `Sentence: ${sentence}\nWord or expression: ${phrase}`;
-    for (const model of [MEANING_MODEL, BACKUP_CHAT_MODEL]) {
+    for (const model of [MAIN_MODEL, BACKUP_CHAT_MODEL]) {
         try {
             const parsed = parseMeaning(await chat(env, model, MEANING_PROMPT, user, 60));
             if (parsed) return parsed;
