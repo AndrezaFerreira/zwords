@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "34";
+    const APP_VERSION = "35";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2080,13 +2080,13 @@
         const offset = tapped - index;
         const translation = sentence === fullSentence ? fullTranslation : null;
         const tokens = tokenize(sentence);
+        if (!els.app.classList.contains("video-tab")) speak(span.textContent.replace(/[^\p{L}\p{N}'’-]+/gu, ""));
         if (navigator.vibrate) navigator.vibrate(12);
         flash([span]);
         const bubble = Bubble.show(span);
 
         const target = await resolveTarget(tokens, index);
         target.tap = index;
-        speakTapped(target.isPhrase ? target.headword : span.dataset.w, target.headword);
         if (sentence !== fullSentence) {
             target.full = fullSentence;
             target.fullTap = tapped;
@@ -2423,18 +2423,12 @@
 
     // ZWords' own recordings (data/audio_map.json → R2) play even with the
     // iPhone's silent switch on, unlike the browser's synthetic voice.
-    let audioMapPromise = null;
-    let currentAudio = null;
-
-    function audioMap() {
-        if (!audioMapPromise) {
-            audioMapPromise = fetchWithTimeout("data/audio_map.json", 15000)
-                .then(r => (r.ok ? r.json() : {}))
-                .catch(() => { audioMapPromise = null; return {}; });
-        }
-        return audioMapPromise;
+    // Voices load late on some phones: ask early so the first tap has one.
+    if ("speechSynthesis" in window) {
+        speechSynthesis.getVoices();
+        speechSynthesis.addEventListener?.("voiceschanged", () => speechSynthesis.getVoices());
     }
-    audioMap();                                     // warm up, so the tap plays at once
+
 
     function synthetic(text) {
         if (!("speechSynthesis" in window)) return;
@@ -2448,52 +2442,9 @@
         speechSynthesis.speak(utterance);
     }
 
-    // iPhone only lets a page play sound right after a touch. One player is
-    // "unlocked" on the first touch and reused, so a word can be spoken a
-    // moment later (after the dictionary lookup) without another touch.
-    const player = new Audio();
-    player.preload = "auto";
-    const SILENT = "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
-    function unlockPlayer() {
-        document.removeEventListener("touchend", unlockPlayer, true);
-        document.removeEventListener("click", unlockPlayer, true);
-        if (player.src) return;
-        player.src = SILENT;
-        player.play().catch(() => {});
-        if ("speechSynthesis" in window) {
-            try { speechSynthesis.speak(new SpeechSynthesisUtterance("")); } catch (error) { /* ignore */ }
-        }
-    }
-    document.addEventListener("touchend", unlockPlayer, true);
-    document.addEventListener("click", unlockPlayer, true);
-
-    function recordingUrl(map, text) {
-        const file = map[text] || map[String(text).toLowerCase()];
-        return file && window.ZWordsSharedStatus?.buildAudioUrl(file);
-    }
-
-    async function speak(text) {
-        const map = await audioMap();
-        const url = recordingUrl(map, text);
-        if (!url) {
-            synthetic(text);
-            return;
-        }
-        try {
-            player.pause();
-            player.src = url;
-            await player.play();
-        } catch (error) {
-            synthetic(text);
-        }
-    }
-
-    /** On a tap: the exact form if ZWords recorded it, else its dictionary form. */
-    async function speakTapped(form, headword) {
-        if (els.app.classList.contains("video-tab")) return;     // never over the video's own sound
-        const map = await audioMap();
-        const text = recordingUrl(map, form) ? form : (recordingUrl(map, headword) ? headword : form);
-        speak(text);
+    /** Pronunciation always with the device's own voice. */
+    function speak(text) {
+        synthetic(String(text || "").trim());
     }
 
 
