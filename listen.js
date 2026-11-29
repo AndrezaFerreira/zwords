@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "49";
+    const APP_VERSION = "50";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2980,9 +2980,47 @@
     // VIDEO (YouTube player + its own captions, synced and tappable)
     // ============================================================
 
+    // ---------- instructions: same structure and words in every tab ----------
+    const GUIDE = {
+        listen: {
+            title: "Ouça. Leia. Toque.",
+            text: "Toque no <strong>microfone</strong> e deixe o celular ouvir o inglês ao seu redor: conversas, aulas, vídeos em outro aparelho."
+        },
+        video: {
+            title: "Assista. Leia. Toque.",
+            text: "Cole acima o link de um vídeo do YouTube em inglês e toque em <strong>Abrir</strong>. A legenda acompanha o vídeo."
+        },
+        radio: {
+            title: "Sintonize. Leia. Toque.",
+            text: "Escolha uma <strong>rádio</strong> acima. A legenda aparece junto com a fala."
+        },
+        books: {
+            title: "Abra. Leia. Toque.",
+            text: "Abra um livro em <strong>EPUB</strong> (sem proteção DRM). Leia frase por frase no <strong>Foco</strong> ou o texto corrido no <strong>Roteiro</strong>."
+        }
+    };
+    const GUIDE_TAPS = `
+        <ul class="guide-taps">
+            <li><strong>1 toque</strong> na palavra: significado e salva na biblioteca</li>
+            <li><strong>2 toques</strong> na palavra: tira da biblioteca</li>
+            <li><strong>文A</strong> embaixo da frase: tradução da frase</li>
+        </ul>`;
+
+    function guideHtml(tab) {
+        const guide = GUIDE[tab] || GUIDE.listen;
+        return `<h1>${guide.title}</h1><p>${guide.text}</p>${GUIDE_TAPS}`;
+    }
+
+    /** The empty screen of the current tab (hidden once there are captions). */
+    function showGuide(tab) {
+        els.empty.innerHTML = guideHtml(tab);
+        els.empty.hidden = lines.length > 0;
+    }
+
     function resetCaptions() {
         lines.forEach(line => line.el.remove());
         lines.length = 0;
+        els.empty.hidden = false;
         interim.text = "";
         if (interim.el) interim.el.hidden = true;
         Bubble.hide();
@@ -3516,8 +3554,7 @@
                 .sort((a, b) => (b.pos.at || 0) - (a.pos.at || 0));
             els.bookView.innerHTML = `
                 <div class="book-library">
-                    <h2>Livros</h2>
-                    <p class="book-hint">Abra um EPUB e toque em qualquer palavra para ver a tradução e salvá-la.</p>
+                    <div class="guide book-guide">${books.length ? `<h1>${GUIDE.books.title}</h1>` : guideHtml("books")}</div>
                     <label class="book-upload">
                         Abrir EPUB
                         <input type="file" accept=".epub,application/epub+zip" hidden>
@@ -4438,6 +4475,7 @@
     function syncTabs() {
         const current = Books.active ? "books" : (!els.videoPanel.hidden ? "video" : (Radio.active ? "radio" : "listen"));
         try { localStorage.setItem("zwl_tab", current); } catch (error) { /* ignore */ }
+        if (current !== "books") showGuide(current);
         [[listenButton, "listen"], [els.videoButton, "video"], [els.radioButton, "radio"], [els.booksButton, "books"]].forEach(([button, name]) => {
             button.setAttribute("aria-selected", String(name === current));
         });
