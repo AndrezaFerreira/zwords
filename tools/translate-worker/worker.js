@@ -1,13 +1,10 @@
-// ZWords translator (Cloudflare Worker).
+// ZWords translator (Cloudflare Worker) — English → Brazilian Portuguese.
 //
-// English → Portuguese for the ZWords "Ouvir" page when the phone's own
-// free Google requests are blocked. Order:
-//   1. Google's free endpoint, called from Cloudflare (a different address
-//      than the phone, so the phone's block does not apply);
-//   2. Cloudflare Workers AI (m2m100), which needs no other account.
-// Every translation is cached for 30 days, so each sentence costs once.
+//   POST /translate {texts: [...]}          sentence translations
+//   POST /meaning   {sentence, phrase}      how the word/expression is translated IN that sentence
 //
-// Needs one binding: Workers AI, named AI (Settings › Bindings).
+// Uses only Cloudflare Workers AI (binding named AI). Every answer is cached
+// for 30 days, so each sentence costs once.
 
 const ALLOWED_ORIGINS = [
     "https://andrezaferreira.github.io",
@@ -16,7 +13,25 @@ const ALLOWED_ORIGINS = [
 const MAX_TEXTS = 20;
 const MAX_CHARS = 1200;
 const CACHE_SECONDS = 30 * 24 * 60 * 60;
-const AI_MODEL = "@cf/meta/m2m100-1.2b";
+const CACHE_VERSION = "v2";
+
+const SENTENCE_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
+const MEANING_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const BACKUP_CHAT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
+const BACKUP_TRANSLATION_MODEL = "@cf/meta/m2m100-1.2b";
+
+const SENTENCE_PROMPT = "You translate English into natural Brazilian Portuguese. "
+    + "Reply with the translation only: no quotes, no notes, no explanations. "
+    + "Keep names as they are. Translate idioms and phrasal verbs by meaning, not word by word.";
+
+const MEANING_PROMPT = "You are an English to Brazilian Portuguese dictionary for language learners. "
+    + "You get an English sentence and a word or expression taken from it. "
+    + "Give how that word or expression is translated into Brazilian Portuguese with the meaning it has IN THIS SENTENCE. "
+    + "Reply on ONE line, in this exact format and nothing else:\n"
+    + "classe | tradução 1 | tradução 2 | tradução 3\n"
+    + "classe is one of: verbo, substantivo, adjetivo, advérbio, phrasal verb, expressão, preposição, conjunção, pronome. "
+    + "Translation 1 is the best one for this sentence; 2 and 3 are close synonyms with the same meaning (optional). "
+    + "Each translation has at most 4 words, in lowercase, in the dictionary form (infinitive for verbs, masculine singular for adjectives).";
 
 function cors(origin) {
     return {
@@ -34,73 +49,106 @@ function json(data, status, origin) {
     });
 }
 
-async function cacheKey(text) {
-    const bytes = new TextEncoder().encode("en>pt:" + text);
+async function cacheKey(kind, text) {
+    const bytes = new TextEncoder().encode(`${CACHE_VERSION}:${kind}:${text}`);
     const digest = await crypto.subtle.digest("SHA-256", bytes);
     const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
     return new Request("https://zwords-translate.cache/" + hex);
 }
 
-async function fromCache(text) {
+async function fromCache(kind, text) {
     if (typeof caches === "undefined") return null;
-    const hit = await caches.default.match(await cacheKey(text));
+    const hit = await caches.default.match(await cacheKey(kind, text));
     return hit ? hit.text() : null;
 }
 
-async function toCache(text, translation) {
+async function toCache(kind, text, value) {
     if (typeof caches === "undefined") return;
-    await caches.default.put(await cacheKey(text), new Response(translation, {
+    await caches.default.put(await cacheKey(kind, text), new Response(value, {
         headers: { "Cache-Control": `public, max-age=${CACHE_SECONDS}` }
     }));
 }
 
-let googleBlockedUntil = 0;
+async function chat(env, model, system, user, maxTokens) {
+    const result = await env.AI.run(model, {
+        messages: [{ role: "system", content: system }, { role: "user", content: user }],
+        max_tokens: maxTokens,
+        temperature: 0.1
+    });
+    return String(result?.response || "").trim();
+}
 
-async function google(text) {
-    if (Date.now() < googleBlockedUntil) return null;
-    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q="
-        + encodeURIComponent(text);
+function cleanSentence(out) {
+    const first = out.split("\n").map(line => line.trim()).find(Boolean) || "";
+    const unquote = text => text.replace(/^["“'«]+|["”'»]+$/g, "").trim();
+    return unquote(unquote(first).replace(/^(tradução|translation)\s*:\s*/i, ""));
+}
+
+async function translateSentence(env, text) {
+    let out = "";
     try {
-        const response = await fetch(url, { redirect: "manual" });
-        if (response.status !== 200) {
-            googleBlockedUntil = Date.now() + 10 * 60 * 1000;   // "unusual traffic": rest a while
-            return null;
+        out = cleanSentence(await chat(env, SENTENCE_MODEL, SENTENCE_PROMPT, text, Math.min(800, 60 + text.length)));
+    } catch (error) {
+        out = "";
+    }
+    if (!out) {
+        try {
+            const result = await env.AI.run(BACKUP_TRANSLATION_MODEL, { text, source_lang: "english", target_lang: "portuguese" });
+            out = String(result?.translated_text || "").trim();
+        } catch (error) {
+            out = "";
         }
-        const data = await response.json();
-        const out = (data?.[0] || []).map(part => part?.[0] || "").join("").trim();
-        return out || null;
-    } catch (error) {
-        return null;
     }
+    return out || null;
 }
 
-async function ai(env, text) {
-    if (!env.AI) return null;
+const POS = new Set(["verbo", "substantivo", "adjetivo", "advérbio", "phrasal verb", "expressão",
+    "preposição", "conjunção", "pronome"]);
+
+function parseMeaning(out) {
+    let line = out.split("\n").map(l => l.trim()).find(l => l.includes("|")) || "";
+    const head = line.split("|")[0];
+    if (head.includes(":")) line = line.slice(head.lastIndexOf(":") + 1);      // "Answer: verbo | …"
+    const parts = line.split("|").map(p => p.trim().replace(/^["“'*\d.)\s-]+|["”'*.\s]+$/g, "")).filter(Boolean);
+    if (!parts.length) return null;
+    let pos = "";
+    if (POS.has(parts[0].toLowerCase())) pos = parts.shift().toLowerCase();
+    const meanings = [...new Set(parts.map(p => p.toLowerCase()))]
+        .filter(p => p && p.split(/\s+/).length <= 5)
+        .slice(0, 3);
+    return meanings.length ? { pos, meanings } : null;
+}
+
+async function meaningOf(env, sentence, phrase) {
+    const user = `Sentence: ${sentence}\nWord or expression: ${phrase}`;
+    for (const model of [MEANING_MODEL, BACKUP_CHAT_MODEL]) {
+        try {
+            const parsed = parseMeaning(await chat(env, model, MEANING_PROMPT, user, 60));
+            if (parsed) return parsed;
+        } catch (error) { /* next model */ }
+    }
+    return null;
+}
+
+async function readBody(request) {
     try {
-        const result = await env.AI.run(AI_MODEL, {
-            text,
-            source_lang: "english",
-            target_lang: "portuguese"
-        });
-        return result?.translated_text?.trim() || null;
+        return JSON.parse(await request.text());
     } catch (error) {
         return null;
     }
 }
 
-async function translateOne(env, text, ctx) {
-    const clean = String(text || "").trim().slice(0, MAX_CHARS);
-    if (!clean) return { translation: null, source: null };
-    const cached = await fromCache(clean);
-    if (cached) return { translation: cached, source: "cache" };
-    let translation = await google(clean);
-    let source = "google";
-    if (!translation) {
-        translation = await ai(env, clean);
-        source = "ai";
-    }
-    if (translation) ctx.waitUntil(toCache(clean, translation));
-    return { translation, source: translation ? source : null };
+async function pool(items, limit, task) {
+    const out = new Array(items.length);
+    let next = 0;
+    const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+        while (next < items.length) {
+            const i = next++;
+            out[i] = await task(items[i]);
+        }
+    });
+    await Promise.all(workers);
+    return out;
 }
 
 export default {
@@ -111,33 +159,52 @@ export default {
         if (request.method === "OPTIONS") return new Response(null, { headers: cors(origin) });
 
         if (url.pathname === "/" || url.pathname === "/health") {
-            return json({ ok: true, ai: Boolean(env.AI) }, 200, origin);
+            return json({ ok: true, ai: Boolean(env.AI), version: CACHE_VERSION }, 200, origin);
         }
+        if (!env.AI) return json({ error: "Workers AI binding (AI) missing" }, 500, origin);
 
-        if (url.pathname !== "/translate") return json({ error: "not found" }, 404, origin);
-
-        let texts = [];
-        if (request.method === "GET") {
-            texts = [url.searchParams.get("q") || ""];
-        } else if (request.method === "POST") {
-            try {
-                const body = JSON.parse(await request.text());
+        if (url.pathname === "/translate") {
+            let texts = [];
+            if (request.method === "GET") {
+                texts = [url.searchParams.get("q") || ""];
+            } else if (request.method === "POST") {
+                const body = await readBody(request);
+                if (!body) return json({ error: "bad body" }, 400, origin);
                 texts = Array.isArray(body.texts) ? body.texts : [body.q];
-            } catch (error) {
-                return json({ error: "bad body" }, 400, origin);
+            } else {
+                return json({ error: "method" }, 405, origin);
             }
-        } else {
-            return json({ error: "method" }, 405, origin);
+            texts = texts.slice(0, MAX_TEXTS).map(t => String(t || "").trim().slice(0, MAX_CHARS));
+            if (!texts.some(Boolean)) return json({ error: "empty" }, 400, origin);
+
+            const results = await pool(texts, 6, async text => {
+                if (!text) return null;
+                const cached = await fromCache("s", text);
+                if (cached) return cached;
+                const translation = await translateSentence(env, text);
+                if (translation) ctx.waitUntil(toCache("s", text, translation));
+                return translation;
+            });
+            return json({ translations: results }, 200, origin);
         }
 
-        texts = texts.slice(0, MAX_TEXTS).map(t => String(t || ""));
-        if (!texts.some(t => t.trim())) return json({ error: "empty" }, 400, origin);
+        if (url.pathname === "/meaning") {
+            const body = request.method === "POST" ? await readBody(request) : {
+                sentence: url.searchParams.get("sentence"),
+                phrase: url.searchParams.get("phrase")
+            };
+            const sentence = String(body?.sentence || "").trim().slice(0, MAX_CHARS);
+            const phrase = String(body?.phrase || "").trim().slice(0, 80);
+            if (!sentence || !phrase) return json({ error: "sentence and phrase required" }, 400, origin);
+            const key = `${sentence}\u0000${phrase}`;
+            const cached = await fromCache("m", key);
+            if (cached) return json(JSON.parse(cached), 200, origin);
+            const meaning = await meaningOf(env, sentence, phrase);
+            if (!meaning) return json({ pos: "", meanings: [] }, 200, origin);
+            ctx.waitUntil(toCache("m", key, JSON.stringify(meaning)));
+            return json(meaning, 200, origin);
+        }
 
-        const results = [];
-        for (const text of texts) results.push(await translateOne(env, text, ctx));
-        return json({
-            translations: results.map(r => r.translation),
-            sources: results.map(r => r.source)
-        }, 200, origin);
+        return json({ error: "not found" }, 404, origin);
     }
 };

@@ -1,10 +1,13 @@
 # zwords-translate (tradutor próprio do ZWords)
 
-Quando o Google bloqueia o celular por "excesso de pedidos", o ZWords passa a
-traduzir por este Worker gratuito da Cloudflare. Ele tenta o Google a partir da
-Cloudflare (outro endereço, sem o bloqueio do celular) e, se não der, usa a
-tradução por IA da própria Cloudflare (Workers AI). Cada frase traduzida fica
-guardada 30 dias, então só custa uma vez.
+Todo o ZWords traduz por este Worker gratuito da Cloudflare, sem Google.
+Ele usa a IA da própria Cloudflare (Workers AI):
+
+- `POST /translate {texts: [...]}`: tradução de frases (Llama 3.1 8B; reserva: m2m100);
+- `POST /meaning {sentence, phrase}`: como a palavra ou expressão se traduz **naquela frase**
+  (Llama 3.3 70B; reserva: Llama 3.1 8B), com até 3 traduções e a classe gramatical.
+
+Cada resposta fica guardada 30 dias, então cada frase só custa uma vez.
 
 ## Publicar pelo painel da Cloudflare (5 minutos, sem instalar nada)
 
@@ -22,6 +25,6 @@ Pronto: o ZWords já usa esse endereço sozinho.
 ## Limites (plano gratuito)
 
 - 100 mil pedidos por dia no Worker.
-- Workers AI: 10 mil "neurons" por dia (cerca de alguns milhares de frases); só é usado
-  quando o Google também falha na Cloudflare, e cada frase fica em cache.
+- Workers AI: 10 mil "neurons" por dia, o bastante para alguns milhares de frases e toques
+  por dia; respostas repetidas vêm do cache e não gastam nada.
 - Só o site do ZWords pode usar este tradutor.
