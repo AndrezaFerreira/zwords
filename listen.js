@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "38";
+    const APP_VERSION = "39";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1849,7 +1849,9 @@
     // ============================================================
 
     const MAX_LINES = 300;
-    let mode = localStorage.getItem("zwl_mode") || "both";
+    // English only: a translation appears only when asked (the icon), to spare the translator.
+    let mode = "en";
+    const TRANSLATE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>';
     let lineSeq = 0;
     const lines = [];                 // { id, text, translation, el }
     const interim = { text: "", translation: "", el: null, timer: null, requested: "" };
@@ -1864,7 +1866,36 @@
         const pt = document.createElement("p");
         pt.className = "pt pending";
         el.append(en, pt);
+        if (!extraClass.includes("interim")) el.append(translateButton());
         return el;
+    }
+
+    function translateButton() {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tr-btn";
+        button.dataset.act = "showpt";
+        button.setAttribute("aria-label", "Mostrar tradução");
+        button.innerHTML = TRANSLATE_ICON;
+        return button;
+    }
+
+    /** The translation icon of a caption line: shows/hides its translation (asks only once). */
+    async function toggleLineTranslation(lineEl) {
+        const line = lines.find(l => String(l.id) === lineEl.dataset.id);
+        if (!line) return;
+        const show = !lineEl.classList.contains("shown");
+        lineEl.classList.toggle("shown", show);
+        if (!show || line.translation) return;
+        const pt = lineEl.querySelector(".pt");
+        pt.textContent = "…";
+        const translation = await Translate.sentence(line.text, { urgent: true }).catch(() => null);
+        if (translation) {
+            line.translation = translation;
+            setPt(lineEl, line.text, translation);
+        } else {
+            pt.textContent = "Não consegui traduzir agora. Toque no ícone de novo para tentar outra vez.";
+        }
     }
 
     function fillWords(container, text) {
@@ -1928,7 +1959,6 @@
             setPt(line.el, line.text, line.translation);
             els.lines.insertBefore(line.el, ensureInterimElement());
             lines.push(line);
-            if (!line.translation && mode !== "en") translateLine(line);
         });
         while (lines.length > MAX_LINES) {
             const old = lines.shift();
@@ -2008,6 +2038,11 @@
     });
 
     els.lines.addEventListener("click", event => {
+        const trButton = event.target.closest(".tr-btn");
+        if (trButton) {
+            toggleLineTranslation(trButton.closest(".line"));
+            return;
+        }
         const seek = event.target.closest(".seek");
         if (seek) {
             Video.seek(Number(seek.dataset.start));
@@ -2203,7 +2238,6 @@
 
     function setMode(next) {
         mode = next;
-        localStorage.setItem("zwl_mode", mode);
         els.app.classList.remove("mode-en", "mode-pt", "mode-both");
         els.app.classList.add("mode-" + mode);
         document.querySelectorAll(".mode").forEach(button => {
@@ -2218,9 +2252,6 @@
         if (interim.el && interim.text) setPt(interim.el, interim.text, interim.translation);
     }
 
-    document.querySelectorAll(".mode").forEach(button => {
-        button.addEventListener("click", () => setMode(button.dataset.mode));
-    });
 
 
     // ============================================================
@@ -3325,7 +3356,7 @@
             return `<div class="book-unit${item.h ? " book-heading" : ""}" data-i="${i}">
                     <p class="en book-en"></p>
                     <p class="pt book-pt"></p>
-                    <button type="button" class="book-show-pt" data-act="showpt">Mostrar tradução</button>
+                    <button type="button" class="tr-btn book-show-pt" data-act="showpt" aria-label="Mostrar tradução">${TRANSLATE_ICON}</button>
                 </div>`;
         }
 
@@ -3540,7 +3571,7 @@
             } else if (asked || node.classList.contains("shown")) {
                 const wait = Translate.pausedMinutes();
                 pt.textContent = wait
-                    ? `O tradutor grátis pausou por excesso de pedidos (volta em até ${wait} min). Toque para tentar de novo.`
+                    ? `O tradutor está indisponível agora (volta em até ${wait} min). Toque para tentar de novo.`
                     : "Não consegui traduzir agora. Toque para tentar de novo.";
                 pt.classList.add("failed");
             } else {
@@ -3611,8 +3642,9 @@
             if (pickChapter != null) return renderChapter(Number(pickChapter), 0);
             if (act === "showpt") {
                 const node = event.target.closest(".book-unit");
-                node.classList.add("shown");
-                return translateUnit(node, true);
+                const show = !node.classList.contains("shown");
+                node.classList.toggle("shown", show);
+                return show ? translateUnit(node, true) : undefined;
             }
             const failed = event.target.closest(".book-pt.failed");
             if (failed) return translateUnit(failed.closest(".book-unit"), true);
@@ -3716,35 +3748,48 @@
     function closeVideoTab() {
         if (els.videoPanel.hidden) return;
         els.videoPanel.hidden = true;
-        els.videoButton.setAttribute("aria-pressed", "false");
         els.app.classList.remove("video-tab");
         Video.close();
     }
 
-    els.booksButton.addEventListener("click", () => {
+    const listenButton = document.getElementById("openListen");
+
+    /** Header tabs: Ouvir (microphone), Vídeo, Livros. */
+    function syncTabs() {
+        const current = Books.active ? "books" : (!els.videoPanel.hidden ? "video" : "listen");
+        [[listenButton, "listen"], [els.videoButton, "video"], [els.booksButton, "books"]].forEach(([button, name]) => {
+            button.setAttribute("aria-selected", String(name === current));
+        });
+    }
+
+    listenButton.addEventListener("click", () => {
         if (Books.active) {
             Books.close();
             history.replaceState(null, "", location.pathname);
-        } else {
+        }
+        closeVideoTab();
+        syncTabs();
+    });
+
+    els.booksButton.addEventListener("click", () => {
+        if (!Books.active) {
             closeVideoTab();
             Books.open();
         }
+        syncTabs();
     });
 
     els.videoButton.addEventListener("click", () => {
-        const opening = els.videoPanel.hidden;
-        if (opening && Books.active) Books.close();
-        els.videoPanel.hidden = !opening;
-        els.videoButton.setAttribute("aria-pressed", String(opening));
-        // The video brings its own captions: no microphone on this tab.
-        els.app.classList.toggle("video-tab", opening);
-        if (opening && listening) stopListening();
-        if (opening) {
+        if (els.videoPanel.hidden) {
+            if (Books.active) Books.close();
+            els.videoPanel.hidden = false;
+            // The video brings its own captions: no microphone on this tab.
+            els.app.classList.add("video-tab");
+            if (listening) stopListening();
             try { els.videoUrl.value = els.videoUrl.value || localStorage.getItem("zwl_last_video") || ""; } catch (error) { /* ignore */ }
             if (!els.videoUrl.value) els.videoUrl.focus();
-        } else {
-            Video.close();
         }
+        syncTabs();
     });
 
     els.videoForm.addEventListener("submit", event => {
@@ -3762,6 +3807,7 @@
     checkSupport();
     ZWordsLink.refresh();
     if (location.hash === "#books") Books.open();
+    syncTabs();
     loadSavedForms().then(enrichPending).then(refreshOutdated);
     window.addEventListener("online", () => enrichPending().then(refreshOutdated));
 

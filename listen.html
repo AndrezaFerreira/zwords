@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="listen.css?v=16">
+    <link rel="stylesheet" href="listen.css?v=17">
 </head>
 
 <body>
@@ -23,19 +23,17 @@
         <header class="top">
             <a class="top-back" href="./" aria-label="Voltar ao ZWords">Z</a>
 
-            <div class="modes" role="radiogroup" aria-label="Legendas">
-                <button type="button" class="mode" data-mode="en" role="radio">EN</button>
-                <button type="button" class="mode" data-mode="pt" role="radio">PT</button>
-                <button type="button" class="mode" data-mode="both" role="radio">EN + PT</button>
+            <div class="tabs" role="tablist" aria-label="De onde vem o inglês">
+                <button type="button" class="tab" id="openListen" role="tab" aria-label="Ouvir (microfone)" aria-selected="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-1a7 7 0 0 1 14 0v1h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg>
+                </button>
+                <button type="button" class="tab" id="openVideo" role="tab" aria-label="Vídeo do YouTube" aria-selected="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zm6 2.2v6.6a.6.6 0 0 0 .9.5l5.2-3.3a.6.6 0 0 0 0-1L10.9 8.2a.6.6 0 0 0-.9.5z"/></svg>
+                </button>
+                <button type="button" class="tab" id="openBooks" role="tab" aria-label="Livros" aria-selected="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3A2.5 2.5 0 0 0 3 5.5v13A2.5 2.5 0 0 0 5.5 21H20a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm0 2H19v11H5.5a2.5 2.5 0 0 0-.5.05V5.5a.5.5 0 0 1 .5-.5zM5.5 18H19v1H5.5a.5.5 0 0 1 0-1zM8 7.5a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"/></svg>
+                </button>
             </div>
-
-            <button type="button" class="icon-button" id="openVideo" aria-label="Vídeo do YouTube" aria-pressed="false">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zm6 2.2v6.6a.6.6 0 0 0 .9.5l5.2-3.3a.6.6 0 0 0 0-1L10.9 8.2a.6.6 0 0 0-.9.5z"/></svg>
-            </button>
-
-            <button type="button" class="icon-button" id="openBooks" aria-label="Livros" aria-pressed="false">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3A2.5 2.5 0 0 0 3 5.5v13A2.5 2.5 0 0 0 5.5 21H20a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm0 2H19v11H5.5a2.5 2.5 0 0 0-.5.05V5.5a.5.5 0 0 1 .5-.5zM5.5 18H19v1H5.5a.5.5 0 0 1 0-1zM8 7.5a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"/></svg>
-            </button>
 
             <button type="button" class="icon-button" id="openLibrary" aria-label="Minhas palavras">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM10 4h3v16h-3zM15.2 4.6l2.9-.8 4 15.4-2.9.8z"/></svg>
@@ -141,7 +139,7 @@
 
     <script src="libs/fflate.min.js"></script>
     <script src="shared/word-status.js?v=1"></script>
-    <script src="listen.js?v=38"></script>
+    <script src="listen.js?v=39"></script>
 
 </body>
 

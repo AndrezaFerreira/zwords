@@ -1245,25 +1245,6 @@ button {
     display: block;
 }
 
-.book-show-pt {
-    display: none;
-    margin-top: 10px;
-    padding: 4px 0;
-    border: 0;
-    background: none;
-    color: var(--text-3);
-    font-size: 0.82rem;
-    font-weight: 500;
-}
-
-.mode-en .book-show-pt {
-    display: inline-block;
-}
-
-.mode-en .book-unit.shown .book-show-pt {
-    display: none;
-}
-
 .book-end-hint,
 .book-swipe-hint {
     margin: 0;
@@ -1390,4 +1371,87 @@ button {
 .book-view .w {
     -webkit-user-select: text;
     user-select: text;
+}
+
+
+/* ---------- header tabs: Ouvir · Vídeo · Livros ---------- */
+.tabs {
+    display: flex;
+    flex: 1;
+    max-width: 240px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 3px;
+    border-radius: 12px;
+    background: var(--surface-2);
+}
+
+.tab {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+}
+
+.tab svg {
+    width: 21px;
+    height: 21px;
+    fill: var(--text-2);
+}
+
+.tab[aria-selected="true"] {
+    background: var(--surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.tab[aria-selected="true"] svg {
+    fill: var(--accent);
+}
+
+/* ---------- translation only on request: a small icon under each sentence ---------- */
+.tr-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 26px;
+    margin: 2px 0 0 -6px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    opacity: 0.4;
+    cursor: pointer;
+}
+
+.tr-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: var(--text-2);
+}
+
+.line.shown > .tr-btn,
+.book-unit.shown .tr-btn {
+    opacity: 0.9;
+}
+
+.line.shown > .tr-btn svg,
+.book-unit.shown .tr-btn svg {
+    fill: var(--accent);
+}
+
+.line.interim .tr-btn {
+    display: none;
+}
+
+.mode-en .line.shown .pt,
+.mode-en .book-view .book-unit.shown .book-pt {
+    display: block;
+}
+
+.book-view .tr-btn {
+    margin-top: 8px;
 }
