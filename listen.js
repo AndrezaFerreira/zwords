@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "46";
+    const APP_VERSION = "47";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2163,7 +2163,7 @@
             sentence = line.text;
             translation = line.translation;
         }
-        onWordTap(span, lineEl, sentence, translation);
+        wordTap(span, lineEl, sentence, translation);
     });
 
     function flash(spans) {
@@ -2182,7 +2182,38 @@
     }
 
     /** Tap → balloon with the meaning in context + saved to the library. Captions keep running. */
+    // One tap: meaning + save. Two quick taps on the same word: remove it from the library.
+    let lastTap = null;
+    function wordTap(span, lineEl, sentence, translation) {
+        const now = Date.now();
+        if (lastTap && lastTap.span === span && now - lastTap.at < 450) {
+            lastTap = null;
+            removeTapped(span);
+            return;
+        }
+        lastTap = { span, at: now };
+        onWordTap(span, lineEl, sentence, translation);
+    }
+
+    async function removeTapped(span) {
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+        const bubble = Bubble.show(span);
+        // The first tap may still be looking the word up / saving it.
+        for (let i = 0; i < 40 && !span.dataset.savedKey; i++) await sleep(50);
+        const key = span.dataset.savedKey;
+        if (!key) { Bubble.hide(); return; }
+        await saveChain;
+        const record = await Store.get(key);
+        if (record) await Store.del(key);
+        await loadSavedForms();
+        if (!els.library.hidden) renderLibrary();
+        Bubble.label(bubble, record?.headword || key);
+        Bubble.fill(bubble, "removida da biblioteca");
+        ZWordsLink.unsync(key);
+    }
+
     async function onWordTap(span, lineEl, fullSentence, fullTranslation) {
+        delete span.dataset.savedKey;          // a quick second tap waits for THIS save, then removes it
         const tapped = Number(span.dataset.i);
         if (tokenize(fullSentence)[tapped]?.w !== span.dataset.w) return;
         const focus = focusSentence(fullSentence, tapped);
@@ -2207,6 +2238,7 @@
 
         const target = await resolveTarget(tokens, index);
         target.tap = index;
+        span.dataset.savedKey = target.key;
         if (sentence !== fullSentence) {
             target.full = fullSentence;
             target.fullTap = tapped;
@@ -2746,33 +2778,13 @@
         }
     });
 
-    $("closeDetail").addEventListener("click", () => {
-        disarmDelete();
-        closeSheet(els.detail);
-    });
+    $("closeDetail").addEventListener("click", () => closeSheet(els.detail));
 
-    // Two taps instead of a confirm() dialog: iPhone pauses every video and
-    // sound while a dialog is open (the YouTube video would stop).
-    const deleteButton = $("deleteWord");
-    let deleteArmed = null;
-    function disarmDelete() {
-        clearTimeout(deleteArmed);
-        deleteArmed = null;
-        deleteButton.textContent = "Apagar";
-        deleteButton.classList.remove("armed");
-    }
-
-    deleteButton.addEventListener("click", async () => {
+    // One tap, no question (a confirm() dialog would also pause the video on iPhone).
+    $("deleteWord").addEventListener("click", async () => {
         const key = els.detail.dataset.key;
         const record = await Store.get(key);
         if (!record) return;
-        if (!deleteArmed) {
-            deleteButton.textContent = "Apagar mesmo?";
-            deleteButton.classList.add("armed");
-            deleteArmed = setTimeout(disarmDelete, 4000);
-            return;
-        }
-        disarmDelete();
         await Store.del(key);
         closeSheet(els.detail);
         await loadSavedForms();
@@ -3779,7 +3791,7 @@
             if (word) {
                 const sentenceEl = word.closest(".book-s");
                 const sentence = sentenceEl?.dataset.text;
-                if (sentence) onWordTap(word, sentenceEl, sentence, Translate.cached(sentence));
+                if (sentence) wordTap(word, sentenceEl, sentence, Translate.cached(sentence));
                 return;
             }
             const pick = event.target.closest("[data-view]")?.dataset.view;
