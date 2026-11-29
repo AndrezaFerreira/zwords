@@ -1,0 +1,12 @@
+# Not part of the website (kept out of the Cloudflare upload).
+.git/
+.github/
+.gitignore
+.assetsignore
+wrangler.jsonc
+ios/
+tools/
+*.md
+# Too big for Cloudflare (25 MB per file); the site uses data/parts/ instead.
+data/02_cards_words.json
+data/word_lookup_index.json

@@ -1,0 +1,17 @@
+// Cloudflare Worker that publishes ZWords (site + translator) from this repository.
+// Deployed by Cloudflare "Workers Builds" (Connect GitHub) on every push to main.
+{
+    "name": "zwords",
+    "main": "tools/site-worker/index.js",
+    "compatibility_date": "2026-11-01",
+    "assets": {
+        "directory": "./",
+        "binding": "ASSETS"
+    },
+    "ai": {
+        "binding": "AI"
+    },
+    "observability": {
+        "enabled": true
+    }
+}

@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "39";
+    const APP_VERSION = "40";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -842,7 +842,10 @@
         }
 
         // Our own translator (tools/translate-worker, Cloudflare Workers AI).
-        const API = "https://zwords-translate.zwords-api.workers.dev";
+        // On Cloudflare the translator lives on the site itself (/api), behind the same login.
+        const API = /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname)
+            ? "https://zwords-translate.zwords-api.workers.dev"
+            : location.origin + "/api";
         let workerDownUntil = 0;
         let lastUrgent = 0;
 
