@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "35";
+    const APP_VERSION = "36";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -737,7 +737,6 @@
         const CACHE_KEY = "zwl_translation_cache_v2";
         const cache = new Map();
         let onDevice = null;
-        let googleBlockedUntil = 0;
         let memoryBlockedUntil = Number(localStorage.getItem("zwl_mymemory_blocked") || 0);
         let active = 0;
         const waiting = [];
@@ -792,87 +791,49 @@
             }
         }
 
+        // Our own translator (tools/translate-worker, Cloudflare Workers AI).
+        const API = "https://zwords-translate.zwords-api.workers.dev";
+        let workerDownUntil = 0;
         let lastUrgent = 0;
-        const BLOCK_PAUSE = 20 * 60 * 1000;
 
-        async function google(text, withDictionary, urgent = false) {
-            if (Date.now() < googleBlockedUntil) {
-                // A tap may try once in a while; background work never does.
-                if (!urgent || Date.now() - lastUrgent < 90 * 1000) throw new Error("google paused");
+        async function post(path, body, urgent = false) {
+            if (Date.now() < workerDownUntil) {
+                // A tap may try once in a while; background work waits.
+                if (!urgent || Date.now() - lastUrgent < 60 * 1000) throw new Error("translator paused");
             }
             if (urgent) lastUrgent = Date.now();
-            const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t"
-                + (withDictionary ? "&dt=bd" : "")
-                + "&q=" + encodeURIComponent(text);
-            let response;
-            try {
-                response = await fetchWithTimeout(url);
-            } catch (error) {
-                // Online but the request failed: Google answered with its
-                // "unusual traffic" page (unreadable here). Leave it alone a while.
-                googleBlockedUntil = Date.now() + (navigator.onLine ? BLOCK_PAUSE : 60 * 1000);
-                throw error;
-            }
-            if (!response.ok) {
-                if (response.status === 429 || response.status >= 500) googleBlockedUntil = Date.now() + BLOCK_PAUSE;
-                throw new Error(`google ${response.status}`);
-            }
-            const data = await response.json();
-            const translation = (data[0] || []).map(part => part[0] || "").join("").trim();
-            const dictionary = Array.isArray(data[1])
-                ? data[1].map(group => ({ pos: group[0], terms: group[1] || [] }))
-                : [];
-            if (!translation) throw new Error("empty");
-            return { translation, dictionary };
-        }
-
-        // Our own translator (tools/translate-worker): used when Google blocks this phone.
-        const TRANSLATE_API = "https://zwords-translate.zwords-api.workers.dev/translate";
-        let workerDownUntil = 0;
-
-        async function viaWorker(texts) {
-            if (Date.now() < workerDownUntil) throw new Error("worker paused");
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 15000);
+            const timer = setTimeout(() => controller.abort(), 20000);
             try {
-                const response = await fetch(TRANSLATE_API, {
+                const response = await fetch(API + path, {
                     method: "POST",
                     headers: { "Content-Type": "text/plain" },         // simple request: no preflight
-                    body: JSON.stringify({ texts }),
+                    body: JSON.stringify(body),
                     signal: controller.signal
                 });
-                if (!response.ok) throw new Error(`worker ${response.status}`);
+                if (!response.ok) {
+                    const error = new Error(`translator ${response.status}`);
+                    error.status = response.status;
+                    throw error;
+                }
                 const data = await response.json();
-                if (!Array.isArray(data.translations)) throw new Error("worker body");
-                return data.translations.map(t => (t ? String(t).trim() : null));
+                workerDownUntil = 0;
+                return data;
             } catch (error) {
-                workerDownUntil = Date.now() + 5 * 60 * 1000;
+                // A missing feature (404) or a bad request is not an outage.
+                if (!(error.status >= 400 && error.status < 500 && error.status !== 429)) {
+                    workerDownUntil = Date.now() + 2 * 60 * 1000;
+                }
                 throw error;
             } finally {
                 clearTimeout(timer);
             }
         }
 
-        async function workerOne(text) {
-            const [out] = await viaWorker([text]);
-            if (!out) throw new Error("worker empty");
-            return out;
-        }
-
-        const MIRRORS = ["lingva.ml", "lingva.lunar.icu", "translate.plausibility.cloud", "lingva.garudalinux.org"];
-        const mirrorDown = new Map();
-
-        async function mirror(text) {
-            for (const host of MIRRORS) {
-                if ((mirrorDown.get(host) || 0) > Date.now()) continue;
-                try {
-                    const response = await fetchWithTimeout(`https://${host}/api/v1/en/pt/${encodeURIComponent(text.slice(0, 900))}`, 5000);
-                    const data = response.ok ? await response.json() : null;
-                    if (data?.translation) return String(data.translation).trim();
-                } catch (error) { /* next mirror */ }
-                mirrorDown.set(host, Date.now() + 60 * 60 * 1000);
-            }
-            throw new Error("no mirror");
+        async function viaWorker(texts, urgent = false) {
+            const data = await post("/translate", { texts }, urgent);
+            if (!Array.isArray(data.translations)) throw new Error("translator body");
+            return data.translations.map(t => (t ? String(t).trim() : null));
         }
 
         async function myMemory(text) {
@@ -903,13 +864,7 @@
                     try { result = await onDevice.translate(key); } catch (error) { result = null; }
                 }
                 if (!result) {
-                    try { result = (await google(key, false, urgent)).translation; } catch (error) { result = null; }
-                }
-                if (!result) {
-                    try { result = await workerOne(key); } catch (error) { result = null; }
-                }
-                if (!result) {
-                    try { result = await mirror(key); } catch (error) { result = null; }
+                    try { [result] = await viaWorker([key], urgent); } catch (error) { result = null; }
                 }
                 if (!result) {
                     try { result = await myMemory(key); } catch (error) { result = null; }
@@ -920,34 +875,29 @@
             });
         }
 
-        /** Translation of a single word plus its dictionary alternatives. */
-        async function word(text) {
-            const key = "w:" + text;
-            if (cache.has(key)) return cache.get(key);
-            return limited(async () => {
-                let result = null;
-                try {
-                    result = await google(text, true);
-                } catch (error) {
-                    let translation = null;
-                    if (onDevice) {
-                        try { translation = await onDevice.translate(text); } catch (e) { translation = null; }
-                    }
-                    if (!translation) {
-                        try { translation = await workerOne(text); } catch (e) { translation = null; }
-                    }
-                    if (!translation) {
-                        try { translation = await myMemory(text); } catch (e) { translation = null; }
-                    }
-                    if (translation && !same(translation, text)) result = { translation, dictionary: [] };
+        /** Several sentences with one request (20 at most each); each is cached on its own. */
+        async function lines(texts) {
+            if (!texts.length) return [];
+            const out = new Array(texts.length).fill(null);
+            const todo = texts.map((t, i) => [t.trim(), i]).filter(([t]) => t && !cache.has("s:" + t));
+            texts.forEach((t, i) => { if (cache.has("s:" + t.trim())) out[i] = cache.get("s:" + t.trim()); });
+            try {
+                for (let i = 0; i < todo.length; i += 20) {
+                    const chunk = todo.slice(i, i + 20);
+                    const parts = await limited(() => viaWorker(chunk.map(([t]) => t)));
+                    chunk.forEach(([t, index], k) => {
+                        if (parts[k] && !same(parts[k], t)) {
+                            remember("s:" + t, parts[k]);
+                            out[index] = parts[k];
+                        }
+                    });
                 }
-                if (result && same(result.translation, text) && !result.dictionary.length) result = null;
-                if (result) remember(key, result);
-                return result;
-            });
+            } catch (error) {
+                return out.every(Boolean) ? out : null;           // try again later
+            }
+            return out.every(Boolean) ? out : null;
         }
 
-        /** Several sentences with one request; each is cached on its own. */
         const inFlight = new Map();
         async function batch(texts) {
             const wanted = texts.map(t => t.trim());
@@ -956,13 +906,8 @@
             if (todo.length) {
                 const request = lines(todo).catch(() => null);
                 todo.forEach(t => inFlight.set(t, request));
-                const parts = await request;
+                await request;
                 todo.forEach(t => inFlight.delete(t));
-                if (parts) {
-                    todo.forEach((text, i) => {
-                        if (parts[i] && !same(parts[i], text)) remember("s:" + text, parts[i]);
-                    });
-                }
             }
             if (waits.length) await Promise.all(waits);
             return texts.map(t => cache.get("s:" + t.trim()) || null);
@@ -972,59 +917,26 @@
             return cache.get("s:" + text.trim()) || null;
         }
 
-        /** Sentence translation keeping [markers] around the tapped expression. */
-        async function marked(text) {
-            const key = "m:" + text;
+        /** How a word/expression is translated IN this sentence: {pos, meanings[]}. */
+        async function meaning(sentenceText, phrase, { urgent = false } = {}) {
+            const key = "c:" + sentenceText.trim() + "\u0000" + phrase.trim().toLowerCase();
             if (cache.has(key)) return cache.get(key);
-            return limited(async () => {
-                let result = null;
-                try {
-                    result = (await google(text, false)).translation;
-                } catch (error) {
-                    try { result = await workerOne(text); } catch (e) {
-                        try { result = await mirror(text); } catch (e2) {
-                            try { result = await myMemory(text); } catch (e3) { result = null; }
-                        }
-                    }
-                }
-                if (result) remember(key, result);
+            const run = urgent ? (task => task()) : limited;
+            return run(async () => {
+                const data = await post("/meaning", { sentence: sentenceText.trim(), phrase: phrase.trim() }, urgent);
+                const result = {
+                    pos: String(data.pos || ""),
+                    meanings: (Array.isArray(data.meanings) ? data.meanings : []).map(String).filter(Boolean).slice(0, 3)
+                };
+                if (result.meanings.length) remember(key, result);
                 return result;
             });
         }
 
-        /** Translates several short texts with one request when possible. */
-        async function lines(texts) {
-            if (!texts.length) return [];
-            const joined = texts.join("\n");
-            const key = "l:" + joined;
-            if (cache.has(key)) return cache.get(key);
-            let result = null;
-            try {
-                const translated = await limited(() => google(joined, false));
-                const parts = translated.translation.split("\n").map(part => part.trim());
-                if (parts.length === texts.length) result = parts;
-            } catch (error) {
-                result = null;
-            }
-            if (!result) {
-                try {
-                    const parts = [];
-                    for (let i = 0; i < texts.length; i += 20) parts.push(...await viaWorker(texts.slice(i, i + 20)));
-                    if (parts.length === texts.length && parts.every(Boolean)) result = parts;
-                } catch (error) {
-                    result = null;
-                }
-            }
-            if (!result) return null;                 // try again later, when Google answers
-            remember(key, result);
-            return result;
-        }
+        const available = () => Date.now() >= workerDownUntil;
+        const pausedMinutes = () => Math.max(0, Math.ceil((workerDownUntil - Date.now()) / 60000));
 
-        /** Background work only runs when Google answers; the backup is kept for taps. */
-        const googleAvailable = () => Date.now() >= googleBlockedUntil || Date.now() >= workerDownUntil;
-        const pausedMinutes = () => Math.max(0, Math.ceil((googleBlockedUntil - Date.now()) / 60000));
-
-        return { prepareOnDevice, sentence, word, cached, marked, lines, batch, googleAvailable, pausedMinutes };
+        return { prepareOnDevice, sentence, cached, meaning, lines, batch, available, pausedMinutes };
     })();
 
 
@@ -1235,16 +1147,28 @@
      * sentence with the expression in [brackets] for the exact contextual
      * word ("Ela [desistiu] de fumar").
      */
-    async function explainTarget(target, sentenceTranslation, { network = true } = {}) {
+    async function explainTarget(target, sentenceTranslation, { network = true, urgent = false } = {}) {
         if (network && !target.translations?.length) {
             target.translations = (await WikiTranslations.get(target.lookup || target.key)) || [];
         }
         let contextual = "";
+        let alternatives = [];
+        let aiPos = "";
         if (network && target.tokens && target.positions?.length) {
+            // Our translator's AI: how this word/expression is translated IN this sentence.
+            const sentenceText = target.tokens.map(t => t.t).join(" ");
+            const phrase = target.positions
+                .map(i => String(target.tokens[i]?.t || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, ""))
+                .filter(Boolean).join(" ");
             const first = target.positions[0];
             const last = target.positions[target.positions.length - 1];
-            const markedTranslation = await Translate.marked(markSentence(target.tokens, first, last)).catch(() => null);
-            contextual = usefulMarked(extractMarked(markedTranslation), target.tokens.slice(first, last + 1));
+            const answer = await Translate.meaning(sentenceText, phrase, { urgent }).catch(() => null);
+            const useful = (answer?.meanings || [])
+                .map(m => usefulMarked(cleanGloss(m), target.tokens.slice(first, last + 1)))
+                .filter(Boolean);
+            contextual = useful[0] || "";
+            alternatives = useful.slice(1);
+            aiPos = answer?.pos || "";
         }
         const english = new Set([
             ...String(target.form || "").split(" "), ...String(target.lookup || "").split(" "), target.key
@@ -1262,7 +1186,8 @@
         const sense = chooseSense(target.senses || [], gloss, sentenceTranslation, pick.pos || target.posHint);
         return {
             gloss,
-            pos: sense ? sense[0] : (pick.pos || target.posHint || ""),
+            alternatives: alternatives.filter(a => fold(a) !== fold(gloss)),
+            pos: sense ? sense[0] : (pick.pos || target.posHint || aiPos || ""),
             definition: sense ? sense[1] : "",
             senseId: sense ? sense[3] : "",
             viaNetwork: Boolean(contextual)
@@ -1664,7 +1589,7 @@
         const all = await Store.all();
         for (const record of all) {
             if (record.extra?.v === EXTRA_VERSION) continue;
-            if (!Translate.googleAvailable()) return;          // retried later (scheduleRetry)
+            if (!Translate.available()) return;          // retried later (scheduleRetry)
             await ensureExtras(record.key);
             await sleep(1500);
         }
@@ -1682,7 +1607,7 @@
             const all = await Store.all();
             for (const record of all) {
                 for (const context of record.contexts) {
-                    const network = Translate.googleAvailable();
+                    const network = Translate.available();
                     const outdated = (context.mv || 1) < MEANING_VERSION || !context.gloss;
                     const improvable = context.net === false && network && (context.tries || 0) < 2;
                     if (!outdated && !improvable) continue;
@@ -2080,13 +2005,31 @@
         const offset = tapped - index;
         const translation = sentence === fullSentence ? fullTranslation : null;
         const tokens = tokenize(sentence);
-        if (!els.app.classList.contains("video-tab")) speak(span.textContent.replace(/[^\p{L}\p{N}'’-]+/gu, ""));
+        // The voice starts inside the tap (iPhone requires it) and says the
+        // whole expression once it is known ("gave up", not just "gave").
+        const voice = !els.app.classList.contains("video-tab");
+        const plain = text => String(text || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
+        let said = false;
+        const sayWord = () => { if (!said) { said = true; speak(plain(span.textContent)); } };
+        const slowLookup = voice ? setTimeout(sayWord, 700) : null;
+        if (voice) primeVoice();
         if (navigator.vibrate) navigator.vibrate(12);
         flash([span]);
         const bubble = Bubble.show(span);
 
         const target = await resolveTarget(tokens, index);
         target.tap = index;
+        if (voice) {
+            clearTimeout(slowLookup);
+            if (!said && target.isPhrase && target.positions?.length) {
+                said = true;
+                const first = Math.min(...target.positions);
+                const last = Math.max(...target.positions);
+                speak(tokens.slice(first, last + 1).map(t => plain(t.t)).filter(Boolean).join(" "));
+            } else {
+                sayWord();
+            }
+        }
         if (sentence !== fullSentence) {
             target.full = fullSentence;
             target.fullTap = tapped;
@@ -2121,10 +2064,12 @@
         const translationPromise = translation
             ? Promise.resolve(translation)
             : Translate.sentence(sentence).catch(() => null);
-        const meaningPromise = translationPromise.then(tr => explainTarget(target, tr));
+        // The contextual meaning does not wait for the sentence translation.
+        const meaningPromise = explainTarget(target, translation || Translate.cached(sentence), { urgent: true });
         meaningPromise.then(meaning => {
             if (!meaning.viaNetwork || !meaning.gloss) return;
-            const others = pick.top.filter(t => fold(t) !== fold(meaning.gloss)).slice(0, 2);
+            const others = (meaning.alternatives.length ? meaning.alternatives : pick.top)
+                .filter(t => fold(t) !== fold(meaning.gloss)).slice(0, 2);
             Bubble.fillWords(bubble, [meaning.gloss, ...others], true);
         }).catch(() => {});
 
@@ -2440,6 +2385,16 @@
         if (voice) utterance.voice = voice;
         speechSynthesis.resume();
         speechSynthesis.speak(utterance);
+    }
+
+    /** Inaudible utterance inside a tap: lets the real one play a moment later on iPhone. */
+    function primeVoice() {
+        if (!("speechSynthesis" in window)) return;
+        try {
+            const silent = new SpeechSynthesisUtterance(" ");
+            silent.volume = 0;
+            speechSynthesis.speak(silent);
+        } catch (error) { /* ignore */ }
     }
 
     /** Pronunciation always with the device's own voice. */
