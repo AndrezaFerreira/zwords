@@ -68,8 +68,9 @@ def phrase_pattern(text: str):
             pattern.append("@")
         elif token in REFLEXIVE:
             pattern.append("#")
-        elif all(part in SLOTS for part in token.split("/")):
-            pattern.append("~")
+        elif all(part in SLOTS for part in token.split("/")) or (
+                "/" in token and token.split("/")[0] in {"something", "somebody", "someone", "sth", "sb"}):
+            pattern.append("~")         # also "something/like (doing something)": an optional object
         elif re.fullmatch(r"[a-z'\-]+(/[a-z'\-]+)*", token):
             pattern.append(token)
         else:
@@ -116,6 +117,10 @@ def build_phrasal() -> dict:
             if deck == "phrases" and (card.get("part_of_speech") or "") not in VERB_POS and too_generic(pattern):
                 continue
             key = " ".join(pattern)
+            # "feel like something/like doing something" → "feel like" (short and clear on screen)
+            if any("/" in t and t.split("/")[0] in {"something", "somebody", "someone", "sth", "sb"}
+                   for t in display.lower().split()):
+                display = " ".join("something" if item == "~" else item for item in pattern)
             group = groups.setdefault(key, {"display": display, "pattern": pattern, "senses": [], "seen": set()})
             if definition in group["seen"]:
                 continue
