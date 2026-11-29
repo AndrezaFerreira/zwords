@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "40";
+    const APP_VERSION = "41";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -396,7 +396,21 @@
             return [...out];
         }
 
-        return { lemma, entry, forms, quickBases };
+        let irregularIndex = null;
+        /** Irregular forms of a dictionary word ("give" → gave, given), once forms.json is loaded. */
+        function irregularOf(word) {
+            if (!formsLoaded) return [];
+            if (!irregularIndex) {
+                irregularIndex = new Map();
+                Object.entries(formsLoaded).forEach(([form, base]) => {
+                    if (!irregularIndex.has(base)) irregularIndex.set(base, []);
+                    irregularIndex.get(base).push(form);
+                });
+            }
+            return irregularIndex.get(word) || [];
+        }
+
+        return { lemma, entry, forms, quickBases, irregularOf };
     })();
 
 
@@ -560,7 +574,41 @@
             };
         }
 
-        return { find, load, quick };
+        // Saved expressions, indexed by their first word (dictionary form).
+        let savedEntries = [];
+        let savedIndex = new Map();
+
+        function setSaved(entries) {
+            savedEntries = entries;
+            savedIndex = new Map();
+            entries.forEach(({ key, level }) => {
+                const words = key.split(/\s+/).filter(Boolean);
+                if (words.length < 2) return;
+                const first = words[0];
+                const known = (loaded?.[first] || []).find(([display]) => display.toLowerCase() === key);
+                const pattern = known ? known[1] : words;
+                if (!savedIndex.has(first)) savedIndex.set(first, []);
+                savedIndex.get(first).push({ pattern, level });
+            });
+        }
+
+        /** Positions (→ level) of saved expressions in this sentence: "give up" also in "gave it up". */
+        function findSaved(tokens) {
+            const hits = new Map();
+            if (!savedIndex.size) return hits;
+            tokens.forEach((token, start) => {
+                if (!token.w) return;
+                for (const base of Dict.quickBases(token.w)) {
+                    for (const { pattern, level } of savedIndex.get(base) || []) {
+                        const positions = matchAt(tokens, start, pattern);
+                        if (positions) positions.forEach(i => hits.set(i, level || 0));
+                    }
+                }
+            });
+            return hits;
+        }
+
+        return { find, load, quick, setSaved, findSaved, reindex: () => setSaved(savedEntries) };
     })();
 
 
@@ -1412,34 +1460,96 @@
     // VOCABULARY
     // ============================================================
 
-    const savedForms = new Set();
-    const savedLevels = new Map();          // caption word → level (1–6) of the saved entry
-    const phraseMarks = new Map();          // sentence → saved expressions in it ("gave up", selections)
+    const savedForms = new Set();           // saved single words and all their forms (run, runs, ran, running)
+    const savedLevels = new Map();          // word form → level (1–6) of the saved entry
+    const phraseMarks = new Map();          // sentence → words of expressions saved in that exact sentence
+    let savedRecords = [];
     let saveChain = Promise.resolve();
 
-    async function loadSavedForms() {
-        const all = await Store.all();
+    /** Regular and irregular forms of a saved dictionary word. */
+    function inflections(word) {
+        const out = new Set([word]);
+        if (!/^[a-z]+$/.test(word) || word.length < 2) return out;
+        if (/(?:s|x|z|ch|sh)$/.test(word)) out.add(word + "es");
+        else if (/[^aeiou]y$/.test(word)) out.add(word.slice(0, -1) + "ies");
+        else out.add(word + "s");
+        if (word.endsWith("e")) out.add(word + "d");
+        else if (/[^aeiou]y$/.test(word)) out.add(word.slice(0, -1) + "ied");
+        else out.add(word + "ed");
+        if (/[^e]e$/.test(word)) out.add(word.slice(0, -1) + "ing");
+        else out.add(word + "ing");
+        if (/^[^aeiou]*[aeiou][bdgklmnprtz]$/.test(word)) {               // stop → stopped, stopping
+            out.add(word + word.slice(-1) + "ed");
+            out.add(word + word.slice(-1) + "ing");
+        }
+        Dict.irregularOf(word).forEach(form => out.add(form));
+        return out;
+    }
+
+    function rebuildSaved() {
         savedForms.clear();
         savedLevels.clear();
         phraseMarks.clear();
-        const missing = [];
-        all.forEach(record => {
+        const phrases = [];
+        const addWord = (word, level) => {
+            savedForms.add(word);
+            if (level && !savedLevels.has(word)) savedLevels.set(word, level);
+        };
+        savedRecords.forEach(record => {
+            const level = record.level || null;
+            if (record.phrase || record.key.includes(" ")) phrases.push({ key: record.key, level });
+            else inflections(record.key).forEach(w => addWord(w, level));
             record.contexts.forEach(c => {
                 const words = String(c.form || "").split(/\s+/).map(normalizeWord).filter(Boolean);
+                if (words.length === 1) {
+                    addWord(words[0], level);
+                    return;
+                }
                 if (words.length < 2) return;
                 const sentence = c.full || c.sentence;
                 const tap = c.full ? c.fullTap : c.tap;
                 if (!phraseMarks.has(sentence)) phraseMarks.set(sentence, []);
-                phraseMarks.get(sentence).push({ tap: Number.isInteger(tap) ? tap : -1, words: new Set(words), level: record.level || null });
+                phraseMarks.get(sentence).push({ tap: Number.isInteger(tap) ? tap : -1, words: new Set(words), level });
             });
-            savedForms.add(record.key);
-            const words = [record.key, ...record.contexts.map(c => normalizeWord(c.form))];
-            if (record.level) words.forEach(w => savedLevels.set(w, record.level));
-            record.contexts.forEach(c => savedForms.add(normalizeWord(c.form)));
-            if (!record.level && !record.levelChecked) missing.push(record);
         });
-        updateLibraryBadge(all.length);
-        paintLevels();
+        Phrasal.setSaved(phrases);
+    }
+
+    /** Which words of this sentence are saved (index → level, 0 when unknown). */
+    function savedMarks(text, tokens = tokenize(text)) {
+        const out = new Map();
+        tokens.forEach((token, i) => {
+            if (token.w && savedForms.has(token.w)) out.set(i, savedLevels.get(token.w) || 0);
+        });
+        (phraseMarks.get(text) || []).forEach(mark => {
+            const from = mark.tap >= 0 ? Math.max(0, mark.tap - 6) : 0;
+            const to = mark.tap >= 0 ? Math.min(tokens.length - 1, mark.tap + 8) : tokens.length - 1;
+            for (let i = from; i <= to; i++) if (mark.words.has(tokens[i].w)) out.set(i, mark.level || 0);
+        });
+        Phrasal.findSaved(tokens).forEach((level, i) => out.set(i, level || out.get(i) || 0));
+        return out;
+    }
+
+    /** Re-marks every sentence on screen (captions, video, books) after a change. */
+    function repaintSaved() {
+        els.captions.querySelectorAll("[data-ft]").forEach(container => {
+            const marks = savedMarks(container.dataset.ft);
+            container.querySelectorAll(".w").forEach(span => {
+                const i = Number(span.dataset.i);
+                const on = marks.has(i);
+                span.classList.toggle("saved", on);
+                if (on && marks.get(i)) span.dataset.lv = String(marks.get(i));
+                else delete span.dataset.lv;
+            });
+        });
+    }
+
+    async function loadSavedForms() {
+        savedRecords = await Store.all();
+        rebuildSaved();
+        updateLibraryBadge(savedRecords.length);
+        repaintSaved();
+        const missing = savedRecords.filter(record => !record.level && !record.levelChecked);
         if (missing.length) fillMissingLevels(missing);
     }
 
@@ -1452,19 +1562,10 @@
             if (own?.[3]) latest.level = own[3];
             latest.levelChecked = true;
             await Store.put(latest);
-            if (latest.level) {
-                [latest.key, ...latest.contexts.map(c => normalizeWord(c.form))].forEach(w => savedLevels.set(w, latest.level));
-            }
         }
-        paintLevels();
-    }
-
-    /** Saved words are underlined in the color of their level. */
-    function paintLevels() {
-        els.captions.querySelectorAll(".w.saved").forEach(el => {
-            const level = savedLevels.get(el.dataset.w);
-            if (level && !el.dataset.lv) el.dataset.lv = String(level);
-        });
+        savedRecords = await Store.all();
+        rebuildSaved();
+        repaintSaved();
     }
 
     function updateLibraryBadge(count) {
@@ -1527,8 +1628,7 @@
                 });
             }
             await Store.put(record);
-            savedForms.add(target.key);
-            updateLibraryBadge((await Store.all()).length);
+            await loadSavedForms();                    // every other occurrence on screen lights up too
             ZWordsLink.sync(target, sentence);
         }).catch(error => console.error("save failed", error));
 
@@ -1903,25 +2003,18 @@
 
     function fillWords(container, text) {
         const fragment = document.createDocumentFragment();
-        // Words of saved expressions in this very sentence ("gave … up").
-        const marked = new Map();
-        (phraseMarks.get(text) || []).forEach(mark => {
-            const tokens = tokenize(text);
-            const from = mark.tap >= 0 ? Math.max(0, mark.tap - 6) : 0;
-            const to = mark.tap >= 0 ? Math.min(tokens.length - 1, mark.tap + 8) : tokens.length - 1;
-            for (let i = from; i <= to; i++) if (mark.words.has(tokens[i].w)) marked.set(i, mark.level);
-        });
-        tokenize(text).forEach((token, index) => {
+        const tokens = tokenize(text);
+        const marks = savedMarks(text, tokens);
+        container.dataset.ft = text;
+        tokens.forEach((token, index) => {
             if (index > 0) fragment.append(" ");
             if (token.w) {
                 const span = document.createElement("span");
                 const zw = ZWordsLink.statusOf(token.w);
-                span.className = "w" + (savedForms.has(token.w) || marked.has(index) ? " saved" : "")
-                    + (zw ? ` st-${zw}` : "");
+                span.className = "w" + (marks.has(index) ? " saved" : "") + (zw ? ` st-${zw}` : "");
                 span.dataset.w = token.w;
                 span.dataset.i = String(index);
-                if (marked.get(index)) span.dataset.lv = String(marked.get(index));
-                else if (savedForms.has(token.w) && savedLevels.has(token.w)) span.dataset.lv = String(savedLevels.get(token.w));
+                if (marks.get(index)) span.dataset.lv = String(marks.get(index));
                 span.textContent = token.t;
                 fragment.append(span);
             } else {
@@ -2443,9 +2536,12 @@
 
     // ZWords' own recordings (data/audio_map.json → R2) play even with the
     // iPhone's silent switch on, unlike the browser's synthetic voice.
-    // Phrasal verbs and irregular forms ready before the first tap (for the voice).
-    Phrasal.load();
-    Dict.forms();
+    // Phrasal verbs and irregular forms ready before the first tap (voice and highlights).
+    Promise.all([Phrasal.load(), Dict.forms()]).then(() => {
+        Phrasal.reindex();
+        rebuildSaved();
+        repaintSaved();
+    });
 
     // Voices load late on some phones: ask early so the first tap has one.
     if ("speechSynthesis" in window) {
@@ -2654,12 +2750,6 @@
         await Store.del(key);
         closeSheet(els.detail);
         await loadSavedForms();
-        els.captions.querySelectorAll(".w.saved").forEach(el => {
-            if (!savedForms.has(el.dataset.w)) {
-                el.classList.remove("saved");
-                delete el.dataset.lv;
-            }
-        });
         renderLibrary();
         if (!(await Store.all()).some(r => r.key === key)) await ZWordsLink.unsync(key);
     });
