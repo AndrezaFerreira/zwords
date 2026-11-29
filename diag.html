@@ -73,6 +73,23 @@
                 sw(Boolean(reg?.active), reg?.active ? "ativo" : "não está ativo (abra o ZWords normal uma vez e volte aqui)");
             }
 
+            const controlled = row("Página usando o modo offline");
+            controlled(Boolean(navigator.serviceWorker?.controller), navigator.serviceWorker?.controller
+                ? navigator.serviceWorker.controller.scriptURL.split("/").pop()
+                : "não (feche e abra esta página de novo)");
+
+            const saved = row("Imagens salvas no celular");
+            try {
+                const media = await caches.open("zwords-media-v1");
+                const probes = ["images/000005c1-2569-4e5b-b264-a6bbcf6eab89.webp", IMAGE, "audio/1.mp3"];
+                const found = [];
+                for (const key of probes) found.push(Boolean(await media.match(R2 + key)));
+                const names = (await caches.keys()).join(", ");
+                saved(found.every(Boolean), `${found.filter(Boolean).length} de ${probes.length} arquivos de teste encontrados · caches: ${names || "nenhum"}`);
+            } catch (error) {
+                saved(false, "não consegui ler: " + (error.message || error));
+            }
+
             const r2 = row("Imagens pelo endereço normal (r2.dev)");
             r2(...await loadImage(R2 + IMAGE));
 
