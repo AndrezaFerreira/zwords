@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "44";
+    const APP_VERSION = "45";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2746,12 +2746,33 @@
         }
     });
 
-    $("closeDetail").addEventListener("click", () => closeSheet(els.detail));
+    $("closeDetail").addEventListener("click", () => {
+        disarmDelete();
+        closeSheet(els.detail);
+    });
 
-    $("deleteWord").addEventListener("click", async () => {
+    // Two taps instead of a confirm() dialog: iPhone pauses every video and
+    // sound while a dialog is open (the YouTube video would stop).
+    const deleteButton = $("deleteWord");
+    let deleteArmed = null;
+    function disarmDelete() {
+        clearTimeout(deleteArmed);
+        deleteArmed = null;
+        deleteButton.textContent = "Apagar";
+        deleteButton.classList.remove("armed");
+    }
+
+    deleteButton.addEventListener("click", async () => {
         const key = els.detail.dataset.key;
         const record = await Store.get(key);
-        if (!record || !confirm(`Apagar “${record.headword}” e todos os contextos?`)) return;
+        if (!record) return;
+        if (!deleteArmed) {
+            deleteButton.textContent = "Apagar mesmo?";
+            deleteButton.classList.add("armed");
+            deleteArmed = setTimeout(disarmDelete, 4000);
+            return;
+        }
+        disarmDelete();
         await Store.del(key);
         closeSheet(els.detail);
         await loadSavedForms();

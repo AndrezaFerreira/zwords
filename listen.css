@@ -1527,3 +1527,12 @@ button {
 .line.ahead {
     display: none;
 }
+
+
+/* "Apagar" asks a second tap (no dialog: a dialog would pause the video) */
+.text-button.danger.armed {
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #e5484d;
+    color: #fff;
+}
