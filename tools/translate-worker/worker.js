@@ -156,10 +156,14 @@ async function pool(items, limit, task) {
     return out;
 }
 
-export default {
-    async fetch(request, env, ctx) {
+/**
+ * Answers /translate, /meaning and /health. `path` lets the site Worker
+ * (tools/site-worker) serve the same API under /api/... on the site itself.
+ */
+export async function handleApi(request, env, ctx, path) {
         const origin = request.headers.get("Origin") || "";
         const url = new URL(request.url);
+        url.pathname = path || url.pathname;
 
         if (request.method === "OPTIONS") return new Response(null, { headers: cors(origin) });
 
@@ -211,5 +215,8 @@ export default {
         }
 
         return json({ error: "not found" }, 404, origin);
-    }
+}
+
+export default {
+    fetch: (request, env, ctx) => handleApi(request, env, ctx)
 };

@@ -633,9 +633,92 @@ const searchStatus =
 // LOAD JSON
 // ============================================================
 
+// Files over Cloudflare's 25 MB limit are stored in parts (tools/split_large_data.py).
+const SPLIT_FILES = {
+    "data/02_cards_words.json":
+        "data/parts/02_cards_words.parts.json"
+};
+
+
+async function loadSplitJson(
+    manifestPath
+) {
+
+    const base =
+        manifestPath.slice(
+            0,
+            manifestPath.lastIndexOf("/") + 1
+        );
+
+    const manifestResponse =
+        await fetch(
+            `${manifestPath}?v=20261129-parts`
+        );
+
+    if (
+        !manifestResponse.ok
+    ) {
+
+        throw new Error(
+            `HTTP ${manifestResponse.status}: ${manifestPath}`
+        );
+
+    }
+
+    const manifest =
+        await manifestResponse.json();
+
+    const texts =
+        await Promise.all(
+            manifest.parts.map(
+                async part => {
+
+                    const response =
+                        await fetch(
+                            `${base}${part}?v=20261129-parts`
+                        );
+
+                    if (
+                        !response.ok
+                    ) {
+
+                        throw new Error(
+                            `HTTP ${response.status}: ${part}`
+                        );
+
+                    }
+
+                    return response.text();
+
+                }
+            )
+        );
+
+    return JSON.parse(
+        texts.join("")
+    );
+
+}
+
+
 async function loadJson(
     path
 ) {
+
+    const split =
+        SPLIT_FILES[
+            path.split("?")[0]
+        ];
+
+    if (
+        split
+    ) {
+
+        return loadSplitJson(
+            split
+        );
+
+    }
 
     const separator =
         path.includes(
@@ -5655,7 +5738,11 @@ const OFFLINE_CORE_FILES = [
     "./libs/fflate.min.js",
     "./shared/word-status.js",
 
-    "./data/02_cards_words.json",
+    "./data/parts/02_cards_words.parts.json",
+    "./data/parts/02_cards_words.0.txt",
+    "./data/parts/02_cards_words.1.txt",
+    "./data/parts/02_cards_words.2.txt",
+    "./data/parts/02_cards_words.3.txt",
     "./data/03_cards_phrases.json",
     "./data/04_cards_irregular_verbs.json",
     "./data/05_cards_phrasal_verbs.json",
