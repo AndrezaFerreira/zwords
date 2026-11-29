@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "50";
+    const APP_VERSION = "51";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4061,13 +4061,10 @@
             }
         };
         const RATE = 16000;
-        const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js";
 
         let active = false;          // the Radio tab is open
         let station = null;          // key of the station playing
         let run = 0;                 // increases on every start/stop: stale async work stops
-        let audio = null;
-        let hls = null;
         let mediaUrl = null;
         let pollTimer = null;
         let syncTimer = null;
@@ -4078,8 +4075,6 @@
         const seen = new Set();
         const queue = [];
         let working = false;
-        let buffer = null;           // { pcm: Float32Array, startMs }
-        let liveEdgeMs = null;
         let current = null;
         let lastManualScroll = 0;
 
@@ -4183,63 +4178,140 @@
             return { segments, target, edge: pdt };
         }
 
-        // ---------- the player (the phone's own, for the best sound) ----------
+        // ---------- playback: the app plays the very audio it transcribes ----------
+        // Each piece of audio is played only once its captions are ready, so
+        // the caption on screen is always the one being heard (like YouTube).
+        let ctx = null;              // AudioContext (created inside the tap, as iPhone requires)
+        const pending = [];          // decoded pieces not played yet: { t0, dur, buffer }
+        const timeline = [];         // pieces scheduled/played: { ctxStart, t0, dur }
+        const sources = [];
+        let nextAt = 0;              // where the next piece starts on the AudioContext clock
+        let started = false;
+        let transcribedUntil = -Infinity;   // stream seconds already captioned
+        let streamZero = null;       // broadcast time (ms) of stream second 0
+        let streamCursor = 0;        // when the broadcast gives no time stamps
+        let prevTail = null;         // last AAC frames of the previous piece (gapless decoding)
+        let asr = null;              // audio waiting to be transcribed: { pcm (16 kHz), t0 }
+        const START_CUSHION = 12;    // seconds captioned ahead before the sound starts
 
-        function loadHlsJs() {
-            if (window.Hls) return Promise.resolve();
-            return new Promise((resolve, reject) => {
-                const script = document.createElement("script");
-                script.src = HLS_JS;
-                script.onload = resolve;
-                script.onerror = () => reject(new Error("hls.js"));
-                document.head.append(script);
-            });
-        }
-
-        async function startPlayer(source) {
-            audio = new Audio();
-            audio.preload = "auto";
-            if (audio.canPlayType("application/vnd.apple.mpegurl")) {
-                audio.src = source;                              // iPhone / Safari: native HLS
-            } else {
-                await loadHlsJs();
-                hls = new window.Hls({ liveSyncDurationCount: 4 });
-                hls.loadSource(source);
-                hls.attachMedia(audio);
+        function adtsFrames(adts) {
+            const frames = [];
+            let i = 0;
+            while (i + 7 <= adts.length) {
+                if (adts[i] !== 0xff || (adts[i + 1] & 0xf0) !== 0xf0) { i++; continue; }
+                const len = ((adts[i + 3] & 0x03) << 11) | (adts[i + 4] << 3) | ((adts[i + 5] & 0xe0) >> 5);
+                if (len < 7 || i + len > adts.length) break;
+                frames.push(adts.subarray(i, i + len));
+                i += len;
             }
-            return audio.play();
+            return frames;
         }
 
-        /** Wall-clock time (broadcast time) of what is being heard now. */
-        function playingMs() {
-            if (!audio) return null;
-            if (hls?.playingDate) return hls.playingDate.getTime();
-            const start = audio.getStartDate?.();
-            if (start && !Number.isNaN(start.getTime())) return start.getTime() + audio.currentTime * 1000;
-            if (liveEdgeMs && audio.seekable?.length) {
-                return liveEdgeMs - (audio.seekable.end(audio.seekable.length - 1) - audio.currentTime) * 1000;
+        function concat(parts) {
+            const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+            let o = 0;
+            parts.forEach(p => { out.set(p, o); o += p.length; });
+            return out;
+        }
+
+        /**
+         * Decodes one piece with the last frames of the previous one in front
+         * (then drops them): the decoder's start-up silence falls there, so
+         * the pieces join without gaps or clicks.
+         */
+        async function decodePiece(adts) {
+            const frames = adtsFrames(adts);
+            const prefix = prevTail || [];
+            prevTail = frames.slice(-2);
+            const input = concat([...prefix, ...frames]);
+            let decoded;
+            if (window.__zwordsRadioDecode) {                          // tests only
+                const pcm = await window.__zwordsRadioDecode(input);
+                decoded = ctx.createBuffer(1, pcm.length, RATE);
+                decoded.copyToChannel(pcm, 0);
+            } else {
+                decoded = await ctx.decodeAudioData(input.buffer.slice(input.byteOffset, input.byteOffset + input.byteLength));
+            }
+            const drop = Math.round(decoded.length * prefix.length / Math.max(1, prefix.length + frames.length));
+            const out = ctx.createBuffer(decoded.numberOfChannels, Math.max(1, decoded.length - drop), decoded.sampleRate);
+            for (let c = 0; c < decoded.numberOfChannels; c++) out.copyToChannel(decoded.getChannelData(c).subarray(drop), c);
+            return out;
+        }
+
+        /** Mono 16 kHz copy for the recognizer. */
+        function to16k(buffer) {
+            const n = buffer.numberOfChannels;
+            let mono = buffer.getChannelData(0);
+            if (n > 1) {
+                const mix = new Float32Array(mono.length);
+                for (let c = 0; c < n; c++) {
+                    const data = buffer.getChannelData(c);
+                    for (let i = 0; i < mix.length; i++) mix[i] += data[i] / n;
+                }
+                mono = mix;
+            }
+            if (buffer.sampleRate === RATE) return mono.slice();
+            const ratio = buffer.sampleRate / RATE;
+            const out = new Float32Array(Math.floor(mono.length / ratio));
+            const span = Math.max(1, Math.round(ratio));
+            for (let i = 0; i < out.length; i++) {
+                const x = Math.floor(i * ratio);
+                let sum = 0;
+                for (let k = 0; k < span; k++) sum += mono[x + k] || 0;
+                out[i] = sum / span;                                      // average = gentle low-pass
+            }
+            return out;
+        }
+
+        function schedule() {
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            if (!started) {
+                if (!pending.length || transcribedUntil - pending[0].t0 < START_CUSHION) return;
+                started = true;
+                status("");
+            }
+            while (pending.length) {
+                const piece = pending[0];
+                if (transcribedUntil < piece.t0 + piece.dur - 0.05) break;     // its captions are not ready yet
+                if (nextAt < now + 0.05) nextAt = now + 0.12;                  // (re)start after a wait
+                const source = ctx.createBufferSource();
+                source.buffer = piece.buffer;
+                source.connect(ctx.destination);
+                source.start(nextAt);
+                sources.push(source);
+                source.onended = () => { const i = sources.indexOf(source); if (i >= 0) sources.splice(i, 1); };
+                timeline.push({ ctxStart: nextAt, t0: piece.t0, dur: piece.dur });
+                nextAt += piece.dur;
+                pending.shift();
+                if (nextAt - now > 4) break;                                   // a few seconds ahead is enough
+            }
+            while (timeline.length > 2 && timeline[1].ctxStart + timeline[1].dur < now) timeline.shift();
+        }
+
+        /** Broadcast second being heard right now (exact: the app plays it itself). */
+        function streamNow() {
+            if (!ctx) return null;
+            const now = ctx.currentTime;
+            for (let i = timeline.length - 1; i >= 0; i--) {
+                const entry = timeline[i];
+                if (now >= entry.ctxStart) return entry.t0 + Math.min(now - entry.ctxStart, entry.dur);
             }
             return null;
         }
 
-        // ---------- captions: download the same pieces, cut at pauses, transcribe ----------
+        // ---------- captions: download the pieces, cut at pauses, transcribe ----------
 
         async function poll(myRun) {
             if (myRun !== run) return;
             let next = 3000;
             try {
                 const { text } = await getText(mediaUrl);
-                const { segments, target, edge } = parseMedia(text, mediaUrl);
+                const { segments, target } = parseMedia(text, mediaUrl);
                 next = Math.max(2000, target * 500);
-                if (edge) liveEdgeMs = edge;
-                const now = playingMs();
-                const fresh = segments.filter(seg => !seen.has(seg.seq));
-                // Start with what is about to be heard; never go back in time.
-                const useful = now !== null
-                    ? fresh.filter(seg => seg.pdt === null || seg.pdt + seg.duration * 1000 > now - 1000)
-                    : fresh.slice(-3);
+                const fresh = segments.filter(seg => !seen.has(seg.seq));       // the whole window first: ~30–60 s behind live
                 fresh.forEach(seg => seen.add(seg.seq));
-                queue.push(...useful);
+                queue.push(...fresh);
                 work(myRun);
             } catch (error) {
                 if (myRun === run) status("A rádio não respondeu. Tentando de novo…");
@@ -4247,25 +4319,14 @@
             if (myRun === run) pollTimer = setTimeout(() => poll(myRun), next);
         }
 
-        async function decodeTo16k(adts) {
-            const ctx = new OfflineAudioContext(1, RATE * 30, RATE);
-            const decoded = await ctx.decodeAudioData(adts.buffer.slice(adts.byteOffset, adts.byteOffset + adts.byteLength));
-            if (decoded.numberOfChannels === 1) return decoded.getChannelData(0).slice();
-            const a = decoded.getChannelData(0);
-            const b = decoded.getChannelData(1);
-            const mono = new Float32Array(a.length);
-            for (let i = 0; i < a.length; i++) mono[i] = (a[i] + b[i]) / 2;
-            return mono;
-        }
-
-        /** Index of the quietest 0.3 s between 4 s and 12 s: a pause between words. */
-        function cutPoint(pcm) {
+        /** Index of the quietest 0.3 s between `from` and `to` seconds: a pause between words. */
+        function cutPoint(pcm, from = 2.5, to = 8) {
             const win = Math.round(RATE * 0.3);
-            const from = RATE * 4;
-            const to = Math.min(pcm.length - win, RATE * 12);
-            let best = to;
+            const start = Math.round(RATE * from);
+            const end = Math.min(pcm.length - win, Math.round(RATE * to));
+            let best = end;
             let bestEnergy = Infinity;
-            for (let i = from; i <= to; i += Math.round(RATE * 0.05)) {
+            for (let i = start; i <= end; i += Math.round(RATE * 0.05)) {
                 let e = 0;
                 for (let k = i; k < i + win; k += 4) e += pcm[k] * pcm[k];
                 if (e < bestEnergy) { bestEnergy = e; best = i + Math.round(win / 2); }
@@ -4278,83 +4339,72 @@
             working = true;
             try {
                 while (queue.length && myRun === run) {
-                    // Too far behind what is being heard: skip ahead (never pile up).
-                    const now = playingMs();
-                    while (now !== null && queue.length > 1 && queue[0].pdt !== null && queue[0].pdt + queue[0].duration * 1000 < now - 4000) {
-                        queue.shift();
-                        buffer = null;
-                    }
                     const seg = queue.shift();
                     const response = await fetchWithTimeout(seg.url, 15000);
                     if (!response.ok) continue;
-                    const bytes = new Uint8Array(await response.arrayBuffer());
-                    const decode = window.__zwordsRadioDecode || decodeTo16k;
-                    const pcm = await decode(tsToAdts(bytes), seg);
+                    const buffer = await decodePiece(tsToAdts(new Uint8Array(await response.arrayBuffer())));
                     if (myRun !== run) return;
-                    const startMs = seg.pdt !== null ? seg.pdt : Date.now();
-                    if (!buffer || Math.abs(buffer.startMs + (buffer.pcm.length / RATE) * 1000 - startMs) > 1500) {
-                        buffer = { pcm, startMs };                          // (re)start after a gap
+                    if (streamZero === null && seg.pdt !== null) streamZero = seg.pdt;
+                    const t0 = seg.pdt !== null && streamZero !== null ? (seg.pdt - streamZero) / 1000 : streamCursor;
+                    streamCursor = t0 + buffer.duration;
+                    pending.push({ t0, dur: buffer.duration, buffer });
+
+                    const pcm = to16k(buffer);
+                    if (!asr || Math.abs(asr.t0 + asr.pcm.length / RATE - t0) > 1) {
+                        asr = { pcm, t0 };                                      // (re)start after a gap
+                        transcribedUntil = Math.max(transcribedUntil, t0);
                     } else {
-                        const joined = new Float32Array(buffer.pcm.length + pcm.length);
-                        joined.set(buffer.pcm);
-                        joined.set(pcm, buffer.pcm.length);
-                        buffer.pcm = joined;
+                        const joined = new Float32Array(asr.pcm.length + pcm.length);
+                        joined.set(asr.pcm);
+                        joined.set(pcm, asr.pcm.length);
+                        asr.pcm = joined;
                     }
-                    while (buffer && buffer.pcm.length >= RATE * 8 && myRun === run) {
-                        const cut = cutPoint(buffer.pcm);
-                        const piece = buffer.pcm.slice(0, cut);
-                        const pieceStart = buffer.startMs;
-                        buffer = { pcm: buffer.pcm.slice(cut), startMs: buffer.startMs + (cut / RATE) * 1000 };
+                    // Lines of 2.5–8 s, each cut at a pause: every line is one stretch of speech.
+                    while (asr && asr.pcm.length >= RATE * 8 && myRun === run) {
+                        const cut = cutPoint(asr.pcm);
+                        const piece = asr.pcm.slice(0, cut);
+                        const start = asr.t0;
+                        asr = { pcm: asr.pcm.slice(cut), t0: asr.t0 + cut / RATE };
                         await recognizer();
                         const text = await transcribe(piece);
                         if (myRun !== run) return;
-                        if (text) addLines(text, pieceStart, (piece.length / RATE) * 1000);
-                        status("");
+                        if (text) addLine(text, start, start + cut / RATE);
+                        transcribedUntil = start + cut / RATE;
+                        schedule();
                     }
+                    if (!started && myRun === run) status("Preparando a legenda… o som começa em instantes.");
                 }
             } catch (error) {
-                console.error("radio captions", error);
+                console.error("radio", error);
                 if (myRun === run) {
                     status(/decode|EncodingError|Unable/i.test(String(error?.message || error) + String(error?.name))
-                        ? "Não consegui ler o áudio desta rádio para fazer a legenda neste aparelho. O som continua."
-                        : "O reconhecedor de voz não conseguiu rodar neste aparelho. O som continua.");
+                        ? "Não consegui ler o áudio desta rádio neste aparelho."
+                        : "O reconhecedor de voz não conseguiu rodar neste aparelho.");
                 }
             } finally {
                 working = false;
             }
         }
 
-        function addLines(text, startMs, durationMs) {
+        function addLine(text, start, end) {
             els.empty.hidden = true;
-            const pieces = splitSentences(text).flatMap(chunkSentence);
-            const total = pieces.reduce((n, p) => n + p.length, 0) || 1;
-            let offset = 0;
-            pieces.forEach(sentence => {
-                const line = {
-                    id: ++lineSeq,
-                    text: sentence,
-                    translation: Translate.cached(sentence),
-                    el: null,
-                    start: startMs + (offset / total) * durationMs
-                };
-                offset += sentence.length;
-                line.el = lineElement(sentence, "cue radio-line");
-                line.el.dataset.id = line.id;
-                line.el.classList.add("ahead");
-                els.lines.insertBefore(line.el, ensureInterimElement());
-                lines.push(line);
-            });
+            const line = { id: ++lineSeq, text, translation: Translate.cached(text), el: null, start, end };
+            line.el = lineElement(text, "cue radio-line");
+            line.el.dataset.id = line.id;
+            line.el.classList.add("ahead");
+            els.lines.insertBefore(line.el, ensureInterimElement());
+            lines.push(line);
             while (lines.length > MAX_LINES) lines.shift().el.remove();
-            sync();
         }
 
         /** Captions appear when their words are heard, the current one highlighted. */
         function sync() {
             if (!active) return;
-            const now = playingMs();
+            schedule();
+            const now = streamNow();
             let latest = null;
             lines.forEach(line => {
-                const heard = now === null || line.start <= now + 300;
+                const heard = now !== null && line.start <= now + 0.1;
                 line.el.classList.toggle("ahead", !heard);
                 if (heard) latest = line;
             });
@@ -4370,36 +4420,33 @@
         async function start(key) {
             stop();
             const myRun = ++run;
+            // Inside the tap: iPhone only lets sound start from a touch.
+            if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+            try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (error) { /* ignore */ }
+            ctx.resume();
             station = key;
             paintStations();
             resetCaptions();
             status(`Conectando à ${STATIONS[key].name}…`);
-            let source = null;
+            mediaUrl = null;
             for (const candidate of STATIONS[key].sources) {
                 try {
                     mediaUrl = await resolveMedia(candidate);
-                    source = candidate;
                     break;
                 } catch (error) { /* next address */ }
             }
             if (myRun !== run) return;
-            if (!source) {
+            if (!mediaUrl) {
                 status("Não consegui conectar a essa rádio agora. Tente de novo em alguns minutos.");
                 station = null;
                 paintStations();
                 return;
             }
-            try {
-                await startPlayer(source);
-            } catch (error) {
-                if (myRun === run) status("Toque de novo na rádio para começar a tocar.");
-            }
-            if (myRun !== run) return;
-            status("Preparando a legenda no seu celular…");
+            status("Preparando a legenda… o som começa em instantes.");
             recognizer().catch(() => {
-                if (myRun === run) status("O reconhecedor de voz não conseguiu rodar neste aparelho. O som continua.");
+                if (myRun === run) status("O reconhecedor de voz não conseguiu rodar neste aparelho.");
             });
-            syncTimer = setInterval(sync, 250);
+            syncTimer = setInterval(sync, 200);
             poll(myRun);
         }
 
@@ -4411,17 +4458,17 @@
             syncTimer = null;
             queue.length = 0;
             seen.clear();
-            buffer = null;
+            sources.splice(0).forEach(source => { try { source.stop(); } catch (error) { /* ignore */ } });
+            pending.length = 0;
+            timeline.length = 0;
+            nextAt = 0;
+            started = false;
+            transcribedUntil = -Infinity;
+            streamZero = null;
+            streamCursor = 0;
+            prevTail = null;
+            asr = null;
             current = null;
-            liveEdgeMs = null;
-            try { hls?.destroy(); } catch (error) { /* ignore */ }
-            hls = null;
-            if (audio) {
-                audio.pause();
-                audio.removeAttribute("src");
-                audio.load();
-            }
-            audio = null;
             station = null;
             paintStations();
         }
@@ -4458,7 +4505,9 @@
             open, close,
             get active() { return active; },
             currentLine: () => (active ? current : null),
-            parseMedia
+            parseMedia,
+            debug: () => ({ now: streamNow(), started, transcribedUntil, pending: pending.length,
+                current: current && { start: current.start, end: current.end } })
         };
     })();
 
