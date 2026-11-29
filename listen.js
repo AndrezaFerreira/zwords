@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "33";
+    const APP_VERSION = "34";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2086,6 +2086,7 @@
 
         const target = await resolveTarget(tokens, index);
         target.tap = index;
+        speakTapped(target.isPhrase ? target.headword : span.dataset.w, target.headword);
         if (sentence !== fullSentence) {
             target.full = fullSentence;
             target.fullTap = tapped;
@@ -2447,21 +2448,52 @@
         speechSynthesis.speak(utterance);
     }
 
+    // iPhone only lets a page play sound right after a touch. One player is
+    // "unlocked" on the first touch and reused, so a word can be spoken a
+    // moment later (after the dictionary lookup) without another touch.
+    const player = new Audio();
+    player.preload = "auto";
+    const SILENT = "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
+    function unlockPlayer() {
+        document.removeEventListener("touchend", unlockPlayer, true);
+        document.removeEventListener("click", unlockPlayer, true);
+        if (player.src) return;
+        player.src = SILENT;
+        player.play().catch(() => {});
+        if ("speechSynthesis" in window) {
+            try { speechSynthesis.speak(new SpeechSynthesisUtterance("")); } catch (error) { /* ignore */ }
+        }
+    }
+    document.addEventListener("touchend", unlockPlayer, true);
+    document.addEventListener("click", unlockPlayer, true);
+
+    function recordingUrl(map, text) {
+        const file = map[text] || map[String(text).toLowerCase()];
+        return file && window.ZWordsSharedStatus?.buildAudioUrl(file);
+    }
+
     async function speak(text) {
         const map = await audioMap();
-        const file = map[text] || map[String(text).toLowerCase()];
-        const url = file && window.ZWordsSharedStatus?.buildAudioUrl(file);
+        const url = recordingUrl(map, text);
         if (!url) {
             synthetic(text);
             return;
         }
         try {
-            currentAudio?.pause();
-            currentAudio = new Audio(url);
-            await currentAudio.play();
+            player.pause();
+            player.src = url;
+            await player.play();
         } catch (error) {
             synthetic(text);
         }
+    }
+
+    /** On a tap: the exact form if ZWords recorded it, else its dictionary form. */
+    async function speakTapped(form, headword) {
+        if (els.app.classList.contains("video-tab")) return;     // never over the video's own sound
+        const map = await audioMap();
+        const text = recordingUrl(map, form) ? form : (recordingUrl(map, headword) ? headword : form);
+        speak(text);
     }
 
 
