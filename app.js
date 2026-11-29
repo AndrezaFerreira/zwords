@@ -121,6 +121,80 @@ const MEDIA_BASE_URL =
     "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
 
 
+// Some phones/networks block *.r2.dev (ad blockers, "Private DNS", some
+// browsers). When an image or audio fails there, the same file is asked
+// from our own Worker instead -- automatically, nothing to tap. Once that
+// happened, the backup is used first for a day.
+const MEDIA_FALLBACK_URL =
+    /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname)
+        ? "https://zwords-translate.zwords-api.workers.dev/media/"
+        : `${location.origin}/api/media/`;
+
+const MEDIA_FALLBACK_KEY =
+    "zwords_media_fallback_until";
+
+
+function mediaUseFallback() {
+
+    try {
+        return Number(localStorage.getItem(MEDIA_FALLBACK_KEY) || 0) > Date.now();
+    } catch (error) {
+        return false;
+    }
+
+}
+
+
+function mediaMarkPrimaryDown() {
+
+    try {
+        localStorage.setItem(MEDIA_FALLBACK_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+    } catch (error) {
+        // ignore
+    }
+
+}
+
+
+function mediaFallbackUrl(url) {
+
+    return url && url.startsWith(MEDIA_BASE_URL)
+        ? MEDIA_FALLBACK_URL + url.slice(MEDIA_BASE_URL.length)
+        : url;
+
+}
+
+
+/** The address to use now: the usual one, or the backup if it failed recently. */
+function mediaUrl(url) {
+
+    return mediaUseFallback() ? mediaFallbackUrl(url) : url;
+
+}
+
+
+/** <img onerror>: try the backup address once, then give up quietly. */
+window.zwImageError = function (img) {
+
+    if (img.dataset.fallback) {
+        img.hidden = true;
+        return;
+    }
+
+    const backup = mediaFallbackUrl(img.dataset.src || img.src);
+
+    if (!backup || backup === img.src) {
+        img.hidden = true;
+        return;
+    }
+
+    img.dataset.fallback = "1";
+    mediaMarkPrimaryDown();
+    img.src = backup;
+
+};
+
+
 // ============================================================
 // DECK FILES
 // ============================================================
@@ -3706,12 +3780,40 @@ async function playCardAudio(
 
     try {
 
-        const response =
-            await fetch(
-                audioPath
-            );
+        let response =
+            null;
+
+        try {
+            response =
+                await fetch(
+                    mediaUrl(audioPath)
+                );
+        } catch (error) {
+            response =
+                null;
+        }
+
+        // Usual address blocked or failing: same file from the backup address.
+        if (
+            (!response || !response.ok)
+            &&
+            mediaFallbackUrl(audioPath) !== mediaUrl(audioPath)
+        ) {
+
+            response =
+                await fetch(
+                    mediaFallbackUrl(audioPath)
+                ).catch(() => null);
+
+            if (response?.ok) {
+                mediaMarkPrimaryDown();
+            }
+
+        }
 
         if (
+            !response
+            ||
             !response.ok
         ) {
 
@@ -4006,8 +4108,10 @@ function showCard({
 
 
     const imagePath =
-        ZWordsSharedStatus.buildImageUrl(
-            card.image
+        mediaUrl(
+            ZWordsSharedStatus.buildImageUrl(
+                card.image
+            )
         );
 
 
@@ -4179,6 +4283,7 @@ function showCard({
             ? `
                 <img
                     class="card-image"
+                    onerror="zwImageError(this)"
                     src="${
                         escapeHtml(
                             imagePath

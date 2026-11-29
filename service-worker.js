@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen53";
+    "zwords-static-v20261128-listen54";
 
 const MEDIA_CACHE =
     "zwords-media-v1";
@@ -119,6 +119,29 @@ self.addEventListener(
         // never cached here -- only unzipped/cached via the
         // bulk offline-install flow in app.js.
         // ====================================================
+
+        // Backup address of the same media (when *.r2.dev is blocked).
+        if (
+            requestURL.href.startsWith(
+                "https://zwords-translate.zwords-api.workers.dev/media/"
+            )
+            ||
+            (
+                requestURL.origin === self.location.origin
+                &&
+                requestURL.pathname.startsWith("/api/media/")
+            )
+        ) {
+
+            event.respondWith(
+                mediaRequest(
+                    event.request
+                )
+            );
+
+            return;
+        }
+
 
         if (
             requestURL.href.startsWith(

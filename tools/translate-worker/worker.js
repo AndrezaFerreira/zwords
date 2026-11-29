@@ -2,6 +2,7 @@
 //
 //   POST /translate {texts: [...]}          sentence translations (Llama 3.3 70B)
 //   POST /meaning   {sentence, phrase}      how the word/expression is translated IN that sentence
+//   GET  /media/<path>                      ZWords images/audio (backup when the r2.dev address is blocked)
 //
 // Uses only Cloudflare Workers AI (binding named AI). Every answer is cached
 // for 30 days, so each sentence costs once.
@@ -153,6 +154,49 @@ async function meaningOf(env, sentence, phrase) {
     return null;
 }
 
+// Backup address for the ZWords images and audio: some phones/networks block
+// *.r2.dev. Uses the R2 bucket directly when bound as MEDIA, otherwise r2.dev.
+const MEDIA_ORIGIN = "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
+const MEDIA_PATH = /^\/media\/([\w-]+\/[\w.\-/]+\.(?:webp|jpe?g|png|gif|mp3|m4a|ogg|wav))$/i;
+const MEDIA_TYPES = { webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", gif: "image/gif",
+    mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", wav: "audio/wav" };
+
+async function media(env, ctx, path) {
+    const match = path.match(MEDIA_PATH);
+    if (!match || match[1].includes("..")) return new Response("not found", { status: 404 });
+    const key = match[1];
+    const headers = {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": `public, max-age=${CACHE_SECONDS}, immutable`
+    };
+    const cacheId = new Request("https://zwords-media.cache/" + key);
+    if (typeof caches !== "undefined") {
+        const hit = await caches.default.match(cacheId);
+        if (hit) return hit;
+    }
+    let body = null;
+    let type = MEDIA_TYPES[key.split(".").pop().toLowerCase()] || "application/octet-stream";
+    if (env.MEDIA) {
+        const object = await env.MEDIA.get(key);
+        if (!object) return new Response("not found", { status: 404, headers });
+        body = object.body;
+        type = object.httpMetadata?.contentType || type;
+    } else {
+        let upstream;
+        try {
+            upstream = await fetch(MEDIA_ORIGIN + key);
+        } catch (error) {
+            return new Response("", { status: 502, headers });
+        }
+        if (!upstream.ok) return new Response("", { status: upstream.status, headers });
+        body = upstream.body;
+        type = upstream.headers.get("content-type") || type;
+    }
+    const response = new Response(body, { headers: { ...headers, "Content-Type": type } });
+    if (typeof caches !== "undefined") ctx.waitUntil(caches.default.put(cacheId, response.clone()));
+    return response;
+}
+
 async function readBody(request) {
     try {
         return JSON.parse(await request.text());
@@ -186,8 +230,9 @@ export async function handleApi(request, env, ctx, path) {
         if (request.method === "OPTIONS") return new Response(null, { headers: cors(origin) });
 
         if (url.pathname === "/" || url.pathname === "/health") {
-            return json({ ok: true, ai: Boolean(env.AI), version: CACHE_VERSION }, 200, origin);
+            return json({ ok: true, ai: Boolean(env.AI), media: true, version: CACHE_VERSION }, 200, origin);
         }
+        if (url.pathname.startsWith("/media/") && request.method === "GET") return media(env, ctx, url.pathname);
         if (!env.AI) return json({ error: "Workers AI binding (AI) missing" }, 500, origin);
 
         if (url.pathname === "/translate") {
