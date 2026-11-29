@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "37";
+    const APP_VERSION = "38";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -291,10 +291,12 @@
             return shards.get(name);
         }
 
+        let formsLoaded = null;
         function forms() {
             if (!formsPromise) {
                 formsPromise = loadJson(`data/listen/forms.json?v=${DICT_VERSION}`).then(data => {
                     if (data === null) formsPromise = null;
+                    else formsLoaded = data;
                     return data || {};
                 });
             }
@@ -379,7 +381,22 @@
             return fallback || { key: w, entry: null };
         }
 
-        return { lemma, entry };
+        /** Instant guesses of a word's base form (no file loading): for the tap's voice. */
+        function quickBases(word) {
+            const out = new Set([word]);
+            if (formsLoaded?.[word]) out.add(formsLoaded[word]);
+            if (word.endsWith("ies")) out.add(word.slice(0, -3) + "y");
+            if (word.endsWith("es")) out.add(word.slice(0, -2));
+            if (word.endsWith("s")) out.add(word.slice(0, -1));
+            if (word.endsWith("ied")) out.add(word.slice(0, -3) + "y");
+            if (word.endsWith("ed")) out.add(word.slice(0, -2)).add(word.slice(0, -1));
+            if (word.endsWith("ing")) out.add(word.slice(0, -3)).add(word.slice(0, -3) + "e");
+            const doubled = word.match(/^(.*?)([bdgklmnprtz])\2(?:ed|ing)$/);    // digging, stopped
+            if (doubled) out.add(doubled[1] + doubled[2]);
+            return [...out];
+        }
+
+        return { lemma, entry, forms, quickBases };
     })();
 
 
@@ -395,13 +412,46 @@
         const SEPARABLE = new Set(["up", "down", "out", "off", "in", "on", "back", "away", "over", "around", "round",
             "about", "through", "along", "together", "apart", "aside", "forward", "across", "by", "behind", "ahead"]);
 
+        let loaded = null;
         function load() {
             if (!promise) {
                 promise = fetchWithTimeout(`data/listen/phrasal.json?v=${DICT_VERSION}`, 15000)
                     .then(r => (r.ok ? r.json() : {}))
+                    .then(table => { loaded = table; return table; })
                     .catch(() => { promise = null; return {}; });
             }
             return promise;
+        }
+
+        /**
+         * Instant version of find(), used inside the tap so the voice can say
+         * the whole expression right away. Returns its positions, or null.
+         */
+        function quick(tokens, index) {
+            if (!loaded || !tokens[index]?.w) return null;
+            let best = null;
+            for (let start = Math.max(0, index - 7); start <= index; start++) {
+                const word = tokens[start].w;
+                if (!word) continue;
+                for (const first of Dict.quickBases(word)) {
+                    for (const [, pattern] of loaded[first] || []) {
+                        const positions = matchAt(tokens, start, pattern);
+                        if (!positions || !positions.includes(index)) continue;
+                        const literals = pattern.filter(item => !"~@#".includes(item)).length;
+                        const score = literals * 10 - (positions[positions.length - 1] - positions[0]);
+                        if (!best || score > best.score) best = { score, positions };
+                    }
+                }
+            }
+            if (best) return best.positions;
+            // Verb + particle not in the list ("dug around"): the verb must start known expressions.
+            const isVerb = w => Dict.quickBases(w).some(base => (loaded[base] || []).length);
+            const tapped = tokens[index].w;
+            let verbAt = -1;
+            if (LOOSE_PARTICLES.has(tapped) && index > 0 && !breaksBefore(tokens, index)) verbAt = index - 1;
+            else if (tokens[index + 1]?.w && LOOSE_PARTICLES.has(tokens[index + 1].w) && !breaksBefore(tokens, index + 1)) verbAt = index;
+            if (verbAt < 0 || !tokens[verbAt].w || DETERMINERS.has(tokens[verbAt - 1]?.w) || !isVerb(tokens[verbAt].w)) return null;
+            return [verbAt, verbAt + 1];
         }
 
         const matches = (item, word) => item.split("/").includes(word);
@@ -510,7 +560,7 @@
             };
         }
 
-        return { find, load };
+        return { find, load, quick };
     })();
 
 
@@ -2007,29 +2057,20 @@
         const tokens = tokenize(sentence);
         // The voice starts inside the tap (iPhone requires it) and says the
         // whole expression once it is known ("gave up", not just "gave").
-        const voice = !els.app.classList.contains("video-tab");
-        const plain = text => String(text || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
-        let said = false;
-        const sayWord = () => { if (!said) { said = true; speak(plain(span.textContent)); } };
-        const slowLookup = voice ? setTimeout(sayWord, 700) : null;
-        if (voice) primeVoice();
+        if (!els.app.classList.contains("video-tab")) {
+            const plain = text => String(text || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
+            const positions = Phrasal.quick(tokens, index);
+            const words = positions
+                ? tokens.slice(Math.min(...positions), Math.max(...positions) + 1).map(t => plain(t.t)).filter(Boolean)
+                : [plain(span.textContent)];
+            speak(words.join(" "));
+        }
         if (navigator.vibrate) navigator.vibrate(12);
         flash([span]);
         const bubble = Bubble.show(span);
 
         const target = await resolveTarget(tokens, index);
         target.tap = index;
-        if (voice) {
-            clearTimeout(slowLookup);
-            if (!said && target.isPhrase && target.positions?.length) {
-                said = true;
-                const first = Math.min(...target.positions);
-                const last = Math.max(...target.positions);
-                speak(tokens.slice(first, last + 1).map(t => plain(t.t)).filter(Boolean).join(" "));
-            } else {
-                sayWord();
-            }
-        }
         if (sentence !== fullSentence) {
             target.full = fullSentence;
             target.fullTap = tapped;
@@ -2368,6 +2409,10 @@
 
     // ZWords' own recordings (data/audio_map.json → R2) play even with the
     // iPhone's silent switch on, unlike the browser's synthetic voice.
+    // Phrasal verbs and irregular forms ready before the first tap (for the voice).
+    Phrasal.load();
+    Dict.forms();
+
     // Voices load late on some phones: ask early so the first tap has one.
     if ("speechSynthesis" in window) {
         speechSynthesis.getVoices();
@@ -2385,16 +2430,6 @@
         if (voice) utterance.voice = voice;
         speechSynthesis.resume();
         speechSynthesis.speak(utterance);
-    }
-
-    /** Inaudible utterance inside a tap: lets the real one play a moment later on iPhone. */
-    function primeVoice() {
-        if (!("speechSynthesis" in window)) return;
-        try {
-            const silent = new SpeechSynthesisUtterance(" ");
-            silent.volume = 0;
-            speechSynthesis.speak(silent);
-        } catch (error) { /* ignore */ }
     }
 
     /** Pronunciation always with the device's own voice. */
