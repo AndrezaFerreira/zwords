@@ -264,7 +264,8 @@ button {
     -webkit-overflow-scrolling: touch;
 }
 
-.empty {
+.empty,
+.guide {
     max-width: 420px;
     margin: 12vh auto 0;
     text-align: center;
@@ -272,7 +273,8 @@ button {
     line-height: 1.5;
 }
 
-.empty h1 {
+.empty h1,
+.guide h1 {
     margin: 0 0 16px;
     color: var(--text);
     font-size: 1.7rem;
@@ -951,8 +953,7 @@ button {
 }
 
 /* Video tab: the captions come from the video itself, no microphone. */
-.video-tab .controls,
-.video-tab .empty {
+.video-tab .controls {
     display: none;
 }
 
@@ -1464,7 +1465,6 @@ button {
 }
 
 .radio-tab .controls,
-.radio-tab .empty,
 .radio-tab .live-pill {
     display: none !important;
 }
@@ -1549,4 +1549,39 @@ button {
 
 .context-coll strong {
     color: var(--accent-text);
+}
+
+
+/* the same guide on every tab */
+.guide-taps {
+    display: inline-grid;
+    gap: 6px;
+    margin: 6px 0 0;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    list-style: none;
+    text-align: left;
+    font-size: 0.92rem;
+}
+
+.guide-taps strong {
+    color: var(--text);
+}
+
+.video-tab .empty,
+.radio-tab .empty {
+    margin-top: 6vh;
+}
+
+.book-guide {
+    margin: 2vh auto 18px;
+}
+
+.book-library {
+    text-align: center;
+}
+
+.book-library .book-list {
+    text-align: left;
 }
