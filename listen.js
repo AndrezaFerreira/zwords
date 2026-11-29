@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "48";
+    const APP_VERSION = "49";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1023,14 +1023,17 @@
 
         /** How a word/expression is translated IN this sentence: {pos, meanings[]}. */
         async function meaning(sentenceText, phrase, { urgent = false } = {}) {
-            const key = "c:" + sentenceText.trim() + "\u0000" + phrase.trim().toLowerCase();
+            const key = "c2:" + sentenceText.trim() + "\u0000" + phrase.trim().toLowerCase();
             if (cache.has(key)) return cache.get(key);
             const run = urgent ? (task => task()) : limited;
             return run(async () => {
                 const data = await post("/meaning", { sentence: sentenceText.trim(), phrase: phrase.trim() }, urgent);
                 const result = {
                     pos: String(data.pos || ""),
-                    meanings: (Array.isArray(data.meanings) ? data.meanings : []).map(String).filter(Boolean).slice(0, 3)
+                    meanings: (Array.isArray(data.meanings) ? data.meanings : []).map(String).filter(Boolean).slice(0, 3),
+                    collocation: data.collocation?.phrase && data.collocation?.translation
+                        ? { phrase: String(data.collocation.phrase), translation: String(data.collocation.translation) }
+                        : null
                 };
                 if (result.meanings.length) remember(key, result);
                 return result;
@@ -1251,6 +1254,21 @@
      * sentence with the expression in [brackets] for the exact contextual
      * word ("Ela [desistiu] de fumar").
      */
+    /**
+     * The AI's collocation, kept only if its words (except small ones like "a")
+     * are really in this sentence and it is more than the tapped expression.
+     */
+    function realCollocation(found, target) {
+        if (!found?.phrase || target.isPhrase) return null;
+        const words = String(found.phrase).toLowerCase().split(/\s+/).filter(Boolean);
+        if (words.length < 2) return null;
+        const sentence = new Set();
+        (target.tokens || []).forEach(t => t.w && Dict.quickBases(t.w).forEach(b => sentence.add(b)));
+        const content = words.filter(w => !["a", "an", "the", "to", "of", "one's", "someone", "something", "sb", "sth"].includes(w));
+        if (!content.length || !content.every(w => sentence.has(w) || [...sentence].some(b => Dict.quickBases(w).includes(b)))) return null;
+        return { phrase: found.phrase, translation: cleanGloss(found.translation) };
+    }
+
     async function explainTarget(target, sentenceTranslation, { network = true, urgent = false } = {}) {
         if (network && !target.translations?.length) {
             target.translations = (await WikiTranslations.get(target.lookup || target.key)) || [];
@@ -1258,6 +1276,7 @@
         let contextual = "";
         let alternatives = [];
         let aiPos = "";
+        let collocation = null;
         if (network && target.tokens && target.positions?.length) {
             // Our translator's AI: how this word/expression is translated IN this sentence.
             const sentenceText = target.tokens.map(t => t.t).join(" ");
@@ -1273,6 +1292,7 @@
             contextual = useful[0] || "";
             alternatives = useful.slice(1);
             aiPos = answer?.pos || "";
+            collocation = realCollocation(answer?.collocation, target);
         }
         const english = new Set([
             ...String(target.form || "").split(" "), ...String(target.lookup || "").split(" "), target.key
@@ -1291,6 +1311,7 @@
         return {
             gloss,
             alternatives: alternatives.filter(a => fold(a) !== fold(gloss)),
+            collocation,
             pos: sense ? sense[0] : (pick.pos || target.posHint || aiPos || ""),
             definition: sense ? sense[1] : "",
             senseId: sense ? sense[3] : "",
@@ -1644,6 +1665,7 @@
                     if (!context.translation && translation) context.translation = translation;
                     if (!context.gloss && !context.definition && meaning && (meaning.gloss || meaning.definition)) {
                         Object.assign(context, {
+                            ...(meaning.collocation ? { coll: meaning.collocation } : {}),
                             gloss: meaning.gloss,
                             definition: meaning.definition,
                             pos: meaning.pos,
@@ -2276,6 +2298,7 @@
         // The contextual meaning does not wait for the sentence translation.
         const meaningPromise = explainTarget(target, translation || Translate.cached(sentence), { urgent: true });
         meaningPromise.then(meaning => {
+            if (meaning.collocation) Bubble.extra(bubble, `${meaning.collocation.phrase} · ${meaning.collocation.translation}`);
             if (!meaning.viaNetwork || !meaning.gloss) return;
             const others = (meaning.alternatives.length ? meaning.alternatives : pick.top)
                 .filter(t => fold(t) !== fold(meaning.gloss)).slice(0, 2);
@@ -2366,7 +2389,22 @@
             timer = setTimeout(hide, 4000);
         }
 
-        return { show, label, fill, fillWords, hide };
+        /** A third line, e.g. the collocation: "heavy rain · chuva forte". */
+        function extra(el, text) {
+            if (current?.el !== el) return;
+            let node = el.querySelector(".bubble-extra");
+            if (!node) {
+                node = document.createElement("span");
+                node.className = "bubble-extra";
+                el.append(node);
+            }
+            node.textContent = text;
+            place(current);
+            clearTimeout(timer);
+            timer = setTimeout(hide, 5000);
+        }
+
+        return { show, label, fill, fillWords, extra, hide };
     })();
 
     function setMode(next) {
@@ -2734,6 +2772,7 @@
                         ? `<p class="context-gloss"><span class="context-label">neste contexto</span> ${escapeHtml(cleanGloss(c.gloss))}</p>`
                         : `<p class="context-definition">Buscando a tradução neste contexto…</p>`}
                     ${c.definition ? `<p class="context-definition">${escapeHtml(cleanDefinition(c.definition))}</p>` : ""}
+                    ${c.coll ? `<p class="context-coll"><span class="context-label">collocation</span> <strong>${escapeHtml(c.coll.phrase)}</strong> · ${escapeHtml(c.coll.translation)}</p>` : ""}
                     <p class="context-sentence">${highlightForm(c.sentence, c.form)}</p>
                     <p class="context-translation">${escapeHtml(c.translation || "Tradução da frase pendente (precisa de internet).")}</p>
                     <div class="context-meta">
@@ -2888,6 +2927,7 @@
                         ${profile.summary ? `<p class="card-top">${escapeHtml(profile.summary)}</p>` : ""}
                         ${context.gloss ? `<p class="context-gloss"><span class="context-label">neste contexto</span> ${escapeHtml(cleanGloss(context.gloss))}</p>` : ""}
                         ${context.definition ? `<p class="context-definition">${escapeHtml(cleanDefinition(context.definition))}</p>` : ""}
+                        ${context.coll ? `<p class="context-coll"><span class="context-label">collocation</span> <strong>${escapeHtml(context.coll.phrase)}</strong> · ${escapeHtml(context.coll.translation)}</p>` : ""}
                         <p class="context-translation">${escapeHtml(context.translation || "")}</p>
                     </div>` : ""}
             </div>
