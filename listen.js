@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "45";
+    const APP_VERSION = "46";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -3133,6 +3133,32 @@
             return { problem: `O YouTube não entregou a legenda deste vídeo (${reason || response.status}).` };
         }
 
+        // Where each video was left (survives reloads and app updates).
+        let videoId = null;
+        let lastSaved = 0;
+        const positionKey = id => `zwl_video_pos_${id}`;
+        function savedPosition(id) {
+            try {
+                const value = JSON.parse(localStorage.getItem(positionKey(id)) || "null");
+                return value && Number.isFinite(value.t) ? value.t : 0;
+            } catch (error) {
+                return 0;
+            }
+        }
+        function savePosition(force = false) {
+            if (!videoId || !player?.getCurrentTime) return;
+            if (!force && Date.now() - lastSaved < 2000) return;
+            lastSaved = Date.now();
+            try {
+                const t = player.getCurrentTime();
+                const d = player.getDuration?.() || 0;
+                if (d && t > d - 5) localStorage.removeItem(positionKey(videoId));   // finished: start over next time
+                else if (t > 1) localStorage.setItem(positionKey(videoId), JSON.stringify({ t, at: Date.now() }));
+            } catch (error) { /* ignore */ }
+        }
+        window.addEventListener("pagehide", () => savePosition(true));
+        document.addEventListener("visibilitychange", () => { if (document.hidden) savePosition(true); });
+
         async function open(text) {
             const id = parseId(text);
             if (!id) {
@@ -3146,14 +3172,17 @@
             els.videoFrame.hidden = false;
             resetCaptions();
             status("Buscando a legenda do YouTube…");
+            savePosition(true);
+            videoId = id;
+            const resumeAt = Math.floor(savedPosition(id));
             try {
                 await loadApi();
                 if (player?.cueVideoById) {
-                    player.cueVideoById(id);
+                    player.cueVideoById({ videoId: id, startSeconds: resumeAt });
                 } else {
                     player = new YT.Player("ytPlayer", {
                         videoId: id,
-                        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, cc_load_policy: 0 },
+                        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, cc_load_policy: 0, start: resumeAt },
                         events: { onStateChange: onState }
                     });
                 }
@@ -3173,6 +3202,7 @@
         }
 
         function close() {
+            savePosition(true);
             active = false;
             current = null;
             stopSync();
@@ -3183,6 +3213,7 @@
         function onState(event) {
             if (event.data === YT.PlayerState.PLAYING) startSync();
             else stopSync();
+            if (event.data === YT.PlayerState.PAUSED) savePosition(true);
             sync();
         }
 
@@ -3202,6 +3233,7 @@
 
         function sync() {
             if (!active || !player?.getCurrentTime) return;
+            savePosition();
             const cues = cueLines();
             if (!cues.length) return;
             const time = player.getCurrentTime() + 0.2;
@@ -4353,6 +4385,7 @@
     /** Header tabs: Ouvir (microphone), Vídeo, Livros. */
     function syncTabs() {
         const current = Books.active ? "books" : (!els.videoPanel.hidden ? "video" : (Radio.active ? "radio" : "listen"));
+        try { localStorage.setItem("zwl_tab", current); } catch (error) { /* ignore */ }
         [[listenButton, "listen"], [els.videoButton, "video"], [els.radioButton, "radio"], [els.booksButton, "books"]].forEach(([button, name]) => {
             button.setAttribute("aria-selected", String(name === current));
         });
@@ -4417,7 +4450,17 @@
     setMode(mode);
     checkSupport();
     ZWordsLink.refresh();
-    if (location.hash === "#books") Books.open();
+    // Back where you were: the same tab and, on Vídeo, the same video at the same point.
+    let lastTab = "listen";
+    try { lastTab = localStorage.getItem("zwl_tab") || "listen"; } catch (error) { /* ignore */ }
+    if (location.hash === "#books" || lastTab === "books") {
+        Books.open();
+    } else if (lastTab === "video") {
+        els.videoButton.click();
+        if (els.videoUrl.value) Video.open(els.videoUrl.value);
+    } else if (lastTab === "radio") {
+        els.radioButton.click();
+    }
     syncTabs();
     loadSavedForms().then(enrichPending).then(refreshOutdated);
     window.addEventListener("online", () => enrichPending().then(refreshOutdated));
