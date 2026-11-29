@@ -36,7 +36,22 @@ def shard_of(key: str) -> str:
 SLOTS = {"something", "somebody", "someone", "sth", "sb", "somewhere", "doing", "do"}
 POSSESSIVE = {"your", "one's", "someone's", "somebody's", "his/her"}
 REFLEXIVE = {"yourself", "oneself", "myself", "himself", "herself", "themselves"}
-PHRASE_POS = {"phrasal verb", "verb", "verb phrase", "idiom"}
+# Every multi-word card of the Phrases deck is an expression worth recognizing on
+# a tap ("at least", "in the least", "of course", "ice cream"), whatever its class...
+PHRASE_POS = None
+VERB_POS = {"phrasal verb", "verb", "verb phrase", "idiom"}
+# ...except two-word pairs of very common words, which would match ordinary text
+# ("all of", "as you", "in one"), unless they really are set expressions.
+KEEP_COMMON = {"after all", "at all", "at first", "because of", "other than", "if only", "all but", "as for",
+               "as to", "for good", "in time", "just now", "only just", "that said", "but for", "if not",
+               "in all", "all over", "of all", "time out", "out of", "all about", "just about", "not that"}
+
+
+def too_generic(pattern) -> bool:
+    from wordfreq import zipf_frequency
+    words = [w for w in pattern if w not in ("~", "@", "#")]
+    return (len(words) == 2 and " ".join(pattern) not in KEEP_COMMON
+            and all(zipf_frequency(w.split("/")[0], "en") > 6.0 for w in words))
 
 
 def phrase_pattern(text: str):
@@ -85,6 +100,7 @@ SUPPLEMENT = [
 def build_phrasal() -> dict:
     groups: dict[str, dict] = {}
     sources = [("05_cards_phrasal_verbs.json", None), ("03_cards_phrases.json", PHRASE_POS)]
+    variants = []
     for filename, allowed_pos in sources:
         with open(os.path.join(DATA, filename), encoding="utf-8") as f:
             cards = json.load(f)
@@ -97,12 +113,23 @@ def build_phrasal() -> dict:
             definition = (card.get("definition_pt") or "").strip()
             if not pattern or not definition:
                 continue
+            if deck == "phrases" and (card.get("part_of_speech") or "") not in VERB_POS and too_generic(pattern):
+                continue
             key = " ".join(pattern)
             group = groups.setdefault(key, {"display": display, "pattern": pattern, "senses": [], "seen": set()})
             if definition in group["seen"]:
                 continue
             group["seen"].add(definition)
             group["senses"].append([card.get("part_of_speech") or "", definition, deck, card.get("sense_id") or ""])
+            # "not in the least": the "not" often hides in "wasn't", "didn't", "never"…
+            if pattern[0] == "not" and len(pattern) >= 3:
+                variants.append((pattern[1:], key))
+
+    for rest, key in variants:
+        rest_key = " ".join(rest)
+        if rest_key not in groups:
+            groups[rest_key] = {"display": groups[key]["display"], "pattern": rest, "senses": groups[key]["senses"],
+                                "seen": set(), "variant_of": key}
 
     for phrase in SUPPLEMENT:
         pattern = phrase.split()
