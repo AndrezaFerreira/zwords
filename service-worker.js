@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen55";
+    "zwords-static-v20261128-listen56";
 
 const MEDIA_CACHE =
     "zwords-media-v1";
@@ -43,7 +43,10 @@ self.addEventListener(
 
                 const validCaches = [
                     STATIC_CACHE,
-                    MEDIA_CACHE
+                    MEDIA_CACHE,
+                    // app.js OFFLINE_STATIC_CACHE: holds the "everything
+                    // downloaded" marker -- never wiped by an app update.
+                    "zwords-static-vb8139e8b5a"
                 ];
 
 

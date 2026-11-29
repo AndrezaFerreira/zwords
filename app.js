@@ -172,15 +172,28 @@ function mediaFallbackUrl(url) {
 }
 
 
-/** The address to use now: the usual one, or the backup if it failed recently. */
+/**
+ * The address to use now. After the one-time download everything is saved
+ * on the phone under the usual address, so that one is always used (it is
+ * answered from the phone, even when the network blocks it). Otherwise the
+ * backup is used first if the usual address failed recently.
+ */
 function mediaUrl(url) {
 
-    return mediaUseFallback() ? mediaFallbackUrl(url) : url;
+    let downloaded = false;
+
+    try {
+        downloaded = localStorage.getItem("zwords_offline_done") === "1";
+    } catch (error) {
+        downloaded = false;
+    }
+
+    return !downloaded && mediaUseFallback() ? mediaFallbackUrl(url) : url;
 
 }
 
 
-/** <img onerror>: try the backup address once, then give up quietly. */
+/** <img onerror>: try the other address once (usual ⇄ backup), then give up quietly. */
 window.zwImageError = function (img) {
 
     if (img.dataset.fallback) {
@@ -188,16 +201,24 @@ window.zwImageError = function (img) {
         return;
     }
 
-    const backup = mediaFallbackUrl(img.dataset.src || img.src);
+    const src = img.src;
+    const backupPrefix = MEDIA_FALLBACK_URL;
+    const other = src.startsWith(backupPrefix)
+        ? MEDIA_BASE_URL + src.slice(backupPrefix.length)    // the copy saved on the phone
+        : mediaFallbackUrl(src);
 
-    if (!backup || backup === img.src) {
+    if (!other || other === src) {
         img.hidden = true;
         return;
     }
 
     img.dataset.fallback = "1";
-    mediaMarkPrimaryDown();
-    img.src = backup;
+
+    if (!src.startsWith(backupPrefix)) {
+        mediaMarkPrimaryDown();
+    }
+
+    img.src = other;
 
 };
 
@@ -6808,6 +6829,12 @@ async function initializeOfflineTest() {
         await hasOfflineCompleteMarker()
     ) {
 
+        try {
+            localStorage.setItem("zwords_offline_done", "1");
+        } catch (error) {
+            // ignore
+        }
+
         if (banner) {
             banner.hidden = true;           // done once: never shown again
         }
@@ -7322,6 +7349,12 @@ async function initializeOfflineTest() {
                 // ====================================================
 
                 await saveOfflineCompleteMarker();
+
+                try {
+                    localStorage.setItem("zwords_offline_done", "1");
+                } catch (error) {
+                    // ignore
+                }
 
 
                 progressBar.style.width =
