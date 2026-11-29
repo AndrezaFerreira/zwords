@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZWords · Diagnóstico</title>
+    <style>
+        body { margin: 0; padding: 20px 16px 40px; background: #f7f4fb; color: #1d1d1f;
+               font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        h1 { margin: 0 0 4px; font-size: 1.4rem; }
+        p.note { margin: 0 0 16px; color: #6b6577; font-size: 0.9rem; }
+        ul { margin: 0; padding: 0; list-style: none; }
+        li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; padding: 12px 14px;
+             border-radius: 14px; background: #fff; box-shadow: 0 3px 12px rgba(45, 25, 55, 0.06); }
+        li b { display: block; }
+        li span { color: #6b6577; font-size: 0.85rem; word-break: break-word; }
+        .icon { flex: none; width: 1.4em; text-align: center; }
+        img.probe { width: 1px; height: 1px; opacity: 0; position: absolute; }
+    </style>
+</head>
+<body>
+    <h1>ZWords · Diagnóstico</h1>
+    <p class="note">Espere uns 15 segundos e mande um print desta tela inteira.</p>
+    <ul id="out"></ul>
+
+    <script>
+        const R2 = "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
+        const BACKUP = "https://zwords-translate.zwords-api.workers.dev/media/";
+        const IMAGE = "images/d8e5f35a-9b6b-4d7c-b12b-def6e64cd721.webp";
+        const out = document.getElementById("out");
+
+        function row(title) {
+            const li = document.createElement("li");
+            li.innerHTML = `<span class="icon">⏳</span><div><b>${title}</b><span>testando…</span></div>`;
+            out.append(li);
+            return (ok, detail) => {
+                li.querySelector(".icon").textContent = ok === null ? "ℹ️" : ok ? "✅" : "❌";
+                li.querySelector("div span").textContent = detail;
+            };
+        }
+
+        function loadImage(src, ms = 12000) {
+            return new Promise(resolve => {
+                const img = new Image();
+                img.className = "probe";
+                const t0 = performance.now();
+                const timer = setTimeout(() => resolve([false, "não respondeu em 12 s"]), ms);
+                img.onload = () => { clearTimeout(timer); resolve([true, `abriu em ${Math.round(performance.now() - t0)} ms (${img.naturalWidth}×${img.naturalHeight})`]); };
+                img.onerror = () => { clearTimeout(timer); resolve([false, "bloqueado ou com erro"]); };
+                img.src = src + (src.includes("?") ? "&" : "?") + "diag=" + Date.now();
+                document.body.append(img);
+            });
+        }
+
+        async function fetchTest(url, init) {
+            const t0 = performance.now();
+            try {
+                const response = await fetch(url, { cache: "no-store", ...init });
+                return [response.ok || response.status === 206, `HTTP ${response.status} em ${Math.round(performance.now() - t0)} ms`];
+            } catch (error) {
+                return [false, "bloqueado ou sem conexão (" + (error.message || error) + ")"];
+            }
+        }
+
+        (async () => {
+            const device = row("Aparelho e navegador");
+            device(null, navigator.userAgent);
+
+            const sw = row("Modo offline (service worker)");
+            if (!("serviceWorker" in navigator)) sw(false, "este navegador não suporta");
+            else {
+                const reg = await navigator.serviceWorker.getRegistration("./");
+                sw(Boolean(reg?.active), reg?.active ? "ativo" : "não está ativo (abra o ZWords normal uma vez e volte aqui)");
+            }
+
+            const r2 = row("Imagens pelo endereço normal (r2.dev)");
+            r2(...await loadImage(R2 + IMAGE));
+
+            const backup = row("Imagens pelo endereço reserva (workers.dev)");
+            backup(...await loadImage(BACKUP + IMAGE));
+
+            const github = row("Pacotes do download completo (GitHub)");
+            github(...await fetchTest("https://raw.githubusercontent.com/AndrezaFerreira/zwords/media/packages/images-001.zip", { headers: { Range: "bytes=0-99" } }));
+
+            const progress = row("Download completo");
+            let done = 0;
+            try { done = JSON.parse(localStorage.getItem("zwords_offline_packages_v1") || "[]").length; } catch (e) { /* ignore */ }
+            let complete = false;
+            try { complete = Boolean(await (await caches.open("zwords-static-vb8139e8b5a")).match("./__zwords_offline_complete_v1__")); } catch (e) { /* ignore */ }
+            progress(null, complete ? "terminado" : `${done} de 447 pacotes (as imagens são os 192 primeiros)`);
+
+            const fallback = row("ZWords usando o endereço reserva");
+            let until = 0;
+            try { until = Number(localStorage.getItem("zwords_media_fallback_until") || 0); } catch (e) { /* ignore */ }
+            fallback(null, until > Date.now() ? "sim" : "não");
+
+            const space = row("Espaço disponível para o ZWords");
+            if (navigator.storage?.estimate) {
+                const { usage = 0, quota = 0 } = await navigator.storage.estimate();
+                const gb = n => (n / 1e9).toFixed(2) + " GB";
+                space(quota - usage > 8.6e9, `usado ${gb(usage)} de ${gb(quota)} permitidos`);
+            } else {
+                space(null, "o navegador não informa");
+            }
+        })();
+    </script>
+</body>
+</html>
