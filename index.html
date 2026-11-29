@@ -53,7 +53,7 @@
 
     <link
         rel="stylesheet"
-        href="style.css?v=20261129-books2"
+        href="style.css?v=20261129-autodl"
     >
 </head>
 
@@ -90,6 +90,25 @@
 
 
 
+
+
+            <section class="auto-download" id="autoDownload" hidden>
+
+                <button id="offlineTestButton" type="button" hidden>Download</button>
+
+                <p class="auto-download-title">
+                    Downloading images and audio · only once
+                </p>
+
+                <div id="offlineTestStatus" class="auto-download-status">
+                    Starting…
+                </div>
+
+                <div class="auto-download-progress">
+                    <div id="offlineTestProgressBar" class="auto-download-bar"></div>
+                </div>
+
+            </section>
 
 
             <section class="collections">
@@ -379,7 +398,7 @@
 
     <script src="shared/word-status.js?v=1"></script>
 
-    <script src="app.js?v=20261129-media"></script>
+    <script src="app.js?v=20261129-autodl"></script>
 
 
     <script>

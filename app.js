@@ -130,6 +130,13 @@ const MEDIA_FALLBACK_URL =
         ? "https://zwords-translate.zwords-api.workers.dev/media/"
         : `${location.origin}/api/media/`;
 
+// No "Install app" suggestion (the site works the same without installing).
+window.addEventListener(
+    "beforeinstallprompt",
+    event => event.preventDefault()
+);
+
+
 const MEDIA_FALLBACK_KEY =
     "zwords_media_fallback_until";
 
@@ -6429,9 +6436,16 @@ async function downloadOfflinePackage(
 
         try {
 
+            // Odd attempts: the usual address (unless it is known to be
+            // blocked); even attempts: the identical copy on GitHub.
+            const useBackup =
+                (attempt % 2 === 0) !== mediaUseFallback();
+
             const response =
                 await fetch(
-                    pkg.url
+                    useBackup
+                        ? githubPackageUrl(pkg)
+                        : pkg.url
                 );
 
 
@@ -6739,6 +6753,15 @@ async function installOfflinePackage(
 // INITIALIZE OFFLINE DOWNLOAD
 // ============================================================
 
+/** Identical copy of an offline package in the repository's "media" branch. */
+function githubPackageUrl(pkg) {
+
+    return "https://raw.githubusercontent.com/AndrezaFerreira/zwords/media/packages/" +
+        String(pkg.url).split("/").pop();
+
+}
+
+
 async function initializeOfflineTest() {
 
     const button =
@@ -6776,9 +6799,18 @@ async function initializeOfflineTest() {
     // ALREADY FULLY INSTALLED
     // ========================================================
 
+    const banner =
+        document.getElementById(
+            "autoDownload"
+        );
+
     if (
         await hasOfflineCompleteMarker()
     ) {
+
+        if (banner) {
+            banner.hidden = true;           // done once: never shown again
+        }
 
         progressBar.style.width =
             "100%";
@@ -7297,11 +7329,11 @@ async function initializeOfflineTest() {
 
 
                 status.textContent =
-                    `Offline installation complete: ${
+                    `Done: ${
                         completedFiles.toLocaleString(
                             "en-US"
                         )
-                    } media files installed`;
+                    } images and audio saved on this phone.`;
 
 
                 button.textContent =
@@ -7344,9 +7376,7 @@ async function initializeOfflineTest() {
 
 
                 status.textContent =
-                    `Stopped: ${
-                        error.message
-                    }. Tap again to resume.`;
+                    "Download paused. It continues by itself in a moment.";
 
 
             } finally {
@@ -7362,12 +7392,86 @@ async function initializeOfflineTest() {
                     button.disabled =
                         false;
 
+                    // Stopped (network, phone asleep…): continue by itself later.
+                    setTimeout(
+                        () => startAutoDownload(button, status),
+                        2 * 60 * 1000
+                    );
+
+                } else if (banner) {
+
+                    setTimeout(
+                        () => { banner.hidden = true; },
+                        5000
+                    );
+
                 }
 
             }
 
         }
     );
+
+
+    // ========================================================
+    // AUTOMATIC: starts by itself the first time, no tap needed
+    // ========================================================
+
+    if (banner) {
+        banner.hidden = false;
+    }
+
+    setTimeout(
+        () => startAutoDownload(button, status),
+        2500
+    );
+
+}
+
+
+/**
+ * Starts (or resumes) the one-time download of every image and audio.
+ * On mobile data it waits for Wi-Fi when the phone says so (Android),
+ * so nobody's data plan is used up by surprise.
+ */
+function startAutoDownload(
+    button,
+    status
+) {
+
+    if (
+        offlineDownloadRunning
+        ||
+        button.disabled
+    ) {
+
+        return;
+
+    }
+
+    const connection =
+        navigator.connection;
+
+    if (
+        connection
+        &&
+        (connection.type === "cellular" || connection.saveData)
+    ) {
+
+        status.textContent =
+            "Waiting for Wi-Fi to download images and audio (8 GB)…";
+
+        connection.addEventListener?.(
+            "change",
+            () => startAutoDownload(button, status),
+            { once: true }
+        );
+
+        return;
+
+    }
+
+    button.click();
 
 }
 

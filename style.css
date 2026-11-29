@@ -2530,3 +2530,45 @@ a.collection-books {
 .collection-books .collection-icon {
     background: rgba(232, 131, 58, 0.12);
 }
+
+
+/* ============================================================
+   ONE-TIME DOWNLOAD OF IMAGES AND AUDIO (shown only while running)
+   ============================================================ */
+
+.auto-download {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border: 1px solid rgba(74, 42, 83, 0.05);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 5px 20px rgba(45, 25, 55, 0.06);
+}
+
+.auto-download-title {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.auto-download-status {
+    color: #7a7287;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.auto-download-progress {
+    height: 6px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(109, 69, 224, 0.12);
+}
+
+.auto-download-bar {
+    width: 0;
+    height: 100%;
+    border-radius: 3px;
+    background: #6d45e0;
+    transition: width 0.3s ease;
+}
