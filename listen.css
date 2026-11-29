@@ -345,6 +345,7 @@ button {
 
 .w {
     display: inline;
+    touch-action: manipulation;             /* two quick taps = remove, never zoom */
     padding: 1px 1px;
     border-radius: 6px;
     cursor: pointer;
@@ -1528,11 +1529,3 @@ button {
     display: none;
 }
 
-
-/* "Apagar" asks a second tap (no dialog: a dialog would pause the video) */
-.text-button.danger.armed {
-    padding: 6px 10px;
-    border-radius: 10px;
-    background: #e5484d;
-    color: #fff;
-}
