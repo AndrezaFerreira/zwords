@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = [
 const MAX_TEXTS = 20;
 const MAX_CHARS = 1200;
 const CACHE_SECONDS = 30 * 24 * 60 * 60;
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 
 const MAIN_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const BACKUP_CHAT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
@@ -33,7 +33,13 @@ const MEANING_PROMPT = "You are an English to Brazilian Portuguese dictionary fo
     + "classe is one of: verbo, substantivo, adjetivo, advérbio, phrasal verb, expressão, preposição, conjunção, pronome. "
     + "Translation 1 is the best one for this sentence; 2 and 3 are close synonyms with the same meaning (optional). "
     + "Each translation has at most 4 words, in lowercase, ALWAYS in the dictionary form: infinitive for verbs and phrasal verbs "
-    + "(parar de, not parou de; exercer, not exerce), masculine singular for adjectives and nouns.";
+    + "(parar de, not parou de; exercer, not exerce), masculine singular for adjectives and nouns.\n"
+    + "If, in this sentence, the word is part of a common English collocation (words that naturally go together, "
+    + "like heavy rain, make a decision, pay attention, strong coffee, highly unlikely, deeply concerned), "
+    + "add a SECOND line in this exact format:\n"
+    + "collocation | the collocation in its base form, in English | its Brazilian Portuguese translation\n"
+    + "The collocation must contain the word and other words of the sentence. Phrasal verbs and idioms are not collocations. "
+    + "If there is no collocation, write only the first line.";
 
 function cors(origin) {
     return {
@@ -110,8 +116,18 @@ async function translateSentence(env, text) {
 const POS = new Set(["verbo", "substantivo", "adjetivo", "advérbio", "phrasal verb", "expressão",
     "preposição", "conjunção", "pronome"]);
 
+function parseCollocation(out) {
+    const line = out.split("\n").map(l => l.trim()).find(l => /^\**collocation\**\s*\|/i.test(l));
+    if (!line) return null;
+    const parts = line.split("|").map(p => p.trim().replace(/^["“'*\s]+|["”'*.\s]+$/g, ""));
+    const phrase = (parts[1] || "").toLowerCase();
+    const translation = (parts[2] || "").toLowerCase();
+    if (!phrase || !translation || phrase.split(/\s+/).length < 2 || phrase.split(/\s+/).length > 5) return null;
+    return { phrase, translation };
+}
+
 function parseMeaning(out) {
-    let line = out.split("\n").map(l => l.trim()).find(l => l.includes("|")) || "";
+    let line = out.split("\n").map(l => l.trim()).find(l => l.includes("|") && !/^\**collocation/i.test(l)) || "";
     const head = line.split("|")[0];
     if (head.includes(":")) line = line.slice(head.lastIndexOf(":") + 1);      // "Answer: verbo | …"
     const parts = line.split("|").map(p => p.trim().replace(/^["“'*\d.)\s-]+|["”'*.\s]+$/g, "")).filter(Boolean);
@@ -121,14 +137,16 @@ function parseMeaning(out) {
     const meanings = [...new Set(parts.map(p => p.toLowerCase()))]
         .filter(p => p && p.split(/\s+/).length <= 5)
         .slice(0, 3);
-    return meanings.length ? { pos, meanings } : null;
+    if (!meanings.length) return null;
+    const collocation = parseCollocation(out);
+    return collocation ? { pos, meanings, collocation } : { pos, meanings };
 }
 
 async function meaningOf(env, sentence, phrase) {
     const user = `Sentence: ${sentence}\nWord or expression: ${phrase}`;
     for (const model of [MAIN_MODEL, BACKUP_CHAT_MODEL]) {
         try {
-            const parsed = parseMeaning(await chat(env, model, MEANING_PROMPT, user, 60));
+            const parsed = parseMeaning(await chat(env, model, MEANING_PROMPT, user, 90));
             if (parsed) return parsed;
         } catch (error) { /* next model */ }
     }
