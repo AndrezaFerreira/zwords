@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen54";
+    "zwords-static-v20261128-listen55";
 
 const MEDIA_CACHE =
     "zwords-media-v1";
@@ -295,6 +295,18 @@ async function mediaRequest(
         );
 
 
+    // The backup address (when *.r2.dev is blocked) serves the same files:
+    // look for them under the usual address too (offline download, earlier visits).
+    const url =
+        new URL(request.url);
+
+    const backupPath =
+        url.href.startsWith("https://zwords-translate.zwords-api.workers.dev/media/")
+            ? url.pathname.slice("/media/".length)
+            : (url.origin === self.location.origin && url.pathname.startsWith("/api/media/"))
+                ? url.pathname.slice("/api/media/".length)
+                : null;
+
     const cached =
         await cache.match(
             request,
@@ -302,7 +314,11 @@ async function mediaRequest(
                 ignoreSearch:
                     true
             }
-        );
+        )
+        ||
+        (backupPath
+            ? await cache.match(MEDIA_BASE_URL + backupPath, { ignoreSearch: true })
+            : null);
 
 
     if (
