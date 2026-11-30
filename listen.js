@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "64";
+    const APP_VERSION = "65";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1023,7 +1023,7 @@
 
         /** How a word/expression is translated IN this sentence: {pos, meanings[]}. */
         async function meaning(sentenceText, phrase, { urgent = false } = {}) {
-            const key = "c2:" + sentenceText.trim() + "\u0000" + phrase.trim().toLowerCase();
+            const key = "c3:" + sentenceText.trim() + "\u0000" + phrase.trim().toLowerCase();
             if (cache.has(key)) return cache.get(key);
             const run = urgent ? (task => task()) : limited;
             return run(async () => {
@@ -1259,9 +1259,11 @@
      * are really in this sentence and it is more than the tapped expression.
      */
     function realCollocation(found, target) {
-        if (!found?.phrase || target.isPhrase) return null;
+        if (!found?.phrase) return null;
         const words = String(found.phrase).toLowerCase().split(/\s+/).filter(Boolean);
         if (words.length < 2) return null;
+        // An expression (phrasal verb…) shows it only when it brings more words of the sentence.
+        if (target.isPhrase && words.length <= String(target.form || target.key || "").split(/\s+/).length) return null;
         const sentence = new Set();
         (target.tokens || []).forEach(t => t.w && Dict.quickBases(t.w).forEach(b => sentence.add(b)));
         const content = words.filter(w => !["a", "an", "the", "to", "of", "one's", "someone", "something", "sb", "sth"].includes(w));
