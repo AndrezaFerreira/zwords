@@ -180,6 +180,12 @@ function mediaFallbackUrl(url) {
  */
 function mediaUrl(url) {
 
+    // The service worker tries the usual address, the backup and GitHub by
+    // itself, and keeps one copy per file: always ask the usual address.
+    if (navigator.serviceWorker?.controller) {
+        return url;
+    }
+
     let downloaded = false;
 
     try {
@@ -4112,6 +4118,39 @@ function getExampleAudioPath(
 // SHOW CARD
 // ============================================================
 
+/** Images of the next 3 cards and audio of the next one, quietly, in the background. */
+function prefetchNextCards() {
+
+    for (let k = 1; k <= 3; k++) {
+
+        const next =
+            cards[currentIndex + k];
+
+        if (!next) {
+            break;
+        }
+
+        const image =
+            ZWordsSharedStatus.buildImageUrl(next.image);
+
+        if (image) {
+            const preload = new Image();
+            preload.decoding = "async";
+            preload.src = image;
+        }
+
+        if (k === 1) {
+            const audio = getAudioPath(next);
+            if (audio) {
+                fetch(audio).catch(() => {});
+            }
+        }
+
+    }
+
+}
+
+
 function showCard({
     playAudio = false
 } = {}) {
@@ -4907,6 +4946,11 @@ function showCard({
         );
 
     }
+
+
+    // Like open-world games load what is just ahead: the next cards' images
+    // (and the next audio) are fetched now, so they appear at once.
+    prefetchNextCards();
 
 }
 
@@ -6866,7 +6910,7 @@ async function freeAppleOfflineDownload() {
     let done = false;
 
     try {
-        done = localStorage.getItem("zwords_ios_offline_freed") === "1";
+        done = localStorage.getItem("zwords_offline_freed_v2") === "1";
     } catch (error) {
         done = false;
     }
@@ -6880,7 +6924,7 @@ async function freeAppleOfflineDownload() {
         await removeOfflineCompleteMarker();
         localStorage.removeItem(OFFLINE_PROGRESS_KEY);
         localStorage.removeItem("zwords_offline_done");
-        localStorage.setItem("zwords_ios_offline_freed", "1");
+        localStorage.setItem("zwords_offline_freed_v2", "1");
     } catch (error) {
         console.warn("Could not free the offline download:", error);
     }
@@ -6890,8 +6934,12 @@ async function freeAppleOfflineDownload() {
 
 async function initializeOfflineTest() {
 
+    // No full download on any device anymore: images and audio come one by
+    // one (the next cards ahead of time), from whichever address works, and
+    // only the last ~2,000 stay saved. Whatever an earlier version
+    // downloaded (8 GB) is removed by itself, nobody has to do anything.
     if (
-        isAppleMobile()
+        true
     ) {
 
         const banner =
