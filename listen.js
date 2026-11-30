@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "56";
+    const APP_VERSION = "57";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4261,9 +4261,11 @@
                 decoded = ctx.createBuffer(1, pcm.length, RATE);
                 decoded.copyToChannel(pcm, 0);
             } else {
-                // Decoded with an OfflineAudioContext (what already worked on
-                // iPhone); the AudioContext only plays. Never wait forever.
-                const offline = new OfflineAudioContext(2, ctx.sampleRate * 30, ctx.sampleRate);
+                // Light decoding, exactly as in the versions that worked on
+                // iPhone: 16 kHz mono (≈1/6 of the memory of 48 kHz stereo,
+                // which made iOS close parts of the page). The same light copy
+                // is played (clear speech) and transcribed. Never wait forever.
+                const offline = new OfflineAudioContext(1, RATE * 30, RATE);
                 const bytes = input.buffer.slice(input.byteOffset, input.byteOffset + input.byteLength);
                 decoded = await Promise.race([
                     new Promise((resolve, reject) => {
