@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "63";
+    const APP_VERSION = "64";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4218,6 +4218,9 @@
         // Each piece of audio is played only once its captions are ready, so
         // the caption on screen is always the one being heard (like YouTube).
         let ctx = null;              // AudioContext (created inside the tap, as iPhone requires)
+        let native = false;          // the browser's own player plays the station (Safari)
+        let audio = null;            // that player
+        let liveEdge = null;         // broadcast time (ms) at the end of the playlist
         let loudness = 1;            // gain of the previous piece (the radio is played louder)
         const pending = [];          // decoded pieces not played yet: { t0, dur, buffer }
         const timeline = [];         // pieces scheduled/played: { ctxStart, t0, dur }
@@ -4345,7 +4348,7 @@
         }
 
         function schedule() {
-            if (!ctx) return;
+            if (!ctx || native) return;
             const now = ctx.currentTime;
             // The sound starts at once and never waits for captions: they join it when ready.
             if (!started) {
@@ -4372,6 +4375,14 @@
 
         /** Broadcast second being heard right now (exact: the app plays it itself). */
         function streamNow() {
+            if (native) {
+                if (!audio || !started || streamZero === null) return null;
+                const date = audio.getStartDate ? audio.getStartDate().getTime() : NaN;
+                if (Number.isFinite(date)) return (date + audio.currentTime * 1000 - streamZero) / 1000;
+                // No broadcast date from the player: estimate from the live edge.
+                if (liveEdge === null || !audio.seekable.length) return null;
+                return (liveEdge - streamZero) / 1000 - (audio.seekable.end(0) - audio.currentTime);
+            }
             if (!ctx) return null;
             const now = ctx.currentTime;
             for (let i = timeline.length - 1; i >= 0; i--) {
@@ -4388,7 +4399,8 @@
             let next = 3000;
             try {
                 const { text } = await getText(mediaUrl);
-                const { segments, target } = parseMedia(text, mediaUrl);
+                const { segments, target, edge } = parseMedia(text, mediaUrl);
+                if (edge !== null) liveEdge = edge;
                 next = Math.max(2000, target * 500);
                 const fresh = segments.filter(seg => !seen.has(seg.seq));       // the whole window first: ~30–60 s behind live
                 fresh.forEach(seg => seen.add(seg.seq));
@@ -4501,12 +4513,12 @@
                     if (streamZero === null && seg.pdt !== null) streamZero = seg.pdt;
                     const t0 = seg.pdt !== null && streamZero !== null ? (seg.pdt - streamZero) / 1000 : streamCursor;
                     streamCursor = t0 + buffer.duration;
-                    pending.push({ t0, dur: buffer.duration, buffer });
+                    if (!native) pending.push({ t0, dur: buffer.duration, buffer });
                     // Memory budget: never more than ~90 s of audio waiting to be played.
                     while (pending.length > 1 && pending.reduce((n, piece) => n + piece.dur, 0) > 90) pending.shift();
 
                     const pcm = to16k(buffer);
-                    louder(buffer);
+                    if (!native) louder(buffer);
                     if (!asr || Math.abs(asr.t0 + asr.pcm.length / RATE - t0) > 1) {
                         asr = { pcm, t0 };                                      // (re)start after a gap
                         transcribedUntil = Math.max(transcribedUntil, t0);
@@ -4577,7 +4589,43 @@
             if (!ctx) {
                 ctx = new (window.AudioContext || window.webkitAudioContext)();
             }
-            ctx.resume();
+            // iPhone/iPad/Mac Safari play the station themselves (their own player: normal volume,
+            // no crackles, little battery); the captions follow its exact broadcast time.
+            // Elsewhere (Android, Windows) the app plays the decoded pieces itself.
+            native = Boolean(window.__zwordsRadioNative)
+                || (!window.__zwordsRadioWebAudio
+                    && typeof HTMLMediaElement.prototype.getStartDate === "function"         // WebKit: exact broadcast time
+                    && document.createElement("audio").canPlayType("application/vnd.apple.mpegurl") !== "");
+            if (native) {
+                const sources = STATIONS[key].sources;
+                let index = 0;
+                audio = new Audio();
+                audio.preload = "auto";
+                audio.addEventListener("error", () => {
+                    if (myRun !== run || ++index >= sources.length) return;
+                    audio.src = sources[index];
+                    audio.play().catch(() => { /* ignore */ });
+                });
+                audio.addEventListener("loadedmetadata", () => {
+                    // About half a minute behind live: time for the captions to be ready first.
+                    try {
+                        if (myRun === run && audio.seekable.length) {
+                            const from = audio.seekable.start(0);
+                            const to = audio.seekable.end(0);
+                            if (to - from > 20) audio.currentTime = Math.max(from + 4, to - 40);
+                        }
+                    } catch (error) { /* plays from where it is */ }
+                }, { once: true });
+                audio.addEventListener("playing", () => {
+                    if (myRun !== run || started) return;
+                    started = true;
+                    if (!captioned) status(`Preparando a legenda (${Math.round((performance.now() - loadingSince) / 1000)} s)… o som já está tocando.`);
+                });
+                audio.src = sources[0];
+                audio.play().catch(() => { /* ignore */ });
+            } else {
+                ctx.resume();
+            }
             station = key;
             paintStations();
             resetCaptions();
@@ -4613,6 +4661,12 @@
             queue.length = 0;
             seen.clear();
             sources.splice(0).forEach(source => { try { source.stop(); } catch (error) { /* ignore */ } });
+            if (audio) {
+                try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (error) { /* ignore */ }
+                audio = null;
+            }
+            native = false;
+            liveEdge = null;
             pending.length = 0;
             timeline.length = 0;
             nextAt = 0;
