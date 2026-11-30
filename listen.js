@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "62";
+    const APP_VERSION = "63";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4228,6 +4228,9 @@
         let streamZero = null;       // broadcast time (ms) of stream second 0
         let streamCursor = 0;        // when the broadcast gives no time stamps
         let prevTail = null;         // last AAC frames of the previous piece (gapless decoding)
+        let prevEnd = null;          // last 20 ms of the previous piece, as decoded (to find the exact join)
+        let prevLast = null;         // its very last sample, as decoded
+        let playedLast = null;       // last sample of the previous piece, as played (after the gain)
         let asr = null;              // audio waiting to be transcribed: { pcm (16 kHz), t0 }
         let captioned = false;       // the first caption line already arrived
         let captioning = false;      // the caption loop is running
@@ -4283,9 +4286,36 @@
                     sleep(10000).then(() => { throw new Error("decode timeout"); })
                 ]);
             }
-            const drop = Math.round(decoded.length * prefix.length / Math.max(1, prefix.length + frames.length));
+            let drop = Math.round(decoded.length * prefix.length / Math.max(1, prefix.length + frames.length));
+            const data = decoded.getChannelData(0);
+            // Each decoder (Safari's differs) adds its own start-up delay, so the estimate above
+            // can be off by tens of milliseconds: a jump in the sound, heard as a click. Find the
+            // exact join by matching the end of the previous piece inside the new one.
+            if (prevEnd && prevEnd.length && prefix.length) {
+                const m = prevEnd.length;
+                const span = Math.round(decoded.sampleRate * 0.12);
+                let best = drop;
+                let bestErr = Infinity;
+                let energy = 0;
+                for (let k = 0; k < m; k++) energy += prevEnd[k] * prevEnd[k];
+                for (let p = Math.max(m, drop - span); p <= Math.min(data.length, drop + span); p++) {
+                    let err = 0;
+                    for (let k = 0; k < m && err < bestErr; k++) { const d = data[p - m + k] - prevEnd[k]; err += d * d; }
+                    if (err < bestErr) { bestErr = err; best = p; }
+                }
+                if (bestErr < energy * 0.25 + 1e-6) drop = best;        // a real match (else keep the estimate)
+            }
             const out = ctx.createBuffer(decoded.numberOfChannels, Math.max(1, decoded.length - drop), decoded.sampleRate);
             for (let c = 0; c < decoded.numberOfChannels; c++) out.copyToChannel(decoded.getChannelData(c).subarray(drop), c);
+            const first = out.getChannelData(0);
+            // Whatever is left of a step at the join is smoothed over 4 ms.
+            if (prevLast !== null) {
+                const step = prevLast - first[0];
+                const n = Math.min(first.length, Math.round(out.sampleRate * 0.004));
+                for (let i = 0; i < n; i++) first[i] += step * (1 - i / n);
+            }
+            prevEnd = first.slice(Math.max(0, first.length - Math.round(out.sampleRate * 0.02)));
+            prevLast = first[first.length - 1];
             return out;
         }
 
@@ -4441,9 +4471,20 @@
             let peak = 0;
             for (let i = 0; i < data.length; i++) { const v = Math.abs(data[i]); if (v > peak) peak = v; }
             const target = Math.min(2.2, 0.95 / Math.max(peak, 1e-4), loudness * 1.25);
-            const from = Math.min(loudness, target);
-            const ramp = Math.min(data.length, Math.round(buffer.sampleRate * 0.5));
-            for (let i = 0; i < data.length; i++) data[i] *= i < ramp ? from + (target - from) * (i / ramp) : target;
+            // The gain glides from the previous piece's (a sudden change of gain is itself a click):
+            // slowly when rising, in 30 ms when lowering.
+            const from = loudness;
+            const ramp = Math.min(data.length, Math.round(buffer.sampleRate * (target > from ? 0.5 : 0.03)));
+            for (let i = 0; i < data.length; i++) {
+                const v = data[i] * (i < ramp ? from + (target - from) * (i / ramp) : target);
+                data[i] = v > 0.99 ? 0.99 : v < -0.99 ? -0.99 : v;
+            }
+            if (playedLast !== null) {                                   // no step at the join
+                const step = playedLast - data[0];
+                const n = Math.min(data.length, Math.round(buffer.sampleRate * 0.004));
+                for (let i = 0; i < n; i++) data[i] += step * (1 - i / n);
+            }
+            playedLast = data[data.length - 1];
             loudness = target;
         }
 
@@ -4583,6 +4624,9 @@
             streamZero = null;
             streamCursor = 0;
             prevTail = null;
+            prevEnd = null;
+            prevLast = null;
+            playedLast = null;
             asr = null;
             current = null;
             station = null;
