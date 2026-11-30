@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "60";
+    const APP_VERSION = "61";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4111,7 +4111,7 @@
 
         function recognizer() {
             if (!worker) {
-                worker = new Worker("asr-worker.js?v=4", { type: "module" });
+                worker = new Worker("asr-worker.js?v=5", { type: "module" });
                 loadingSince = performance.now();
                 const mine = worker;
                 worker.onmessage = event => {
@@ -4152,16 +4152,20 @@
                 || (workerAnswered ? 15 : 45) * 1000 + seconds * 2000;               // the first one also warms up
             const mine = worker;
             const hang = window.__zwordsRadioHang > 0 && window.__zwordsRadioHang--;     // tests only: a stuck recognizer
-            return Promise.race([
-                new Promise((resolve, reject) => {
-                    jobs.set(id, { resolve: text => { workerAnswered = true; resolve(text); }, reject });
-                    if (!hang) mine.postMessage({ type: "transcribe", id, pcm, seconds }, [pcm.buffer]);
-                }),
-                sleep(limit).then(() => {
+            // The timeout is cleared as soon as the answer comes (a forgotten timer
+            // used to restart a healthy recognizer every ~30 s: endless reloading, a hot phone).
+            return new Promise((resolve, reject) => {
+                const timer = setTimeout(() => {
+                    jobs.delete(id);
                     if (worker === mine) resetRecognizer("recognizer timeout");
-                    throw new Error("recognizer timeout");
-                })
-            ]);
+                    reject(new Error("recognizer timeout"));
+                }, limit);
+                jobs.set(id, {
+                    resolve: text => { clearTimeout(timer); workerAnswered = true; resolve(text); },
+                    reject: error => { clearTimeout(timer); reject(error); }
+                });
+                if (!hang) mine.postMessage({ type: "transcribe", id, pcm, seconds }, [pcm.buffer]);
+            });
         }
 
         // ---------- HLS playlists (both stations allow other sites to read them) ----------
@@ -4516,19 +4520,18 @@
             try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (error) { /* ignore */ }
             if (!ctx) {
                 ctx = new (window.AudioContext || window.webkitAudioContext)();
-                // Louder, like the radio apps: a compressor evens the voice and a gain lifts it
-                // (the compressor keeps the boost from distorting).
-                const compressor = ctx.createDynamicsCompressor();
-                compressor.threshold.value = -28;
-                compressor.knee.value = 12;
-                compressor.ratio.value = 4;
-                compressor.attack.value = 0.005;
-                compressor.release.value = 0.25;
+                // Louder, like the radio apps.
+                // Gain first (+8 dB), then a limiter just below full scale, so the boost never distorts.
+                const limiter = ctx.createDynamicsCompressor();
+                limiter.threshold.value = -2;
+                limiter.knee.value = 0;
+                limiter.ratio.value = 20;
+                limiter.attack.value = 0.002;
+                limiter.release.value = 0.1;
                 output = ctx.createGain();
-                output.gain.value = 2.4;
-                compressor.connect(output);
-                output.connect(ctx.destination);
-                output = compressor;
+                output.gain.value = 2.5;
+                output.connect(limiter);
+                limiter.connect(ctx.destination);
             }
             ctx.resume();
             station = key;
