@@ -1585,3 +1585,7 @@ button {
 .book-library .book-list {
     text-align: left;
 }
+
+/* The words in context are on their way. */
+.bubble-extra.pending { opacity: 0.55; animation: pendingPulse 1.2s ease-in-out infinite; }
+@keyframes pendingPulse { 50% { opacity: 0.25; } }
