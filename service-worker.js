@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen62";
+    "zwords-static-v20261128-listen63";
 
 const MEDIA_CACHE =
     "zwords-media-v1";
@@ -254,6 +254,10 @@ self.addEventListener(
         if (
             pathname.includes(
                 "/models/"
+            )
+            ||
+            pathname.includes(
+                "/libs/transformers/"
             )
         ) {
             return;

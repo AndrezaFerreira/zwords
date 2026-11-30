@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "55";
+    const APP_VERSION = "56";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4097,12 +4097,25 @@
 
         // ---------- recognizer (Web Worker, on the device) ----------
 
+        let workerAnswered = false;          // the recognizer already transcribed once (warm)
+
+        /** Throws away the recognizer (stuck or closed by the phone); the next call starts a new one. */
+        function resetRecognizer(reason) {
+            try { worker?.terminate(); } catch (error) { /* ignore */ }
+            worker = null;
+            workerReady = null;
+            workerAnswered = false;
+            jobs.forEach(job => job.reject(new Error(reason)));
+            jobs.clear();
+        }
+
         function recognizer() {
             if (!worker) {
-                worker = new Worker("asr-worker.js?v=2", { type: "module" });
+                worker = new Worker("asr-worker.js?v=3", { type: "module" });
+                const mine = worker;
                 worker.onmessage = event => {
                     const data = event.data || {};
-                    if (data.type === "progress" && active) {
+                    if (data.type === "progress" && active && !started && data.total > 1048576) {
                         const mb = n => (n / 1048576).toFixed(0);
                         status(`Baixando o reconhecedor de voz para o seu celular: ${mb(data.loaded)} de ${mb(data.total)} MB (só na primeira vez)…`);
                     } else if (data.type === "text" || data.type === "error") {
@@ -4111,25 +4124,43 @@
                         if (job) data.type === "text" ? job.resolve(data.text) : job.reject(new Error(data.message));
                     }
                 };
-                workerReady = new Promise((resolve, reject) => {
-                    const onReady = event => {
-                        if (event.data?.type === "ready") { worker.removeEventListener("message", onReady); resolve(); }
-                        if (event.data?.type === "error" && event.data.id === undefined) { worker.removeEventListener("message", onReady); reject(new Error(event.data.message)); }
-                    };
-                    worker.addEventListener("message", onReady);
-                    worker.addEventListener("error", event => reject(new Error(event.message || "worker")));
-                });
+                // The phone may close the recognizer (memory): fail fast, it is restarted.
+                worker.onerror = event => { if (worker === mine) resetRecognizer("recognizer closed: " + (event.message || "error")); };
+                workerReady = Promise.race([
+                    new Promise((resolve, reject) => {
+                        const onReady = event => {
+                            if (event.data?.type === "ready") { mine.removeEventListener("message", onReady); resolve(); }
+                            if (event.data?.type === "error" && event.data.id === undefined) { mine.removeEventListener("message", onReady); reject(new Error(event.data.message)); }
+                        };
+                        mine.addEventListener("message", onReady);
+                        mine.addEventListener("error", event => reject(new Error(event.message || "worker")));
+                    }),
+                    sleep(90000).then(() => { throw new Error("recognizer load timeout"); })
+                ]);
+                workerReady.catch(() => { if (worker === mine) resetRecognizer("recognizer failed to load"); });
                 worker.postMessage({ type: "load" });
             }
             return workerReady;
         }
 
+        /** One piece of audio → text. Never waits forever: a stuck recognizer is restarted. */
         function transcribe(pcm) {
             const id = ++jobSeq;
-            return new Promise((resolve, reject) => {
-                jobs.set(id, { resolve, reject });
-                worker.postMessage({ type: "transcribe", id, pcm, seconds: pcm.length / RATE }, [pcm.buffer]);
-            });
+            const seconds = pcm.length / RATE;
+            const limit = window.__zwordsRadioLimitMs                                // tests only
+                || (workerAnswered ? 15 : 45) * 1000 + seconds * 2000;               // the first one also warms up
+            const mine = worker;
+            const hang = window.__zwordsRadioHang > 0 && window.__zwordsRadioHang--;     // tests only: a stuck recognizer
+            return Promise.race([
+                new Promise((resolve, reject) => {
+                    jobs.set(id, { resolve: text => { workerAnswered = true; resolve(text); }, reject });
+                    if (!hang) mine.postMessage({ type: "transcribe", id, pcm, seconds }, [pcm.buffer]);
+                }),
+                sleep(limit).then(() => {
+                    if (worker === mine) resetRecognizer("recognizer timeout");
+                    throw new Error("recognizer timeout");
+                })
+            ]);
         }
 
         // ---------- HLS playlists (both stations allow other sites to read them) ----------
@@ -4375,10 +4406,24 @@
                         const piece = asr.pcm.slice(0, cut);
                         const start = asr.t0;
                         asr = { pcm: asr.pcm.slice(cut), t0: asr.t0 + cut / RATE };
-                        await recognizer();
-                        const text = await transcribe(piece);
+                        let text = "";
+                        for (let attempt = 1; attempt <= 2; attempt++) {
+                            try {
+                                if (!worker || !workerAnswered) {
+                                    if (!started) status("Carregando o reconhecedor de voz…");
+                                }
+                                await recognizer();
+                                text = await transcribe(piece.slice());
+                                break;
+                            } catch (error) {
+                                console.warn("radio recognizer", error);
+                                if (myRun !== run) return;
+                                if (attempt === 2) status("O reconhecedor de voz falhou neste trecho; tentando o próximo…");
+                            }
+                        }
                         if (myRun !== run) return;
                         if (text) addLine(text, start, start + cut / RATE);
+                        if (text && started) status("");
                         transcribedUntil = start + cut / RATE;
                         schedule();
                     }

@@ -12,7 +12,16 @@ async function load() {
     if (asr) return asr;
     if (!loading) {
         loading = (async () => {
-            const { pipeline, env } = await import(TRANSFORMERS);
+            // Library and engine served from this site (libs/transformers/); jsDelivr only as a fallback.
+            const local = new URL("libs/transformers/", self.location.href).href;
+            let lib;
+            try {
+                lib = await import(local + "transformers.min.js");
+                lib.env.backends.onnx.wasm.wasmPaths = local;
+            } catch (error) {
+                lib = await import(TRANSFORMERS);
+            }
+            const { pipeline, env } = lib;
             // The model files live in this site (models/…), so captions do not
             // depend on Hugging Face (which rate-limits); it is only a fallback.
             env.allowLocalModels = true;
