@@ -6846,7 +6846,72 @@ function githubPackageUrl(pkg) {
 }
 
 
+/** iPhone/iPad (Safari engine): the full 8 GB download makes it slow and hot. */
+function isAppleMobile() {
+
+    return /iPhone|iPad|iPod/.test(navigator.userAgent)
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+}
+
+
+/**
+ * On iPhone the one-time download is off, and what an earlier version
+ * downloaded is removed once (≈300,000 files / 8 GB made Safari slow and the
+ * phone hot). Images and audio then load one by one, when their card shows.
+ * The vocabulary, books and progress live elsewhere and are not touched.
+ */
+async function freeAppleOfflineDownload() {
+
+    let done = false;
+
+    try {
+        done = localStorage.getItem("zwords_ios_offline_freed") === "1";
+    } catch (error) {
+        done = false;
+    }
+
+    if (done) {
+        return;
+    }
+
+    try {
+        await caches.delete(OFFLINE_MEDIA_CACHE);
+        await removeOfflineCompleteMarker();
+        localStorage.removeItem(OFFLINE_PROGRESS_KEY);
+        localStorage.removeItem("zwords_offline_done");
+        localStorage.setItem("zwords_ios_offline_freed", "1");
+    } catch (error) {
+        console.warn("Could not free the offline download:", error);
+    }
+
+}
+
+
 async function initializeOfflineTest() {
+
+    if (
+        isAppleMobile()
+    ) {
+
+        const banner =
+            document.getElementById(
+                "autoDownload"
+            );
+
+        if (banner) {
+            banner.hidden = true;
+        }
+
+        // Let the page show first, then free the space in the background.
+        setTimeout(
+            freeAppleOfflineDownload,
+            1500
+        );
+
+        return;
+
+    }
 
     const button =
         document.getElementById(
