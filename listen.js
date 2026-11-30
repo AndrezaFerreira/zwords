@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "52";
+    const APP_VERSION = "53";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4124,7 +4124,9 @@
             return workerReady;
         }
 
-        function transcribe(pcm) {
+        async function transcribe(pcm) {
+            // Tests only: simulate a slow phone (seconds of work per second of audio).
+            if (window.__zwordsRadioSlow) await sleep(window.__zwordsRadioSlow * (pcm.length / RATE) * 1000);
             const id = ++jobSeq;
             return new Promise((resolve, reject) => {
                 jobs.set(id, { resolve, reject });
@@ -4193,6 +4195,12 @@
         let prevTail = null;         // last AAC frames of the previous piece (gapless decoding)
         let asr = null;              // audio waiting to be transcribed: { pcm (16 kHz), t0 }
         const START_CUSHION = 12;    // seconds captioned ahead before the sound starts
+        const MAX_START_WAIT = 15;   // …but never wait longer than this for it (slow phones)
+        const MAX_BEHIND = 20;       // seconds of audio waiting for captions before playing anyway
+        let firstPieceAt = 0;        // when the first piece arrived (performance.now)
+        let slow = false;            // this phone transcribes slower than speech
+        let asrSeconds = 0;          // audio transcribed
+        let asrMs = 0;               // time it took
 
         function adtsFrames(adts) {
             const frames = [];
@@ -4267,13 +4275,18 @@
             if (!ctx) return;
             const now = ctx.currentTime;
             if (!started) {
-                if (!pending.length || transcribedUntil - pending[0].t0 < START_CUSHION) return;
+                if (!pending.length) return;
+                const waited = (performance.now() - firstPieceAt) / 1000;
+                if (transcribedUntil - pending[0].t0 < START_CUSHION && waited < MAX_START_WAIT) return;
                 started = true;
-                status("");
+                status(slow ? SLOW_NOTE : "");
             }
             while (pending.length) {
                 const piece = pending[0];
-                if (transcribedUntil < piece.t0 + piece.dur - 0.05) break;     // its captions are not ready yet
+                const queued = pending.reduce((n, p) => n + p.dur, 0);
+                // Captions not ready yet: wait for them… unless too much audio is
+                // piling up (slow phone): then the sound goes on and captions catch up.
+                if (!slow && transcribedUntil < piece.t0 + piece.dur - 0.05 && queued < MAX_BEHIND) break;
                 if (nextAt < now + 0.05) nextAt = now + 0.12;                  // (re)start after a wait
                 const source = ctx.createBufferSource();
                 source.buffer = piece.buffer;
@@ -4288,6 +4301,8 @@
             }
             while (timeline.length > 2 && timeline[1].ctxStart + timeline[1].dur < now) timeline.shift();
         }
+
+        const SLOW_NOTE = "Este celular está transcrevendo mais devagar que a fala (Modo de Pouca Energia?). O som continua; a legenda pode atrasar um pouco.";
 
         /** Broadcast second being heard right now (exact: the app plays it itself). */
         function streamNow() {
@@ -4348,6 +4363,7 @@
                     const t0 = seg.pdt !== null && streamZero !== null ? (seg.pdt - streamZero) / 1000 : streamCursor;
                     streamCursor = t0 + buffer.duration;
                     pending.push({ t0, dur: buffer.duration, buffer });
+                    if (!firstPieceAt) firstPieceAt = performance.now();
 
                     const pcm = to16k(buffer);
                     if (!asr || Math.abs(asr.t0 + asr.pcm.length / RATE - t0) > 1) {
@@ -4366,13 +4382,24 @@
                         const start = asr.t0;
                         asr = { pcm: asr.pcm.slice(cut), t0: asr.t0 + cut / RATE };
                         await recognizer();
+                        const began = performance.now();
                         const text = await transcribe(piece);
                         if (myRun !== run) return;
+                        asrMs += performance.now() - began;
+                        asrSeconds += cut / RATE;
+                        // Slower than real time (after enough audio to judge): tell why captions lag.
+                        const wasSlow = slow;
+                        slow = asrSeconds > 15 && asrMs / 1000 > asrSeconds * 0.95;
+                        if (slow !== wasSlow && started) status(slow ? SLOW_NOTE : "");
                         if (text) addLine(text, start, start + cut / RATE);
                         transcribedUntil = start + cut / RATE;
                         schedule();
                     }
-                    if (!started && myRun === run) status("Preparando a legenda… o som começa em instantes.");
+                    if (!started && myRun === run) {
+                        const ready = Math.max(0, Math.round(transcribedUntil - (pending[0]?.t0 ?? transcribedUntil)));
+                        status(`Preparando a legenda… ${ready} de ${START_CUSHION} s prontos. O som começa em instantes.`);
+                    }
+                    schedule();
                 }
             } catch (error) {
                 console.error("radio", error);
@@ -4421,8 +4448,8 @@
             stop();
             const myRun = ++run;
             // Inside the tap: iPhone only lets sound start from a touch.
-            if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
             try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (error) { /* ignore */ }
+            if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
             ctx.resume();
             station = key;
             paintStations();
@@ -4468,6 +4495,10 @@
             streamCursor = 0;
             prevTail = null;
             asr = null;
+            firstPieceAt = 0;
+            slow = false;
+            asrSeconds = 0;
+            asrMs = 0;
             current = null;
             station = null;
             paintStations();
