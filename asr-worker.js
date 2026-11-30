@@ -38,7 +38,7 @@ async function load() {
                 progress_callback: progress
             });
             // Warm up on one second of silence: the first real line then comes fast.
-            try { await asr(new Float32Array(16000)); } catch (error) { /* ignore */ }
+            try { await asr(new Float32Array(16000), { max_new_tokens: 4 }); } catch (error) { /* ignore */ }
             return asr;
         })().catch(error => {
             loading = null;
@@ -69,8 +69,11 @@ self.onmessage = async event => {
         if (type === "transcribe") {
             const model = await load();
             const started = performance.now();
-            const result = await model(pcm);
+            // ~6 tokens per second of speech: a stuck model cannot run on (and heat the phone).
+            const result = await model(pcm, { max_new_tokens: Math.ceil(seconds * 6.5) + 4 });
             let text = clean(result?.text);
+            // English radio: other scripts (e.g. Chinese) are hallucinations.
+            if (/[^\u0000-\u024f\u2010-\u2027\u00a0-\u00ff]/.test(text)) text = "";
             // More than ~5 words per second is a hallucination, not speech.
             if (text.split(" ").length > Math.max(6, seconds * 5)) text = "";
             postMessage({ type: "text", id, text, ms: Math.round(performance.now() - started) });
