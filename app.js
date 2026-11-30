@@ -6774,6 +6774,69 @@ async function installOfflinePackage(
 // INITIALIZE OFFLINE DOWNLOAD
 // ============================================================
 
+/**
+ * The one-time download only works while the ZWords tab is on screen. In
+ * another tab or app it pauses: unpacking packages is heavy and would slow
+ * down whatever is being used (e.g. the radio's on-device captions).
+ */
+function waitWhileHidden(
+    status
+) {
+
+    if (
+        !document.hidden
+    ) {
+
+        return Promise.resolve();
+
+    }
+
+    const previous =
+        status?.textContent;
+
+    if (status) {
+        status.textContent =
+            "Paused while ZWords is not on screen. It continues when you come back.";
+    }
+
+    return new Promise(
+        resolve => {
+
+            const onChange = () => {
+
+                if (
+                    document.hidden
+                ) {
+
+                    return;
+
+                }
+
+                document.removeEventListener(
+                    "visibilitychange",
+                    onChange
+                );
+
+                if (status && previous) {
+                    status.textContent =
+                        previous;
+                }
+
+                resolve();
+
+            };
+
+            document.addEventListener(
+                "visibilitychange",
+                onChange
+            );
+
+        }
+    );
+
+}
+
+
 /** Identical copy of an offline package in the repository's "media" branch. */
 function githubPackageUrl(pkg) {
 
@@ -6953,6 +7016,10 @@ async function initializeOfflineTest() {
                 // ====================================================
                 // CORE APP
                 // ====================================================
+
+                await waitWhileHidden(
+                    status
+                );
 
                 status.textContent =
                     "Preparing ZWords for offline use...";
@@ -7166,6 +7233,10 @@ async function initializeOfflineTest() {
                 // ====================================================
 
                 async function downloadAndInstallPackage(pkg, index) {
+
+                    await waitWhileHidden(
+                        status
+                    );
 
                     let currentBytes = 0;
 
@@ -7477,6 +7548,20 @@ function startAutoDownload(
         ||
         button.disabled
     ) {
+
+        return;
+
+    }
+
+    if (
+        document.hidden
+    ) {
+
+        document.addEventListener(
+            "visibilitychange",
+            () => startAutoDownload(button, status),
+            { once: true }
+        );
 
         return;
 
