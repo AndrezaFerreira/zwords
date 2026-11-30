@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "68";
+    const APP_VERSION = "69";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -3151,6 +3151,9 @@
         let current = null;
         let active = false;
         let lastManualScroll = 0;
+        let retryNow = false;        // back online / app reopened: try the captions again at once
+        window.addEventListener("online", () => { retryNow = true; });
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) retryNow = true; });
 
         ["touchmove", "wheel"].forEach(type => els.captions.addEventListener(type, () => {
             lastManualScroll = Date.now();
@@ -3318,7 +3321,9 @@
         window.addEventListener("pagehide", () => savePosition(true));
         document.addEventListener("visibilitychange", () => { if (document.hidden) savePosition(true); });
 
+        let openSeq = 0;
         async function open(text) {
+            const mine = ++openSeq;
             const id = parseId(text);
             if (!id) {
                 status("Esse link não parece ser de um vídeo do YouTube.");
@@ -3352,12 +3357,26 @@
                 status("Não foi possível carregar o player do YouTube (precisa de internet).");
                 return;
             }
-            const { data, problem } = await fetchTranscript(id);
-            if (!active) return;
-            if (!data) {
-                status(problem);
-                return;
+            // The public caption servers fail now and then: keep trying on our own
+            // (the video plays meanwhile) until the captions come.
+            let data = null;
+            for (let attempt = 1; active && mine === openSeq; attempt++) {
+                const result = await fetchTranscript(id);
+                if (!active || mine !== openSeq) return;
+                if (result.data) { data = result.data; break; }
+                if (/não tem legenda em inglês/.test(result.problem)) {          // no point in retrying
+                    status(result.problem);
+                    return;
+                }
+                const wait = Math.min(60, 5 * 2 ** Math.min(attempt - 1, 4));
+                for (let left = wait; left > 0 && active && mine === openSeq && !retryNow; left--) {
+                    status(`Os servidores de legenda não responderam. Tentando de novo em ${left} s… (tentativa ${attempt + 1})`);
+                    await sleep(1000);
+                }
+                retryNow = false;
+                if (active && mine === openSeq) status(`Buscando a legenda do YouTube… (tentativa ${attempt + 1})`);
             }
+            if (!data) return;
             all = groupCues(data.cues).map(block => ({
                 id: ++lineSeq, text: block.text, translation: null, el: null, start: block.start
             }));
