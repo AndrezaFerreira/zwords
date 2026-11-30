@@ -37,6 +37,8 @@ async function load() {
                 dtype: "q8",
                 progress_callback: progress
             });
+            // Warm up on one second of silence: the first real line then comes fast.
+            try { await asr(new Float32Array(16000)); } catch (error) { /* ignore */ }
             return asr;
         })().catch(error => {
             loading = null;

@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "59";
+    const APP_VERSION = "60";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4111,7 +4111,8 @@
 
         function recognizer() {
             if (!worker) {
-                worker = new Worker("asr-worker.js?v=3", { type: "module" });
+                worker = new Worker("asr-worker.js?v=4", { type: "module" });
+                loadingSince = performance.now();
                 const mine = worker;
                 worker.onmessage = event => {
                     const data = event.data || {};
@@ -4213,6 +4214,7 @@
         // Each piece of audio is played only once its captions are ready, so
         // the caption on screen is always the one being heard (like YouTube).
         let ctx = null;              // AudioContext (created inside the tap, as iPhone requires)
+        let output = null;           // where pieces are played: compressor → gain → speaker
         const pending = [];          // decoded pieces not played yet: { t0, dur, buffer }
         const timeline = [];         // pieces scheduled/played: { ctxStart, t0, dur }
         const sources = [];
@@ -4225,6 +4227,7 @@
         let asr = null;              // audio waiting to be transcribed: { pcm (16 kHz), t0 }
         let captioned = false;       // the first caption line already arrived
         let captioning = false;      // the caption loop is running
+        let loadingSince = performance.now();
 
         function adtsFrames(adts) {
             const frames = [];
@@ -4321,7 +4324,7 @@
                 if (nextAt < now + 0.05) nextAt = now + 0.12;                  // (re)start after a wait
                 const source = ctx.createBufferSource();
                 source.buffer = piece.buffer;
-                source.connect(ctx.destination);
+                source.connect(output || ctx.destination);
                 source.start(nextAt);
                 sources.push(source);
                 source.onended = () => { const i = sources.indexOf(source); if (i >= 0) sources.splice(i, 1); };
@@ -4400,7 +4403,9 @@
                     let text = "";
                     for (let attempt = 1; attempt <= 2; attempt++) {
                         try {
-                            if ((!worker || !workerAnswered) && !captioned) status("Carregando o reconhecedor de voz… o som já está tocando.");
+                            if ((!worker || !workerAnswered) && !captioned) {
+                                status(`Preparando a legenda (${Math.round((performance.now() - loadingSince) / 1000)} s)… o som já está tocando.`);
+                            }
                             await recognizer();
                             text = await transcribe(piece.slice());
                             break;
@@ -4484,6 +4489,9 @@
         function sync() {
             if (!active) return;
             schedule();
+            if (!captioned && els.radioStatus.textContent.startsWith("Preparando a legenda (")) {
+                status(`Preparando a legenda (${Math.round((performance.now() - loadingSince) / 1000)} s)… o som já está tocando.`);
+            }
             const now = streamNow();
             let latest = null;
             lines.forEach(line => {
@@ -4504,8 +4512,24 @@
             stop();
             const myRun = ++run;
             // Inside the tap: iPhone only lets sound start from a touch.
-            if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+            // "playback" (media volume, loudspeaker) before any sound is made.
             try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (error) { /* ignore */ }
+            if (!ctx) {
+                ctx = new (window.AudioContext || window.webkitAudioContext)();
+                // Louder, like the radio apps: a compressor evens the voice and a gain lifts it
+                // (the compressor keeps the boost from distorting).
+                const compressor = ctx.createDynamicsCompressor();
+                compressor.threshold.value = -28;
+                compressor.knee.value = 12;
+                compressor.ratio.value = 4;
+                compressor.attack.value = 0.005;
+                compressor.release.value = 0.25;
+                output = ctx.createGain();
+                output.gain.value = 2.4;
+                compressor.connect(output);
+                output.connect(ctx.destination);
+                output = compressor;
+            }
             ctx.resume();
             station = key;
             paintStations();
@@ -4576,6 +4600,8 @@
             if (listening) stopListening();
             if (!station) resetCaptions();
             paintStations();
+            // Start the recognizer as soon as the tab opens: by the tap it is (nearly) ready.
+            recognizer().catch(() => { /* retried when a station plays */ });
         }
 
         function close() {
