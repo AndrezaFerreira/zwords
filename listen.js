@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "65";
+    const APP_VERSION = "66";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -903,7 +903,7 @@
         async function post(path, body, urgent = false) {
             if (Date.now() < workerDownUntil) {
                 // A tap may try once in a while; background work waits.
-                if (!urgent || Date.now() - lastUrgent < 60 * 1000) throw new Error("translator paused");
+                if (!urgent) throw new Error("translator paused");       // a tap always tries
             }
             if (urgent) lastUrgent = Date.now();
             const controller = new AbortController();
@@ -925,7 +925,8 @@
                 return data;
             } catch (error) {
                 // A missing feature (404) or a bad request is not an outage.
-                if (!(error.status >= 400 && error.status < 500 && error.status !== 429)) {
+                // A slow answer (timeout) is not an outage either.
+                if (error.name !== "AbortError" && !(error.status >= 400 && error.status < 500 && error.status !== 429)) {
                     workerDownUntil = Date.now() + 2 * 60 * 1000;
                 }
                 throw error;
@@ -1272,22 +1273,27 @@
     }
 
     async function explainTarget(target, sentenceTranslation, { network = true, urgent = false } = {}) {
+        // The AI is asked at once (the slow part); the dictionary is fetched meanwhile.
+        let answerPromise = null;
+        if (network && target.tokens && target.positions?.length) {
+            const sentenceText = target.tokens.map(t => t.t).join(" ");
+            const phrase = target.positions
+                .map(i => String(target.tokens[i]?.t || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, ""))
+                .filter(Boolean).join(" ");
+            answerPromise = Translate.meaning(sentenceText, phrase, { urgent }).catch(() => null);
+        }
         if (network && !target.translations?.length) {
-            target.translations = (await WikiTranslations.get(target.lookup || target.key)) || [];
+            target.translations = (await WikiTranslations.get(target.lookup || target.key).catch(() => null)) || [];
         }
         let contextual = "";
         let alternatives = [];
         let aiPos = "";
         let collocation = null;
-        if (network && target.tokens && target.positions?.length) {
+        if (answerPromise) {
             // Our translator's AI: how this word/expression is translated IN this sentence.
-            const sentenceText = target.tokens.map(t => t.t).join(" ");
-            const phrase = target.positions
-                .map(i => String(target.tokens[i]?.t || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, ""))
-                .filter(Boolean).join(" ");
             const first = target.positions[0];
             const last = target.positions[target.positions.length - 1];
-            const answer = await Translate.meaning(sentenceText, phrase, { urgent }).catch(() => null);
+            const answer = await answerPromise;
             const useful = (answer?.meanings || [])
                 .map(m => usefulMarked(cleanGloss(m), target.tokens.slice(first, last + 1)))
                 .filter(Boolean);
@@ -2299,6 +2305,8 @@
             : Translate.sentence(sentence).catch(() => null);
         // The contextual meaning does not wait for the sentence translation.
         const meaningPromise = explainTarget(target, translation || Translate.cached(sentence), { urgent: true });
+        Bubble.waiting(bubble, true);
+        meaningPromise.finally(() => Bubble.waiting(bubble, false)).catch(() => {});
         meaningPromise.then(meaning => {
             if (meaning.collocation) Bubble.extra(bubble, `${meaning.collocation.phrase} · ${meaning.collocation.translation}`);
             if (!meaning.viaNetwork || !meaning.gloss) return;
@@ -2378,6 +2386,24 @@
         }
 
         /** "prosperar · dar lucro · crescer" (the first in bold when it fits the sentence). */
+        /** The words in context are coming: keep the balloon (up to 15 s) with a "…" line. */
+        function waiting(el, on) {
+            if (current?.el !== el) return;
+            el.classList.toggle("waiting", on);
+            let node = el.querySelector(".bubble-extra");
+            if (on && !node) {
+                node = document.createElement("span");
+                node.className = "bubble-extra pending";
+                node.textContent = "…";
+                el.append(node);
+            } else if (!on && node?.classList.contains("pending")) {
+                node.remove();
+            }
+            place(current);
+            clearTimeout(timer);
+            timer = setTimeout(hide, on ? 15000 : 4000);
+        }
+
         function fillWords(el, words, firstFits) {
             if (current?.el !== el) return;
             const node = el.querySelector(".bubble-text");
@@ -2387,6 +2413,7 @@
             node.classList.remove("loading");
             node.classList.add("words");
             place(current);
+            if (el.classList.contains("waiting")) return;          // the context is still coming
             clearTimeout(timer);
             timer = setTimeout(hide, 4000);
         }
@@ -2400,13 +2427,15 @@
                 node.className = "bubble-extra";
                 el.append(node);
             }
+            node.classList.remove("pending");
+            el.classList.remove("waiting");
             node.textContent = text;
             place(current);
             clearTimeout(timer);
-            timer = setTimeout(hide, 5000);
+            timer = setTimeout(hide, 6000);
         }
 
-        return { show, label, fill, fillWords, extra, hide };
+        return { show, label, fill, fillWords, extra, waiting, hide };
     })();
 
     function setMode(next) {
