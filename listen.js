@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "58";
+    const APP_VERSION = "59";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4115,7 +4115,7 @@
                 const mine = worker;
                 worker.onmessage = event => {
                     const data = event.data || {};
-                    if (data.type === "progress" && active && !started && data.total > 1048576) {
+                    if (data.type === "progress" && active && !captioned && data.total > 1048576) {
                         const mb = n => (n / 1048576).toFixed(0);
                         status(`Baixando o reconhecedor de voz para o seu celular: ${mb(data.loaded)} de ${mb(data.total)} MB (só na primeira vez)…`);
                     } else if (data.type === "text" || data.type === "error") {
@@ -4223,7 +4223,8 @@
         let streamCursor = 0;        // when the broadcast gives no time stamps
         let prevTail = null;         // last AAC frames of the previous piece (gapless decoding)
         let asr = null;              // audio waiting to be transcribed: { pcm (16 kHz), t0 }
-        const START_CUSHION = 12;    // seconds captioned ahead before the sound starts
+        let captioned = false;       // the first caption line already arrived
+        let captioning = false;      // the caption loop is running
 
         function adtsFrames(adts) {
             const frames = [];
@@ -4309,14 +4310,14 @@
         function schedule() {
             if (!ctx) return;
             const now = ctx.currentTime;
+            // The sound starts at once and never waits for captions: they join it when ready.
             if (!started) {
-                if (!pending.length || transcribedUntil - pending[0].t0 < START_CUSHION) return;
+                if (!pending.length) return;
                 started = true;
-                status("");
+                if (!captioned) status("A legenda aparece em instantes…");
             }
             while (pending.length) {
                 const piece = pending[0];
-                if (transcribedUntil < piece.t0 + piece.dur - 0.05) break;     // its captions are not ready yet
                 if (nextAt < now + 0.05) nextAt = now + 0.12;                  // (re)start after a wait
                 const source = ctx.createBufferSource();
                 source.buffer = piece.buffer;
@@ -4377,6 +4378,52 @@
             return best;
         }
 
+        /** Captions run beside the sound (never in its way): lines of 2.5–8 s, each cut at a pause. */
+        async function captions(myRun) {
+            if (captioning) return;
+            captioning = true;
+            try {
+                while (asr && myRun === run) {
+                    // Too slow for this stretch (recognizer warming up)? Skip what was already
+                    // heard, so the captions catch up with the sound instead of trailing it.
+                    const heard = streamNow();
+                    if (heard !== null && heard - asr.t0 > 1) {
+                        const drop = Math.min(asr.pcm.length, Math.round((heard - asr.t0) * RATE));
+                        asr = { pcm: asr.pcm.slice(drop), t0: asr.t0 + drop / RATE };
+                        transcribedUntil = Math.max(transcribedUntil, asr.t0);
+                    }
+                    if (asr.pcm.length < RATE * 8) break;
+                    const cut = cutPoint(asr.pcm);
+                    const piece = asr.pcm.slice(0, cut);
+                    const start = asr.t0;
+                    asr = { pcm: asr.pcm.slice(cut), t0: asr.t0 + cut / RATE };
+                    let text = "";
+                    for (let attempt = 1; attempt <= 2; attempt++) {
+                        try {
+                            if ((!worker || !workerAnswered) && !captioned) status("Carregando o reconhecedor de voz… o som já está tocando.");
+                            await recognizer();
+                            text = await transcribe(piece.slice());
+                            break;
+                        } catch (error) {
+                            console.warn("radio recognizer", error);
+                            if (myRun !== run) return;
+                            if (attempt === 2 && !captioned) status("O reconhecedor de voz falhou neste trecho; tentando o próximo…");
+                        }
+                    }
+                    if (myRun !== run) return;
+                    if (text) {
+                        addLine(text, start, start + cut / RATE);
+                        if (!captioned) { captioned = true; status(""); }
+                    }
+                    transcribedUntil = Math.max(transcribedUntil, start + cut / RATE);
+                }
+            } catch (error) {
+                console.error("radio captions", error);
+            } finally {
+                if (myRun === run) captioning = false;
+            }
+        }
+
         async function work(myRun) {
             if (working) return;
             working = true;
@@ -4404,38 +4451,8 @@
                         joined.set(pcm, asr.pcm.length);
                         asr.pcm = joined;
                     }
-                    // Lines of 2.5–8 s, each cut at a pause: every line is one stretch of speech.
-                    while (asr && asr.pcm.length >= RATE * 8 && myRun === run) {
-                        const cut = cutPoint(asr.pcm);
-                        const piece = asr.pcm.slice(0, cut);
-                        const start = asr.t0;
-                        asr = { pcm: asr.pcm.slice(cut), t0: asr.t0 + cut / RATE };
-                        let text = "";
-                        for (let attempt = 1; attempt <= 2; attempt++) {
-                            try {
-                                if (!worker || !workerAnswered) {
-                                    if (!started) status("Carregando o reconhecedor de voz…");
-                                }
-                                await recognizer();
-                                text = await transcribe(piece.slice());
-                                break;
-                            } catch (error) {
-                                console.warn("radio recognizer", error);
-                                if (myRun !== run) return;
-                                if (attempt === 2) status("O reconhecedor de voz falhou neste trecho; tentando o próximo…");
-                            }
-                        }
-                        if (myRun !== run) return;
-                        if (text) addLine(text, start, start + cut / RATE);
-                        if (text && started) status("");
-                        transcribedUntil = start + cut / RATE;
-                        schedule();
-                    }
-                    if (!started && myRun === run) {
-                        const heard = pending.length ? Math.round(pending[pending.length - 1].t0 + pending[pending.length - 1].dur - pending[0].t0) : 0;
-                        const ready = pending.length && Number.isFinite(transcribedUntil) ? Math.max(0, Math.round(transcribedUntil - pending[0].t0)) : 0;
-                        status(`Preparando a legenda… áudio recebido ${heard} s · legenda pronta ${ready} de ${START_CUSHION} s.`);
-                    }
+                    schedule();
+                    captions(myRun);
                 }
             } catch (error) {
                 console.error("radio", error);
@@ -4508,7 +4525,7 @@
                 paintStations();
                 return;
             }
-            status("Preparando a legenda… o som começa em instantes.");
+            status("O som começa em instantes…");
             recognizer().catch(() => {
                 if (myRun === run) status("O reconhecedor de voz não conseguiu rodar neste aparelho.");
             });
@@ -4529,6 +4546,8 @@
             timeline.length = 0;
             nextAt = 0;
             started = false;
+            captioned = false;
+            captioning = false;
             transcribedUntil = -Infinity;
             streamZero = null;
             streamCursor = 0;
