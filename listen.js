@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "67";
+    const APP_VERSION = "68";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2101,7 +2101,7 @@
         const translation = await Translate.sentence(line.text);
         if (!translation) return;
         line.translation = translation;
-        if (line.el.isConnected) setPt(line.el, line.text, translation);
+        if (line.el?.isConnected) setPt(line.el, line.text, translation);
     }
 
     function setInterim(text) {
@@ -3109,6 +3109,22 @@
         return blocks;
     }
 
+    /** The element of one video caption (built only while it is near what is playing). */
+    function cueElement(line) {
+        line.translation = line.translation || Translate.cached(line.text);
+        line.el = lineElement(line.text, "cue");
+        line.el.dataset.id = line.id;
+        const seek = document.createElement("button");
+        seek.type = "button";
+        seek.className = "seek";
+        seek.dataset.start = String(line.start);
+        seek.textContent = formatTime(line.start);
+        seek.setAttribute("aria-label", `Ir para ${formatTime(line.start)}`);
+        line.el.prepend(seek);
+        setPt(line.el, line.text, line.translation);
+        return line.el;
+    }
+
     function addCueLines(blocks) {
         els.empty.hidden = true;
         blocks.forEach(block => {
@@ -3311,6 +3327,9 @@
             try { localStorage.setItem("zwl_last_video", text); } catch (error) { /* ignore */ }
             active = true;
             current = null;
+            all = [];
+            from = to = 0;
+            index = -1;
             els.app.classList.add("video-mode");
             els.videoFrame.hidden = false;
             resetCaptions();
@@ -3339,7 +3358,14 @@
                 status(problem);
                 return;
             }
-            addCueLines(groupCues(data.cues));
+            all = groupCues(data.cues).map(block => ({
+                id: ++lineSeq, text: block.text, translation: null, el: null, start: block.start
+            }));
+            els.empty.hidden = true;
+            index = -1;
+            renderRange(0, 0);
+            const at = indexAt(resumeAt + 0.2);
+            renderRange(at - BEFORE, at + AFTER);
             status(data.auto ? "Legenda automática do YouTube." : "");
             sync();
         }
@@ -3370,39 +3396,96 @@
             timer = null;
         }
 
-        function cueLines() {
-            return lines.filter(line => "start" in line);
+        // Long videos (audiobooks have thousands of captions): only the captions near
+        // what is playing are on the screen; more appear as you scroll.
+        let all = [];                // every caption: { id, text, translation, el, start }
+        let from = 0;                // captions [from, to) are on the screen
+        let to = 0;
+        let index = -1;              // the caption being played
+        const BEFORE = 30;
+        const AFTER = 50;
+        const MAX_ON_SCREEN = 160;
+
+        function indexAt(time) {
+            let low = 0;
+            let high = all.length - 1;
+            let found = 0;
+            while (low <= high) {
+                const mid = (low + high) >> 1;
+                if (all[mid].start <= time) { found = mid; low = mid + 1; } else { high = mid - 1; }
+            }
+            return found;
         }
+
+        /** Puts captions [a, b) on the screen, keeping what is visible in place. */
+        function renderRange(a, b) {
+            a = Math.max(0, Math.min(a, all.length));
+            b = Math.max(a, Math.min(b, all.length));
+            if (a === from && b === to) return;
+            // A caption that stays: the screen is kept still around it.
+            const keep = all.slice(Math.max(a, from), Math.min(b, to)).find(line => line.el?.isConnected);
+            const before = keep ? keep.el.getBoundingClientRect().top : 0;
+            for (let i = from; i < to; i++) {
+                if (i >= a && i < b) continue;
+                all[i].el?.remove();
+                all[i].el = null;
+            }
+            const tail = ensureInterimElement();
+            const firstKept = keep ? all.slice(Math.max(a, from), Math.min(b, to))[0].el : null;
+            for (let i = a; i < b; i++) {
+                const line = all[i];
+                if (line.el) continue;
+                cueElement(line);
+                if (i < from && firstKept) els.lines.insertBefore(line.el, firstKept);
+                else els.lines.insertBefore(line.el, tail);
+            }
+            from = a;
+            to = b;
+            lines.length = 0;
+            lines.push(...all.slice(a, b));
+            // Instant (the captions scroll smoothly by default): what you read does not move.
+            if (keep) {
+                els.captions.scrollTo({ top: els.captions.scrollTop + keep.el.getBoundingClientRect().top - before, behavior: "instant" });
+            }
+            repaintSaved();
+        }
+
+        // Scrolling near the top or the bottom brings the captions before / after.
+        els.captions.addEventListener("scroll", () => {
+            if (!active || !all.length) return;
+            const view = els.captions;
+            if (view.scrollTop < 400 && from > 0) {
+                const a = Math.max(0, from - 40);
+                renderRange(a, Math.min(to, a + MAX_ON_SCREEN));
+            } else if (view.scrollHeight - view.scrollTop - view.clientHeight < 400 && to < all.length) {
+                const b = Math.min(all.length, to + 40);
+                renderRange(Math.max(from, b - MAX_ON_SCREEN), b);
+            }
+        }, { passive: true });
 
         function sync() {
             if (!active || !player?.getCurrentTime) return;
             savePosition();
-            const cues = cueLines();
-            if (!cues.length) return;
-            const time = player.getCurrentTime() + 0.2;
-            let low = 0;
-            let high = cues.length - 1;
-            let index = -1;
-            while (low <= high) {
-                const mid = (low + high) >> 1;
-                if (cues[mid].start <= time) { index = mid; low = mid + 1; } else { high = mid - 1; }
-            }
-            const line = cues[Math.max(index, 0)];
-            if (line === current) return;
+            if (!all.length) return;
+            const now = indexAt(player.getCurrentTime() + 0.2);
+            const manual = Date.now() - lastManualScroll < 5000;
+            // The playing caption is always on the screen (unless you are reading elsewhere).
+            if (!manual && (now < from + 10 || now >= to - 15)) renderRange(now - BEFORE, now + AFTER);
+            if (now === index && current) return;
+            index = now;
+            const line = all[now];
             current = line;
             markCurrent();
             translateNearby();
             if (Date.now() - lastManualScroll > 5000) {
-                line.el.scrollIntoView({ block: "center", behavior: "smooth" });
+                line.el?.scrollIntoView({ block: "center", behavior: "smooth" });
             }
         }
 
         /** Translate only what is about to be read (saves the free translators). */
         function translateNearby() {
             if (!active || mode === "en") return;
-            const cues = cueLines();
-            const start = Math.max(cues.indexOf(current), 0);
-            cues.slice(start, start + 4).forEach(line => {
+            all.slice(Math.max(index, 0), Math.max(index, 0) + 4).forEach(line => {
                 if (!line.translation && !line.translating) {
                     line.translating = true;
                     translateLine(line).finally(() => { line.translating = false; });
