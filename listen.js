@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "66";
+    const APP_VERSION = "67";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2327,8 +2327,13 @@
         let current = null;
         let timer = null;
 
+        /** Video and Radio: captions keep moving, so the balloon is pinned at the bottom
+         *  of the screen and stays (even after its caption is gone) until the next tap or ✕. */
+        const pinnedTab = () => els.app.classList.contains("video-tab") || els.app.classList.contains("radio-tab");
+
         function place(state) {
             const { el, anchor } = state;
+            if (state.pinned) return;
             if (!anchor.isConnected) return;
             const host = (anchor.closest(".bubble-host") || els.lines).getBoundingClientRect();
             const view = els.captions.getBoundingClientRect();
@@ -2351,7 +2356,14 @@
             const old = current.el;
             old.classList.add("out");
             setTimeout(() => old.remove(), 200);
+            if (current.pinned) els.app.classList.remove("has-pinned-bubble");
             current = null;
+        }
+
+        /** Pinned balloons only close on the next tap or ✕; the others after a few seconds. */
+        function later(ms) {
+            clearTimeout(timer);
+            if (!current?.pinned) timer = setTimeout(hide, ms);
         }
 
         function show(anchor, { below = false } = {}) {
@@ -2360,10 +2372,24 @@
             el.className = "bubble";
             el.setAttribute("role", "status");
             el.innerHTML = `<span class="bubble-label" hidden></span><span class="bubble-text loading">…</span>`;
-            (anchor.closest(".bubble-host") || els.lines).append(el);
-            current = { el, anchor, below };
+            const pinned = pinnedTab();
+            if (pinned) {
+                el.classList.add("pinned");
+                const close = document.createElement("button");
+                close.type = "button";
+                close.className = "bubble-close";
+                close.setAttribute("aria-label", "Fechar");
+                close.textContent = "✕";
+                close.addEventListener("click", event => { event.stopPropagation(); hide(); });
+                el.prepend(close);
+                document.body.append(el);
+                els.app.classList.add("has-pinned-bubble");
+            } else {
+                (anchor.closest(".bubble-host") || els.lines).append(el);
+            }
+            current = { el, anchor, below, pinned };
             place(current);
-            timer = setTimeout(hide, 8000);
+            later(8000);
             return el;
         }
 
@@ -2381,8 +2407,7 @@
             node.textContent = text;
             node.classList.remove("loading");
             place(current);
-            clearTimeout(timer);
-            timer = setTimeout(hide, 3800);
+            later(3800);
         }
 
         /** "prosperar · dar lucro · crescer" (the first in bold when it fits the sentence). */
@@ -2400,8 +2425,7 @@
                 node.remove();
             }
             place(current);
-            clearTimeout(timer);
-            timer = setTimeout(hide, on ? 15000 : 4000);
+            later(on ? 15000 : 4000);
         }
 
         function fillWords(el, words, firstFits) {
@@ -2414,8 +2438,7 @@
             node.classList.add("words");
             place(current);
             if (el.classList.contains("waiting")) return;          // the context is still coming
-            clearTimeout(timer);
-            timer = setTimeout(hide, 4000);
+            later(4000);
         }
 
         /** A third line, e.g. the collocation: "heavy rain · chuva forte". */
@@ -2431,8 +2454,7 @@
             el.classList.remove("waiting");
             node.textContent = text;
             place(current);
-            clearTimeout(timer);
-            timer = setTimeout(hide, 6000);
+            later(6000);
         }
 
         return { show, label, fill, fillWords, extra, waiting, hide };
@@ -4742,6 +4764,7 @@
 
         function close() {
             active = false;
+            Bubble.hide();
             stop();
             status("");
             els.radioPanel.hidden = true;
@@ -4762,6 +4785,7 @@
         if (els.videoPanel.hidden) return;
         els.videoPanel.hidden = true;
         els.app.classList.remove("video-tab");
+        Bubble.hide();
         Video.close();
     }
 
