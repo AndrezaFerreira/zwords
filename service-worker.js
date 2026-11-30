@@ -3,10 +3,13 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen64";
+    "zwords-static-v20261128-listen66";
 
+// v2: a small cache of the last ~2,000 files used. The old v1 (the full
+// 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
+// phones slow and hot.
 const MEDIA_CACHE =
-    "zwords-media-v1";
+    "zwords-media-v2";
 
 // Must match MEDIA_BASE_URL in app.js exactly -- images/audio are
 // hosted on R2 (cross-origin), not this same origin.
@@ -302,91 +305,251 @@ self.addEventListener(
 // MEDIA REQUEST
 // ============================================================
 
+// ------------------------------------------------------------
+// Media: phone copy → usual address → backup address → the file
+// read straight out of its package on GitHub (HTTP Range), which
+// works even where *.r2.dev and *.workers.dev are blocked.
+// ------------------------------------------------------------
+
+const MEDIA_BACKUP_URL =
+    "https://zwords-translate.zwords-api.workers.dev/media/";
+
+const MEDIA_MAX_FILES = 2000;
+
+let primaryDownUntil = 0;
+let backupDownUntil = 0;
+let mediaIndexPromise = null;
+let mediaPuts = 0;
+const centralDirectories = new Map();
+
+const MEDIA_TYPES = {
+    webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png",
+    gif: "image/gif", mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", wav: "audio/wav"
+};
+
+
+/** "images/x.webp" for any of the addresses a media file can be asked by. */
+function mediaPathOf(url) {
+
+    if (url.href.startsWith(MEDIA_BASE_URL)) return url.pathname.replace(/^\//, "");
+    if (url.href.startsWith(MEDIA_BACKUP_URL)) return url.pathname.slice("/media/".length);
+    if (url.origin === self.location.origin && url.pathname.startsWith("/api/media/")) {
+        return url.pathname.slice("/api/media/".length);
+    }
+    return null;
+
+}
+
+
+async function fetchWithin(url, ms, init = {}) {
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+
+    try {
+        return await fetch(url, { ...init, signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
+
+}
+
+
+function mediaIndex() {
+
+    if (!mediaIndexPromise) {
+        mediaIndexPromise = fetch(new URL("data/media-index.json?v=1", self.location.href))
+            .then(response => {
+                if (!response.ok) throw new Error("media index " + response.status);
+                return response.json();
+            })
+            .catch(error => {
+                mediaIndexPromise = null;
+                throw error;
+            });
+    }
+
+    return mediaIndexPromise;
+
+}
+
+
+/** name → { offset, size, nameLength } of one package, read once with a Range request. */
+function centralDirectory(row, base) {
+
+    const [file, , , offset, size] = row;
+
+    if (!centralDirectories.has(file)) {
+        centralDirectories.set(file, (async () => {
+            const response = await fetchWithin(base + file, 20000, {
+                headers: { Range: `bytes=${offset}-${offset + size - 1}` }
+            });
+            if (response.status !== 206 && !response.ok) throw new Error("directory " + response.status);
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            const view = new DataView(bytes.buffer);
+            const decoder = new TextDecoder();
+            const entries = new Map();
+            let p = 0;
+            while (p + 46 <= bytes.length && view.getUint32(p, true) === 0x02014b50) {
+                const compressed = view.getUint32(p + 20, true);
+                const nameLength = view.getUint16(p + 28, true);
+                const extraLength = view.getUint16(p + 30, true);
+                const commentLength = view.getUint16(p + 32, true);
+                const local = view.getUint32(p + 42, true);
+                const name = decoder.decode(bytes.subarray(p + 46, p + 46 + nameLength));
+                entries.set(name, { offset: local, size: compressed, nameLength });
+                p += 46 + nameLength + extraLength + commentLength;
+            }
+            return entries;
+        })().catch(error => {
+            centralDirectories.delete(file);
+            throw error;
+        }));
+    }
+
+    return centralDirectories.get(file);
+
+}
+
+
+/** One image/audio read out of its package on GitHub (files are stored, not compressed). */
+async function mediaFromGitHub(path) {
+
+    const index = await mediaIndex();
+    const wanted = path.toLowerCase();
+    const rows = index.packages;
+    let low = 0;
+    let high = rows.length - 1;
+    let found = null;
+
+    while (low <= high) {
+        const mid = (low + high) >> 1;
+        if (rows[mid][1].toLowerCase() <= wanted) {
+            found = rows[mid];
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    if (!found || wanted > found[2].toLowerCase()) return null;
+
+    const entry = (await centralDirectory(found, index.base)).get(path);
+    if (!entry) return null;
+
+    // Local header (30 bytes + name + extra) followed by the file itself.
+    const end = entry.offset + 30 + entry.nameLength + 1024 + entry.size;
+    const response = await fetchWithin(index.base + found[0], 20000, {
+        headers: { Range: `bytes=${entry.offset}-${end}` }
+    });
+    if (response.status !== 206 && !response.ok) return null;
+
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const view = new DataView(bytes.buffer);
+    if (view.getUint32(0, true) !== 0x04034b50) return null;
+
+    const start = 30 + view.getUint16(26, true) + view.getUint16(28, true);
+    if (start + entry.size > bytes.length) return null;
+
+    const type = MEDIA_TYPES[path.split(".").pop().toLowerCase()] || "application/octet-stream";
+
+    return new Response(bytes.slice(start, start + entry.size), {
+        headers: { "Content-Type": type }
+    });
+
+}
+
+
+/** Keeps the phone light: only the last MEDIA_MAX_FILES files stay saved. */
+async function trimMediaCache(cache) {
+
+    const keys = await cache.keys();
+
+    if (keys.length > MEDIA_MAX_FILES) {
+        for (const key of keys.slice(0, keys.length - MEDIA_MAX_FILES)) {
+            await cache.delete(key);
+        }
+    }
+
+}
+
+
 async function mediaRequest(
     request
 ) {
+
+    const url =
+        new URL(request.url);
+
+    const path =
+        mediaPathOf(url);
+
+    if (!path) {
+        return fetch(request);
+    }
+
+    // One key per file, whatever address it was asked by.
+    const key =
+        MEDIA_BASE_URL + path;
 
     const cache =
         await caches.open(
             MEDIA_CACHE
         );
 
-
-    // The backup address (when *.r2.dev is blocked) serves the same files:
-    // look for them under the usual address too (offline download, earlier visits).
-    const url =
-        new URL(request.url);
-
-    const backupPath =
-        url.href.startsWith("https://zwords-translate.zwords-api.workers.dev/media/")
-            ? url.pathname.slice("/media/".length)
-            : (url.origin === self.location.origin && url.pathname.startsWith("/api/media/"))
-                ? url.pathname.slice("/api/media/".length)
-                : null;
-
-    // Exact lookups only: with ~300,000 saved files, `ignoreSearch` makes the
-    // phone scan them one by one (seconds per image on older phones).
-    const plainUrl =
-        url.origin + url.pathname;
-
     const cached =
         await cache.match(
-            plainUrl
-        )
-        ||
-        (backupPath
-            ? await cache.match(MEDIA_BASE_URL + backupPath)
-            : null);
+            key
+        );
 
-
-    if (
-        cached
-    ) {
+    if (cached) {
         return cached;
     }
 
-
-    try {
-
-        const response =
-            await fetch(
-                request
-            );
-
-
-        if (
-            response
-            &&
-            response.ok
-        ) {
-
-            await cache.put(
-                plainUrl,
-                response.clone()
-            );
-
+    const store = async response => {
+        await cache.put(key, response.clone());
+        if (++mediaPuts % 25 === 0) {
+            trimMediaCache(cache).catch(() => {});
         }
-
-
         return response;
+    };
 
-
-    } catch (
-        error
-    ) {
-
-        return new Response(
-            "",
-            {
-                status:
-                    504,
-
-                statusText:
-                    "Offline media unavailable"
-            }
-        );
-
+    // 1. Usual address.
+    if (Date.now() >= primaryDownUntil) {
+        try {
+            const response = await fetchWithin(key, 6000, { mode: "cors", credentials: "omit" });
+            if (response.ok) return store(response);
+            if (response.status === 404) return response;
+        } catch (error) {
+            primaryDownUntil = Date.now() + 10 * 60 * 1000;     // blocked here: skip it for a while
+        }
     }
+
+    // 2. Backup address (our Worker).
+    if (Date.now() >= backupDownUntil) {
+        try {
+            const response = await fetchWithin(MEDIA_BACKUP_URL + path, 6000, { mode: "cors", credentials: "omit" });
+            if (response.ok) return store(response);
+        } catch (error) {
+            backupDownUntil = Date.now() + 10 * 60 * 1000;
+        }
+    }
+
+    // 3. Straight out of its package on GitHub.
+    try {
+        const response = await mediaFromGitHub(path);
+        if (response) return store(response);
+    } catch (error) {
+        // fall through
+    }
+
+    return new Response(
+        "",
+        {
+            status: 504,
+            statusText: "Media unavailable"
+        }
+    );
 
 }
 

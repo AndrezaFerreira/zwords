@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "57";
+    const APP_VERSION = "58";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4391,6 +4391,8 @@
                     const t0 = seg.pdt !== null && streamZero !== null ? (seg.pdt - streamZero) / 1000 : streamCursor;
                     streamCursor = t0 + buffer.duration;
                     pending.push({ t0, dur: buffer.duration, buffer });
+                    // Memory budget: never more than ~90 s of audio waiting to be played.
+                    while (pending.length > 1 && pending.reduce((n, piece) => n + piece.dur, 0) > 90) pending.shift();
 
                     const pcm = to16k(buffer);
                     if (!asr || Math.abs(asr.t0 + asr.pcm.length / RATE - t0) > 1) {
@@ -4456,7 +4458,9 @@
             line.el.classList.add("ahead");
             els.lines.insertBefore(line.el, ensureInterimElement());
             lines.push(line);
-            while (lines.length > MAX_LINES) lines.shift().el.remove();
+            // Memory budget (like games unload what is behind): the radio keeps
+            // the last 150 lines on screen.
+            while (lines.length > 150) lines.shift().el.remove();
         }
 
         /** Captions appear when their words are heard, the current one highlighted. */
