@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "61";
+    const APP_VERSION = "62";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4218,7 +4218,7 @@
         // Each piece of audio is played only once its captions are ready, so
         // the caption on screen is always the one being heard (like YouTube).
         let ctx = null;              // AudioContext (created inside the tap, as iPhone requires)
-        let output = null;           // where pieces are played: compressor → gain → speaker
+        let loudness = 1;            // gain of the previous piece (the radio is played louder)
         const pending = [];          // decoded pieces not played yet: { t0, dur, buffer }
         const timeline = [];         // pieces scheduled/played: { ctxStart, t0, dur }
         const sources = [];
@@ -4328,7 +4328,7 @@
                 if (nextAt < now + 0.05) nextAt = now + 0.12;                  // (re)start after a wait
                 const source = ctx.createBufferSource();
                 source.buffer = piece.buffer;
-                source.connect(output || ctx.destination);
+                source.connect(ctx.destination);
                 source.start(nextAt);
                 sources.push(source);
                 source.onended = () => { const i = sources.indexOf(source); if (i >= 0) sources.splice(i, 1); };
@@ -4433,6 +4433,20 @@
             }
         }
 
+        /** Louder without distortion: the stations are quiet (peaks ~0.4), so each piece is
+         *  multiplied by up to 2.2×, never past its own peak (no clipping, no compressor:
+         *  a compressor's fast gain changes were heard as crackles). Rises are gradual. */
+        function louder(buffer) {
+            const data = buffer.getChannelData(0);
+            let peak = 0;
+            for (let i = 0; i < data.length; i++) { const v = Math.abs(data[i]); if (v > peak) peak = v; }
+            const target = Math.min(2.2, 0.95 / Math.max(peak, 1e-4), loudness * 1.25);
+            const from = Math.min(loudness, target);
+            const ramp = Math.min(data.length, Math.round(buffer.sampleRate * 0.5));
+            for (let i = 0; i < data.length; i++) data[i] *= i < ramp ? from + (target - from) * (i / ramp) : target;
+            loudness = target;
+        }
+
         async function work(myRun) {
             if (working) return;
             working = true;
@@ -4451,6 +4465,7 @@
                     while (pending.length > 1 && pending.reduce((n, piece) => n + piece.dur, 0) > 90) pending.shift();
 
                     const pcm = to16k(buffer);
+                    louder(buffer);
                     if (!asr || Math.abs(asr.t0 + asr.pcm.length / RATE - t0) > 1) {
                         asr = { pcm, t0 };                                      // (re)start after a gap
                         transcribedUntil = Math.max(transcribedUntil, t0);
@@ -4520,18 +4535,6 @@
             try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (error) { /* ignore */ }
             if (!ctx) {
                 ctx = new (window.AudioContext || window.webkitAudioContext)();
-                // Louder, like the radio apps.
-                // Gain first (+8 dB), then a limiter just below full scale, so the boost never distorts.
-                const limiter = ctx.createDynamicsCompressor();
-                limiter.threshold.value = -2;
-                limiter.knee.value = 0;
-                limiter.ratio.value = 20;
-                limiter.attack.value = 0.002;
-                limiter.release.value = 0.1;
-                output = ctx.createGain();
-                output.gain.value = 2.5;
-                output.connect(limiter);
-                limiter.connect(ctx.destination);
             }
             ctx.resume();
             station = key;
@@ -4573,6 +4576,7 @@
             timeline.length = 0;
             nextAt = 0;
             started = false;
+            loudness = 1;
             captioned = false;
             captioning = false;
             transcribedUntil = -Infinity;
