@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "54";
+    const APP_VERSION = "55";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -4099,7 +4099,7 @@
 
         function recognizer() {
             if (!worker) {
-                worker = new Worker("asr-worker.js?v=1", { type: "module" });
+                worker = new Worker("asr-worker.js?v=2", { type: "module" });
                 worker.onmessage = event => {
                     const data = event.data || {};
                     if (data.type === "progress" && active) {
@@ -4230,7 +4230,17 @@
                 decoded = ctx.createBuffer(1, pcm.length, RATE);
                 decoded.copyToChannel(pcm, 0);
             } else {
-                decoded = await ctx.decodeAudioData(input.buffer.slice(input.byteOffset, input.byteOffset + input.byteLength));
+                // Decoded with an OfflineAudioContext (what already worked on
+                // iPhone); the AudioContext only plays. Never wait forever.
+                const offline = new OfflineAudioContext(2, ctx.sampleRate * 30, ctx.sampleRate);
+                const bytes = input.buffer.slice(input.byteOffset, input.byteOffset + input.byteLength);
+                decoded = await Promise.race([
+                    new Promise((resolve, reject) => {
+                        const done = offline.decodeAudioData(bytes, resolve, reject);   // callback form: older Safari
+                        if (done?.then) done.then(resolve, reject);
+                    }),
+                    sleep(10000).then(() => { throw new Error("decode timeout"); })
+                ]);
             }
             const drop = Math.round(decoded.length * prefix.length / Math.max(1, prefix.length + frames.length));
             const out = ctx.createBuffer(decoded.numberOfChannels, Math.max(1, decoded.length - drop), decoded.sampleRate);
@@ -4372,14 +4382,19 @@
                         transcribedUntil = start + cut / RATE;
                         schedule();
                     }
-                    if (!started && myRun === run) status("Preparando a legenda… o som começa em instantes.");
+                    if (!started && myRun === run) {
+                        const heard = pending.length ? Math.round(pending[pending.length - 1].t0 + pending[pending.length - 1].dur - pending[0].t0) : 0;
+                        const ready = pending.length && Number.isFinite(transcribedUntil) ? Math.max(0, Math.round(transcribedUntil - pending[0].t0)) : 0;
+                        status(`Preparando a legenda… áudio recebido ${heard} s · legenda pronta ${ready} de ${START_CUSHION} s.`);
+                    }
                 }
             } catch (error) {
                 console.error("radio", error);
                 if (myRun === run) {
-                    status(/decode|EncodingError|Unable/i.test(String(error?.message || error) + String(error?.name))
-                        ? "Não consegui ler o áudio desta rádio neste aparelho."
-                        : "O reconhecedor de voz não conseguiu rodar neste aparelho.");
+                    const what = String(error?.message || error) + " " + String(error?.name || "");
+                    status(/decode|EncodingError|Unable/i.test(what)
+                        ? `Não consegui ler o áudio desta rádio neste aparelho (${what.trim()}).`
+                        : `O reconhecedor de voz não conseguiu rodar neste aparelho (${what.trim()}).`);
                 }
             } finally {
                 working = false;

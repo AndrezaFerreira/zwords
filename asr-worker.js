@@ -1,6 +1,6 @@
 // On-device speech recognition for the Radio tab (no server, no credits).
 // Moonshine Tiny (English) via Transformers.js, running inside the browser.
-// The model (~20 MB) is downloaded once and kept by the browser.
+// The model (~32 MB, in models/ of this site) is downloaded once and kept by the browser.
 
 const TRANSFORMERS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.1";
 const MODEL = "onnx-community/moonshine-tiny-ONNX";
@@ -13,7 +13,11 @@ async function load() {
     if (!loading) {
         loading = (async () => {
             const { pipeline, env } = await import(TRANSFORMERS);
-            env.allowLocalModels = false;
+            // The model files live in this site (models/…), so captions do not
+            // depend on Hugging Face (which rate-limits); it is only a fallback.
+            env.allowLocalModels = true;
+            env.localModelPath = new URL("models/", self.location.href).href;
+            env.allowRemoteModels = true;
             const progress = info => {
                 if (info.status === "progress" && info.total) {
                     postMessage({ type: "progress", file: info.file, loaded: info.loaded, total: info.total });

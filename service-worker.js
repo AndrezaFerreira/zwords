@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen60";
+    "zwords-static-v20261128-listen62";
 
 const MEDIA_CACHE =
     "zwords-media-v1";
@@ -246,6 +246,16 @@ self.addEventListener(
                 )
             );
 
+            return;
+        }
+
+
+        // Speech model files: Transformers.js keeps its own copy, don't duplicate.
+        if (
+            pathname.includes(
+                "/models/"
+            )
+        ) {
             return;
         }
 
