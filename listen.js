@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "69";
+    const APP_VERSION = "70";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2495,6 +2495,29 @@
     let lastStart = 0;
     let wakeLock = null;
 
+    // Accent of the speaker (US, UK, Australia): the device's recognizer has a model for each,
+    // and the right one hears British or Australian English much better. Remembered.
+    const ACCENTS = ["en-US", "en-GB", "en-AU"];
+    let accent = "en-US";
+    try { if (ACCENTS.includes(localStorage.getItem("zwl_accent"))) accent = localStorage.getItem("zwl_accent"); } catch (error) { /* ignore */ }
+
+    function paintAccents() {
+        document.querySelectorAll(".accent").forEach(button => {
+            button.setAttribute("aria-checked", String(button.dataset.lang === accent));
+        });
+    }
+    paintAccents();
+    document.querySelectorAll(".accent").forEach(button => button.addEventListener("click", () => {
+        if (button.dataset.lang === accent) return;
+        accent = button.dataset.lang;
+        try { localStorage.setItem("zwl_accent", accent); } catch (error) { /* ignore */ }
+        paintAccents();
+        // Listening: switch at once (what was heard so far is kept).
+        if (listening && recognizer) {
+            try { recognizer.stop(); } catch (error) { /* ignore */ }
+        }
+    }));
+
     function showNotice(message) {
         els.notice.textContent = message || "";
         els.notice.hidden = !message;
@@ -2515,7 +2538,7 @@
 
     function createRecognizer() {
         const r = new Recognition();
-        r.lang = "en-US";
+        r.lang = accent;                      // the speaker's accent: each has its own model
         r.continuous = true;
         r.interimResults = true;
         r.maxAlternatives = 1;
@@ -2563,11 +2586,13 @@
             }
             recognizer = null;
             if (!listening) return;
+            // The device ends a session by itself every so often: start the next one at once,
+            // so (almost) no word is lost in between. Only an engine that keeps failing waits.
             const quick = Date.now() - lastStart < 1500;
             quickRestarts = quick ? quickRestarts + 1 : 0;
-            const delay = quickRestarts > 4 ? 2000 : 250;
             clearTimeout(restartTimer);
-            restartTimer = setTimeout(startRecognizer, delay);
+            if (quickRestarts > 4) restartTimer = setTimeout(startRecognizer, 2000);
+            else startRecognizer();
         };
 
         return r;
@@ -2583,7 +2608,7 @@
         } catch (error) {
             recognizer = null;
             clearTimeout(restartTimer);
-            restartTimer = setTimeout(startRecognizer, 1000);
+            restartTimer = setTimeout(startRecognizer, 300);
         }
     }
 

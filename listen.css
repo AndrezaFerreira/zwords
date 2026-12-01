@@ -1632,3 +1632,28 @@ button {
 .captions, .word-list, .review-body, .book-chapters { scrollbar-width: none; -ms-overflow-style: none; }
 .captions::-webkit-scrollbar, .word-list::-webkit-scrollbar,
 .review-body::-webkit-scrollbar, .book-chapters::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* accent of the speaker (Ouvir) */
+.accents {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.accent {
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-3);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.accent[aria-checked="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(109, 69, 224, 0.08);
+}
