@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "71";
+    const APP_VERSION = "72";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2633,7 +2633,7 @@
     }
 
     function startListening() {
-        if (!Recognition) return;
+        if (!Recognition && source !== "system") return;
         listening = true;
         showNotice("");
         els.app.classList.add("listening");
@@ -2641,7 +2641,8 @@
         els.micLabel.textContent = "Ouvindo… toque para parar";
         Translate.prepareOnDevice();
         requestWakeLock();
-        startRecognizer();
+        if (source === "system") SystemSound.start();
+        else startRecognizer();
     }
 
     function stopListening() {
@@ -2651,10 +2652,187 @@
         els.mic.setAttribute("aria-label", "Começar a ouvir");
         els.micLabel.textContent = "Toque para ouvir";
         releaseWakeLock();
+        SystemSound.stop();
         if (recognizer) {
             try { recognizer.stop(); } catch (error) { /* ignore */ }
         }
     }
+
+    // ---------- Ouvir: the computer's own sound (a tab, a window or the whole system) ----------
+    // The browser's speech recognition only hears the microphone, so the shared sound is
+    // transcribed on this device by the Radio's recognizer (no credits). Computers only:
+    // phones do not let a site capture other apps' sound.
+    const canShareSound = Boolean(navigator.mediaDevices?.getDisplayMedia)
+        && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+        && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    let source = "mic";
+    try { if (canShareSound && localStorage.getItem("zwl_source") === "system") source = "system"; } catch (error) { /* ignore */ }
+
+    const SystemSound = (() => {
+        const RATE = 16000;
+        let stream = null;
+        let audioCtx = null;
+        let node = null;
+        let chunks = [];
+        let length = 0;
+        let busy = false;
+        let run = 0;
+
+        function take(n) {
+            const out = new Float32Array(n);
+            let o = 0;
+            while (o < n && chunks.length) {
+                const c = chunks[0];
+                const k = Math.min(c.length, n - o);
+                out.set(c.subarray(0, k), o);
+                o += k;
+                if (k === c.length) chunks.shift(); else chunks[0] = c.subarray(k);
+            }
+            length -= n;
+            return out;
+        }
+
+        function peek() {
+            const out = new Float32Array(length);
+            let o = 0;
+            chunks.forEach(c => { out.set(c, o); o += c.length; });
+            return out;
+        }
+
+        const rms = (pcm, from, to) => {
+            let e = 0;
+            for (let i = from; i < to; i++) e += pcm[i] * pcm[i];
+            return Math.sqrt(e / Math.max(1, to - from));
+        };
+
+        /** Where to cut: at a pause after the speech (a sentence ends) or, by 8 s, the quietest moment. */
+        function cutAt(pcm) {
+            const n = pcm.length;
+            if (n < RATE * 2) return 0;
+            const level = rms(pcm, 0, n);
+            if (n >= RATE * 2.5 && rms(pcm, n - RATE * 0.45, n) < level * 0.25) return n;      // a pause now
+            if (n < RATE * 8) return 0;
+            const win = Math.round(RATE * 0.3);
+            let best = RATE * 8;
+            let bestE = Infinity;
+            for (let i = RATE * 2.5; i <= RATE * 8 - win; i += RATE * 0.05) {
+                const e = rms(pcm, i, i + win);
+                if (e < bestE) { bestE = e; best = i + win / 2; }
+            }
+            return Math.round(best);
+        }
+
+        async function work(myRun) {
+            if (busy) return;
+            busy = true;
+            try {
+                while (myRun === run) {
+                    const pcm = peek();
+                    const cut = cutAt(pcm);
+                    if (!cut) break;
+                    const piece = take(cut);
+                    if (rms(piece, 0, piece.length) < 0.004) continue;             // silence: nothing to say
+                    let text = "";
+                    try {
+                        text = await Radio.asr.transcribe(piece);
+                    } catch (error) {
+                        console.warn("system sound", error);
+                    }
+                    if (myRun !== run) return;
+                    setInterim("");
+                    if (text) {
+                        showNotice("");
+                        addFinal(text);
+                    }
+                }
+            } finally {
+                busy = false;
+            }
+        }
+
+        async function start() {
+            const myRun = ++run;
+            try {
+                stream = await navigator.mediaDevices.getDisplayMedia({
+                    video: { width: 320, height: 180, frameRate: 1 },
+                    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, suppressLocalAudioPlayback: false },
+                    systemAudio: "include",
+                    selfBrowserSurface: "exclude",
+                    surfaceSwitching: "include"
+                });
+            } catch (error) {
+                if (myRun === run) {
+                    stopListening();
+                    showNotice("Para legendar o som do computador, escolha uma aba, janela ou a tela e marque “Compartilhar áudio”.");
+                }
+                return;
+            }
+            if (myRun !== run) { stream.getTracks().forEach(t => t.stop()); return; }
+            const audio = stream.getAudioTracks()[0];
+            if (!audio) {
+                stream.getTracks().forEach(t => t.stop());
+                stopListening();
+                showNotice("Nenhum som foi compartilhado. Tente de novo e marque “Compartilhar áudio” (ou “Compartilhar áudio do sistema”) na janela.");
+                return;
+            }
+            // The browser's "stop sharing" button also stops the captions.
+            stream.getTracks().forEach(t => t.addEventListener("ended", () => { if (listening && source === "system") stopListening(); }));
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: RATE });
+            const input = audioCtx.createMediaStreamSource(new MediaStream([audio]));
+            node = audioCtx.createScriptProcessor(4096, 1, 1);
+            const mute = audioCtx.createGain();
+            mute.gain.value = 0;                                          // you keep hearing the original
+            node.onaudioprocess = event => {
+                if (myRun !== run) return;
+                chunks.push(new Float32Array(event.inputBuffer.getChannelData(0)));
+                length += event.inputBuffer.length;
+                if (length > RATE * 30) take(length - RATE * 30);             // never more than 30 s waiting
+                work(myRun);
+            };
+            input.connect(node);
+            node.connect(mute);
+            mute.connect(audioCtx.destination);
+            showNotice("Ouvindo o som do computador… a legenda aparece a cada frase.");
+            setInterim("");
+            Radio.asr.load().catch(() => {
+                if (myRun === run) showNotice("O reconhecedor de voz não conseguiu rodar neste computador.");
+            });
+        }
+
+        function stop() {
+            run++;
+            try { node?.disconnect(); } catch (error) { /* ignore */ }
+            try { audioCtx?.close(); } catch (error) { /* ignore */ }
+            stream?.getTracks().forEach(t => t.stop());
+            stream = null;
+            audioCtx = null;
+            node = null;
+            chunks = [];
+            length = 0;
+        }
+
+        return { start, stop };
+    })();
+
+    function paintSources() {
+        document.querySelectorAll(".source").forEach(button => {
+            button.setAttribute("aria-checked", String(button.dataset.source === source));
+        });
+        const sources = document.querySelector(".sources");
+        if (sources) sources.hidden = !canShareSound;
+        const accents = document.querySelector(".accents");
+        if (accents) accents.hidden = source === "system";              // the device's accents are for the mic
+    }
+    paintSources();
+    document.querySelectorAll(".source").forEach(button => button.addEventListener("click", () => {
+        if (button.dataset.source === source) return;
+        const wasListening = listening;
+        if (wasListening) stopListening();
+        source = button.dataset.source;
+        try { localStorage.setItem("zwl_source", source); } catch (error) { /* ignore */ }
+        paintSources();
+        if (wasListening) startListening();
+    }));
 
     els.mic.addEventListener("click", () => {
         if (listening) stopListening(); else startListening();
@@ -2664,7 +2842,7 @@
         if (document.hidden) return;
         if (listening) {
             requestWakeLock();
-            startRecognizer();
+            if (source !== "system") startRecognizer();
         }
     });
 
@@ -4907,6 +5085,8 @@
             get active() { return active; },
             currentLine: () => (active ? current : null),
             parseMedia,
+            // The on-device recognizer, shared with Ouvir (computer sound).
+            asr: { load: () => recognizer(), transcribe: pcm => recognizer().then(() => transcribe(pcm)) },
             debug: () => ({ now: streamNow(), started, transcribedUntil, pending: pending.length,
                 current: current && { start: current.start, end: current.end } })
         };
