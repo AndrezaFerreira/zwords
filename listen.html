@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="listen.css?v=25">
+    <link rel="stylesheet" href="listen.css?v=26">
 </head>
 
 <body>
@@ -85,6 +85,11 @@
                 <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
             </button>
             <p class="mic-label" id="micLabel">Toque para ouvir</p>
+            <div class="accents" role="radiogroup" aria-label="Sotaque de quem fala">
+                <button type="button" class="accent" role="radio" data-lang="en-US" aria-checked="true">🇺🇸 EUA</button>
+                <button type="button" class="accent" role="radio" data-lang="en-GB" aria-checked="false">🇬🇧 Reino Unido</button>
+                <button type="button" class="accent" role="radio" data-lang="en-AU" aria-checked="false">🇦🇺 Austrália</button>
+            </div>
         </footer>
 
     </main>
@@ -154,7 +159,7 @@
 
     <script src="libs/fflate.min.js"></script>
     <script src="shared/word-status.js?v=1"></script>
-    <script src="listen.js?v=69"></script>
+    <script src="listen.js?v=70"></script>
 
 </body>
 
