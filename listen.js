@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "70";
+    const APP_VERSION = "71";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2329,7 +2329,7 @@
 
         /** Video and Radio: captions keep moving, so the balloon is pinned at the bottom
          *  of the screen and stays (even after its caption is gone) until the next tap or ✕. */
-        const pinnedTab = () => els.app.classList.contains("video-tab") || els.app.classList.contains("radio-tab");
+        const pinnedTab = () => !els.app.classList.contains("book-tab");      // Ouvir, Vídeo, Rádio
 
         function place(state) {
             const { el, anchor } = state;
@@ -2384,6 +2384,10 @@
                 el.prepend(close);
                 document.body.append(el);
                 els.app.classList.add("has-pinned-bubble");
+                // Ouvir: just above the microphone, never over it.
+                const controls = document.querySelector(".controls");
+                const box = controls && controls.offsetParent !== null ? controls.getBoundingClientRect() : null;
+                if (box && box.height) el.style.bottom = `${Math.max(14, window.innerHeight - box.top + 8)}px`;
             } else {
                 (anchor.closest(".bubble-host") || els.lines).append(el);
             }
