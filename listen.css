@@ -1657,3 +1657,32 @@ button {
     color: var(--accent);
     background: rgba(109, 69, 224, 0.08);
 }
+
+/* Ouvir: microphone or the computer's own sound */
+.sources {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.sources[hidden], .accents[hidden] {
+    display: none;
+}
+
+.source {
+    padding: 5px 11px;
+    border: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-3);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.source[aria-checked="true"] {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent);
+}
