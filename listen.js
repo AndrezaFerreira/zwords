@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "72";
+    const APP_VERSION = "73";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -3596,8 +3596,14 @@
             sync();
         }
 
+        let playing = false;
+        // Back to the app: the screen lock is asked again while the video plays.
+        document.addEventListener("visibilitychange", () => { if (!document.hidden && active && playing) requestWakeLock(); });
+
         function close() {
             savePosition(true);
+            if (!listening) releaseWakeLock();
+            playing = false;
             active = false;
             current = null;
             stopSync();
@@ -3606,6 +3612,11 @@
         }
 
         function onState(event) {
+            // While the video plays the screen does not lock by itself (iPhone pauses
+            // YouTube when the screen locks); it may sleep again once paused.
+            playing = event.data === YT.PlayerState.PLAYING;
+            if (playing) requestWakeLock();
+            else if (!listening) releaseWakeLock();
             if (event.data === YT.PlayerState.PLAYING) startSync();
             else stopSync();
             if (event.data === YT.PlayerState.PAUSED) savePosition(true);
