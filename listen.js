@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "80";
+    const APP_VERSION = "82";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2944,9 +2944,19 @@
         async function sniff() {
             if (kindOf) return kindOf;
             const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-            const box = String.fromCharCode(b[4], b[5], b[6], b[7]);
-            kindOf = box === "ftyp" || box === "moov" || box === "wide" || box === "mdat" ? "mp4"
-                : isMp3(file) || (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) ? "mp3" : "other";
+            const text = (from, to) => String.fromCharCode(...b.slice(from, to));
+            if (["ftyp", "moov", "wide", "mdat", "free", "skip"].includes(text(4, 8))) return (kindOf = "mp4");
+            if (text(0, 4) === "RIFF" && text(8, 12) === "WAVE") return (kindOf = "wav");
+            // Formats the browser decodes as a whole (Ogg/Opus/Vorbis, FLAC, WebM/MKV, AIFF, CAF).
+            if (["OggS", "fLaC", "FORM", "caff"].includes(text(0, 4)) || (b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3)) {
+                return (kindOf = "other");
+            }
+            // Past an ID3 tag: AAC (ADTS) or MP3 frames?
+            const start = await tagEnd();
+            const h = new Uint8Array(await file.slice(start, start + 4).arrayBuffer());
+            if (h[0] === 0xFF && (h[1] & 0xF6) === 0xF0) return (kindOf = "adts");
+            if (h[0] === 0xFF && (h[1] & 0xE0) === 0xE0) return (kindOf = "mp3");
+            kindOf = isMp3(file) || start > 0 ? "mp3" : "other";
             return kindOf;
         }
 
@@ -2992,10 +3002,11 @@
                 if (size === 1) size = h.getUint32(8) * 2 ** 32 + h.getUint32(12);
                 else if (size === 0) size = file.size - at;
                 if (size < 8) throw new Error("mp4 box");
-                if (type === "moov") { view = new DataView(await file.slice(at, at + size).arrayBuffer()); break; }
+                if (type === "moov") { view = new DataView(await file.slice(at, at + size).arrayBuffer()); at += size; break; }
                 at += size;
             }
             if (!view) throw new Error("no moov");
+            const moovEnd = at;
             const moov = { start: 8, end: view.byteLength };
             const trak = boxes(view, moov.start, moov.end).filter(b => b.type === "trak").find(t => {
                 const hdlr = child(view, child(view, t, "mdia"), "hdlr");
@@ -3063,6 +3074,55 @@
                 for (let k = 0; k < samples && n < count; k++) { starts[n++] = t; t += delta; }
             }
             mp4 = { profile, freqIndex, channels, sizes, offsets, starts, count, end: t };
+            if (!count) {
+                // Fragmented MP4 (e.g. audio saved from YouTube or streaming): the frames are listed
+                // in small "moof" boxes spread along the file, each before its own sound.
+                const tkhd = child(view, trak, "tkhd");
+                const trackId = view.getUint32(tkhd.start + (view.getUint8(tkhd.start) === 1 ? 20 : 12));
+                const trex = boxes(view, ...(b => [b.start, b.end])(child(view, moov, "mvex") || { start: 0, end: 0 }))
+                    .filter(b => b.type === "trex").find(b => view.getUint32(b.start + 4) === trackId);
+                Object.assign(mp4, {
+                    fragmented: true, timescale, trackId,
+                    defaultDuration: trex ? view.getUint32(trex.start + 12) : 1024,
+                    defaultSize: trex ? view.getUint32(trex.start + 16) : 0,
+                    refs: null, firstMoof: -1
+                });
+                // The segment index (sidx), if the file has one, says where each part starts.
+                let p2 = moovEnd;
+                while (p2 + 8 <= file.size) {
+                    const h = new DataView(await file.slice(p2, p2 + 16).arrayBuffer());
+                    let size = h.getUint32(0);
+                    const type = fourcc(h, 4);
+                    if (size === 1) size = h.getUint32(8) * 2 ** 32 + h.getUint32(12);
+                    else if (size === 0) size = file.size - p2;
+                    if (size < 8) break;
+                    if (type === "moof") { mp4.firstMoof = p2; break; }
+                    if (type === "sidx" && !mp4.refs) {
+                        const v = new DataView(await file.slice(p2, p2 + size).arrayBuffer());
+                        const version = v.getUint8(8);
+                        const scale = v.getUint32(16);
+                        let q = 20;
+                        let time = version ? v.getUint32(q) * 2 ** 32 + v.getUint32(q + 4) : v.getUint32(q);
+                        q += version ? 8 : 4;
+                        let offset = p2 + size + (version ? v.getUint32(q) * 2 ** 32 + v.getUint32(q + 4) : v.getUint32(q));
+                        q += (version ? 8 : 4) + 2;
+                        const n = v.getUint16(q);
+                        q += 2;
+                        const refs = [];
+                        for (let r = 0; r < n; r++, q += 12) {
+                            const word = v.getUint32(q);
+                            if (word >>> 31) { refs.length = 0; break; }       // nested index: scan instead
+                            refs.push({ offset, time: time / scale });
+                            offset += word & 0x7FFFFFFF;
+                            time += v.getUint32(q + 4);
+                        }
+                        if (refs.length) mp4.refs = refs;
+                    }
+                    p2 += size;
+                }
+                if (mp4.firstMoof < 0 && !mp4.refs) throw new Error("no fragments");
+                diag.frag = mp4.refs ? "sidx" + mp4.refs.length : "scan";
+            }
             diag.aac = `${aot}/${freqIndex}/${channels}/${count}`;
             return mp4;
         }
@@ -3080,8 +3140,147 @@
             return at + length;
         }
 
+        /** One fragment: its frames ({ offset, size, time }) and where the next one starts. */
+        async function readFragment(m, at) {
+            const h = new DataView(await file.slice(at, at + 8).arrayBuffer());
+            const size = h.getUint32(0);
+            if (fourcc(h, 4) !== "moof" || size < 8) throw new Error("not a fragment");
+            const v = new DataView(await file.slice(at, at + size).arrayBuffer());
+            const trafs = boxes(v, 8, size).filter(b => b.type === "traf");
+            const samples = [];
+            let time = null;
+            for (const traf of trafs) {
+                const tfhd = child(v, traf, "tfhd");
+                if (!tfhd || v.getUint32(tfhd.start + 4) !== m.trackId) continue;
+                const flags = v.getUint32(tfhd.start) & 0xFFFFFF;
+                let q = tfhd.start + 8;
+                let base = at;
+                if (flags & 0x01) { base = v.getUint32(q) * 2 ** 32 + v.getUint32(q + 4); q += 8; }
+                if (flags & 0x02) q += 4;
+                let duration = m.defaultDuration, sampleSize = m.defaultSize;
+                if (flags & 0x08) { duration = v.getUint32(q); q += 4; }
+                if (flags & 0x10) { sampleSize = v.getUint32(q); q += 4; }
+                const tfdt = child(v, traf, "tfdt");
+                let tick = tfdt ? (v.getUint8(tfdt.start) === 1 ? v.getUint32(tfdt.start + 4) * 2 ** 32 + v.getUint32(tfdt.start + 8) : v.getUint32(tfdt.start + 4)) : 0;
+                if (time === null) time = tick / m.timescale;
+                let next = base;                                          // data of several truns follows on
+                for (const trun of boxes(v, traf.start, traf.end).filter(b => b.type === "trun")) {
+                    const tf = v.getUint32(trun.start) & 0xFFFFFF;
+                    const n = v.getUint32(trun.start + 4);
+                    let r = trun.start + 8;
+                    let offset = next;
+                    if (tf & 0x01) { offset = base + v.getInt32(r); r += 4; }
+                    if (tf & 0x04) r += 4;
+                    for (let k = 0; k < n; k++) {
+                        let d = duration, sz = sampleSize;
+                        if (tf & 0x100) { d = v.getUint32(r); r += 4; }
+                        if (tf & 0x200) { sz = v.getUint32(r); r += 4; }
+                        if (tf & 0x400) r += 4;
+                        if (tf & 0x800) r += 4;
+                        samples.push({ offset, size: sz, time: tick / m.timescale });
+                        offset += sz;
+                        tick += d;
+                    }
+                    next = offset;
+                }
+            }
+            // The next fragment: skip the sound (mdat) and anything else.
+            let p = at + size;
+            let following = null;
+            while (p + 8 <= file.size) {
+                const b = new DataView(await file.slice(p, p + 16).arrayBuffer());
+                let bs = b.getUint32(0);
+                if (bs === 1) bs = b.getUint32(8) * 2 ** 32 + b.getUint32(12);
+                else if (bs === 0) bs = file.size - p;
+                if (bs < 8) break;
+                if (fourcc(b, 4) === "moof") { following = p; break; }
+                p += bs;
+            }
+            return { time: time ?? 0, samples, next: following };
+        }
+
+        /** The fragment where "from" is. */
+        async function fragmentAt(m, from) {
+            if (m.refs) {
+                let k = 0;
+                while (k + 1 < m.refs.length && m.refs[k + 1].time <= from) k++;
+                return m.refs[k].offset;
+            }
+            if (from > 1 && Number.isFinite(audio.duration) && audio.duration > 0) {
+                // No index: guess the place from the size, find a fragment nearby, then walk.
+                for (const back of [0, 2, 8, 32]) {
+                    let guess = Math.floor(m.firstMoof + (file.size - m.firstMoof) * from / audio.duration) - back * 1024 * 1024;
+                    if (guess <= m.firstMoof) break;
+                    const b = new Uint8Array(await file.slice(guess, guess + 1024 * 1024).arrayBuffer());
+                    for (let i = 4; i + 4 < b.length; i++) {
+                        if (b[i] !== 0x6D || b[i + 1] !== 0x6F || b[i + 2] !== 0x6F || b[i + 3] !== 0x66) continue;   // "moof"
+                        const at = guess + i - 4;
+                        try {
+                            const f = await readFragment(m, at);
+                            if (f.time <= from) return at;
+                        } catch (error) { continue; }
+                        break;
+                    }
+                }
+            }
+            return m.firstMoof;
+        }
+
+        async function fragmentReader(m, from) {
+            let at = await fragmentAt(m, from);
+            let queue = [];                                   // frames of the current fragment not used yet
+            let failures = 0;
+            return async () => {
+                while (true) {
+                    const parts = [];
+                    let bytes = 0;
+                    let start = null;
+                    // About 20 s of sound: from one or more fragments, or a part of a long one.
+                    while (start === null || queue.length === 0 || queue[0].time - start < 20) {
+                        if (!queue.length) {
+                            if (at === null || at === undefined) break;
+                            const f = await readFragment(m, at);
+                            at = f.next;
+                            queue = f.samples.filter(smp => smp.time + 0.1 >= from);
+                            continue;
+                        }
+                        if (start === null) start = queue[0].time;
+                        let n = 0;
+                        while (n < queue.length && queue[n].time - start < 20) n++;
+                        const take = queue.splice(0, Math.max(1, n));
+                        const first = take[0].offset;
+                        const end = take[take.length - 1].offset + take[take.length - 1].size;
+                        parts.push({ raw: new Uint8Array(await file.slice(first, end).arrayBuffer()), first, samples: take });
+                        bytes += take.reduce((sum, smp) => sum + smp.size + 7, 0);
+                        if (queue.length) break;                      // 20 s reached inside this fragment
+                    }
+                    if (!parts.length) return null;
+                    const out = new Uint8Array(bytes);
+                    let o = 0;
+                    for (const part of parts) {
+                        for (const smp of part.samples) {
+                            const x = smp.offset - part.first;
+                            if (x >= 0 && x + smp.size <= part.raw.length) o = adtsFrame(part.raw.subarray(x, x + smp.size), m, out, o);
+                        }
+                    }
+                    from = 0;
+                    try {
+                        const pcm = await decodeAdts(out.subarray(0, o));
+                        failures = 0;
+                        diag.ok = (diag.ok || 0) + 1;
+                        return { pcm, start };
+                    } catch (error) {
+                        diag.bad = (diag.bad || 0) + 1;
+                        diag.err = String(error?.name || error).slice(0, 30);
+                        if (++failures >= 3) throw error;
+                    }
+                }
+            };
+        }
+
         async function mp4Reader(from) {
             const m = await mp4Index();
+            if (m.fragmented) return fragmentReader(m, from);
             let lo = 0, hi = m.count;                                    // first frame at "from"
             while (lo < hi) { const mid = (lo + hi) >> 1; if (m.starts[mid] < from) lo = mid + 1; else hi = mid; }
             let index = Math.max(0, lo - 1);
@@ -3127,12 +3326,117 @@
             return decode(bytes.slice().buffer);
         }
 
+        /** WAV: plain samples, read straight from the file (any length). */
+        async function wavReader(from) {
+            const head = new DataView(await file.slice(0, Math.min(file.size, 1024 * 1024)).arrayBuffer());
+            let at = 12, fmt = null, data = null;
+            while (at + 8 <= head.byteLength) {
+                const id = fourcc(head, at);
+                const size = head.getUint32(at + 4, true);
+                if (id === "fmt ") fmt = { format: head.getUint16(at + 8, true), channels: head.getUint16(at + 10, true),
+                    rate: head.getUint32(at + 12, true), align: head.getUint16(at + 20, true), bits: head.getUint16(at + 22, true) };
+                if (id === "data") { data = { start: at + 8, end: Math.min(file.size, at + 8 + (size || file.size)) }; break; }
+                at += 8 + size + (size & 1);
+            }
+            if (!fmt || !data) throw new Error("wav");
+            const float = fmt.format === 3 || (fmt.format === 0xFFFE && fmt.bits === 32 && head.getUint16(at, true) === 3);
+            const bytesPer = fmt.bits / 8;
+            let byte = data.start + Math.floor(from * fmt.rate) * fmt.align;
+            return async () => {
+                if (byte >= data.end) return null;
+                const frames = Math.min(Math.floor((data.end - byte) / fmt.align), fmt.rate * 20);
+                if (frames <= 0) return null;
+                const v = new DataView(await file.slice(byte, byte + frames * fmt.align).arrayBuffer());
+                const start = (byte - data.start) / fmt.align / fmt.rate;
+                byte += frames * fmt.align;
+                const mono = new Float32Array(frames);
+                for (let i = 0; i < frames; i++) {
+                    let sum = 0;
+                    for (let c = 0; c < fmt.channels; c++) {
+                        const o = i * fmt.align + c * bytesPer;
+                        sum += float ? v.getFloat32(o, true)
+                            : bytesPer === 2 ? v.getInt16(o, true) / 32768
+                            : bytesPer === 3 ? ((v.getUint8(o) | v.getUint8(o + 1) << 8 | v.getInt8(o + 2) << 16) / 8388608)
+                            : bytesPer === 4 ? v.getInt32(o, true) / 2147483648
+                            : (v.getUint8(o) - 128) / 128;
+                    }
+                    mono[i] = sum / fmt.channels;
+                }
+                const ratio = fmt.rate / RATE;
+                const out = new Float32Array(Math.floor(frames / ratio));
+                const span = Math.max(1, Math.round(ratio));
+                for (let i = 0; i < out.length; i++) {
+                    const x = Math.floor(i * ratio);
+                    let sum = 0;
+                    for (let k = 0; k < span; k++) sum += mono[x + k] || 0;
+                    out[i] = sum / span;
+                }
+                return { pcm: out, start };
+            };
+        }
+
+        /** AAC file (.aac, ADTS frames, like the Radio): read in pieces cut between frames. */
+        async function adtsReader(from) {
+            const AAC_RATES = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+            const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+            let byte = await tagEnd();
+            if (duration && from > 0) byte = Math.floor(byte + (file.size - byte) * Math.min(1, from / duration));
+            let time = duration ? from : 0;
+            let synced = byte === (await tagEnd());
+            let failures = 0;
+            return async () => {
+                while (byte < file.size) {
+                    const b = new Uint8Array(await file.slice(byte, byte + SLICE + 8192).arrayBuffer());
+                    const frameAt = i => (i + 7 <= b.length && b[i] === 0xFF && (b[i + 1] & 0xF6) === 0xF0)
+                        ? ((b[i + 3] & 3) << 11) | (b[i + 4] << 3) | (b[i + 5] >> 5) : 0;
+                    let i = 0;
+                    if (!synced) {
+                        while (i + 7 < b.length && !(frameAt(i) > 7 && frameAt(i + frameAt(i)) > 7)) i++;
+                        if (i + 7 >= b.length) { byte += SLICE; continue; }
+                        synced = true;
+                    }
+                    const first = i;
+                    let frames = 0;
+                    const rate = AAC_RATES[(b[i + 2] >> 2) & 15] || 44100;
+                    while (i < SLICE || i === first) {
+                        const length = frameAt(i);
+                        if (length <= 7 || i + length > b.length) break;
+                        i += length;
+                        frames++;
+                    }
+                    if (i === first) { synced = false; byte += first + 1; continue; }
+                    const start = time;
+                    time += frames * 1024 / rate;
+                    byte += i;
+                    try {
+                        const pcm = await decodeAdts(b.subarray(first, i));
+                        failures = 0;
+                        return { pcm, start };
+                    } catch (error) {
+                        diag.err = String(error?.name || error).slice(0, 30);
+                        if (++failures >= 3) throw error;
+                    }
+                }
+                return null;
+            };
+        }
+
         async function reader(from) {
             const kind = await sniff();
             diag = { size: file.size, kind };
-            if (kind === "mp4") return mp4Reader(from);
+            if (kind === "mp4") {
+                try {
+                    return await mp4Reader(from);
+                } catch (error) {
+                    diag.mp4 = String(error?.message || error).slice(0, 30);   // e.g. not AAC: the browser decodes it
+                }
+            }
+            if (kind === "wav") return wavReader(from);
+            if (kind === "adts") return adtsReader(from);
             if (kind !== "mp3") {
-                if (file.size > 80 * 1024 * 1024) throw new Error("too big");
+                // Any other format: the browser decodes the whole file (up to about 1.5 h on a phone).
+                const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+                if (duration > 95 * 60 || (!duration && file.size > 150 * 1024 * 1024)) throw new Error("too big");
                 let at = Math.floor(from * RATE);
                 return async () => {
                     if (!whole) whole = await decode(await file.arrayBuffer());
@@ -3315,7 +3619,7 @@
             } catch (error) {
                 if (myRun !== run) return;
                 showNotice(/too big/.test(error?.message)
-                    ? "Este arquivo é longo demais para legendar neste formato. Use MP3 ou M4A (funcionam com qualquer duração). O áudio toca normalmente."
+                    ? "Este arquivo é longo demais para legendar neste formato. Use MP3, M4A, AAC ou WAV (funcionam com qualquer duração). O áudio toca normalmente."
                     : `Não consegui ler este arquivo para legendar. O áudio toca normalmente. [${Object.entries(diag).map(([k, v]) => k + ":" + v).join(" ")} ${String(error?.message || error).slice(0, 40)}]`);
                 return;
             }
