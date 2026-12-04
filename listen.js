@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "78";
+    const APP_VERSION = "79";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2870,6 +2870,7 @@
         let doneUntil = 0;                         // transcribed up to (seconds)
         let whole = null;                          // non-MP3: the whole file, 16 kHz mono
         let working = false;                       // still transcribing
+        let diag = {};                             // what the MP3 reader saw (shown when nothing works)
 
         const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         const isMp3 = f => /mpeg|mp3/i.test(f.type) || /\.mp3$/i.test(f.name);
@@ -2951,15 +2952,40 @@
             let time = duration ? from : 0;
             let synced = false;
             let failures = 0;
+            diag = { size: file.size, slices: 0, syncs: 0, ok: 0, bad: 0 };
             return async () => {
-                if (byte === 0) byte = await tagEnd();
+                if (byte === 0) {
+                    byte = await tagEnd();
+                    diag.tag = byte;
+                    const peek = new Uint8Array(await file.slice(byte, byte + 6).arrayBuffer());
+                    diag.at = [...peek].map(x => x.toString(16).padStart(2, "0")).join("");
+                }
                 while (byte < file.size) {
                     const b = new Uint8Array(await file.slice(byte, byte + SLICE + 8192).arrayBuffer());
+                    diag.slices++;
+                    diag.read = b.length;
                     let i = 0;
                     if (!synced) {
                         i = mp3Sync(b, 0);
-                        if (i < 0) { byte += SLICE; continue; }
+                        if (i < 0) {
+                            // Frames not recognized: hand the raw piece to the browser (as before).
+                            const raw = b.slice(0, Math.min(b.length, SLICE));
+                            byte += raw.length;
+                            diag.raw = (diag.raw || 0) + 1;
+                            try {
+                                const pcm = await decodeMp3(raw);
+                                const start = time;
+                                time += pcm.length / RATE;
+                                diag.ok++;
+                                return { pcm, start };
+                            } catch (error) {
+                                diag.bad++;
+                                diag.err = String(error?.name || error).slice(0, 30);
+                                continue;
+                            }
+                        }
                         synced = true;
+                        diag.syncs++;
                     }
                     const first = i;
                     let samples = 0;
@@ -2983,9 +3009,13 @@
                     try {
                         const pcm = await decodeMp3(b.slice(first, i));
                         failures = 0;
+                        diag.ok++;
+                        diag.len = pcm.length;
                         return { pcm, start };
                     } catch (error) {
                         console.warn("mp3 piece", error);
+                        diag.bad++;
+                        diag.err = String(error?.name || error).slice(0, 30);
                         if (++failures >= 3) throw new Error("undecodable");
                     }
                 }
@@ -3018,7 +3048,7 @@
                 const start = await tagEnd();
                 const b = new Uint8Array(await file.slice(0, start + 65536).arrayBuffer());
                 let i = mp3Sync(b, start);
-                if (i < 0) throw new Error("no mp3 frames");
+                if (i < 0) i = b.length;                         // no frames found: the raw beginning
                 for (let n = 0; n < 40; n++) {
                     const frame = mp3Frame(b, i);
                     if (!frame || i + frame.size > b.length) break;
@@ -3107,7 +3137,8 @@
                     try {
                         piece = await next();
                     } catch (error) {
-                        if (myRun === run) showNotice(`Não consegui ler este arquivo para legendar (${file.name.split(".").pop() || "?"}, ${file.type || "tipo desconhecido"}). O áudio toca normalmente.`);
+                        if (myRun === run) showNotice(`Não consegui ler este arquivo para legendar (${file.name.split(".").pop() || "?"}, ${file.type || "tipo desconhecido"}). O áudio toca normalmente. ` +
+                            `[${Object.entries(diag).map(([k, v]) => k + ":" + v).join(" ")} ${String(error?.message || error).slice(0, 40)}]`);
                         return;
                     }
                     if (myRun !== run) return;
@@ -3121,7 +3152,8 @@
                 }
                 if (!buf.length) {
                     if (!segments.length && myRun === run && from === 0) {
-                        showNotice(`Não encontrei fala para legendar neste arquivo (${file.name.split(".").pop() || "?"}, ${file.type || "tipo desconhecido"}).`);
+                        showNotice(`Não encontrei fala para legendar neste arquivo (${file.name.split(".").pop() || "?"}, ${file.type || "tipo desconhecido"}). ` +
+                            `[${Object.entries(diag).map(([k, v]) => k + ":" + v).join(" ")}]`);
                     }
                     break;
                 }
