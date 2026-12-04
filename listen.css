@@ -1686,3 +1686,12 @@ button {
     color: #fff;
     background: var(--accent);
 }
+
+/* Inside the ZWords extension (side panel): only the subtitles, the Z and the library */
+.embed .tabs,
+.embed .controls {
+    display: none;
+}
+.embed .top {
+    justify-content: space-between;
+}
