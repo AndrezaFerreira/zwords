@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "77";
+    const APP_VERSION = "78";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2926,7 +2926,8 @@
                 const frame = mp3Frame(b, i);
                 if (!frame) continue;
                 const next = mp3Frame(b, i + frame.size);
-                if (next && next.rate === frame.rate) return i;
+                const third = next && mp3Frame(b, i + frame.size + next.size);
+                if (next && third && next.rate === frame.rate && third.rate === frame.rate) return i;
                 if (i + frame.size + 4 > b.length) return -1;
             }
             return -1;
@@ -2949,7 +2950,9 @@
             let byte = duration ? Math.floor(file.size * Math.min(1, from / duration)) : 0;
             let time = duration ? from : 0;
             let synced = false;
+            let failures = 0;
             return async () => {
+                if (byte === 0) byte = await tagEnd();
                 while (byte < file.size) {
                     const b = new Uint8Array(await file.slice(byte, byte + SLICE + 8192).arrayBuffer());
                     let i = 0;
@@ -2970,23 +2973,62 @@
                     }
                     if (i === first) {                               // lost the chain: find it again
                         synced = false;
-                        byte += Math.max(1, first + 1);
+                        byte += first + 1;
                         continue;
                     }
                     const start = time;
                     time += samples / rate;
                     byte += i;
                     if (byte >= file.size - 4) byte = file.size;
-                    let pcm;
                     try {
-                        pcm = await decode(b.slice(first, i).buffer);
+                        const pcm = await decodeMp3(b.slice(first, i));
+                        failures = 0;
+                        return { pcm, start };
                     } catch (error) {
-                        continue;                                    // a broken piece: skip it, keep the time
+                        console.warn("mp3 piece", error);
+                        if (++failures >= 3) throw new Error("undecodable");
                     }
-                    return { pcm, start };
                 }
                 return null;
             };
+        }
+
+        /** Where the sound starts: after the ID3 tag at the start of the file (title, cover…). */
+        async function tagEnd() {
+            const b = new Uint8Array(await file.slice(0, 10).arrayBuffer());
+            if (b[0] !== 0x49 || b[1] !== 0x44 || b[2] !== 0x33) return 0;            // "ID3"
+            const size = (b[6] & 0x7F) << 21 | (b[7] & 0x7F) << 14 | (b[8] & 0x7F) << 7 | (b[9] & 0x7F);
+            return 10 + size + (b[5] & 0x10 ? 10 : 0);
+        }
+
+        const join = (a, b) => { const out = new Uint8Array(a.length + b.length); out.set(a); out.set(b, a.length); return out; };
+        const EMPTY_TAG = new Uint8Array([0x49, 0x44, 0x33, 3, 0, 0, 0, 0, 0, 0]);     // an empty ID3 tag
+        let head = null;
+
+        /**
+         * Safari only decodes something that looks like a whole MP3 file: each piece goes with an
+         * empty tag in front or, if that isn't enough, with the file's real beginning (its sound
+         * is then cut off again).
+         */
+        async function decodeMp3(frames) {
+            try {
+                return await decode(join(EMPTY_TAG, frames).buffer);
+            } catch (error) { /* try with the real beginning */ }
+            if (!head) {
+                const start = await tagEnd();
+                const b = new Uint8Array(await file.slice(0, start + 65536).arrayBuffer());
+                let i = mp3Sync(b, start);
+                if (i < 0) throw new Error("no mp3 frames");
+                for (let n = 0; n < 40; n++) {
+                    const frame = mp3Frame(b, i);
+                    if (!frame || i + frame.size > b.length) break;
+                    i += frame.size;
+                }
+                const bytes = b.slice(0, i);
+                head = { bytes, samples: (await decode(bytes.slice().buffer)).length };
+            }
+            const pcm = await decode(join(head.bytes, frames).buffer);
+            return pcm.subarray(Math.min(pcm.length, head.samples));
         }
 
         const rms = (pcm, from, to) => {
@@ -3008,8 +3050,16 @@
             return Math.round(best);
         }
 
+        let jumped = false;                        // the person moved the player: skipped lines stay out
+
         function reveal() {
-            if (audio.seeking) return;                          // jumping: what was skipped stays out
+            if (audio.seeking) return;
+            if (jumped) {
+                jumped = false;
+                const t = audio.currentTime;
+                shown = segments.findIndex(seg => seg.end >= t);
+                if (shown < 0) shown = segments.length;
+            }
             const now = audio.currentTime + 0.25;
             while (shown < segments.length && segments[shown].start <= now) {
                 setInterim("");
@@ -3057,7 +3107,7 @@
                     try {
                         piece = await next();
                     } catch (error) {
-                        if (myRun === run) showNotice("Não consegui ler este arquivo para legendar (tente um MP3). O áudio toca normalmente.");
+                        if (myRun === run) showNotice(`Não consegui ler este arquivo para legendar (${file.name.split(".").pop() || "?"}, ${file.type || "tipo desconhecido"}). O áudio toca normalmente.`);
                         return;
                     }
                     if (myRun !== run) return;
@@ -3069,7 +3119,12 @@
                     buf = joined;
                     continue;
                 }
-                if (!buf.length) break;
+                if (!buf.length) {
+                    if (!segments.length && myRun === run && from === 0) {
+                        showNotice(`Não encontrei fala para legendar neste arquivo (${file.name.split(".").pop() || "?"}, ${file.type || "tipo desconhecido"}).`);
+                    }
+                    break;
+                }
                 const cut = cutAt(buf);
                 const pcm = buf.slice(0, cut);
                 buf = buf.slice(cut);
@@ -3096,6 +3151,7 @@
             stop();
             file = chosen;
             whole = null;
+            head = null;
             url = URL.createObjectURL(file);
             audio.src = url;
             audio.hidden = false;
@@ -3114,17 +3170,16 @@
         audio.addEventListener("playing", () => {
             if (/no player para começar/.test(els.notice.textContent)) showNotice("");
         });
+        audio.addEventListener("seeking", () => { jumped = true; });
         audio.addEventListener("seeked", () => {
             if (!file) return;
+            jumped = true;
             const now = audio.currentTime;
             const first = segments.length ? segments[0].start : doneUntil;
             if (now < first - 1 || now > doneUntil + 5) {
                 transcribeFrom(Math.max(0, now - 0.5));          // somewhere new: start the captions there
-            } else {
-                while (shown < segments.length && segments[shown].end < now) shown++;   // skipped lines stay out
-                if (now < (segments[shown - 1]?.start ?? 0)) shown = segments.findIndex(seg => seg.end >= now);
-                if (shown < 0) shown = segments.length;
             }
+            reveal();
         });
         audio.addEventListener("ended", () => {
             if (!file) return;
