@@ -1665,7 +1665,7 @@ button {
     margin-top: 2px;
 }
 
-.sources[hidden], .accents[hidden] {
+.sources[hidden], .accents[hidden], .source[hidden], .file-audio[hidden] {
     display: none;
 }
 
@@ -1685,6 +1685,14 @@ button {
     border-color: var(--accent);
     color: #fff;
     background: var(--accent);
+}
+
+/* Ouvir: an audio file playing (its own player: works with the screen locked) */
+.file-audio {
+    display: block;
+    width: min(360px, 100%);
+    height: 40px;
+    margin: 2px 0 4px;
 }
 
 /* Inside the ZWords extension (side panel): only the subtitles, the Z and the library */

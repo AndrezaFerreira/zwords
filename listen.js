@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "74";
+    const APP_VERSION = "75";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -33,6 +33,7 @@
         empty: $("emptyState"),
         mic: $("micButton"),
         micLabel: $("micLabel"),
+        fileAudio: $("fileAudio"),
         notice: $("notice"),
         jumpLive: $("jumpLive"),
         libraryCount: $("libraryCount"),
@@ -2634,6 +2635,7 @@
     }
 
     function startListening() {
+        if (source === "file") { FileSound.pick(); return; }      // listening starts once a file is chosen
         if (!Recognition && source !== "system") return;
         listening = true;
         showNotice("");
@@ -2646,14 +2648,25 @@
         else startRecognizer();
     }
 
+    /** A file is playing: the same "listening" look (the button stops it). The screen may lock. */
+    function startFileListening() {
+        listening = true;
+        showNotice("");
+        els.app.classList.add("listening");
+        els.mic.setAttribute("aria-label", "Parar o áudio");
+        els.micLabel.textContent = "Tocando… toque para parar";
+        Translate.prepareOnDevice();
+    }
+
     function stopListening() {
         listening = false;
         clearTimeout(restartTimer);
         els.app.classList.remove("listening");
         els.mic.setAttribute("aria-label", "Começar a ouvir");
-        els.micLabel.textContent = "Toque para ouvir";
+        els.micLabel.textContent = source === "file" ? "Toque para escolher um áudio" : "Toque para ouvir";
         releaseWakeLock();
         SystemSound.stop();
+        FileSound.stop();
         if (recognizer) {
             try { recognizer.stop(); } catch (error) { /* ignore */ }
         }
@@ -2667,7 +2680,10 @@
         && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
         && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     let source = "mic";
-    try { if (canShareSound && localStorage.getItem("zwl_source") === "system") source = "system"; } catch (error) { /* ignore */ }
+    try {
+        const saved = localStorage.getItem("zwl_source");
+        if ((canShareSound && saved === "system") || saved === "file") source = saved;
+    } catch (error) { /* ignore */ }
 
     const SystemSound = (() => {
         const RATE = 16000;
@@ -2815,14 +2831,239 @@
         return { start, stop };
     })();
 
+    // ---------- Ouvir: an audio file from the device (podcast, class, audiobook…) ----------
+    // It plays in the page's own audio player, so it keeps playing with the screen locked
+    // (controls on the lock screen). The file is transcribed on this device by the Radio's
+    // recognizer, a little ahead of what is playing; each line shows when its moment plays.
+    const FileSound = (() => {
+        const RATE = 16000;
+        const AHEAD = 120;                         // transcribe up to 2 min ahead of what plays
+        const SLICE = 1536 * 1024;                 // MP3 is read in slices (any length, little memory)
+        const picker = document.createElement("input");
+        picker.type = "file";
+        picker.accept = "audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac,.mp4,.webm";
+        picker.hidden = true;
+        document.body.append(picker);
+        const audio = els.fileAudio;
+        let file = null;
+        let url = "";
+        let run = 0;
+        let segments = [];                         // { start, end, text } in time order
+        let shown = 0;
+        let doneUntil = 0;                         // transcribed up to (seconds)
+        let whole = null;                          // non-MP3: the whole file, 16 kHz mono
+
+        const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+        const isMp3 = f => /mpeg|mp3/i.test(f.type) || /\.mp3$/i.test(f.name);
+
+        async function decode(bytes) {
+            const offline = new OfflineAudioContext(1, RATE * 30, RATE);
+            const buffer = await new Promise((resolve, reject) => {
+                const done = offline.decodeAudioData(bytes, resolve, reject);     // callback form: older Safari
+                if (done?.then) done.then(resolve, reject);
+            });
+            const n = buffer.numberOfChannels;
+            let mono = buffer.getChannelData(0);
+            if (n > 1) {
+                const mix = new Float32Array(mono.length);
+                for (let c = 0; c < n; c++) {
+                    const data = buffer.getChannelData(c);
+                    for (let i = 0; i < mix.length; i++) mix[i] += data[i] / n;
+                }
+                mono = mix;
+            }
+            if (buffer.sampleRate === RATE) return mono;
+            const ratio = buffer.sampleRate / RATE;                       // (a browser that ignored the rate)
+            const out = new Float32Array(Math.floor(mono.length / ratio));
+            for (let i = 0; i < out.length; i++) out[i] = mono[Math.floor(i * ratio)];
+            return out;
+        }
+
+        /** Gives the sound from `from` seconds on, in pieces: { pcm, start } (null at the end). */
+        function reader(from) {
+            if (!isMp3(file)) {
+                let at = Math.floor(from * RATE);
+                return async () => {
+                    if (!whole) whole = await decode(await file.arrayBuffer());
+                    if (at >= whole.length) return null;
+                    const piece = { pcm: whole.subarray(at, at + RATE * 30), start: at / RATE };
+                    at += RATE * 30;
+                    return piece;
+                };
+            }
+            const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+            let byte = duration ? Math.floor(file.size * Math.min(1, from / duration)) : 0;
+            let time = duration ? from : 0;
+            return async () => {
+                while (byte < file.size) {
+                    const bytes = await file.slice(byte, byte + SLICE).arrayBuffer();
+                    byte += SLICE;
+                    let pcm;
+                    try { pcm = await decode(bytes); } catch (error) { continue; }
+                    const piece = { pcm, start: time };
+                    time += pcm.length / RATE;
+                    return piece;
+                }
+                return null;
+            };
+        }
+
+        const rms = (pcm, from, to) => {
+            let e = 0;
+            for (let i = from; i < to; i++) e += pcm[i] * pcm[i];
+            return Math.sqrt(e / Math.max(1, to - from));
+        };
+
+        /** A line of 2.5–8 s, cut at a pause (the quietest moment). */
+        function cutAt(pcm) {
+            if (pcm.length <= RATE * 8) return pcm.length;
+            const win = Math.round(RATE * 0.3);
+            let best = RATE * 8;
+            let bestE = Infinity;
+            for (let i = RATE * 2.5; i <= RATE * 8 - win; i += RATE * 0.05) {
+                const e = rms(pcm, i, i + win);
+                if (e < bestE) { bestE = e; best = i + win / 2; }
+            }
+            return Math.round(best);
+        }
+
+        function reveal() {
+            const now = audio.currentTime + 0.25;
+            while (shown < segments.length && segments[shown].start <= now) {
+                setInterim("");
+                addFinal(segments[shown++].text);
+            }
+            if (listening && source === "file" && !audio.paused && shown >= segments.length && doneUntil < now - 1) {
+                setInterim("…");                                   // the recognizer is catching up
+            }
+        }
+
+        async function transcribeFrom(from) {
+            const myRun = ++run;
+            segments = [];
+            shown = 0;
+            doneUntil = from;
+            const next = reader(from);
+            let buf = new Float32Array(0);
+            let bufStart = from;
+            let ended = false;
+            try {
+                await Radio.asr.load();
+            } catch (error) {
+                if (myRun === run) showNotice("O reconhecedor de voz não conseguiu rodar neste aparelho. O áudio toca sem legenda.");
+                return;
+            }
+            while (myRun === run) {
+                if (bufStart - audio.currentTime > AHEAD) { await sleep(1000); continue; }
+                if (buf.length < RATE * 8 && !ended) {
+                    let piece = null;
+                    try {
+                        piece = await next();
+                    } catch (error) {
+                        if (myRun === run) showNotice("Não consegui ler este arquivo para legendar (tente um MP3). O áudio toca normalmente.");
+                        return;
+                    }
+                    if (myRun !== run) return;
+                    if (!piece) { ended = true; continue; }
+                    if (!buf.length) bufStart = piece.start;
+                    const joined = new Float32Array(buf.length + piece.pcm.length);
+                    joined.set(buf);
+                    joined.set(piece.pcm, buf.length);
+                    buf = joined;
+                    continue;
+                }
+                if (!buf.length) break;
+                const cut = cutAt(buf);
+                const pcm = buf.slice(0, cut);
+                buf = buf.slice(cut);
+                const start = bufStart;
+                bufStart += cut / RATE;
+                if (rms(pcm, 0, pcm.length) < 0.004) { doneUntil = bufStart; continue; }   // silence
+                let text = "";
+                try { text = await Radio.asr.transcribe(pcm); } catch (error) { console.warn("file", error); }
+                if (myRun !== run) return;
+                doneUntil = bufStart;
+                if (text) segments.push({ start, end: bufStart, text });
+                reveal();
+            }
+        }
+
+        function pick() {
+            picker.value = "";
+            picker.click();
+        }
+
+        picker.addEventListener("change", () => {
+            const chosen = picker.files?.[0];
+            if (!chosen) return;
+            stop();
+            file = chosen;
+            whole = null;
+            url = URL.createObjectURL(file);
+            audio.src = url;
+            audio.hidden = false;
+            const title = file.name.replace(/\.[^.]+$/, "");
+            if ("mediaSession" in navigator) {
+                try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "ZWords" }); } catch (error) { /* ignore */ }
+            }
+            startFileListening();
+            Radio.asr.load().catch(() => {});
+            audio.play().catch(() => showNotice("Toque ▶ no player para começar."));
+            const begin = () => transcribeFrom(0);
+            if (audio.readyState >= 1) begin(); else audio.addEventListener("loadedmetadata", begin, { once: true });
+        });
+
+        audio.addEventListener("timeupdate", () => { if (file) reveal(); });
+        audio.addEventListener("seeked", () => {
+            if (!file) return;
+            const now = audio.currentTime;
+            const first = segments.length ? segments[0].start : doneUntil;
+            if (now < first - 1 || now > doneUntil + 5) {
+                transcribeFrom(Math.max(0, now - 0.5));          // somewhere new: start the captions there
+            } else {
+                while (shown < segments.length && segments[shown].end < now) shown++;   // skipped lines stay out
+                if (now < (segments[shown - 1]?.start ?? 0)) shown = segments.findIndex(seg => seg.end >= now);
+                if (shown < 0) shown = segments.length;
+            }
+        });
+        audio.addEventListener("ended", () => {
+            if (!file) return;
+            reveal();
+            setInterim("");
+        });
+
+        function stop() {
+            run++;
+            setInterim("");
+            if (!file) return;
+            audio.pause();
+            audio.removeAttribute("src");
+            audio.load();
+            audio.hidden = true;
+            if (url) URL.revokeObjectURL(url);
+            file = null;
+            whole = null;
+            url = "";
+            segments = [];
+            shown = 0;
+        }
+
+        return { pick, stop };
+    })();
+
     function paintSources() {
         document.querySelectorAll(".source").forEach(button => {
             button.setAttribute("aria-checked", String(button.dataset.source === source));
         });
-        const sources = document.querySelector(".sources");
-        if (sources) sources.hidden = !canShareSound;
+        const computer = document.querySelector('.source[data-source="system"]');
+        if (computer) computer.hidden = !canShareSound;
         const accents = document.querySelector(".accents");
-        if (accents) accents.hidden = source === "system";              // the device's accents are for the mic
+        if (accents) accents.hidden = source !== "mic";                 // the device's accents are for the mic
+        // Without speech recognition (e.g. the iPhone home-screen app) the mic can't work, a file can.
+        const blocked = source === "mic" && !Recognition;
+        els.mic.disabled = blocked || !window.isSecureContext;
+        els.mic.style.opacity = blocked ? "0.4" : "";
+        if (!listening) els.micLabel.textContent = source === "file" ? "Toque para escolher um áudio" : "Toque para ouvir";
     }
     paintSources();
     document.querySelectorAll(".source").forEach(button => button.addEventListener("click", () => {
@@ -2841,9 +3082,9 @@
 
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) return;
-        if (listening) {
+        if (listening && source !== "file") {
             requestWakeLock();
-            if (source !== "system") startRecognizer();
+            if (source === "mic") startRecognizer();
         }
     });
 
@@ -2854,8 +3095,8 @@
             return;
         }
         if (Recognition) return;
-        els.mic.disabled = true;
-        els.mic.style.opacity = "0.4";
+        paintSources();
+        if (source !== "mic") return;
         if (isIOS && isStandalone) {
             showNotice("No app da tela de início o iPhone bloqueia o reconhecimento de fala. Abra esta página no Safari.");
         } else if (isIOS) {
