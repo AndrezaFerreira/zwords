@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "79";
+    const APP_VERSION = "80";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2935,8 +2935,203 @@
         }
 
         /** Gives the sound from `from` seconds on, in pieces: { pcm, start } (null at the end). */
-        function reader(from) {
-            if (!isMp3(file)) {
+        // ---- M4A / M4B / MP4 (AAC): like the Radio, the AAC frames are taken out of the file
+        // a few seconds at a time, each given a small ADTS header, and decoded piece by piece:
+        // any length, little memory, and the same decoding the Radio uses on iPhone. ----
+        let kindOf = "";
+        let mp4 = null;
+
+        async function sniff() {
+            if (kindOf) return kindOf;
+            const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+            const box = String.fromCharCode(b[4], b[5], b[6], b[7]);
+            kindOf = box === "ftyp" || box === "moov" || box === "wide" || box === "mdat" ? "mp4"
+                : isMp3(file) || (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) ? "mp3" : "other";
+            return kindOf;
+        }
+
+        const fourcc = (view, at) => String.fromCharCode(view.getUint8(at), view.getUint8(at + 1), view.getUint8(at + 2), view.getUint8(at + 3));
+
+        function boxes(view, start, end) {
+            const out = [];
+            let at = start;
+            while (at + 8 <= end) {
+                let size = view.getUint32(at);
+                const type = fourcc(view, at + 4);
+                let header = 8;
+                if (size === 1) { size = view.getUint32(at + 8) * 2 ** 32 + view.getUint32(at + 12); header = 16; }
+                else if (size === 0) size = end - at;
+                if (size < header) break;
+                out.push({ type, start: at + header, end: Math.min(end, at + size) });
+                at += size;
+            }
+            return out;
+        }
+
+        const child = (view, box, type) => box && boxes(view, box.start, box.end).find(b => b.type === type);
+
+        function descriptor(view, at) {
+            const tag = view.getUint8(at++);
+            let length = 0;
+            for (let k = 0; k < 4; k++) {
+                const c = view.getUint8(at++);
+                length = (length << 7) | (c & 0x7F);
+                if (!(c & 0x80)) break;
+            }
+            return { tag, start: at, end: at + length };
+        }
+
+        async function mp4Index() {
+            if (mp4) return mp4;
+            let at = 0;
+            let view = null;
+            while (at + 8 <= file.size) {                                // the "moov" box: the file's table
+                const h = new DataView(await file.slice(at, at + 16).arrayBuffer());
+                let size = h.getUint32(0);
+                const type = fourcc(h, 4);
+                if (size === 1) size = h.getUint32(8) * 2 ** 32 + h.getUint32(12);
+                else if (size === 0) size = file.size - at;
+                if (size < 8) throw new Error("mp4 box");
+                if (type === "moov") { view = new DataView(await file.slice(at, at + size).arrayBuffer()); break; }
+                at += size;
+            }
+            if (!view) throw new Error("no moov");
+            const moov = { start: 8, end: view.byteLength };
+            const trak = boxes(view, moov.start, moov.end).filter(b => b.type === "trak").find(t => {
+                const hdlr = child(view, child(view, t, "mdia"), "hdlr");
+                return hdlr && fourcc(view, hdlr.start + 8) === "soun";
+            });
+            if (!trak) throw new Error("no sound track");
+            const mdia = child(view, trak, "mdia");
+            const mdhd = child(view, mdia, "mdhd");
+            const timescale = view.getUint8(mdhd.start) === 1 ? view.getUint32(mdhd.start + 20) : view.getUint32(mdhd.start + 12);
+            const stbl = child(view, child(view, mdia, "minf"), "stbl");
+
+            // Codec settings (AudioSpecificConfig, inside stsd › mp4a › esds).
+            const stsd = child(view, stbl, "stsd");
+            const entry = boxes(view, stsd.start + 8, stsd.end)[0];
+            if (!entry || entry.type !== "mp4a") throw new Error("codec " + (entry?.type || "?"));
+            const soundVersion = view.getUint16(entry.start + 8);
+            const esds = child(view, { start: entry.start + 28 + (soundVersion === 1 ? 16 : soundVersion === 2 ? 36 : 0), end: entry.end }, "esds");
+            if (!esds) throw new Error("no esds");
+            let d = descriptor(view, esds.start + 4);                   // ES descriptor
+            let p = d.start + 2;
+            const flags = view.getUint8(p++);
+            if (flags & 0x80) p += 2;
+            if (flags & 0x40) p += 1 + view.getUint8(p);
+            if (flags & 0x20) p += 2;
+            d = descriptor(view, p);                                    // decoder config
+            d = descriptor(view, d.start + 13);                         // AudioSpecificConfig
+            const a = view.getUint8(d.start), b = view.getUint8(d.start + 1);
+            const aot = a >> 3;
+            const freqIndex = ((a & 7) << 1) | (b >> 7);
+            const channels = (b >> 3) & 15;
+            if (freqIndex > 12) throw new Error("rate");
+            const profile = aot === 5 || aot === 29 ? 1 : Math.max(0, Math.min(3, aot - 1));    // HE-AAC: its AAC core
+
+            // Where each frame is and when it plays.
+            const stsz = child(view, stbl, "stsz");
+            const fixed = view.getUint32(stsz.start + 4);
+            const count = view.getUint32(stsz.start + 8);
+            const sizes = new Uint32Array(count);
+            for (let i = 0; i < count; i++) sizes[i] = fixed || view.getUint32(stsz.start + 12 + i * 4);
+            const co64 = child(view, stbl, "co64");
+            const stco = co64 || child(view, stbl, "stco");
+            const chunks = view.getUint32(stco.start + 4);
+            const chunkAt = k => co64 ? view.getUint32(stco.start + 8 + k * 8) * 2 ** 32 + view.getUint32(stco.start + 12 + k * 8)
+                : view.getUint32(stco.start + 8 + k * 4);
+            const stsc = child(view, stbl, "stsc");
+            const runs = view.getUint32(stsc.start + 4);
+            const offsets = new Float64Array(count);
+            let n = 0;
+            for (let r = 0; r < runs && n < count; r++) {
+                const firstChunk = view.getUint32(stsc.start + 8 + r * 12) - 1;
+                const perChunk = view.getUint32(stsc.start + 12 + r * 12);
+                const lastChunk = r + 1 < runs ? view.getUint32(stsc.start + 8 + (r + 1) * 12) - 1 : chunks;
+                for (let c = firstChunk; c < lastChunk && n < count; c++) {
+                    let o = chunkAt(c);
+                    for (let k = 0; k < perChunk && n < count; k++) { offsets[n] = o; o += sizes[n]; n++; }
+                }
+            }
+            const stts = child(view, stbl, "stts");
+            const starts = new Float64Array(count);
+            let t = 0;
+            n = 0;
+            for (let e = 0, entries = view.getUint32(stts.start + 4); e < entries && n < count; e++) {
+                const samples = view.getUint32(stts.start + 8 + e * 8);
+                const delta = view.getUint32(stts.start + 12 + e * 8) / timescale;
+                for (let k = 0; k < samples && n < count; k++) { starts[n++] = t; t += delta; }
+            }
+            mp4 = { profile, freqIndex, channels, sizes, offsets, starts, count, end: t };
+            diag.aac = `${aot}/${freqIndex}/${channels}/${count}`;
+            return mp4;
+        }
+
+        function adtsFrame(frame, m, out, at) {
+            const length = frame.length + 7;
+            out[at] = 0xFF;
+            out[at + 1] = 0xF1;
+            out[at + 2] = (m.profile << 6) | (m.freqIndex << 2) | (m.channels >> 2);
+            out[at + 3] = ((m.channels & 3) << 6) | (length >> 11);
+            out[at + 4] = (length >> 3) & 0xFF;
+            out[at + 5] = ((length & 7) << 5) | 0x1F;
+            out[at + 6] = 0xFC;
+            out.set(frame, at + 7);
+            return at + length;
+        }
+
+        async function mp4Reader(from) {
+            const m = await mp4Index();
+            let lo = 0, hi = m.count;                                    // first frame at "from"
+            while (lo < hi) { const mid = (lo + hi) >> 1; if (m.starts[mid] < from) lo = mid + 1; else hi = mid; }
+            let index = Math.max(0, lo - 1);
+            let failures = 0;
+            return async () => {
+                while (index < m.count) {
+                    const first = index;
+                    let last = index;
+                    let bytes = 0;
+                    // About 20 s of sound, read in one go (frames lie next to each other in the file).
+                    while (last < m.count && m.starts[last] - m.starts[first] < 20 && m.offsets[last] - m.offsets[first] < 4 * 1024 * 1024) {
+                        bytes += m.sizes[last] + 7;
+                        last++;
+                    }
+                    if (last === first) last = first + 1;
+                    index = last;
+                    const begin = m.offsets[first];
+                    const raw = new Uint8Array(await file.slice(begin, m.offsets[last - 1] + m.sizes[last - 1]).arrayBuffer());
+                    const out = new Uint8Array(bytes || (m.sizes[first] + 7));
+                    let at = 0;
+                    for (let k = first; k < last; k++) {
+                        const o = m.offsets[k] - begin;
+                        if (o < 0 || o + m.sizes[k] > raw.length) continue;
+                        at = adtsFrame(raw.subarray(o, o + m.sizes[k]), m, out, at);
+                    }
+                    try {
+                        const pcm = await decodeAdts(out.subarray(0, at));
+                        failures = 0;
+                        diag.ok = (diag.ok || 0) + 1;
+                        return { pcm, start: m.starts[first] };
+                    } catch (error) {
+                        diag.bad = (diag.bad || 0) + 1;
+                        diag.err = String(error?.name || error).slice(0, 30);
+                        if (++failures >= 3) throw error;
+                    }
+                }
+                return null;
+            };
+        }
+
+        async function decodeAdts(bytes) {
+            if (window.__zwordsFileDecode) return window.__zwordsFileDecode(bytes.slice());      // tests only
+            return decode(bytes.slice().buffer);
+        }
+
+        async function reader(from) {
+            const kind = await sniff();
+            diag = { size: file.size, kind };
+            if (kind === "mp4") return mp4Reader(from);
+            if (kind !== "mp3") {
                 if (file.size > 80 * 1024 * 1024) throw new Error("too big");
                 let at = Math.floor(from * RATE);
                 return async () => {
@@ -2952,7 +3147,7 @@
             let time = duration ? from : 0;
             let synced = false;
             let failures = 0;
-            diag = { size: file.size, slices: 0, syncs: 0, ok: 0, bad: 0 };
+            Object.assign(diag, { slices: 0, syncs: 0, ok: 0, bad: 0 });
             return async () => {
                 if (byte === 0) {
                     byte = await tagEnd();
@@ -3116,9 +3311,12 @@
         async function transcribeRun(myRun, from) {
             let next;
             try {
-                next = reader(from);
+                next = await reader(from);
             } catch (error) {
-                showNotice("Este arquivo é longo demais para legendar neste formato. Use um MP3 (funciona com qualquer duração). O áudio toca normalmente.");
+                if (myRun !== run) return;
+                showNotice(/too big/.test(error?.message)
+                    ? "Este arquivo é longo demais para legendar neste formato. Use MP3 ou M4A (funcionam com qualquer duração). O áudio toca normalmente."
+                    : `Não consegui ler este arquivo para legendar. O áudio toca normalmente. [${Object.entries(diag).map(([k, v]) => k + ":" + v).join(" ")} ${String(error?.message || error).slice(0, 40)}]`);
                 return;
             }
             let buf = new Float32Array(0);
@@ -3184,6 +3382,8 @@
             file = chosen;
             whole = null;
             head = null;
+            kindOf = "";
+            mp4 = null;
             url = URL.createObjectURL(file);
             audio.src = url;
             audio.hidden = false;
@@ -3235,7 +3435,7 @@
             shown = 0;
         }
 
-        return { pick, stop, place };
+        return { pick, stop, place, debug: () => ({ segments: segments.length, doneUntil, diag, texts: segments.slice(0, 4).map(seg => seg.start.toFixed(1) + " " + seg.text) }) };
     })();
 
     function paintSources() {
@@ -5686,6 +5886,6 @@
     ensureLatestVersion();
 
     // Exposed for automated tests only.
-    window.__zwordsListen = { Radio, tsToAdts, Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
+    window.__zwordsListen = { FileSound, Radio, tsToAdts, Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
 
 })();
