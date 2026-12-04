@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "76";
+    const APP_VERSION = "77";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2869,6 +2869,7 @@
         let shown = 0;
         let doneUntil = 0;                         // transcribed up to (seconds)
         let whole = null;                          // non-MP3: the whole file, 16 kHz mono
+        let working = false;                       // still transcribing
 
         const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         const isMp3 = f => /mpeg|mp3/i.test(f.type) || /\.mp3$/i.test(f.name);
@@ -2896,9 +2897,45 @@
             return out;
         }
 
+        // MP3 = a chain of small frames. Each slice is cut exactly between two frames (Safari
+        // decodes nothing from a slice that starts mid-frame) and its time is counted in frames.
+        const MP3_RATES = [[11025, 12000, 8000], null, [22050, 24000, 16000], [44100, 48000, 32000]];
+        const MP3_KBPS = [
+            [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160],          // MPEG-2 / 2.5
+            [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320]        // MPEG-1
+        ];
+
+        /** { size, samples, rate } of the MP3 frame at i, or null. */
+        function mp3Frame(b, i) {
+            if (i + 4 > b.length || b[i] !== 0xFF || (b[i + 1] & 0xE0) !== 0xE0) return null;
+            const version = (b[i + 1] >> 3) & 3;
+            const layer = (b[i + 1] >> 1) & 3;
+            const kbpsIndex = b[i + 2] >> 4;
+            const rateIndex = (b[i + 2] >> 2) & 3;
+            if (version === 1 || layer !== 1 || kbpsIndex === 0 || kbpsIndex === 15 || rateIndex === 3) return null;
+            const mpeg1 = version === 3;
+            const rate = MP3_RATES[version][rateIndex];
+            const kbps = MP3_KBPS[mpeg1 ? 1 : 0][kbpsIndex];
+            const size = Math.floor((mpeg1 ? 144000 : 72000) * kbps / rate) + ((b[i + 2] >> 1) & 1);
+            return { size, samples: mpeg1 ? 1152 : 576, rate };
+        }
+
+        /** First real frame at or after i (its next frame must follow right after it). */
+        function mp3Sync(b, i) {
+            for (; i + 4 < b.length; i++) {
+                const frame = mp3Frame(b, i);
+                if (!frame) continue;
+                const next = mp3Frame(b, i + frame.size);
+                if (next && next.rate === frame.rate) return i;
+                if (i + frame.size + 4 > b.length) return -1;
+            }
+            return -1;
+        }
+
         /** Gives the sound from `from` seconds on, in pieces: { pcm, start } (null at the end). */
         function reader(from) {
             if (!isMp3(file)) {
+                if (file.size > 80 * 1024 * 1024) throw new Error("too big");
                 let at = Math.floor(from * RATE);
                 return async () => {
                     if (!whole) whole = await decode(await file.arrayBuffer());
@@ -2911,15 +2948,42 @@
             const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
             let byte = duration ? Math.floor(file.size * Math.min(1, from / duration)) : 0;
             let time = duration ? from : 0;
+            let synced = false;
             return async () => {
                 while (byte < file.size) {
-                    const bytes = await file.slice(byte, byte + SLICE).arrayBuffer();
-                    byte += SLICE;
+                    const b = new Uint8Array(await file.slice(byte, byte + SLICE + 8192).arrayBuffer());
+                    let i = 0;
+                    if (!synced) {
+                        i = mp3Sync(b, 0);
+                        if (i < 0) { byte += SLICE; continue; }
+                        synced = true;
+                    }
+                    const first = i;
+                    let samples = 0;
+                    let rate = 44100;
+                    while (i < SLICE || i === first) {
+                        const frame = mp3Frame(b, i);
+                        if (!frame || i + frame.size > b.length) break;
+                        samples += frame.samples;
+                        rate = frame.rate;
+                        i += frame.size;
+                    }
+                    if (i === first) {                               // lost the chain: find it again
+                        synced = false;
+                        byte += Math.max(1, first + 1);
+                        continue;
+                    }
+                    const start = time;
+                    time += samples / rate;
+                    byte += i;
+                    if (byte >= file.size - 4) byte = file.size;
                     let pcm;
-                    try { pcm = await decode(bytes); } catch (error) { continue; }
-                    const piece = { pcm, start: time };
-                    time += pcm.length / RATE;
-                    return piece;
+                    try {
+                        pcm = await decode(b.slice(first, i).buffer);
+                    } catch (error) {
+                        continue;                                    // a broken piece: skip it, keep the time
+                    }
+                    return { pcm, start };
                 }
                 return null;
             };
@@ -2945,12 +3009,13 @@
         }
 
         function reveal() {
+            if (audio.seeking) return;                          // jumping: what was skipped stays out
             const now = audio.currentTime + 0.25;
             while (shown < segments.length && segments[shown].start <= now) {
                 setInterim("");
                 addFinal(segments[shown++].text);
             }
-            if (listening && source === "file" && !audio.paused && shown >= segments.length && doneUntil < now - 1) {
+            if (listening && source === "file" && working && !audio.paused && shown >= segments.length && doneUntil < now - 1) {
                 setInterim("…");                                   // the recognizer is catching up
             }
         }
@@ -2960,7 +3025,22 @@
             segments = [];
             shown = 0;
             doneUntil = from;
-            const next = reader(from);
+            working = true;
+            try {
+                await transcribeRun(myRun, from);
+            } finally {
+                if (myRun === run) { working = false; setInterim(""); }
+            }
+        }
+
+        async function transcribeRun(myRun, from) {
+            let next;
+            try {
+                next = reader(from);
+            } catch (error) {
+                showNotice("Este arquivo é longo demais para legendar neste formato. Use um MP3 (funciona com qualquer duração). O áudio toca normalmente.");
+                return;
+            }
             let buf = new Float32Array(0);
             let bufStart = from;
             let ended = false;
@@ -3031,6 +3111,9 @@
         });
 
         audio.addEventListener("timeupdate", () => { if (file) reveal(); });
+        audio.addEventListener("playing", () => {
+            if (/no player para começar/.test(els.notice.textContent)) showNotice("");
+        });
         audio.addEventListener("seeked", () => {
             if (!file) return;
             const now = audio.currentTime;
