@@ -17,10 +17,11 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "73";
+    const APP_VERSION = "74";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
+    const EMBED = new URLSearchParams(location.search).get("embed") === "ext";
     const TRANSCRIPT_API = "https://zwords-transcript.zwords-api.workers.dev/transcript";
 
     const $ = id => document.getElementById(id);
@@ -2254,7 +2255,7 @@
         const tokens = tokenize(sentence);
         // The voice starts inside the tap (iPhone requires it) and says the
         // whole expression once it is known ("gave up", not just "gave").
-        if (!els.app.classList.contains("video-tab") && !els.app.classList.contains("radio-tab")) {
+        if (!els.app.classList.contains("video-tab") && !els.app.classList.contains("radio-tab") && !EMBED) {
             const plain = text => String(text || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
             const positions = Phrasal.quick(tokens, index);
             const words = positions
@@ -3242,6 +3243,10 @@
 
     // ---------- instructions: same structure and words in every tab ----------
     const GUIDE = {
+        embed: {
+            title: "Assista. Leia. Toque.",
+            text: "Ligue a <strong>legenda em inglês</strong> no filme ou série. Cada fala aparece aqui; toque nas palavras."
+        },
         listen: {
             title: "Ouça. Leia. Toque.",
             text: "Toque no <strong>microfone</strong> e deixe o celular ouvir o inglês ao seu redor: conversas, aulas, vídeos em outro aparelho."
@@ -5116,7 +5121,8 @@
     /** Header tabs: Ouvir (microphone), Vídeo, Livros. */
     function syncTabs() {
         const current = Books.active ? "books" : (!els.videoPanel.hidden ? "video" : (Radio.active ? "radio" : "listen"));
-        try { localStorage.setItem("zwl_tab", current); } catch (error) { /* ignore */ }
+        if (!EMBED) try { localStorage.setItem("zwl_tab", current); } catch (error) { /* ignore */ }
+        if (EMBED) { showGuide("embed"); return; }
         if (current !== "books") showGuide(current);
         [[listenButton, "listen"], [els.videoButton, "video"], [els.radioButton, "radio"], [els.booksButton, "books"]].forEach(([button, name]) => {
             button.setAttribute("aria-selected", String(name === current));
@@ -5182,10 +5188,28 @@
     setMode(mode);
     checkSupport();
     ZWordsLink.refresh();
+    // Inside the ZWords browser extension (side panel next to Netflix, Prime Video…):
+    // the subtitles of the film arrive as messages and become tappable lines.
+    if (EMBED) {
+        els.app.classList.add("embed");
+        let lastCaption = "";
+        window.addEventListener("message", event => {
+            if (event.source !== window.parent || !/^(chrome|moz)-extension:\/\//.test(event.origin)) return;
+            const data = event.data || {};
+            if (data.type !== "zwords-caption") return;
+            const text = String(data.text || "").replace(/\s+/g, " ").trim().slice(0, 600);
+            if (!text || text === lastCaption) return;
+            lastCaption = text;
+            addFinal(text);
+        });
+        window.parent.postMessage({ type: "zwords-ready" }, "*");
+    }
     // Back where you were: the same tab and, on Vídeo, the same video at the same point.
     let lastTab = "listen";
     try { lastTab = localStorage.getItem("zwl_tab") || "listen"; } catch (error) { /* ignore */ }
-    if (location.hash === "#books" || lastTab === "books") {
+    if (EMBED) {
+        lastTab = "listen";
+    } else if (location.hash === "#books" || lastTab === "books") {
         Books.open();
     } else if (lastTab === "video") {
         els.videoButton.click();
