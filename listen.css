@@ -395,6 +395,7 @@ button {
 }
 
 .controls {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1685,6 +1686,17 @@ button {
     border-color: var(--accent);
     color: #fff;
     background: var(--accent);
+}
+
+/* Ouvir: the invisible file field over the round button (iPhone needs a real tap on it) */
+.file-picker {
+    position: absolute;
+    display: none;
+    opacity: 0;
+    z-index: 2;
+    cursor: pointer;
+    font-size: 100px;
+    overflow: hidden;
 }
 
 /* Ouvir: an audio file playing (its own player: works with the screen locked) */

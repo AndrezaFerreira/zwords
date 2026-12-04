@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "75";
+    const APP_VERSION = "76";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2656,6 +2656,7 @@
         els.mic.setAttribute("aria-label", "Parar o áudio");
         els.micLabel.textContent = "Tocando… toque para parar";
         Translate.prepareOnDevice();
+        FileSound.place();
     }
 
     function stopListening() {
@@ -2667,6 +2668,7 @@
         releaseWakeLock();
         SystemSound.stop();
         FileSound.stop();
+        FileSound.place();
         if (recognizer) {
             try { recognizer.stop(); } catch (error) { /* ignore */ }
         }
@@ -2842,8 +2844,23 @@
         const picker = document.createElement("input");
         picker.type = "file";
         picker.accept = "audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac,.mp4,.webm";
-        picker.hidden = true;
-        document.body.append(picker);
+        // iPhone opens the file picker only for a real tap on the file field (not from code):
+        // the field lies, invisible, right over the round button while "Arquivo" is chosen.
+        picker.className = "file-picker";
+        picker.setAttribute("aria-label", "Escolher um áudio");
+        els.mic.insertAdjacentElement("afterend", picker);
+
+        function place() {
+            const show = source === "file" && !listening && !els.mic.disabled;
+            picker.style.display = show ? "block" : "none";
+            if (!show) return;
+            picker.style.left = els.mic.offsetLeft + "px";
+            picker.style.top = els.mic.offsetTop + "px";
+            picker.style.width = els.mic.offsetWidth + "px";
+            picker.style.height = els.mic.offsetHeight + "px";
+        }
+        addEventListener("resize", place);
+        new ResizeObserver(place).observe(els.mic.parentElement);
         const audio = els.fileAudio;
         let file = null;
         let url = "";
@@ -3048,7 +3065,7 @@
             shown = 0;
         }
 
-        return { pick, stop };
+        return { pick, stop, place };
     })();
 
     function paintSources() {
@@ -3064,6 +3081,7 @@
         els.mic.disabled = blocked || !window.isSecureContext;
         els.mic.style.opacity = blocked ? "0.4" : "";
         if (!listening) els.micLabel.textContent = source === "file" ? "Toque para escolher um áudio" : "Toque para ouvir";
+        FileSound.place();
     }
     paintSources();
     document.querySelectorAll(".source").forEach(button => button.addEventListener("click", () => {
