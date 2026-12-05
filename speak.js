@@ -285,11 +285,203 @@
         els.micLabel.textContent = on ? "Ouvindo… fale agora" : "Toque e fale a palavra";
     }
 
-    function listen() {
-        if (!Recognition) {
-            showNotice("Este navegador não tem reconhecimento de fala. Use o Safari (iPhone) ou o Chrome.");
+    // Edge, Chrome and Firefox on iPhone (and browsers without it) cannot use
+    // the phone's recognition: there the voice is recorded and transcribed
+    // inside the page by the same on-device model as the Ouvir page.
+    let useLocal = !Recognition || /EdgiOS|CriOS|FxiOS|OPiOS|GSA\//.test(navigator.userAgent);
+
+    const Local = (() => {
+        const RATE = 16000;
+        let worker = null;
+        let ready = null;
+        let seq = 0;
+        const jobs = new Map();
+        let recording = null;
+
+        function load() {
+            if (!worker) {
+                const mine = worker = new Worker("speak-worker.js?v=1", { type: "module" });
+                mine.onmessage = event => {
+                    const data = event.data || {};
+                    if (data.type === "progress" && data.total > 1048576 && !els.practice.hidden) {
+                        const mb = n => (n / 1048576).toFixed(0);
+                        showNotice(`Baixando o reconhecedor de voz: ${mb(data.loaded)} de ${mb(data.total)} MB (só na primeira vez)…`);
+                    } else if (data.type === "text" || data.type === "error") {
+                        const job = jobs.get(data.id);
+                        jobs.delete(data.id);
+                        if (job) data.type === "text" ? job.resolve(data.text) : job.reject(new Error(data.message));
+                    }
+                };
+                ready = new Promise((resolve, reject) => {
+                    mine.addEventListener("message", event => {
+                        if (event.data?.type === "ready") resolve();
+                        if (event.data?.type === "error" && event.data.id === undefined) reject(new Error(event.data.message));
+                    });
+                    mine.addEventListener("error", event => reject(new Error(event.message || "worker")));
+                });
+                ready.then(() => { if (/Baixando o reconhecedor/.test(els.notice.textContent)) showNotice(""); },
+                    () => { if (worker === mine) { mine.terminate(); worker = null; } });
+                mine.postMessage({ type: "load" });
+            }
+            return ready;
+        }
+
+        async function transcribe(pcm) {
+            await load();
+            const id = ++seq;
+            const mine = worker;
+            return new Promise((resolve, reject) => {
+                const timer = setTimeout(() => { jobs.delete(id); reject(new Error("timeout")); }, 40000);
+                jobs.set(id, {
+                    resolve: text => { clearTimeout(timer); resolve(text); },
+                    reject: error => { clearTimeout(timer); reject(error); }
+                });
+                mine.postMessage({ type: "transcribe", id, pcm, seconds: pcm.length / RATE }, [pcm.buffer]);
+            });
+        }
+
+        /** Records until a short silence after speech (or 5 s). Resolves with 16 kHz mono audio. */
+        async function record() {
+            // Made during the tap: iPhone only starts sound from a touch.
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const resumed = ctx.resume().catch(() => {});
+            let stream;
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+            } catch (error) {
+                ctx.close().catch(() => {});
+                throw error;
+            }
+            await resumed;
+            const source = ctx.createMediaStreamSource(stream);
+            const node = ctx.createScriptProcessor(2048, 1, 1);
+            const chunks = [];
+            const levels = [];
+            const started = performance.now();
+            let floor = 0;
+            let voiced = false;
+            let lastVoice = 0;
+            return new Promise(resolve => {
+                let done = false;
+                const finish = () => {
+                    if (done) return;
+                    done = true;
+                    recording = null;
+                    try { node.disconnect(); source.disconnect(); } catch (error) { /* ignore */ }
+                    stream.getTracks().forEach(track => track.stop());
+                    const rate = ctx.sampleRate;
+                    ctx.close().catch(() => {});
+                    resolve(voiced ? shape(chunks, levels, rate) : null);
+                };
+                node.onaudioprocess = event => {
+                    const data = event.inputBuffer.getChannelData(0);
+                    let sum = 0;
+                    for (let i = 0; i < data.length; i++) sum += data[i] * data[i];
+                    const rms = Math.sqrt(sum / data.length);
+                    chunks.push(new Float32Array(data));
+                    levels.push(rms);
+                    const now = performance.now();
+                    if (now - started < 250) { floor = Math.max(floor, rms); return; }
+                    if (rms > Math.max(0.012, floor * 2.5)) { voiced = true; lastVoice = now; }
+                    if ((voiced && now - lastVoice > 750) || now - started > 5000) finish();
+                };
+                source.connect(node);
+                node.connect(ctx.destination);
+                recording = { stop: finish };
+            });
+        }
+
+        /** Keeps the spoken part (plus a margin), resampled to 16 kHz, at least 1 s long. */
+        function shape(chunks, levels, rate) {
+            const peak = Math.max(...levels);
+            const loud = levels.map(level => level > peak * 0.15);
+            let first = loud.indexOf(true);
+            let last = loud.lastIndexOf(true);
+            const margin = Math.ceil(0.15 * rate / chunks[0].length);
+            first = Math.max(0, first - margin);
+            last = Math.min(chunks.length - 1, last + margin);
+            const parts = chunks.slice(first, last + 1);
+            const total = parts.reduce((n, part) => n + part.length, 0);
+            const input = new Float32Array(total);
+            let at = 0;
+            parts.forEach(part => { input.set(part, at); at += part.length; });
+            const length = Math.floor(total * RATE / rate);
+            const out = new Float32Array(length);
+            const step = rate / RATE;
+            for (let i = 0; i < length; i++) {
+                const from = Math.floor(i * step);
+                const to = Math.min(total, Math.max(from + 1, Math.floor((i + 1) * step)));
+                let sum = 0;
+                for (let j = from; j < to; j++) sum += input[j];
+                out[i] = from < total ? sum / (to - from) : 0;
+            }
+            // Same loudness every time.
+            const max = out.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+            if (max > 0) { const gain = Math.min(20, 0.5 / max); for (let i = 0; i < length; i++) out[i] *= gain; }
+            return out;
+        }
+
+        /** Whisper hears a lone word better with quiet around it (and differently with more or less). */
+        function pad(core, before, after, gain = 1) {
+            const out = new Float32Array(Math.round((before + after) * RATE) + core.length);
+            const at = Math.round(before * RATE);
+            for (let i = 0; i < core.length; i++) out[at + i] = core[i] * gain;
+            return out;
+        }
+
+        return { load, transcribe, record, pad, stop: () => recording?.stop(), get recording() { return !!recording; } };
+    })();
+
+    async function listenLocal() {
+        if (Local.recording) { Local.stop(); return; }
+        if (listening) return;                       // still analysing
+        if (!navigator.mediaDevices?.getUserMedia) {
+            showNotice("Este navegador não deixa usar o microfone. Atualize o iPhone ou use o Safari.");
             return;
         }
+        player?.pause();
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+        if (!/Baixando o reconhecedor/.test(els.notice.textContent)) showNotice("");
+        const entry = current();
+        Local.load().catch(() => {});
+        let pcm;
+        try {
+            setListening(true);
+            pcm = await Local.record();
+        } catch (error) {
+            setListening(false);
+            showNotice("Permita o microfone: toque no ícone à esquerda do endereço (ou em Ajustes do navegador) → Microfone → Permitir, e tente de novo.");
+            return;
+        }
+        if (!pcm) { setListening(false); judge(entry, []); return; }
+        els.mic.classList.remove("on");
+        els.micLabel.textContent = "Analisando…";
+        // Two listens with different quiet around the word: the most common
+        // answer comes first, the others are alternatives (like the phone's own).
+        const texts = [];
+        try {
+            for (const [before, after] of [[1, 1.5], [0.5, 1]]) {
+                texts.push(await Local.transcribe(Local.pad(pcm, before, after)));
+            }
+        } catch (error) {
+            setListening(false);
+            showNotice("O reconhecedor de voz não carregou. Verifique a internet e tente de novo.");
+            return;
+        }
+        setListening(false);
+        if (current() !== entry) return;
+        const goal = entry.word.toLowerCase();
+        const key = text => words_(text).join(" ");
+        // Whisper's "Thank you." on unclear audio is not an answer (unless that is the word).
+        const filler = text => /^(thank you|thanks|thanks for watching|you|bye)$/.test(key(text)) && !key(text).includes(goal);
+        const answers = texts.filter(text => key(text) && !filler(text));
+        const count = text => answers.filter(other => key(other) === key(text)).length;
+        const ranked = [...new Map(answers.map(text => [key(text), text])).values()].sort((a, b) => count(b) - count(a));
+        judge(entry, ranked.map(text => ({ text, confidence: 0 })));
+    }
+
+    function listen() {
+        if (useLocal) { listenLocal(); return; }
         if (listening) { recognizer?.stop(); return; }
         player?.pause();
         if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -316,10 +508,14 @@
         r.onerror = event => {
             if (event.error === "not-allowed" || event.error === "service-not-allowed") {
                 // Edge, Chrome and Firefox on iPhone cannot use speech recognition at all.
-                const otherIosBrowser = /EdgiOS|CriOS|FxiOS|OPiOS/.test(navigator.userAgent);
-                showNotice(otherIosBrowser
-                    ? "No iPhone, o reconhecimento de fala só funciona no Safari. Abra esta página no Safari."
-                    : "Permita o microfone e o Reconhecimento de Fala para este site e tente de novo.");
+                if (event.error === "service-not-allowed") {
+                    // The phone's recognition is off or unavailable: use the page's own.
+                    useLocal = true;
+                    Local.load().catch(() => {});
+                    showNotice("Vou usar o reconhecedor do ZWords. Toque no microfone de novo.");
+                } else {
+                    showNotice("Permita o microfone e o Reconhecimento de Fala para este site e tente de novo.");
+                }
                 // Some browsers never send "end" after this error: free the button.
                 if (recognizer === r) { recognizer = null; clearTimeout(timer); setListening(false); }
             } else if (event.error === "network") {
@@ -347,7 +543,22 @@
     // JUDGING
     // ============================================================
 
-    const words_ = text => String(text || "").toLowerCase().replace(/[^a-z' -]/g, " ").split(/[\s-]+/).filter(Boolean);
+    const ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+    const TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+    /** 3 → "three", 42 → "forty two", 1000 → "one thousand" (recognizers write numbers as digits). */
+    function spell(n) {
+        if (n < 20) return ONES[n];
+        if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? " " + ONES[n % 10] : "");
+        if (n < 1000) return ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + spell(n % 100) : "");
+        if (n < 1000000) return spell(Math.floor(n / 1000)) + " thousand" + (n % 1000 ? " " + spell(n % 1000) : "");
+        return String(n);
+    }
+    const ORDINAL = { 1: "first", 2: "second", 3: "third", 5: "fifth", 8: "eighth", 9: "ninth", 12: "twelfth" };
+    const words_ = text => String(text || "").toLowerCase()
+        .replace(/(\d+)(st|nd|rd|th)\b/g, (m, d) => ORDINAL[+d] || spell(+d).replace(/y$/, "ie") + "th")
+        .replace(/\d+/g, d => d.length <= 6 ? spell(+d) : d)
+        .replace(/%/g, " percent").replace(/&/g, " and ")
+        .replace(/[^a-z' -]/g, " ").split(/[\s-]+/).filter(Boolean);
 
     /** The sounds of what was heard (each heard word looked up; unknown words: none). */
     function heardSounds(text) {
@@ -401,7 +612,7 @@
                     score,
                     marks: result.marks,
                     verdict: score >= 80 ? "Quase lá!" : score >= 50 ? "Está chegando perto." : "Vamos tentar de novo.",
-                    heard: `Soou como “${top.text.trim()}”.` + (sound ? ` Foque no som /${sound}/.` : ""),
+                    heard: `Soou como “${said || top.text.trim()}”.` + (sound ? ` Foque no som /${sound}/.` : ""),
                     tip: sound ? tipFor(sound) : ""
                 };
             }
@@ -463,6 +674,7 @@
 
     function start(title, list, level = null) {
         if (!list.length) return;
+        if (useLocal) Local.load().catch(() => {});     // the model downloads while the first word is read
         Object.assign(session, { title, list, index: 0, scores: [], level });
         els.setTitle.textContent = title;
         show("practice");
@@ -663,5 +875,5 @@
         els.continueWords.textContent = "Não consegui carregar as palavras. Tente de novo.";
     });
 
-    window.__zwordsSpeak = { american, british, phonemes, align, judge: (word, alternatives) => judge(byWord.get(word), alternatives), byWord, session };
+    window.__zwordsSpeak = { Local, setLocal: on => { useLocal = on; }, american, british, phonemes, align, judge: (word, alternatives) => judge(byWord.get(word), alternatives), byWord, session };
 })();
