@@ -54,7 +54,9 @@
     const byWord = new Map();
 
     // Past forms (data/listen/speak_past.json, tools/build_speak_past.py).
-    const PAST_VERSION = "1";
+    const PAST_VERSION = "2";
+    const byKey = new Map();                              // "read·both" → the past "read" card
+    const keyOf = entry => entry.key || entry.word.toLowerCase();
     let pastIrregular = [];
     let pastRegular = [];
 
@@ -70,13 +72,15 @@
         }
         const of = (base, pt) => pt ? `${base} (${pt})` : base;
         const KIND = { past: "passado de", pp: "particípio de", both: "passado e particípio de" };
-        pastIrregular = past.irregular.map(([base, pt, word, ipa, audioPath, kind]) =>
-            ({ word, ipa, audioPath, base, kind, pt: `${KIND[kind]} ${of(base, pt)}` }));
+        // A form spelled like the verb (put, read) is its own card: "read·past" keeps its own score.
+        pastIrregular = past.irregular.map(([base, pt, word, ipa, audioPath, kind, same]) =>
+            ({ word, ipa, audioPath, base, kind, pt: `${KIND[kind]} ${of(base, pt)}`, key: same ? `${word}·${kind}` : undefined }));
         pastRegular = past.regular.map(([base, pt, word, ipa, ending]) =>
             ({ word, ipa, base, ending, pt: `passado de ${of(base, pt)}` }));
         // Past forms can be searched for, and are understood when heard.
         for (const entry of [...pastIrregular, ...pastRegular]) {
-            if (!byWord.has(entry.word)) byWord.set(entry.word, entry);
+            if (entry.key) byKey.set(entry.key, entry);
+            else if (!byWord.has(entry.word)) byWord.set(entry.word, entry);
         }
     }
 
@@ -662,8 +666,8 @@
                 if (ed) outcome.tip = ed;
             }
         }
-        if ((best[goal] ?? -1) < outcome.score) {
-            best[goal] = outcome.score;
+        if ((best[keyOf(entry)] ?? -1) < outcome.score) {
+            best[keyOf(entry)] = outcome.score;
             store.set("zws_best", best);
         }
         session.scores[session.index] = Math.max(session.scores[session.index] ?? 0, outcome.score);
@@ -691,7 +695,7 @@
     /** Counts the try; a word not right at its first try in a practice goes to "Para revisar",
         and leaves it once it is right at the first try. */
     function count(entry, score) {
-        const goal = entry.word.toLowerCase();
+        const goal = keyOf(entry);
         const i = session.list.indexOf(entry);
         if (i < 0) return;
         const first = !session.attempts[i];
@@ -756,7 +760,7 @@
     function start(title, list, level = null, extra = {}) {
         if (!list.length) return;
         if (useLocal) Local.load().catch(() => {});     // the model downloads while the first word is read
-        Object.assign(session, { title, list, index: 0, scores: [], attempts: [], level, past: extra.past || 0 });
+        Object.assign(session, { title, list, index: 0, scores: [], attempts: [], level, next: extra.next || null });
         els.setTitle.textContent = title;
         show("practice");
         showWord();
@@ -776,12 +780,10 @@
         const hard = session.list.filter((_, i) => scores[i] < 85);
         els.retryHard.hidden = !hard.length;
         els.retryHard.onclick = () => start(session.title + " · revisão", hard, null);
-        const pastNext = session.past && session.past * LEVEL_SIZE < pastIrregular.length ? session.past : 0;
-        els.summaryNext.hidden = session.level === null && !pastNext;
-        els.summaryNext.textContent = pastNext ? "Próxima parte" : "Próximo nível";
-        els.summaryNext.onclick = () => pastNext
-            ? start(`Irregulares · parte ${pastNext + 1}`, pastPart(pastNext), null, { past: pastNext + 1 })
-            : startLevel(session.level + 1);
+        const next = session.next;
+        els.summaryNext.hidden = session.level === null && !next;
+        els.summaryNext.textContent = next ? "Próxima parte" : "Próximo nível";
+        els.summaryNext.onclick = () => next ? next() : startLevel(session.level + 1);
         show("summary");
         renderHome();
     }
@@ -812,9 +814,9 @@
 
     function levelScore(level) {
         const list = levelWords(level);
-        const done = list.filter(entry => best[entry.word.toLowerCase()] !== undefined);
+        const done = list.filter(entry => best[keyOf(entry)] !== undefined);
         if (!done.length) return null;
-        return Math.round(list.reduce((sum, entry) => sum + (best[entry.word.toLowerCase()] ?? 0), 0) / list.length);
+        return Math.round(list.reduce((sum, entry) => sum + (best[keyOf(entry)] ?? 0), 0) / list.length);
     }
 
     function nextLevel() {
@@ -872,8 +874,22 @@
     const pastPart = part => pastIrregular.slice(part * LEVEL_SIZE, (part + 1) * LEVEL_SIZE);
 
     function partScore(list) {
-        if (!list.some(entry => best[entry.word.toLowerCase()] !== undefined)) return null;
-        return Math.round(list.reduce((sum, entry) => sum + (best[entry.word.toLowerCase()] ?? 0), 0) / list.length);
+        if (!list.some(entry => best[keyOf(entry)] !== undefined)) return null;
+        return Math.round(list.reduce((sum, entry) => sum + (best[keyOf(entry)] ?? 0), 0) / list.length);
+    }
+
+    function nextPart(all) {
+        for (let part = 0; part * LEVEL_SIZE < all.length; part++) {
+            const score = partScore(all.slice(part * LEVEL_SIZE, (part + 1) * LEVEL_SIZE));
+            if (score === null || score < 80) return part;
+        }
+        return 0;
+    }
+
+    function startEd(ending, part) {
+        const all = pastRegular.filter(entry => entry.ending === ending);
+        start(`-ed /${ending}/ · parte ${part + 1}`, all.slice(part * LEVEL_SIZE, (part + 1) * LEVEL_SIZE), null,
+            { next: (part + 1) * LEVEL_SIZE < all.length ? () => startEd(ending, part + 1) : null });
     }
 
     function nextPastPart() {
@@ -883,6 +899,11 @@
             if (score === null || score < 80) return part;
         }
         return 0;
+    }
+
+    function startIrregular(part) {
+        start(`Irregulares · parte ${part + 1}`, pastPart(part), null,
+            { next: (part + 1) * LEVEL_SIZE < pastIrregular.length ? () => startIrregular(part + 1) : null });
     }
 
     function renderPast() {
@@ -898,24 +919,21 @@
         };
         const parts = Math.ceil(pastIrregular.length / LEVEL_SIZE);
         const part = nextPastPart();
-        card("went", "Irregulares", `parte ${part + 1} de ${parts}`, () => {
-            const list = pastPart(part);
-            start(`Irregulares · parte ${part + 1}`, list, null, { past: part + 1 });
-        });
-        for (const [ending, examples] of [["t", "looked · asked"], ["d", "played · called"], ["ɪd", "wanted · needed"]]) {
-            card(`/${ending}/`, `Final -ed`, examples, () => {
-                // A different mix each time: 10 of the 40 most used.
-                const list = pastRegular.filter(entry => entry.ending === ending).slice(0, 40).sort(() => Math.random() - 0.5).slice(0, LEVEL_SIZE);
-                start(`Passado: -ed /${ending}/`, list);
-            });
+        card("went", "Irregulares", `parte ${part + 1} de ${parts}`, () => startIrregular(part));
+        for (const ending of ["t", "d", "ɪd"]) {
+            // Every regular verb, most used first, in parts of 10 (the next one not done yet).
+            const all = pastRegular.filter(entry => entry.ending === ending);
+            const total = Math.ceil(all.length / LEVEL_SIZE);
+            const at = nextPart(all);
+            card(`/${ending}/`, `Final -ed`, `parte ${at + 1} de ${total}`, () => startEd(ending, at));
         }
     }
 
     /** Words not right at the first try, from every level: the most missed first, 10 at a time. */
     function renderReview() {
-        const list = Object.keys(review).map(word => byWord.get(word)).filter(Boolean)
-            .sort((a, b) => (review[b.word.toLowerCase()].misses - review[a.word.toLowerCase()].misses)
-                || (review[a.word.toLowerCase()].at - review[b.word.toLowerCase()].at));
+        const list = Object.keys(review).map(key => byKey.get(key) || byWord.get(key)).filter(Boolean)
+            .sort((a, b) => (review[keyOf(b)].misses - review[keyOf(a)].misses)
+                || (review[keyOf(a)].at - review[keyOf(b)].at));
         els.review.innerHTML = "";
         if (!list.length) {
             els.review.innerHTML = `<p class="muted">As palavras que você não acertar de primeira aparecem aqui, de todos os níveis juntos. Saem quando você acertar de primeira.</p>`;
@@ -948,7 +966,7 @@
             `<span class="continue-words">${list.slice(0, 8).map(entry => entry.word).join(" · ")}</span>`;
         button.addEventListener("click", () => {
             // The ones with the lowest score first, 10 at a time.
-            const order = [...list].sort((a, b) => (best[a.word.toLowerCase()] ?? -1) - (best[b.word.toLowerCase()] ?? -1));
+            const order = [...list].sort((a, b) => (best[keyOf(a)] ?? -1) - (best[keyOf(b)] ?? -1));
             start("Minhas palavras", order.slice(0, LEVEL_SIZE));
         });
         els.mine.append(button);
