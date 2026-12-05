@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f4fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZWords Pronúncia">
+    <title>ZWords Pronúncia</title>
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="stylesheet" href="speak.css?v=1">
+</head>
+
+<body>
+    <main class="speak" id="speakApp">
+
+        <header class="top">
+            <a class="top-back" href="./" aria-label="Voltar ao ZWords">Z</a>
+            <h1 class="top-title">Pronúncia</h1>
+            <div class="accents" role="radiogroup" aria-label="Sotaque">
+                <button type="button" class="accent" role="radio" data-accent="us" aria-checked="true">🇺🇸</button>
+                <button type="button" class="accent" role="radio" data-accent="uk" aria-checked="false">🇬🇧</button>
+            </div>
+        </header>
+
+        <!-- HOME: what to practise -->
+        <section class="home" id="home">
+            <form class="search" id="searchForm" autocomplete="off">
+                <input type="search" id="searchInput" placeholder="Treinar uma palavra…" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <button type="submit" aria-label="Treinar">→</button>
+            </form>
+
+            <button type="button" class="continue" id="continueLevel">
+                <span class="continue-kicker">Continuar</span>
+                <strong id="continueTitle">Nível 1</strong>
+                <span id="continueWords" class="continue-words"></span>
+            </button>
+
+            <h2 class="section-title">Palavras mais usadas</h2>
+            <div class="levels" id="levels"></div>
+            <button type="button" class="more" id="moreLevels">Mostrar mais níveis</button>
+
+            <h2 class="section-title">Sons difíceis para brasileiros</h2>
+            <div class="sounds" id="sounds"></div>
+
+            <h2 class="section-title">Minhas palavras</h2>
+            <div class="mine" id="mine"><p class="muted">Carregando…</p></div>
+        </section>
+
+        <!-- PRACTICE -->
+        <section class="practice" id="practice" hidden>
+            <div class="practice-top">
+                <button type="button" class="close" id="closePractice" aria-label="Sair">✕</button>
+                <div class="practice-title">
+                    <strong id="setTitle"></strong>
+                    <div class="progress"><span id="progressBar"></span></div>
+                    <span class="count" id="setCount"></span>
+                </div>
+                <span class="close-spacer"></span>
+            </div>
+
+            <article class="card" id="card">
+                <div class="card-word" id="cardWord"></div>
+                <div class="card-ipa" id="cardIpa"></div>
+                <div class="card-pt" id="cardPt"></div>
+                <div class="card-actions">
+                    <button type="button" class="round" id="playNormal" aria-label="Ouvir">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+                    </button>
+                    <button type="button" class="round slow" id="playSlow" aria-label="Ouvir devagar">🐢</button>
+                </div>
+            </article>
+
+            <div class="result" id="result" hidden>
+                <div class="score" id="score"><span id="scoreValue">0</span><small>%</small></div>
+                <div class="feedback">
+                    <p class="verdict" id="verdict"></p>
+                    <p class="heard" id="heard"></p>
+                    <p class="tip" id="tip" hidden></p>
+                </div>
+            </div>
+
+            <p class="notice" id="notice" hidden></p>
+
+            <div class="mic-area">
+                <button type="button" class="mic" id="micButton" aria-label="Falar a palavra">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg>
+                </button>
+                <p class="mic-label" id="micLabel">Toque e fale a palavra</p>
+            </div>
+
+            <div class="nav">
+                <button type="button" class="secondary" id="prevWord">← Anterior</button>
+                <button type="button" class="primary" id="nextWord">Próxima →</button>
+            </div>
+        </section>
+
+        <!-- SUMMARY -->
+        <section class="summary" id="summary" hidden>
+            <div class="summary-score" id="summaryScore"><span id="summaryValue">0</span><small>%</small></div>
+            <h2 id="summaryTitle">Muito bem!</h2>
+            <ul class="summary-list" id="summaryList"></ul>
+            <div class="summary-actions">
+                <button type="button" class="secondary" id="retryHard">Treinar as difíceis</button>
+                <button type="button" class="primary" id="summaryNext">Próximo nível</button>
+                <button type="button" class="link" id="summaryHome">Voltar ao início</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="speak.js?v=1"></script>
+</body>
+
+</html>
