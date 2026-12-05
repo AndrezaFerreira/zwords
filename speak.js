@@ -20,7 +20,7 @@
         continueLevel: $("continueLevel"), continueTitle: $("continueTitle"), continueWords: $("continueWords"),
         levels: $("levels"), moreLevels: $("moreLevels"), sounds: $("sounds"), mine: $("mine"), review: $("review"),
         setTitle: $("setTitle"), progressBar: $("progressBar"), setCount: $("setCount"), closePractice: $("closePractice"),
-        cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"), cardHint: $("cardHint"), past: $("past"),
+        cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"), cardHint: $("cardHint"), cardSame: $("cardSame"), past: $("past"),
         playNormal: $("playNormal"), playSlow: $("playSlow"),
         result: $("result"), score: $("score"), scoreValue: $("scoreValue"),
         verdict: $("verdict"), heard: $("heard"), tip: $("tip"), notice: $("notice"),
@@ -675,6 +675,49 @@
         showResult(entry, outcome);
     }
 
+    // ============================================================
+    // SAME SOUND, OTHER SPELLING (two / too / to) — per accent:
+    // "more" and "maw" only sound the same in British English.
+    // ============================================================
+
+    const NOT_WORDS = new Set(["cum", "luv", "tho", "owt", "youse", "iff", "lite", "nite", "thru", "cos", "coz", "wot", "ya", "yer", "em"]);
+    const sameSound = {};
+
+    const soundKey = entry => phonemes(forAccent(entry)).map(p => p.symbol).join("");
+
+    function homophones(entry) {
+        if (!sameSound[accent]) {
+            const map = new Map();
+            const seen = new Set();
+            const all = [...words, ...pastIrregular, ...pastRegular];
+            all.forEach((other, i) => {
+                const name = other.word;
+                // Plain words (no names, abbreviations like "govt" or slang spellings).
+                if (!/^[a-z][a-z']*$/.test(name) || !/[aeiouy]/.test(name) || NOT_WORDS.has(name) || seen.has(keyOf(other))) return;
+                seen.add(keyOf(other));
+                const key = soundKey(other);
+                if (!map.has(key)) map.set(key, []);
+                map.get(key).push({ entry: other, order: other.rank ?? 40000 + i });
+            });
+            sameSound[accent] = map;
+        }
+        const name = entry.word.toLowerCase();
+        const seenNames = new Set();
+        return (sameSound[accent].get(soundKey(entry)) || [])
+            .filter(item => item.entry.word !== name && !seenNames.has(item.entry.word) && seenNames.add(item.entry.word))
+            .sort((a, b) => a.order - b.order)
+            .slice(0, 3)
+            .map(item => item.entry);
+    }
+
+    function paintSame(entry) {
+        const list = homophones(entry);
+        els.cardSame.hidden = !list.length;
+        els.cardSame.textContent = list.length
+            ? "🔁 Mesmo som que " + list.map(other => other.pt ? `${other.word} (${other.pt})` : other.word).join(" · ")
+            : "";
+    }
+
     /** Regular past: the two mistakes Brazilians make with -ed. */
     function edTip(entry, said, heardList, target) {
         if (!entry.ending) return "";
@@ -746,6 +789,7 @@
         els.cardPt.hidden = !entry.pt;
         els.cardHint.textContent = entry.ending ? ED_HINT[entry.ending] : "";
         els.cardHint.hidden = !entry.ending;
+        paintSame(entry);
         renderIpa(entry, null);
         els.result.hidden = true;
         els.nextWord.classList.remove("ready");
@@ -1007,7 +1051,7 @@
         accent = button.dataset.accent;
         store.set("zws_accent", accent);
         paintAccent();
-        if (!els.practice.hidden && current()) { renderIpa(current(), null); els.result.hidden = true; }
+        if (!els.practice.hidden && current()) { renderIpa(current(), null); paintSame(current()); els.result.hidden = true; }
     }));
 
     els.mic.addEventListener("click", listen);
@@ -1047,5 +1091,5 @@
         els.continueWords.textContent = "Não consegui carregar as palavras. Tente de novo.";
     });
 
-    window.__zwordsSpeak = { review, tries, Local, setLocal: on => { useLocal = on; }, american, british, phonemes, align, judge: (word, alternatives) => judge(byWord.get(word), alternatives), byWord, session };
+    window.__zwordsSpeak = { homophones, review, tries, Local, setLocal: on => { useLocal = on; }, american, british, phonemes, align, judge: (word, alternatives) => judge(byWord.get(word), alternatives), byWord, session };
 })();
