@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "84";
+    const APP_VERSION = "85";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -3705,6 +3705,30 @@
             audio.play().catch(() => showNotice("Toque ▶ no player para começar."));
             const begin = () => transcribeFrom(0);
             if (audio.readyState >= 1) begin(); else audio.addEventListener("loadedmetadata", begin, { once: true });
+        });
+
+        // Speed (0.5×–2×), remembered. The captions follow the player's time at any speed.
+        const speed = document.getElementById("fileSpeed");
+        let rate = 1;
+        try { rate = Number(localStorage.getItem("zwl_file_rate")) || 1; } catch (error) { /* ignore */ }
+        const applyRate = () => {
+            audio.defaultPlaybackRate = rate;
+            audio.playbackRate = rate;
+            if ("preservesPitch" in audio) audio.preservesPitch = true;
+            speed.value = String(rate);
+        };
+        applyRate();
+        speed.addEventListener("change", () => {
+            rate = Number(speed.value) || 1;
+            try { localStorage.setItem("zwl_file_rate", String(rate)); } catch (error) { /* ignore */ }
+            applyRate();
+        });
+        audio.addEventListener("loadedmetadata", applyRate);
+        audio.addEventListener("ratechange", () => {
+            if (audio.playbackRate && Math.abs(audio.playbackRate - rate) > 0.01 && [...speed.options].some(o => Number(o.value) === audio.playbackRate)) {
+                rate = audio.playbackRate;                      // changed in the player's own menu
+                speed.value = String(rate);
+            }
         });
 
         audio.addEventListener("timeupdate", () => { if (file) reveal(); });

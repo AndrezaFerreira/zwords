@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="listen.css?v=32">
+    <link rel="stylesheet" href="listen.css?v=33">
 </head>
 
 <body>
@@ -85,7 +85,17 @@
                 <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
             </button>
             <p class="mic-label" id="micLabel">Toque para ouvir</p>
-            <audio class="file-audio" id="fileAudio" controls preload="metadata" hidden></audio>
+            <div class="file-row">
+                <audio class="file-audio" id="fileAudio" controls preload="metadata" hidden></audio>
+                <select class="file-speed" id="fileSpeed" aria-label="Velocidade">
+                    <option value="0.5">0.5×</option>
+                    <option value="0.75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                </select>
+            </div>
             <div class="sources" role="radiogroup" aria-label="O que ouvir">
                 <button type="button" class="source" role="radio" data-source="mic" aria-checked="true">🎤 Microfone</button>
                 <button type="button" class="source" role="radio" data-source="system" aria-checked="false" hidden>🖥️ Computador</button>
@@ -165,7 +175,7 @@
 
     <script src="libs/fflate.min.js"></script>
     <script src="shared/word-status.js?v=1"></script>
-    <script src="listen.js?v=84"></script>
+    <script src="listen.js?v=85"></script>
 
 </body>
 
