@@ -315,7 +315,13 @@
         };
         r.onerror = event => {
             if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-                showNotice("Permita o microfone (e o Reconhecimento de Fala no iPhone) para este site e tente de novo.");
+                // Edge, Chrome and Firefox on iPhone cannot use speech recognition at all.
+                const otherIosBrowser = /EdgiOS|CriOS|FxiOS|OPiOS/.test(navigator.userAgent);
+                showNotice(otherIosBrowser
+                    ? "No iPhone, o reconhecimento de fala só funciona no Safari. Abra esta página no Safari."
+                    : "Permita o microfone e o Reconhecimento de Fala para este site e tente de novo.");
+                // Some browsers never send "end" after this error: free the button.
+                if (recognizer === r) { recognizer = null; clearTimeout(timer); setListening(false); }
             } else if (event.error === "network") {
                 showNotice("Sem conexão: o reconhecimento de fala precisa de internet.");
             }
