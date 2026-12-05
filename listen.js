@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "82";
+    const APP_VERSION = "83";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2256,7 +2256,8 @@
         const tokens = tokenize(sentence);
         // The voice starts inside the tap (iPhone requires it) and says the
         // whole expression once it is known ("gave up", not just "gave").
-        if (!els.app.classList.contains("video-tab") && !els.app.classList.contains("radio-tab") && !EMBED) {
+        // (Not while a video, the radio or an audio file plays: on iPhone the voice would pause it.)
+        if (!els.app.classList.contains("video-tab") && !els.app.classList.contains("radio-tab") && !EMBED && els.fileAudio.hidden) {
             const plain = text => String(text || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
             const positions = Phrasal.quick(tokens, index);
             const words = positions
