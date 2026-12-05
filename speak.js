@@ -20,7 +20,7 @@
         continueLevel: $("continueLevel"), continueTitle: $("continueTitle"), continueWords: $("continueWords"),
         levels: $("levels"), moreLevels: $("moreLevels"), sounds: $("sounds"), mine: $("mine"), review: $("review"),
         setTitle: $("setTitle"), progressBar: $("progressBar"), setCount: $("setCount"), closePractice: $("closePractice"),
-        cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"),
+        cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"), cardHint: $("cardHint"), past: $("past"),
         playNormal: $("playNormal"), playSlow: $("playSlow"),
         result: $("result"), score: $("score"), scoreValue: $("scoreValue"),
         verdict: $("verdict"), heard: $("heard"), tip: $("tip"), notice: $("notice"),
@@ -53,13 +53,30 @@
     let words = [];
     const byWord = new Map();
 
+    // Past forms (data/listen/speak_past.json, tools/build_speak_past.py).
+    const PAST_VERSION = "1";
+    let pastIrregular = [];
+    let pastRegular = [];
+
     async function loadWords() {
-        const response = await fetch(`data/listen/speak.json?v=${DATA_VERSION}`);
-        const data = await response.json();
+        const [data, past] = await Promise.all([
+            fetch(`data/listen/speak.json?v=${DATA_VERSION}`).then(response => response.json()),
+            fetch(`data/listen/speak_past.json?v=${PAST_VERSION}`).then(response => response.json()).catch(() => ({ irregular: [], regular: [] }))
+        ]);
         words = data.words.map(([word, ipa, audio, pt], rank) => ({ word, ipa, audio, pt, rank }));
         for (const entry of words) {
             const key = entry.word.toLowerCase();
             if (!byWord.has(key)) byWord.set(key, entry);
+        }
+        const of = (base, pt) => pt ? `${base} (${pt})` : base;
+        const KIND = { past: "passado de", pp: "particípio de", both: "passado e particípio de" };
+        pastIrregular = past.irregular.map(([base, pt, word, ipa, audioPath, kind]) =>
+            ({ word, ipa, audioPath, base, kind, pt: `${KIND[kind]} ${of(base, pt)}` }));
+        pastRegular = past.regular.map(([base, pt, word, ipa, ending]) =>
+            ({ word, ipa, base, ending, pt: `passado de ${of(base, pt)}` }));
+        // Past forms can be searched for, and are understood when heard.
+        for (const entry of [...pastIrregular, ...pastRegular]) {
+            if (!byWord.has(entry.word)) byWord.set(entry.word, entry);
         }
     }
 
@@ -258,9 +275,9 @@
 
     function play(entry, slow) {
         if (!entry) return;
-        if (accent === "uk" || !entry.audio) { synthetic(entry.word, slow ? 0.45 : 0.9); return; }
+        if (accent === "uk" || !(entry.audio || entry.audioPath)) { synthetic(entry.word, slow ? 0.45 : 0.9); return; }
         player?.pause();
-        const path = `audio/${entry.audio}.mp3`;
+        const path = entry.audioPath ? `audio/${entry.audioPath}` : `audio/${entry.audio}.mp3`;
         player = new Audio(MEDIA_BASE_URL + path);
         player.preservesPitch = true;
         player.playbackRate = slow ? 0.6 : 1;
@@ -628,6 +645,11 @@
                 const almost = alternatives.slice(1).some(a => words_(a.text).join(" ") === goal);
                 let score = Math.min(result.score, 92);
                 if (almost) score = Math.max(score, 70);
+                // A wrong or missing sound is never green; a close one is at most "almost".
+                if (result.marks.some(m => m === "wrong" || m === "missing")) score = Math.min(score, 80);
+                else if (result.marks.includes("close")) score = Math.min(score, 84);
+                const ed = edTip(entry, said, heard.sounds, target);
+                if (ed) score = Math.min(score, 60);
                 const firstBad = result.marks.findIndex(m => m === "wrong" || m === "missing" || m === "close");
                 const sound = firstBad >= 0 ? target[firstBad] : null;
                 outcome = {
@@ -637,6 +659,7 @@
                     heard: `Soou como “${said || top.text.trim()}”.` + (sound ? ` Foque no som /${sound}/.` : ""),
                     tip: sound ? tipFor(sound) : ""
                 };
+                if (ed) outcome.tip = ed;
             }
         }
         if ((best[goal] ?? -1) < outcome.score) {
@@ -647,6 +670,23 @@
         count(entry, outcome.score);
         showResult(entry, outcome);
     }
+
+    /** Regular past: the two mistakes Brazilians make with -ed. */
+    function edTip(entry, said, heardList, target) {
+        if (!entry.ending) return "";
+        if (said === entry.base) return `Faltou o final: o -ed aqui soa /${entry.ending}/. Termine a palavra com ele.`;
+        const tail = heardList.slice(-2);
+        if (entry.ending !== "ɪd" && heardList.length === target.length + 1 && /^[ɪəie]$/.test(tail[0]) && /^[td]$/.test(tail[1])) {
+            return `Sem vogal no -ed: aqui é só /${entry.ending}/ colado no fim (“${entry.word}” tem uma sílaba a menos do que parece).`;
+        }
+        return "";
+    }
+
+    const ED_HINT = {
+        t: "-ed com som de /t/, sem vogal",
+        d: "-ed com som de /d/, sem vogal",
+        "ɪd": "-ed com som de /ɪd/: uma sílaba a mais (o verbo termina em t ou d)"
+    };
 
     /** Counts the try; a word not right at its first try in a practice goes to "Para revisar",
         and leaves it once it is right at the first try. */
@@ -700,6 +740,8 @@
         els.cardWord.textContent = entry.word;
         els.cardPt.textContent = entry.pt || "";
         els.cardPt.hidden = !entry.pt;
+        els.cardHint.textContent = entry.ending ? ED_HINT[entry.ending] : "";
+        els.cardHint.hidden = !entry.ending;
         renderIpa(entry, null);
         els.result.hidden = true;
         els.nextWord.classList.remove("ready");
@@ -711,10 +753,10 @@
         play(entry, false);
     }
 
-    function start(title, list, level = null) {
+    function start(title, list, level = null, extra = {}) {
         if (!list.length) return;
         if (useLocal) Local.load().catch(() => {});     // the model downloads while the first word is read
-        Object.assign(session, { title, list, index: 0, scores: [], attempts: [], level });
+        Object.assign(session, { title, list, index: 0, scores: [], attempts: [], level, past: extra.past || 0 });
         els.setTitle.textContent = title;
         show("practice");
         showWord();
@@ -734,8 +776,12 @@
         const hard = session.list.filter((_, i) => scores[i] < 85);
         els.retryHard.hidden = !hard.length;
         els.retryHard.onclick = () => start(session.title + " · revisão", hard, null);
-        els.summaryNext.hidden = session.level === null;
-        els.summaryNext.onclick = () => startLevel(session.level + 1);
+        const pastNext = session.past && session.past * LEVEL_SIZE < pastIrregular.length ? session.past : 0;
+        els.summaryNext.hidden = session.level === null && !pastNext;
+        els.summaryNext.textContent = pastNext ? "Próxima parte" : "Próximo nível";
+        els.summaryNext.onclick = () => pastNext
+            ? start(`Irregulares · parte ${pastNext + 1}`, pastPart(pastNext), null, { past: pastNext + 1 })
+            : startLevel(session.level + 1);
         show("summary");
         renderHome();
     }
@@ -804,6 +850,7 @@
         }
 
         renderReview();
+        renderPast();
 
         els.sounds.innerHTML = "";
         for (const set of SOUND_SETS) {
@@ -821,6 +868,49 @@
         }
     }
 
+    /** Irregular forms in parts of 10 (most used verbs first); -ed in its three sounds. */
+    const pastPart = part => pastIrregular.slice(part * LEVEL_SIZE, (part + 1) * LEVEL_SIZE);
+
+    function partScore(list) {
+        if (!list.some(entry => best[entry.word.toLowerCase()] !== undefined)) return null;
+        return Math.round(list.reduce((sum, entry) => sum + (best[entry.word.toLowerCase()] ?? 0), 0) / list.length);
+    }
+
+    function nextPastPart() {
+        const parts = Math.ceil(pastIrregular.length / LEVEL_SIZE);
+        for (let part = 0; part < parts; part++) {
+            const score = partScore(pastPart(part));
+            if (score === null || score < 80) return part;
+        }
+        return 0;
+    }
+
+    function renderPast() {
+        els.past.innerHTML = "";
+        if (!pastIrregular.length) return;
+        const card = (symbol, name, example, onClick) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "sound";
+            button.innerHTML = `<span class="sound-symbol">${symbol}</span><span class="sound-name">${name}</span><span class="sound-example">${example}</span>`;
+            button.addEventListener("click", onClick);
+            els.past.append(button);
+        };
+        const parts = Math.ceil(pastIrregular.length / LEVEL_SIZE);
+        const part = nextPastPart();
+        card("went", "Irregulares", `parte ${part + 1} de ${parts}`, () => {
+            const list = pastPart(part);
+            start(`Irregulares · parte ${part + 1}`, list, null, { past: part + 1 });
+        });
+        for (const [ending, examples] of [["t", "looked · asked"], ["d", "played · called"], ["ɪd", "wanted · needed"]]) {
+            card(`/${ending}/`, `Final -ed`, examples, () => {
+                // A different mix each time: 10 of the 40 most used.
+                const list = pastRegular.filter(entry => entry.ending === ending).slice(0, 40).sort(() => Math.random() - 0.5).slice(0, LEVEL_SIZE);
+                start(`Passado: -ed /${ending}/`, list);
+            });
+        }
+    }
+
     /** Words not right at the first try, from every level: the most missed first, 10 at a time. */
     function renderReview() {
         const list = Object.keys(review).map(word => byWord.get(word)).filter(Boolean)
@@ -834,7 +924,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "continue mine-button review-button";
-        button.innerHTML = `<span class="continue-kicker">${list.length} ${list.length === 1 ? "palavra" : "palavras"} para revisar</span><strong>Revisar as que errei</strong>` +
+        button.innerHTML = `<span class="continue-kicker">${list.length} ${list.length === 1 ? "palavra" : "palavras"} para revisar</span>` +
             `<span class="continue-words">${list.slice(0, 8).map(entry => entry.word).join(" · ")}</span>`;
         button.addEventListener("click", () => {
             const pick = list.slice(0, LEVEL_SIZE).sort(() => Math.random() - 0.5);
