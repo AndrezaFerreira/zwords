@@ -1706,11 +1706,41 @@ button {
 }
 
 /* Ouvir: an audio file playing (its own player: works with the screen locked) */
+.file-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: min(440px, calc(100% - 28px));
+    margin: 2px 0 4px;
+}
+
 .file-audio {
     display: block;
-    width: min(360px, 100%);
+    flex: 1;
+    min-width: 0;
     height: 40px;
-    margin: 2px 0 4px;
+}
+
+.file-speed {
+    flex: none;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.file-row:has(.file-audio[hidden]),
+.file-audio[hidden] + .file-speed {
+    display: none;
 }
 
 /* Inside the ZWords extension (side panel): only the subtitles, the Z and the library */
