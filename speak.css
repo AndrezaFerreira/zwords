@@ -229,6 +229,21 @@ button {
     color: var(--text-2);
 }
 
+.review-button .continue-kicker {
+    color: var(--bad);
+}
+
+.summary-list .tries {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--text-3);
+}
+
+.summary-list li {
+    align-items: center;
+}
+
 .section-title {
     margin: 26px 0 10px;
     font-size: 0.8rem;
