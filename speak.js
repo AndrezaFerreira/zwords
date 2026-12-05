@@ -341,6 +341,8 @@
         }
 
         /** Records until a short silence after speech (or 5 s). Resolves with 16 kHz mono audio. */
+        let lastDiag = "";
+
         async function record() {
             // Made during the tap: iPhone only starts sound from a touch.
             const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -353,12 +355,15 @@
                 throw error;
             }
             await resumed;
+            // Turning the microphone on can pause the sound on iPhone: start it again.
+            ctx.onstatechange = () => { if (ctx.state !== "running" && ctx.state !== "closed") ctx.resume().catch(() => {}); };
+            if (ctx.state !== "running") await ctx.resume().catch(() => {});
             const source = ctx.createMediaStreamSource(stream);
             const node = ctx.createScriptProcessor(2048, 1, 1);
             const chunks = [];
             const levels = [];
             const started = performance.now();
-            let floor = 0;
+            let floor = Infinity;
             let voiced = false;
             let lastVoice = 0;
             return new Promise(resolve => {
@@ -366,13 +371,20 @@
                 const finish = () => {
                     if (done) return;
                     done = true;
+                    clearTimeout(limit);
                     recording = null;
                     try { node.disconnect(); source.disconnect(); } catch (error) { /* ignore */ }
                     stream.getTracks().forEach(track => track.stop());
                     const rate = ctx.sampleRate;
+                    const state = ctx.state;
                     ctx.close().catch(() => {});
-                    resolve(voiced ? shape(chunks, levels, rate) : null);
+                    const peak = levels.length ? Math.max(...levels) : 0;
+                    lastDiag = `diag: pico ${peak.toFixed(4)} · ruído ${(isFinite(floor) ? floor : 0).toFixed(4)} · ${levels.length} blocos · ${rate} Hz · ${state} · v4`;
+                    // Even without a clear voice, a little sound is sent: the recognizer decides.
+                    resolve(levels.length && (voiced || peak > 0.0015) ? shape(chunks, levels, rate) : null);
                 };
+                // Ends after 5 s even if the sound never arrives.
+                const limit = setTimeout(finish, 5500);
                 node.onaudioprocess = event => {
                     const data = event.inputBuffer.getChannelData(0);
                     let sum = 0;
@@ -381,9 +393,9 @@
                     chunks.push(new Float32Array(data));
                     levels.push(rms);
                     const now = performance.now();
-                    if (now - started < 250) { floor = Math.max(floor, rms); return; }
-                    if (rms > Math.max(0.012, floor * 2.5)) { voiced = true; lastVoice = now; }
-                    if ((voiced && now - lastVoice > 750) || now - started > 5000) finish();
+                    if (now - started < 300) { if (rms > 0) floor = Math.min(floor, rms); return; }
+                    if (rms > Math.max(0.004, (isFinite(floor) ? floor : 0) * 4)) { voiced = true; lastVoice = now; }
+                    if ((voiced && now - lastVoice > 800) || now - started > 5000) finish();
                 };
                 source.connect(node);
                 node.connect(ctx.destination);
@@ -429,7 +441,7 @@
             return out;
         }
 
-        return { load, transcribe, record, pad, stop: () => recording?.stop(), get recording() { return !!recording; } };
+        return { load, transcribe, record, pad, diag: () => lastDiag, stop: () => recording?.stop(), get recording() { return !!recording; } };
     })();
 
     async function listenLocal() {
@@ -453,7 +465,7 @@
             showNotice("Permita o microfone: toque no ícone à esquerda do endereço (ou em Ajustes do navegador) → Microfone → Permitir, e tente de novo.");
             return;
         }
-        if (!pcm) { setListening(false); judge(entry, []); return; }
+        if (!pcm) { setListening(false); judge(entry, []); showNotice("Não chegou som do microfone. Fale mais perto do celular. " + Local.diag()); return; }
         els.mic.classList.remove("on");
         els.micLabel.textContent = "Analisando…";
         // Two listens with different quiet around the word: the most common
@@ -478,6 +490,7 @@
         const count = text => answers.filter(other => key(other) === key(text)).length;
         const ranked = [...new Map(answers.map(text => [key(text), text])).values()].sort((a, b) => count(b) - count(a));
         judge(entry, ranked.map(text => ({ text, confidence: 0 })));
+        if (!ranked.length) showNotice("Ouvi som, mas não entendi a palavra. Fale um pouco mais alto e claro. " + Local.diag() + " · " + texts.map(t => `“${t}”`).join(" "));
     }
 
     function listen() {
