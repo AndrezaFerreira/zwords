@@ -379,7 +379,7 @@
                     const state = ctx.state;
                     ctx.close().catch(() => {});
                     const peak = levels.length ? Math.max(...levels) : 0;
-                    lastDiag = `diag: pico ${peak.toFixed(4)} · ruído ${(isFinite(floor) ? floor : 0).toFixed(4)} · ${levels.length} blocos · ${rate} Hz · ${state} · v4`;
+                    lastDiag = `diag: pico ${peak.toFixed(4)} · ruído ${(isFinite(floor) ? floor : 0).toFixed(4)} · ${levels.length} blocos · ${rate} Hz · ${state} · v5`;
                     // Even without a clear voice, a little sound is sent: the recognizer decides.
                     resolve(levels.length && (voiced || peak > 0.0015) ? shape(chunks, levels, rate) : null);
                 };
@@ -574,12 +574,18 @@
         .replace(/[^a-z' -]/g, " ").split(/[\s-]+/).filter(Boolean);
 
     /** The sounds of what was heard (each heard word looked up; unknown words: none). */
+    // A letter on its own ("D") is how the recognizer writes a sound it heard alone.
+    const LETTERS = { b: "biː", c: "siː", d: "diː", e: "iː", f: "ef", g: "dʒiː", h: "eɪtʃ", j: "dʒeɪ", k: "keɪ",
+        l: "el", m: "em", n: "en", o: "əʊ", p: "piː", q: "kjuː", r: "ɑː(r)", s: "es", t: "tiː", u: "juː",
+        v: "viː", x: "eks", y: "waɪ", z: "zed" };
+
     function heardSounds(text) {
         const list = words_(text);
         const sounds = [];
         let unknown = false;
         for (const w of list) {
-            const entry = byWord.get(w) || byWord.get(w.replace(/'s$/, ""));
+            const entry = (LETTERS[w] && { word: w, ipa: w === "z" && accent === "us" ? "ziː" : LETTERS[w] })
+                || byWord.get(w) || byWord.get(w.replace(/'s$/, ""));
             if (!entry) { unknown = true; continue; }
             sounds.push(...phonemes(forAccent(entry)).map(p => p.symbol));
         }
