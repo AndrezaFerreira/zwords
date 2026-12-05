@@ -11,6 +11,7 @@ IPA is written like the rest of the data (British, "(r)" where Americans say r).
 """
 import json, os, re
 import glob
+import subprocess
 import cmudict
 from lemminflect import getInflection
 from wordfreq import zipf_frequency
@@ -87,9 +88,24 @@ def to_ipa(phones, word):
     return "".join(s[0] for s in out)
 
 
+def espeak(word):
+    """British IPA from espeak-ng (`apt-get install espeak-ng`) for forms the CMU dictionary lacks."""
+    try:
+        out = subprocess.run(["espeak-ng", "-q", "--ipa", "-v", "en-gb", word], capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    ipa = out.strip().split("\n")[0].replace(" ", "")
+    ipa = ipa.replace("ɐ", "ə").replace("ᵻ", "ɪ").replace("ɾ", "t").replace("ɹ", "r").replace("ɚ", "ə(r)")
+    # espeak puts the stress mark on the vowel: move it before the syllable's first consonant.
+    ipa = re.sub(r"(fl|pl|bl|kl|gl|sl|pr|br|tr|dr|kr|gr|fr|θr|ʃr|st|sp|sk|sm|sn|sw|tw|kw|[bdfghjklmnprstvwzðθʃʒŋ])([ˈˌ])", r"\2\1", ipa)
+    if ipa.count("ˈ") + ipa.count("ˌ") and sum(ipa.count(v) for v in "aeiouəɪʊʌæɒɔɜ") <= 2:
+        ipa = ipa.replace("ˈ", "").replace("ˌ", "")       # one syllable: no stress mark, like the rest of the data
+    return ipa
+
+
 def ipa_of(form):
     prons = cmu.get(form.lower())
-    return to_ipa(prons[0], form.lower()) if prons else ""
+    return to_ipa(prons[0], form.lower()) if prons else espeak(form)
 
 
 # Portuguese verbs among each word's translations (data/listen/xx.json), for "gostar de" rather than "como".
@@ -131,14 +147,23 @@ for base, card in verbs.items():
         if f not in forms:
             forms.append(f)
     for f in forms:
-        if f == base or not re.fullmatch(r"[a-z]+", f):
+        if not re.fullmatch(r"[a-z]+", f):       # "over-came", "off set": spellings of forms already here
             continue
-        ipa = ipa_of(f)
+        same = f == base                          # put → put, read → read (said /red/)
+        if same and base in speak:
+            ipa = speak[base][1].split(",")[0].strip()
+        else:
+            ipa = ipa_of(f)
+        if same and f.endswith("read"):
+            ipa = ipa.replace("iː", "e")
         if not ipa:
+            print("no IPA:", f)
             continue
         kind = "both" if f in past and f in pp else ("past" if f in past else "pp")
         audio = form_audio.get(f, "")
-        irregular.append([base, gloss(base), f, ipa, audio, kind])
+        if not audio and base in speak and speak[base][2] and same and not f.endswith("read"):
+            audio = f"{speak[base][2]}.mp3"
+        irregular.append([base, gloss(base), f, ipa, audio, kind] + ([1] if same else []))
 
 # ---------- regular (-ed) ----------
 VOICELESS = ("p", "k", "f", "θ", "s", "ʃ", "tʃ")
@@ -146,16 +171,24 @@ seen = set()
 regular = []
 for card in sorted(words_cards, key=lambda c: c.get("frequency_rank") or 10 ** 9):
     base = card.get("word", "")
-    if card.get("part_of_speech") != "verb" or base in seen or base in verbs or base in SKIP or base in NOUN_IPA:
+    if card.get("part_of_speech") != "verb" or base in seen or base in verbs or base in SKIP:
         continue
     seen.add(base)
-    if not re.fullmatch(r"[a-z]{2,}", base) or base not in speak:
+    if not re.fullmatch(r"[a-z]{2,}", base):
         continue
     forms = getInflection(base, "VBD")
     if not forms or not forms[0].endswith("ed") or len(forms[0]) <= len(base):     # "lead" → "led" is not regular
         continue
     form = forms[0]
-    if zipf_frequency(form, "en") < 3.3:            # "upped", "manned": not a verb people use
+    if base in NOUN_IPA or base not in speak:
+        # The data has the noun's IPA (or none): take the past form's own.
+        ipa = ipa_of(form)
+        if not ipa:
+            print("no IPA:", form)
+            continue
+        plain = re.sub(r"[ˈˌ()]", "", ipa)
+        ending = "ɪd" if re.search(r"[ɪəi]d$", plain) and re.search(r"[td]ed$", form) else ("t" if plain.endswith("t") else "d")
+        regular.append([base, gloss(base), form, ipa, ending])
         continue
     base_ipa = speak[base][1].split(",")[0].strip()
     plain = re.sub(r"[ˈˌ()r:]", "", base_ipa) if base_ipa.endswith("(r)") else re.sub(r"[ˈˌ]", "", base_ipa)
@@ -169,9 +202,14 @@ for card in sorted(words_cards, key=lambda c: c.get("frequency_rank") or 10 ** 9
     # "study" → "studied": the IPA keeps the base's final sound and adds the ending.
     regular.append([base, gloss(base), form, base_ipa + ending, ending])
 
+# One row per past form ("routed" is the past of "route" and of "rout").
+unique = {}
+for row in regular:
+    unique.setdefault(row[2], row)
+regular = list(unique.values())
+
 # The past forms people use most come first ("used", "looked", "asked"), not "timed" or "manned".
 regular.sort(key=lambda row: -zipf_frequency(row[2], "en"))
-regular = regular[:300]
 
 out = os.path.join(ROOT, "data/listen/speak_past.json")
 json.dump({"irregular": irregular, "regular": regular}, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
