@@ -18,7 +18,7 @@
         home: $("home"), practice: $("practice"), summary: $("summary"),
         searchForm: $("searchForm"), searchInput: $("searchInput"),
         continueLevel: $("continueLevel"), continueTitle: $("continueTitle"), continueWords: $("continueWords"),
-        levels: $("levels"), moreLevels: $("moreLevels"), sounds: $("sounds"), mine: $("mine"),
+        levels: $("levels"), moreLevels: $("moreLevels"), sounds: $("sounds"), mine: $("mine"), review: $("review"),
         setTitle: $("setTitle"), progressBar: $("progressBar"), setCount: $("setCount"), closePractice: $("closePractice"),
         cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"),
         playNormal: $("playNormal"), playSlow: $("playSlow"),
@@ -41,6 +41,9 @@
 
     let accent = store.get("zws_accent", "us");
     const best = store.get("zws_best", {});              // word → best score (0–100)
+    const tries = store.get("zws_tries", {});            // word → how many times it was said (all time)
+    const review = store.get("zws_review", {});          // words not right at the first try: word → { misses, at }
+    const FIRST_TRY_OK = 85;
 
 
     // ============================================================
@@ -641,7 +644,24 @@
             store.set("zws_best", best);
         }
         session.scores[session.index] = Math.max(session.scores[session.index] ?? 0, outcome.score);
+        count(entry, outcome.score);
         showResult(entry, outcome);
+    }
+
+    /** Counts the try; a word not right at its first try in a practice goes to "Para revisar",
+        and leaves it once it is right at the first try. */
+    function count(entry, score) {
+        const goal = entry.word.toLowerCase();
+        const i = session.list.indexOf(entry);
+        if (i < 0) return;
+        const first = !session.attempts[i];
+        session.attempts[i] = (session.attempts[i] || 0) + 1;
+        tries[goal] = (tries[goal] || 0) + 1;
+        store.set("zws_tries", tries);
+        if (!first) return;
+        if (score < FIRST_TRY_OK) review[goal] = { misses: (review[goal]?.misses || 0) + 1, at: Date.now() };
+        else delete review[goal];
+        store.set("zws_review", review);
     }
 
     function showResult(entry, outcome) {
@@ -664,7 +684,7 @@
     // PRACTICE SESSION
     // ============================================================
 
-    const session = { title: "", list: [], index: 0, scores: [], level: null };
+    const session = { title: "", list: [], index: 0, scores: [], attempts: [], level: null };
     const current = () => session.list[session.index];
 
     function renderIpa(entry, marks) {
@@ -694,7 +714,7 @@
     function start(title, list, level = null) {
         if (!list.length) return;
         if (useLocal) Local.load().catch(() => {});     // the model downloads while the first word is read
-        Object.assign(session, { title, list, index: 0, scores: [], level });
+        Object.assign(session, { title, list, index: 0, scores: [], attempts: [], level });
         els.setTitle.textContent = title;
         show("practice");
         showWord();
@@ -709,7 +729,8 @@
         els.summaryScore.style.setProperty("--ring", average >= 85 ? "var(--good)" : average >= 55 ? "var(--mid)" : "var(--bad)");
         els.summaryTitle.textContent = average >= 90 ? "Excelente! 🎉" : average >= 70 ? "Muito bem!" : "Continue treinando!";
         els.summaryList.innerHTML = session.list.map((entry, i) =>
-            `<li><span>${entry.word}</span><b class="${scores[i] >= 85 ? "good" : scores[i] >= 55 ? "mid" : "bad"}">${scores[i]}%</b></li>`).join("");
+            `<li><span>${entry.word}${session.attempts[i] > 1 ? `<small class="tries">${session.attempts[i]} tentativas</small>` : ""}</span>` +
+            `<b class="${scores[i] >= 85 ? "good" : scores[i] >= 55 ? "mid" : "bad"}">${session.attempts[i] ? scores[i] + "%" : "—"}</b></li>`).join("");
         const hard = session.list.filter((_, i) => scores[i] < 85);
         els.retryHard.hidden = !hard.length;
         els.retryHard.onclick = () => start(session.title + " · revisão", hard, null);
@@ -782,6 +803,8 @@
             els.levels.append(button);
         }
 
+        renderReview();
+
         els.sounds.innerHTML = "";
         for (const set of SOUND_SETS) {
             const button = document.createElement("button");
@@ -796,6 +819,28 @@
             });
             els.sounds.append(button);
         }
+    }
+
+    /** Words not right at the first try, from every level: the most missed first, 10 at a time. */
+    function renderReview() {
+        const list = Object.keys(review).map(word => byWord.get(word)).filter(Boolean)
+            .sort((a, b) => (review[b.word.toLowerCase()].misses - review[a.word.toLowerCase()].misses)
+                || (review[a.word.toLowerCase()].at - review[b.word.toLowerCase()].at));
+        els.review.innerHTML = "";
+        if (!list.length) {
+            els.review.innerHTML = `<p class="muted">As palavras que você não acertar de primeira aparecem aqui, de todos os níveis juntos. Saem quando você acertar de primeira.</p>`;
+            return;
+        }
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "continue mine-button review-button";
+        button.innerHTML = `<span class="continue-kicker">${list.length} ${list.length === 1 ? "palavra" : "palavras"} para revisar</span><strong>Revisar as que errei</strong>` +
+            `<span class="continue-words">${list.slice(0, 8).map(entry => entry.word).join(" · ")}</span>`;
+        button.addEventListener("click", () => {
+            const pick = list.slice(0, LEVEL_SIZE).sort(() => Math.random() - 0.5);
+            start("Revisão", pick);
+        });
+        els.review.append(button);
     }
 
     async function renderMine() {
@@ -894,5 +939,5 @@
         els.continueWords.textContent = "Não consegui carregar as palavras. Tente de novo.";
     });
 
-    window.__zwordsSpeak = { Local, setLocal: on => { useLocal = on; }, american, british, phonemes, align, judge: (word, alternatives) => judge(byWord.get(word), alternatives), byWord, session };
+    window.__zwordsSpeak = { review, tries, Local, setLocal: on => { useLocal = on; }, american, british, phonemes, align, judge: (word, alternatives) => judge(byWord.get(word), alternatives), byWord, session };
 })();
