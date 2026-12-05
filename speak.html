@@ -12,7 +12,7 @@
     <title>ZWords Pronúncia</title>
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="speak.css?v=2">
+    <link rel="stylesheet" href="speak.css?v=3">
 </head>
 
 <body>
@@ -50,6 +50,9 @@
             <h2 class="section-title">Sons difíceis para brasileiros</h2>
             <div class="sounds" id="sounds"></div>
 
+            <h2 class="section-title">Verbos no passado</h2>
+            <div class="sounds" id="past"></div>
+
             <h2 class="section-title">Minhas palavras</h2>
             <div class="mine" id="mine"><p class="muted">Carregando…</p></div>
         </section>
@@ -70,6 +73,7 @@
                 <div class="card-word" id="cardWord"></div>
                 <div class="card-ipa" id="cardIpa"></div>
                 <div class="card-pt" id="cardPt"></div>
+                <div class="card-hint" id="cardHint" hidden></div>
                 <div class="card-actions">
                     <button type="button" class="round" id="playNormal" aria-label="Ouvir">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
@@ -116,7 +120,7 @@
 
     </main>
 
-    <script src="speak.js?v=6"></script>
+    <script src="speak.js?v=7"></script>
 </body>
 
 </html>
