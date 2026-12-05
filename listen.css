@@ -1699,6 +1699,12 @@ button {
     overflow: hidden;
 }
 
+/* Ouvir: while a file plays, no big button (the player has pause; the chip picks another file) */
+.file-playing .controls .mic,
+.file-playing .controls .mic-label {
+    display: none;
+}
+
 /* Ouvir: an audio file playing (its own player: works with the screen locked) */
 .file-audio {
     display: block;

@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "83";
+    const APP_VERSION = "84";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2852,13 +2852,17 @@
         els.mic.insertAdjacentElement("afterend", picker);
 
         function place() {
-            const show = source === "file" && !listening && !els.mic.disabled;
-            picker.style.display = show ? "block" : "none";
-            if (!show) return;
-            picker.style.left = els.mic.offsetLeft + "px";
-            picker.style.top = els.mic.offsetTop + "px";
-            picker.style.width = els.mic.offsetWidth + "px";
-            picker.style.height = els.mic.offsetHeight + "px";
+            // Not playing: over the round button. Playing: over the "Arquivo" chip (another file);
+            // the round button is hidden then, the player below has pause.
+            els.app.classList.toggle("file-playing", source === "file" && listening);
+            const chip = document.querySelector('.source[data-source="file"]');
+            const target = source !== "file" ? null : listening ? chip : els.mic.disabled ? null : els.mic;
+            picker.style.display = target ? "block" : "none";
+            if (!target) return;
+            picker.style.left = target.offsetLeft + "px";
+            picker.style.top = target.offsetTop + "px";
+            picker.style.width = target.offsetWidth + "px";
+            picker.style.height = target.offsetHeight + "px";
         }
         addEventListener("resize", place);
         new ResizeObserver(place).observe(els.mic.parentElement);
@@ -3763,10 +3767,11 @@
         if (button.dataset.source === source) return;
         const wasListening = listening;
         if (wasListening) stopListening();
+        const wasFile = source === "file";
         source = button.dataset.source;
         try { localStorage.setItem("zwl_source", source); } catch (error) { /* ignore */ }
         paintSources();
-        if (wasListening) startListening();
+        if (wasListening && !wasFile) startListening();        // (leaving a file: the mic waits for a tap)
     }));
 
     els.mic.addEventListener("click", () => {
