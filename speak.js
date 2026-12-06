@@ -826,6 +826,13 @@
         if (!list.length) return;
         if (useLocal) Local.load().catch(() => {});     // the model downloads while the first word is read
         Object.assign(session, { title, list, index: 0, scores: [], attempts: [], level, next: extra.next || null });
+        if (extra.resume) {
+            // A level left in the middle: the scores already won count, and it goes on
+            // from the first word not said yet.
+            session.scores = list.map(entry => best[keyOf(entry)]);
+            const first = list.findIndex(entry => best[keyOf(entry)] === undefined);
+            session.index = first > 0 ? first : 0;
+        }
         els.setTitle.textContent = title;
         show("practice");
         showWord();
@@ -841,7 +848,7 @@
         els.summaryTitle.textContent = average >= 90 ? "Excelente! 🎉" : average >= 70 ? "Muito bem!" : "Continue treinando!";
         els.summaryList.innerHTML = session.list.map((entry, i) =>
             `<li><span>${entry.word}${session.attempts[i] > 1 ? `<small class="tries">${session.attempts[i]} tentativas</small>` : ""}</span>` +
-            `<b class="${scores[i] >= 85 ? "good" : scores[i] >= 55 ? "mid" : "bad"}">${session.attempts[i] ? scores[i] + "%" : "—"}</b></li>`).join("");
+            `<b class="${scores[i] >= 85 ? "good" : scores[i] >= 55 ? "mid" : "bad"}">${session.scores[i] !== undefined ? scores[i] + "%" : "—"}</b></li>`).join("");
         const hard = session.list.filter((_, i) => scores[i] < 85);
         els.retryHard.hidden = !hard.length;
         els.retryHard.onclick = () => start(session.title + " · revisão", hard, null);
@@ -896,7 +903,7 @@
     }
 
     function startLevel(level) {
-        start(`Nível ${level + 1}`, levelWords(level), level);
+        start(`Nível ${level + 1}`, levelWords(level), level, { resume: true });
     }
 
     function renderHome() {
@@ -956,7 +963,7 @@
     function startEd(ending, part) {
         const all = pastRegular.filter(entry => entry.ending === ending);
         start(`-ed /${ending}/ · parte ${part + 1}`, all.slice(part * LEVEL_SIZE, (part + 1) * LEVEL_SIZE), null,
-            { next: (part + 1) * LEVEL_SIZE < all.length ? () => startEd(ending, part + 1) : null });
+            { resume: true, next: (part + 1) * LEVEL_SIZE < all.length ? () => startEd(ending, part + 1) : null });
     }
 
     function nextPastPart() {
@@ -969,7 +976,7 @@
 
     function startIrregular(part) {
         start(`Irregulares · parte ${part + 1}`, pastPart(part), null,
-            { next: (part + 1) * LEVEL_SIZE < pastIrregular.length ? () => startIrregular(part + 1) : null });
+            { resume: true, next: (part + 1) * LEVEL_SIZE < pastIrregular.length ? () => startIrregular(part + 1) : null });
     }
 
     function renderPast() {
