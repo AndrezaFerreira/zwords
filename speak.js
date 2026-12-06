@@ -884,10 +884,13 @@
         return Math.round(list.reduce((sum, entry) => sum + (best[keyOf(entry)] ?? 0), 0) / list.length);
     }
 
+    // "Continuar" goes on to the first level (or part) with a word never said: one already
+    // done, even with a low score, stays orange and its hard words wait in "Para revisar".
+    const untried = list => list.some(entry => best[keyOf(entry)] === undefined);
+
     function nextLevel() {
         for (let level = 0; level * LEVEL_SIZE < levelList.length; level++) {
-            const score = levelScore(level);
-            if (score === null || score < 80) return level;
+            if (untried(levelWords(level))) return level;
         }
         return 0;
     }
@@ -945,8 +948,7 @@
 
     function nextPart(all) {
         for (let part = 0; part * LEVEL_SIZE < all.length; part++) {
-            const score = partScore(all.slice(part * LEVEL_SIZE, (part + 1) * LEVEL_SIZE));
-            if (score === null || score < 80) return part;
+            if (untried(all.slice(part * LEVEL_SIZE, (part + 1) * LEVEL_SIZE))) return part;
         }
         return 0;
     }
@@ -960,8 +962,7 @@
     function nextPastPart() {
         const parts = Math.ceil(pastIrregular.length / LEVEL_SIZE);
         for (let part = 0; part < parts; part++) {
-            const score = partScore(pastPart(part));
-            if (score === null || score < 80) return part;
+            if (untried(pastPart(part))) return part;
         }
         return 0;
     }
