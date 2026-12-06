@@ -1,5 +1,7 @@
 """Builds data/listen/speak.json for the Pronúncia page (speak.html).
 
+Translations: data/listen/speak_pt.json (reviewed by hand, most used words) first, else the dictionary.
+
 One row per single word, most used first: [word, ipa, audio number or 0, short Portuguese translation].
 Sources: data/02_cards_words.json (word, IPA, frequency), data/audio_map.json (recordings),
 data/listen/*.json (short translations, see data/listen/SOURCES.md).
@@ -114,6 +116,14 @@ for members in groups.values():
         meaning = short(senses[0].get("definition_pt", "")) if senses else ""
         if meaning:
             gloss[word.lower()] = meaning
+
+# Translations reviewed by hand for the most used words (data/listen/speak_pt.json):
+# the dictionary's order is often not the everyday one ("sum" → "importância").
+reviewed_path = os.path.join(ROOT, "data/listen/speak_pt.json")
+if os.path.exists(reviewed_path):
+    for key, value in json.load(open(reviewed_path)).items():
+        if value:
+            gloss[key.lower()] = value
 
 rows = []
 for word, ipa, rank in sorted(best.values(), key=lambda r: r[2]):
