@@ -20,7 +20,7 @@
         continueLevel: $("continueLevel"), continueTitle: $("continueTitle"), continueWords: $("continueWords"),
         levels: $("levels"), moreLevels: $("moreLevels"), sounds: $("sounds"), mine: $("mine"), review: $("review"),
         setTitle: $("setTitle"), progressBar: $("progressBar"), setCount: $("setCount"), closePractice: $("closePractice"),
-        cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"), cardHint: $("cardHint"), cardSame: $("cardSame"), past: $("past"),
+        cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"), cardHint: $("cardHint"), cardSame: $("cardSame"), attempt: $("attempt"), past: $("past"),
         playNormal: $("playNormal"), playSlow: $("playSlow"),
         result: $("result"), score: $("score"), scoreValue: $("scoreValue"),
         verdict: $("verdict"), heard: $("heard"), tip: $("tip"), notice: $("notice"),
@@ -305,6 +305,8 @@
 
     function setListening(on) {
         listening = on;
+        // A new try: the last result fades, so a same result is still seen as new.
+        if (on) els.result.classList.add("stale");
         els.mic.classList.toggle("on", on);
         els.micLabel.textContent = on ? "Ouvindo… fale agora" : "Toque e fale a palavra";
     }
@@ -386,6 +388,7 @@
             const node = ctx.createScriptProcessor(2048, 1, 1);
             const chunks = [];
             const levels = [];
+            const times = [];
             const started = performance.now();
             let floor = Infinity;
             let voiced = false;
@@ -403,7 +406,7 @@
                     const state = ctx.state;
                     ctx.close().catch(() => {});
                     const peak = levels.length ? Math.max(...levels) : 0;
-                    lastDiag = `diag: pico ${peak.toFixed(4)} · ruído ${(isFinite(floor) ? floor : 0).toFixed(4)} · ${levels.length} blocos · ${rate} Hz · ${state} · v5`;
+                    lastDiag = `diag: pico ${peak.toFixed(4)} · ruído ${(isFinite(floor) ? floor : 0).toFixed(4)} · ${levels.length} blocos · ${rate} Hz · ${state} · v6`;
                     // Even without a clear voice, a little sound is sent: the recognizer decides.
                     resolve(levels.length && (voiced || peak > 0.0015) ? shape(chunks, levels, rate) : null);
                 };
@@ -417,8 +420,15 @@
                     chunks.push(new Float32Array(data));
                     levels.push(rms);
                     const now = performance.now();
-                    if (now - started < 300) { if (rms > 0) floor = Math.min(floor, rms); return; }
-                    if (rms > Math.max(0.004, (isFinite(floor) ? floor : 0) * 4)) { voiced = true; lastVoice = now; }
+                    times.push(now);
+                    // The room's noise is the quietest moment so far, so speaking right at the
+                    // tap still counts as voice (looked at again once the quiet comes).
+                    if (rms > 0) floor = Math.min(floor, rms);
+                    if (now - started < 300) return;
+                    const threshold = Math.max(0.004, Math.min(0.03, (isFinite(floor) ? floor : 0) * 4));
+                    for (let i = levels.length - 1; i >= 0; i--) {
+                        if (levels[i] > threshold) { voiced = true; lastVoice = times[i]; break; }
+                    }
                     if ((voiced && now - lastVoice > 800) || now - started > 5000) finish();
                 };
                 source.connect(node);
@@ -492,12 +502,18 @@
         if (!pcm) { setListening(false); judge(entry, []); showNotice("Não chegou som do microfone. Fale mais perto do celular. " + Local.diag()); return; }
         els.mic.classList.remove("on");
         els.micLabel.textContent = "Analisando…";
-        // Two listens with different quiet around the word: the most common
-        // answer comes first, the others are alternatives (like the phone's own).
+        // One listen; a second one (other quiet around the word) only when the first
+        // understood nothing: each takes a few seconds on a phone.
+        const goal = entry.word.toLowerCase();
+        const key = text => words_(text).join(" ");
+        // Whisper's "Thank you." on unclear audio is not an answer (unless that is the word).
+        const filler = text => /^(thank you|thanks|thanks for watching|you|bye)$/.test(key(text)) && !key(text).includes(goal);
         const texts = [];
         try {
             for (const [before, after] of [[1, 1.5], [0.5, 1]]) {
-                texts.push(await Local.transcribe(Local.pad(pcm, before, after)));
+                const text = await Local.transcribe(Local.pad(pcm, before, after));
+                texts.push(text);
+                if (key(text) && !filler(text)) break;
             }
         } catch (error) {
             setListening(false);
@@ -506,10 +522,6 @@
         }
         setListening(false);
         if (current() !== entry) return;
-        const goal = entry.word.toLowerCase();
-        const key = text => words_(text).join(" ");
-        // Whisper's "Thank you." on unclear audio is not an answer (unless that is the word).
-        const filler = text => /^(thank you|thanks|thanks for watching|you|bye)$/.test(key(text)) && !key(text).includes(goal);
         const answers = texts.filter(text => key(text) && !filler(text));
         const count = text => answers.filter(other => key(other) === key(text)).length;
         const ranked = [...new Map(answers.map(text => [key(text), text])).values()].sort((a, b) => count(b) - count(a));
@@ -753,6 +765,15 @@
 
     function showResult(entry, outcome) {
         els.result.hidden = false;
+        els.result.classList.remove("stale");
+        // Restart the pop-in, even for the same result.
+        els.result.classList.remove("pop");
+        void els.result.offsetWidth;
+        els.result.classList.add("pop");
+        const i = session.list.indexOf(entry);
+        const n = i >= 0 ? session.attempts[i] || 0 : 0;
+        els.attempt.textContent = n > 1 ? `${n}ª tentativa` : "";
+        els.attempt.hidden = n < 2;
         els.scoreValue.textContent = String(outcome.score);
         const hue = outcome.score >= 85 ? "var(--good)" : outcome.score >= 55 ? "var(--mid)" : "var(--bad)";
         els.score.style.setProperty("--pct", outcome.score);

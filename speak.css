@@ -582,6 +582,31 @@ button {
     color: var(--text-2);
 }
 
+.result {
+    transition: opacity 0.2s;
+}
+
+.result.stale {
+    opacity: 0.35;
+}
+
+.result.pop {
+    animation: pop 0.3s ease-out;
+}
+
+@keyframes pop {
+    from { transform: scale(0.96); opacity: 0.4; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.attempt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-3);
+}
+
 .feedback {
     min-width: 0;
 }
