@@ -416,11 +416,55 @@ button {
 }
 
 .card {
+    position: relative;
     padding: 26px 18px 20px;
     border-radius: 22px;
     background: var(--surface);
     box-shadow: var(--shadow);
     text-align: center;
+}
+
+/* Save for learning: small, in the corner. */
+.save {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
+    border-radius: 999px;
+    color: var(--text-3);
+}
+
+.save svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.save[aria-pressed="true"] {
+    color: var(--accent);
+}
+
+.save[aria-pressed="true"] svg {
+    fill: currentColor;
+}
+
+.save-label {
+    font-size: 0.75rem;
+    font-weight: 650;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.save-label.show {
+    opacity: 1;
 }
 
 .card-word {

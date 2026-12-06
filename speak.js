@@ -20,7 +20,7 @@
         continueLevel: $("continueLevel"), continueTitle: $("continueTitle"), continueWords: $("continueWords"),
         levels: $("levels"), moreLevels: $("moreLevels"), sounds: $("sounds"), mine: $("mine"), review: $("review"),
         setTitle: $("setTitle"), progressBar: $("progressBar"), setCount: $("setCount"), closePractice: $("closePractice"),
-        cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"), cardHint: $("cardHint"), cardSame: $("cardSame"), attempt: $("attempt"), past: $("past"),
+        cardWord: $("cardWord"), cardIpa: $("cardIpa"), cardPt: $("cardPt"), cardHint: $("cardHint"), cardSame: $("cardSame"), saveWord: $("saveWord"), saveLabel: $("saveLabel"), attempt: $("attempt"), past: $("past"),
         playNormal: $("playNormal"), playSlow: $("playSlow"),
         result: $("result"), score: $("score"), scoreValue: $("scoreValue"),
         verdict: $("verdict"), heard: $("heard"), tip: $("tip"), notice: $("notice"),
@@ -813,6 +813,7 @@
         els.cardHint.textContent = entry.ending ? ED_HINT[entry.ending] : "";
         els.cardHint.hidden = !entry.ending;
         paintSame(entry);
+        paintSave(entry);
         renderIpa(entry, null);
         els.result.hidden = true;
         els.nextWord.classList.remove("ready");
@@ -1047,6 +1048,88 @@
         els.mine.append(button);
     }
 
+    // ============================================================
+    // SAVE TO LEARN: the word goes to the Ouvir library ("Minhas palavras") and
+    // becomes "Learning" in ZWords, like a word tapped in Ouvir.
+    // ============================================================
+
+    function vocabStore(mode, fn) {
+        return new Promise(resolve => {
+            try {
+                const request = indexedDB.open("zwords_listen_db", 1);
+                request.onupgradeneeded = () => request.result.createObjectStore("vocab", { keyPath: "key" });
+                request.onerror = () => resolve(null);
+                request.onsuccess = () => {
+                    try {
+                        const tx = request.result.transaction("vocab", mode);
+                        const result = fn(tx.objectStore("vocab"));
+                        tx.oncomplete = () => resolve(result?.result ?? true);
+                        tx.onerror = () => resolve(null);
+                    } catch (error) { resolve(null); }
+                };
+            } catch (error) {
+                resolve(null);
+            }
+        });
+    }
+
+    const saveKey = entry => (entry.base || entry.word).toLowerCase();
+
+    async function paintSave(entry) {
+        els.saveLabel.classList.remove("show");
+        const record = await vocabStore("readonly", store => store.get(saveKey(entry)));
+        if (current() !== entry) return;
+        const saved = Boolean(record && record.key);
+        els.saveWord.setAttribute("aria-pressed", String(saved));
+        els.saveWord.setAttribute("aria-label", saved ? "Salva para aprender (toque para tirar)" : "Salvar para aprender");
+    }
+
+    async function toggleSave() {
+        const entry = current();
+        if (!entry) return;
+        const key = saveKey(entry);
+        const saved = els.saveWord.getAttribute("aria-pressed") === "true";
+        const S = window.ZWordsSharedStatus;
+        const now = new Date().toISOString();
+        if (saved) {
+            await vocabStore("readwrite", store => store.delete(key));
+            try {
+                // Undo the "Learning" set from here or Ouvir (never what ZWords itself set).
+                const record = S && (await S.loadAllWordStatus()).find(r => r.word === S.normalizeSharedWord(key));
+                if (record && record.explicitStatus === "learning" && record.updatedFrom === "ouvir") {
+                    delete record.explicitStatus;
+                    record.updatedAt = now;
+                    record.updatedFrom = "ouvir-removed";
+                    await S.putWordStatusRecord(record);
+                }
+            } catch (error) { /* ignore */ }
+        } else {
+            const gloss = (entry.pt || "").split(" · ")[0];
+            await vocabStore("readwrite", store => store.put({
+                key, headword: key, createdAt: now, updatedAt: now, box: 0, due: Date.now(),
+                contexts: [{ form: entry.word, sentence: entry.word, translation: entry.pt || "", gloss, definition: "", pos: "", tap: 0, at: now, from: "pronuncia" }]
+            }));
+            try {
+                if (S) {
+                    const word = S.normalizeSharedWord(key);
+                    const record = (await S.loadAllWordStatus()).find(r => r.word === word) || { word };
+                    if (record.explicitStatus !== "known" && record.explicitStatus !== "learning") {
+                        record.explicitStatus = "learning";
+                        record.updatedAt = now;
+                        record.updatedFrom = "ouvir";
+                        await S.putWordStatusRecord(record);
+                    }
+                }
+            } catch (error) { /* ignore */ }
+        }
+        els.saveWord.setAttribute("aria-pressed", String(!saved));
+        els.saveLabel.textContent = saved ? "Removida" : "Salva";
+        els.saveLabel.classList.add("show");
+        clearTimeout(toggleSave.timer);
+        toggleSave.timer = setTimeout(() => els.saveLabel.classList.remove("show"), 1500);
+        renderMine();
+    }
+
     /** Words saved in the Ouvir library (same site, IndexedDB "zwords_listen_db"). */
     function savedWords() {
         return new Promise(resolve => {
@@ -1086,6 +1169,7 @@
     }));
 
     els.mic.addEventListener("click", listen);
+    els.saveWord.addEventListener("click", toggleSave);
     els.playNormal.addEventListener("click", () => play(current(), false));
     els.playSlow.addEventListener("click", () => play(current(), true));
     els.nextWord.addEventListener("click", () => {

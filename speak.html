@@ -12,7 +12,7 @@
     <title>ZWords Pronúncia</title>
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="speak.css?v=7">
+    <link rel="stylesheet" href="speak.css?v=8">
 </head>
 
 <body>
@@ -70,6 +70,10 @@
             </div>
 
             <article class="card" id="card">
+                <button type="button" class="save" id="saveWord" aria-pressed="false" aria-label="Salvar para aprender">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v16.2a.8.8 0 0 1-1.27.65L12 17.2l-5.73 4.15A.8.8 0 0 1 5 20.7V4.5A1.5 1.5 0 0 1 6.5 3Z"/></svg>
+                    <span class="save-label" id="saveLabel"></span>
+                </button>
                 <div class="card-word" id="cardWord"></div>
                 <div class="card-ipa" id="cardIpa"></div>
                 <div class="card-pt" id="cardPt"></div>
@@ -122,7 +126,8 @@
 
     </main>
 
-    <script src="speak.js?v=17"></script>
+    <script src="shared/word-status.js?v=1"></script>
+    <script src="speak.js?v=18"></script>
 </body>
 
 </html>
