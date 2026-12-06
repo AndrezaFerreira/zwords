@@ -127,7 +127,7 @@ def gloss(word):
     if word in verb_pt:
         return verb_pt[word]
     row = speak.get(word)
-    return row[3] if row else ""
+    return row[3].split(" · ")[0] if row else ""
 
 
 # ---------- irregular ----------
