@@ -35,6 +35,47 @@ for card in cards:
         continue
     best[word] = (word, ipa, rank)
 
+
+
+def short(text):
+    """A Portuguese definition cut to a few words ("Muito pequeno ou de…" → "muito pequeno")."""
+    t = (text or "").strip().split(". ")[0].rstrip(".")
+    t = re.sub(r"\s*\([^)]*\)", "", t)
+    t = re.sub(r"^(Para|Um|Uma|O|A|Os|As) ", "", t, flags=re.I)
+    t = re.sub(r"^\w+ é (um|uma) ", "", t)
+    for sep, least in [(";", 6), (",", 6), (" — ", 6), (" ou ", 6), (" em que", 12), (" que ", 12), (" quando ", 12),
+                       (" usad", 12), (" para ", 14), (" de forma", 12)]:
+        i = t.find(sep)
+        if i >= least:
+            t = t[:i]
+    t = t.strip()
+    if len(t) > 40:
+        t = t[:40].rsplit(" ", 1)[0] + "…"
+    return t[:1].lower() + t[1:] if t and not t[:2].isupper() else t
+
+
+# Words that sound like another one (to / two / too) get a meaning even without a short
+# translation: the Pronúncia card shows it next to the other word. British key and the
+# r-pronouncing (American) key both count.
+lookup = json.load(open(os.path.join(ROOT, "data/word_lookup_index.json")))
+groups = {}
+for word, ipa, rank in best.values():
+    if not re.fullmatch(r"[a-z][a-z']*", word):
+        continue
+    plain = re.sub(r"[ˈˌ.]", "", ipa.strip("/").split(",")[0]).replace("ɡ", "g").strip()
+    for key in {plain.replace("(r)", ""), plain.replace("(r)", "r")}:
+        groups.setdefault(key, set()).add(word)
+for members in groups.values():
+    if len(members) < 2:
+        continue
+    for word in members:
+        if gloss.get(word.lower()):
+            continue
+        senses = (lookup.get(word.lower()) or {}).get("senses") or []
+        meaning = short(senses[0].get("definition_pt", "")) if senses else ""
+        if meaning:
+            gloss[word.lower()] = meaning
+
 rows = []
 for word, ipa, rank in sorted(best.values(), key=lambda r: r[2]):
     path = audio.get(word) or audio.get(word.lower()) or ""
