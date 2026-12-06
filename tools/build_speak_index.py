@@ -21,8 +21,30 @@ for path in glob.glob(os.path.join(ROOT, "data/listen/*.json")):
             senses = entry[1]
         except (IndexError, TypeError):
             continue
-        short = next((t[0] for t in translations if t and t[0]), "")
-        gloss[key] = short
+        # All the translations (up to 6), the most common first, without old or European
+        # spellings of one already there ("seqüência", "exactamente").
+        kept, seen = [], set()
+        for t in translations:
+            text = (t[0] if t else "").strip()
+            norm = text.lower().replace("ü", "u").replace("ct", "t").replace("pç", "ç").replace("pt", "t")
+            if text and norm not in seen:
+                seen.add(norm)
+                kept.append(text)
+        # The most common sense of the English word comes first in ZWords' data ("book": noun):
+        # bring the first translation of that kind forward ("livro" before "pedir").
+        is_verb = lambda text: bool(re.match(r"^[a-zà-ú]*(ar|er|ir|or|ôr)(\s|$)", text))
+        try:
+            first_pos = senses[0][0]
+        except (IndexError, TypeError):
+            first_pos = ""
+        if kept and first_pos:
+            want_verb = "verb" in first_pos and "adverb" not in first_pos
+            if is_verb(kept[0]) != want_verb:
+                match = next((t for t in kept if is_verb(t) == want_verb), None)
+                if match:
+                    kept.remove(match)
+                    kept.insert(0, match)
+        gloss[key] = " · ".join(kept[:6])
 
 best = {}
 for card in cards:
