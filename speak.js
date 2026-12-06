@@ -111,8 +111,10 @@
         s = s.replace(/ɪə\(r\)/g, "ɪr").replace(/eə\(r\)/g, "er").replace(/ʊə\(r\)/g, "ʊr")
             .replace(/\(r\)/g, "r")
             .replace(/əʊ/g, "oʊ")
+            // British long a before s/f/th/n+consonant is American æ (dance, ask, half, path, after)...
+            .replace(/ɑː(?=[sfθ]|n[tsdʃ]|mp)/g, "æ")
+            // ...but not the short British o, done after it: lost /lɑːst/ ≠ last /læst/, want ≠ "wænt".
             .replace(/ɒ/g, "ɑː")
-            .replace(/ɑː(?=[sfθ]|n[tsdʃ]|mp)/g, "æ")                    // dance, ask, half, path, after
             .replace(/([tdnθszl])juː/g, "$1uː");                        // new, tune, duke
         if (spelledR) s = s.replace(/ɜː(?!r)/g, "ɜːr").replace(/ɪə(?!r)/g, "ɪr").replace(/eə(?!r)/g, "er");
         // "car /kɑː/", "more /mɔː/", "water /wɔːtə/": the written r is said in American English.
