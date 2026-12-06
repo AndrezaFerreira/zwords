@@ -8,7 +8,7 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = "3";
+    const DATA_VERSION = "4";
     const MEDIA_BASE_URL = "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
     const MEDIA_FALLBACK_URL = "https://zwords-translate.zwords-api.workers.dev/media/";
     const LEVEL_SIZE = 10;
@@ -54,7 +54,7 @@
     const byWord = new Map();
 
     // Past forms (data/listen/speak_past.json, tools/build_speak_past.py).
-    const PAST_VERSION = "3";
+    const PAST_VERSION = "4";
     const byKey = new Map();                              // "read·both" → the past "read" card
     const keyOf = entry => entry.key || entry.word.toLowerCase();
     let pastIrregular = [];
@@ -785,10 +785,7 @@
         const entry = current();
         if (!entry) return;
         els.cardWord.textContent = entry.word;
-        // All the translations; the first (most common) stands out.
-        const escape = text => text.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-        const [main, ...others] = (entry.pt || "").split(" · ");
-        els.cardPt.innerHTML = entry.pt ? `<b>${escape(main)}</b>${others.map(t => " · " + escape(t)).join("")}` : "";
+        els.cardPt.textContent = entry.pt || "";
         els.cardPt.hidden = !entry.pt;
         els.cardHint.textContent = entry.ending ? ED_HINT[entry.ending] : "";
         els.cardHint.hidden = !entry.ending;

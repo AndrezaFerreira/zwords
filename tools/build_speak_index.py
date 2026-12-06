@@ -10,6 +10,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cards = json.load(open(os.path.join(ROOT, "data/02_cards_words.json")))
 audio = json.load(open(os.path.join(ROOT, "data/audio_map.json")))
 
+PT_RANK = {w: i for i, w in enumerate(json.load(open(os.path.join(ROOT, "data/listen/pt_freq.json"))))}
+NOT_DAILY = {"tu", "vós", "vos", "ti", "teu", "tua", "teus", "tuas", "vosso", "vossa", "vossos", "vossas", "convosco", "contigo"}
+SMALL = {"de", "do", "da", "dos", "das", "o", "a", "os", "as", "um", "uma", "em", "no", "na", "com", "para", "por", "se", "e"}
+
+
+def daily(text):
+    words = [w for w in re.findall(r"[a-zà-ú]+", text.lower()) if w not in SMALL]
+    if not words or any(w in NOT_DAILY for w in words):
+        return False
+    if len(words) == 1:
+        return PT_RANK.get(words[0], 10 ** 9) < 20000
+    return all(PT_RANK.get(w, 10 ** 9) < 30000 for w in words)
+
+
 gloss = {}
 for path in glob.glob(os.path.join(ROOT, "data/listen/*.json")):
     name = os.path.basename(path)
@@ -44,7 +58,10 @@ for path in glob.glob(os.path.join(ROOT, "data/listen/*.json")):
                 if match:
                     kept.remove(match)
                     kept.insert(0, match)
-        gloss[key] = " · ".join(kept[:6])
+        # Only what Brazilians say every day: words among the most used in Brazilian Portuguese
+        # (pt_freq.json, from subtitles), no "tu"/"vós". Always at least one; at most three.
+        everyday = [t for t in kept if daily(t)]
+        gloss[key] = " · ".join((everyday or kept[:1])[:3])
 
 best = {}
 for card in cards:
