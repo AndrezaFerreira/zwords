@@ -5172,6 +5172,16 @@
                 source: "pdf",
                 addedAt: new Date().toISOString()
             };
+            // listen.html#texto: also saves the PDF's raw text (before any fixing), to check a book.
+            if (location.hash === "#texto") {
+                const raw = result.chapters.map(c => `## ${c.title}\n\n${c.blocks.map(b => b.text).join("\n\n")}`).join("\n\n");
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(new Blob([raw], { type: "text/plain" }));
+                link.download = `${result.title.replace(/[^\w -]+/g, "").slice(0, 60) || "livro"}.txt`;
+                document.body.appendChild(link);
+                link.click();
+                setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 60000);
+            }
             return rank ? unglueBook(result, rank) : result;
         }
 
