@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "92";
+    const APP_VERSION = "93";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1196,15 +1196,19 @@
         return out.length ? out : texts;
     }
 
-    let pastKinds = null;          // English irregular form → "past" | "pp" | "both"
-    function loadPastKinds() {
-        if (!pastKinds) {
-            pastKinds = fetch("data/listen/speak_past.json?v=6").then(r => r.json())
-                .then(data => Object.fromEntries((data.irregular || []).map(row => [row[2], row[5]])))
-                .catch(() => { pastKinds = null; return {}; });
+    let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
+    function loadPastTable() {
+        if (!pastTable) {
+            pastTable = fetch("data/listen/speak_past.json?v=6").then(r => r.json())
+                .then(data => Object.fromEntries([
+                    ...(data.regular || []).map(row => [row[2], [row[0], "past"]]),
+                    ...(data.irregular || []).map(row => [row[2], [row[0], row[5]]])
+                ]))
+                .catch(() => { pastTable = null; return {}; });
         }
-        return pastKinds;
+        return pastTable;
     }
+    const loadPastKinds = () => loadPastTable().then(table => Object.fromEntries(Object.entries(table).map(([form, [, kind]]) => [form, kind])));
 
     const SUBJECTS = new Set(["i", "you", "we", "they", "he", "she", "it", "who", "people"]);
     const VERB_BEFORE = new Set(["to", "can", "could", "will", "would", "should", "must", "might", "may", "shall",
@@ -1281,6 +1285,16 @@
             const own = await Dict.entry(form).catch(() => null);      // "the meeting", "a painting"
             if (own) { key = form; entry = own; }
         }
+        // "found" is a word ("fundar") and the past of "find" ("encontrou"): both readings.
+        let alsoPast = null;
+        if (!pastKind && key === form && hint.pos !== "noun") {
+            const row = (await loadPastTable())[form];
+            if (row && row[0] !== form) {
+                const baseEntry = await Dict.entry(row[0]).catch(() => null);
+                const list = translationsFor(row[0], baseEntry).filter(([, pos]) => pos === "verb" || !pos);
+                if (list.length) alsoPast = { base: row[0], kind: row[1] === "pp" ? "pp" : "past", translations: list };
+            }
+        }
         // "thriving": its own translations ("próspero") first, then those of "thrive".
         const formEntry = form !== key ? await Dict.entry(form).catch(() => null) : null;
         const seen = new Set();
@@ -1289,6 +1303,7 @@
         return {
             isPhrase: false,
             pastKind,
+            alsoPast,
             posHint: hint.pos,
             lead: hint.lead,
             key,
@@ -1323,6 +1338,14 @@
             ...(hinted ? rest.filter(([, pos]) => pos === hinted) : []),
             ...(hinted ? rest.filter(([, pos]) => pos !== hinted) : rest)
         ];
+        if (target.alsoPast) {
+            // Both readings, past first: "found" → encontrou · fundar · achou.
+            const past = pastTexts({ pastKind: target.alsoPast.kind, form: target.form },
+                target.alsoPast.translations.map(([text]) => text));
+            const own = ordered.map(([text]) => text);
+            const top = [...new Set([past[0], own[0], past[1], own[1], past[2]].filter(Boolean))].slice(0, 3);
+            return { contextual: "", top, pos: ordered[0]?.[1] || "verb" };
+        }
         if (target.pastKind) {
             // "controlled": controlou · dominou · comandou (only the verb meanings, in the past).
             const verbs = ordered.filter(([, pos]) => pos === "verb" || !pos).map(([text]) => text);
