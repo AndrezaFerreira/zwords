@@ -20,12 +20,23 @@ WRONG_IRREGULAR = {"payed", "grinded", "forbad", "flied", "waked", "spitted", "b
                    "teared", "winded", "overlayed", "blest"}
 
 
+# Read one by one: (base, form) pairs that are wrong in the irregular list ("bide" → "boded" is "bode"'s;
+# "joyride" → "joyriding" is not a past; "plead"/"forbid" are not past forms of themselves).
+WRONG_IRREGULAR_PAIRS = {("grave", "graved"), ("grave", "graven"), ("rap", "rapt"), ("reeve", "rove"),
+                         ("bide", "boded"), ("joyride", "joyriding"), ("alight", "alit"), ("chide", "chid"),
+                         ("plead", "plead"), ("forbid", "forbid")}
+# Read one by one: adjectives that are not the past of the noun ("bearded"), archaic or rare spellings.
+WRONG_REGULAR = {"jagged", "bearded", "uniformed", "concerted", "versed", "crooked", "bodied", "ragged", "jaded",
+                 "breasted", "chuffed", "fluted", "calloused", "corned", "rayed", "faired", "shewed", "lotted",
+                 "joyed", "witched", "murked", "mudded", "nickeled", "bibbed", "wacked"}
+
+
 def is_verb(base):
     return bool(wordnet.lemmas(base.replace(" ", "_"), "v"))
 
 
 def real_past(base, form):
-    if form in ADJECTIVES:
+    if form in ADJECTIVES or form in WRONG_REGULAR:
         return False
     if form.endswith(("eded", "inged")):
         return False
