@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "101";
+    const APP_VERSION = "102";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6137,7 +6137,12 @@
         let built = false;
 
         const saved = () => { try { return JSON.parse(localStorage.getItem("zwl_ear") || "null") || {}; } catch (error) { return {}; } };
-        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate })); } catch (error) { /* ignore */ } };
+        let mixNote = 0;
+        let mix = Boolean(saved().mix);       // true: plays along with music from other apps
+        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate, mix })); } catch (error) { /* ignore */ } };
+        // "ambient" mixes with other apps' audio (but obeys the silent switch and stops when locked);
+        // "playback" (default) pauses them and keeps playing with the screen locked.
+        const setSession = () => { try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "playback"; } catch (error) { /* ignore */ } };
         const fmt = n => n.toLocaleString("pt-BR");
 
         async function loadIndex() {
@@ -6155,6 +6160,9 @@
                         <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
                     </button>
                     <button type="button" class="ear-pos" data-act="goto" aria-label="Ir para a palavra número…"></button>
+                    <button type="button" class="ear-mix" data-act="mix" aria-pressed="false" aria-label="Tocar junto com a música de outros apps">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+                    </button>
                     <select class="ear-rate" aria-label="Velocidade">
                         <option value="0.75">0.75×</option>
                         <option value="1" selected>1×</option>
@@ -6165,6 +6173,7 @@
                 <p class="ear-status" hidden></p>
                 <div class="lines ear-lines bubble-host"></div>`;
             els.earView.querySelector(".ear-rate").value = String(saved().rate || 1);
+            els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(mix));
         }
 
         const linesEl = () => els.earView.querySelector(".ear-lines");
@@ -6277,6 +6286,7 @@
                 await loadPart(s.part || 1, s.word || 0);
             }
             audio.playbackRate = Number(els.earView.querySelector(".ear-rate").value) || 1;
+            setSession();
             try {
                 await audio.play();
             } catch (error) {
@@ -6323,7 +6333,7 @@
         function say(entry) {
             const AudioContextClass = window.AudioContext || window.webkitAudioContext;
             if (!AudioContextClass || !audio.src) { sayWithElement(entry); return; }
-            try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (error) { /* ignore */ }
+            setSession();
             context = context || new AudioContextClass();
             if (context.state !== "running") context.resume().catch(() => {});
             // Unlocks iPhone audio inside the tap; the real sound comes a moment later.
@@ -6352,6 +6362,7 @@
         }
 
         function sayWithElement(entry) {
+            setSession();
             // A margin on both sides (the block has 2 s of silence around each word),
             // and it stops by the audio's own clock: iPhone starts the sound late.
             const start = Math.max(0, entry[2] / 1000 - 0.15);
@@ -6384,6 +6395,17 @@
             const act = event.target.closest("[data-act]")?.dataset.act;
             if (act === "play") {
                 if (audio.paused) play(); else audio.pause();
+                return;
+            }
+            if (act === "mix") {
+                mix = !mix;
+                els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(mix));
+                save();
+                setSession();
+                if (!audio.paused) { audio.pause(); play(); }   // the new mode takes effect on play
+                status(mix ? "Tocando junto com a música de outros apps. No modo silencioso fica mudo, e para com a tela bloqueada." : "");
+                clearTimeout(mixNote);
+                if (mix) mixNote = setTimeout(() => status(""), 5000);
                 return;
             }
             if (act === "goto") {
