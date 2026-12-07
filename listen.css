@@ -1039,6 +1039,21 @@ button {
     font-size: 0.9rem;
 }
 
+.book-upload.busy {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.book-cancel {
+    margin: 8px 0 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--text-2);
+    font-size: 0.85rem;
+    font-weight: 650;
+    background: var(--surface-2, rgba(127, 127, 127, 0.12));
+}
+
 .book-list {
     margin: 20px 0 0;
     padding: 0;

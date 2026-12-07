@@ -4224,7 +4224,7 @@
         },
         books: {
             title: "Abra. Leia. Toque.",
-            text: "Abra um livro em <strong>EPUB</strong> (sem proteção DRM). Leia frase por frase no <strong>Foco</strong> ou o texto corrido no <strong>Roteiro</strong>."
+            text: "Abra um livro em <strong>EPUB</strong> ou <strong>PDF</strong> (sem proteção). Leia frase por frase no <strong>Foco</strong> ou o texto corrido no <strong>Roteiro</strong>."
         }
     };
     const GUIDE_TAPS = `
@@ -4822,6 +4822,278 @@
             };
         }
 
+        // ---------- PDF → the same chapters ----------
+        // The text comes from the PDF itself; pages that are only a picture
+        // (scanned books) are read with OCR (Tesseract), all on the phone.
+
+        const absUrl = path => new URL(path, location.href).href;
+        let pdfjsPromise = null;
+        let ocrPromise = null;
+        let ocrLog = null;
+
+        function loadPdfJs() {
+            if (!pdfjsPromise) {
+                pdfjsPromise = import(absUrl("libs/pdfjs/pdf.min.mjs?v=1")).then(lib => {
+                    lib.GlobalWorkerOptions.workerSrc = absUrl("libs/pdfjs/pdf.worker.min.mjs?v=1");
+                    return lib;
+                }).catch(error => { pdfjsPromise = null; throw error; });
+            }
+            return pdfjsPromise;
+        }
+
+        function loadOcr() {
+            if (!ocrPromise) {
+                ocrPromise = new Promise((resolve, reject) => {
+                    if (window.Tesseract) return resolve();
+                    const script = document.createElement("script");
+                    script.src = "libs/tesseract/tesseract.min.js?v=1";
+                    script.onload = resolve;
+                    script.onerror = reject;
+                    document.head.appendChild(script);
+                }).then(() => Tesseract.createWorker("eng", 1, {
+                    workerPath: absUrl("libs/tesseract/worker.min.js"),
+                    corePath: absUrl("libs/tesseract/"),
+                    langPath: absUrl("libs/tesseract/lang"),
+                    workerBlobURL: false,
+                    logger: message => ocrLog?.(message)
+                })).catch(error => { ocrPromise = null; throw error; });
+            }
+            return ocrPromise;
+        }
+
+        const median = values => {
+            const sorted = values.filter(v => v > 0).sort((a, b) => a - b);
+            return sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+        };
+
+        /** Text items → lines, in the PDF's own reading order (keeps columns apart). */
+        function pdfLines(items) {
+            const lines = [];
+            let line = null;
+            for (const item of items) {
+                if (typeof item.str !== "string" || !item.str.trim()) continue;
+                const [a, b, c, d, x, y] = item.transform;
+                const size = Math.hypot(c, d) || item.height || 10;
+                const width = item.width || 0;
+                if (line && Math.abs(y - line.y) < size * 0.5 && x > line.x1 - size) {
+                    const gap = x - line.x1;
+                    if (gap > size * 0.12 && !/\s$/.test(line.text) && !/^\s/.test(item.str)) line.text += " ";
+                    line.text += item.str;
+                    line.x1 = Math.max(line.x1, x + width);
+                    line.size = Math.max(line.size, size);
+                } else {
+                    line = { text: item.str, x0: x, x1: x + width, y, size };
+                    lines.push(line);
+                }
+            }
+            lines.forEach(l => { l.text = l.text.replace(/\s+/g, " ").trim(); });
+            return lines.filter(l => l.text);
+        }
+
+        const pageKey = text => text.toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ").trim();
+        const PAGE_NUMBER = /^[\W_]*(?:\d{1,4}|[ivxlcdm]{1,7}|page\s+\d+(?:\s+of\s+\d+)?)[\W_]*$/i;
+
+        /** Drops page numbers and the running header/footer repeated on many pages. */
+        function dropFurniture(pages) {
+            const count = new Map();
+            pages.forEach(lines => {
+                const edges = new Set([...lines.slice(0, 2), ...lines.slice(-2)].map(l => pageKey(l.text)));
+                edges.forEach(key => count.set(key, (count.get(key) || 0) + 1));
+            });
+            const repeated = Math.max(3, pages.length * 0.25);
+            const typical = median(pages.flatMap(lines => lines.slice(1).map((l, i) => lines[i].y - l.y)));
+            return pages.map(lines => lines.filter((l, i) => {
+                const edge = i < 2 || i >= lines.length - 2;
+                if (!edge) return true;
+                if (PAGE_NUMBER.test(l.text)) return false;
+                // a running header/footer: same text on many pages, set apart from the body by extra space
+                const gap = i < 2 ? l.y - (lines[i + 1]?.y ?? -Infinity) : (lines[i - 1]?.y ?? Infinity) - l.y;
+                return !(l.text.length < 90 && gap > typical * 1.3 && (count.get(pageKey(l.text)) || 0) >= repeated);
+            }));
+        }
+
+        const joinLines = (text, next) => (/[a-z]-$/.test(text) && /^[a-z]/.test(next) ? text.slice(0, -1) + next : `${text} ${next}`);
+
+        /** Lines of every page → paragraphs (blocks), each knowing the page it starts on. */
+        function pdfBlocks(pages) {
+            const all = pages.filter(p => !p.ocr).flat();
+            const body = median(all.flatMap(l => Array(Math.min(20, Math.ceil(l.text.length / 10))).fill(l.size)));
+            const gaps = [];
+            pages.forEach(lines => lines.forEach((l, i) => {
+                const prev = lines[i - 1];
+                if (prev && Math.abs(prev.size - body) < body * 0.15 && Math.abs(l.size - body) < body * 0.15) gaps.push(prev.y - l.y);
+            }));
+            const lineGap = median(gaps) || body * 1.3;
+            const blocks = [];
+            let block = null;
+            pages.forEach((lines, page) => {
+                if (lines.ocr) {                                  // OCR pages come as paragraphs already
+                    lines.forEach(text => {
+                        if (block && !block.h && /[a-z,;-]$/.test(block.text) && /^[a-z]/.test(text) && blocks.length) {
+                            block.text = joinLines(block.text, text);  // a paragraph running onto the next page
+                        } else {
+                            block = { text, page };
+                            blocks.push(block);
+                        }
+                    });
+                    return;
+                }
+                const left = median(lines.map(l => Math.round(l.x0)));
+                const right = Math.max(...lines.map(l => l.x1), 0);
+                lines.forEach((l, i) => {
+                    const prev = lines[i - 1];
+                    const heading = l.size > body * 1.2 && l.text.length < 120;
+                    let start = !block || heading || block.h;
+                    if (!start && prev) {
+                        const gap = prev.y - l.y;
+                        const indented = l.x0 > left + body * 0.8 && l.x0 < left + body * 6;
+                        const shortEnd = prev.x1 < right - Math.max(body * 2.5, (right - left) * 0.3) && /[.!?:"”’)]$/.test(prev.text);
+                        start = gap > lineGap * 1.45 || gap < 0 || indented || shortEnd;
+                    } else if (!start && !prev) {
+                        // first line of a page: carries on unless the last paragraph clearly ended
+                        start = /[.!?"”’)]$/.test(block.text) && l.x0 > left + body * 0.8;
+                    }
+                    if (start) {
+                        block = { text: l.text, page, h: heading || undefined };
+                        blocks.push(block);
+                    } else {
+                        block.text = joinLines(block.text, l.text);
+                    }
+                });
+            });
+            // A heading broken over two lines is one heading.
+            const out = [];
+            for (const b of blocks) {
+                const last = out[out.length - 1];
+                if (b.h && last?.h && last.page === b.page && last.text.length + b.text.length < 140) last.text += ` ${b.text}`;
+                else out.push(b);
+            }
+            return out;
+        }
+
+        async function outlineStarts(pdf) {
+            try {
+                const outline = await pdf.getOutline();
+                if (!outline || outline.length < 2) return null;
+                const starts = [];
+                for (const item of outline) {
+                    let dest = item.dest;
+                    if (typeof dest === "string") dest = await pdf.getDestination(dest);
+                    if (!Array.isArray(dest)) continue;
+                    const page = typeof dest[0] === "number" ? dest[0] : await pdf.getPageIndex(dest[0]);
+                    if (!starts.length || page > starts[starts.length - 1].page) starts.push({ page, title: item.title });
+                }
+                return starts.length >= 2 ? starts : null;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function pdfChapters(blocks, starts, pageCount) {
+            const chapters = [];
+            const add = (title, list) => {
+                const clean = list.map(({ text, h }) => (h ? { h: true, text } : { h: false, text })).filter(b => b.text);
+                if (clean.length) chapters.push({ title: (title || `Capítulo ${chapters.length + 1}`).slice(0, 90), blocks: clean });
+            };
+            if (starts) {
+                const before = blocks.filter(b => b.page < starts[0].page);
+                if (before.length) add("Início", before);
+                starts.forEach((s, i) => {
+                    const end = starts[i + 1]?.page ?? Infinity;
+                    add(s.title, blocks.filter(b => b.page >= s.page && b.page < end));
+                });
+                return chapters;
+            }
+            // No table of contents: big headings start chapters, else 10 pages per part.
+            const big = blocks.filter(b => b.h);
+            if (big.length >= 2 && big.length <= 150) {
+                let list = [];
+                let title = "";
+                blocks.forEach(b => {
+                    if (b.h && list.some(x => !x.h)) { add(title, list); list = []; title = ""; }
+                    if (b.h && !title) title = b.text;
+                    list.push(b);
+                });
+                add(title, list);
+                return chapters;
+            }
+            for (let p = 0; p < pageCount; p += 10) {
+                add(`Páginas ${p + 1}–${Math.min(pageCount, p + 10)}`, blocks.filter(b => b.page >= p && b.page < p + 10));
+            }
+            return chapters;
+        }
+
+        /** Reads a scanned page: render it, then OCR into paragraphs. */
+        async function ocrPage(page, canvas) {
+            const base = page.getViewport({ scale: 1 });
+            const scale = Math.min(3, 1800 / Math.max(base.width, 1));
+            const viewport = page.getViewport({ scale });
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            const context = canvas.getContext("2d", { willReadFrequently: true });
+            context.fillStyle = "#fff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: context, canvas, viewport }).promise;
+            const worker = await loadOcr();
+            const { data } = await worker.recognize(canvas, {}, { blocks: true, text: false });
+            const paragraphs = [];
+            (data.blocks || []).forEach(blockItem => (blockItem.paragraphs || []).forEach(paragraph => {
+                if ((paragraph.confidence ?? 100) < 35) return;     // a picture or noise read as letters
+                const text = (paragraph.lines || []).map(line => line.text.replace(/\s+/g, " ").trim()).filter(Boolean)
+                    .reduce((acc, line) => (acc ? joinLines(acc, line) : line), "");
+                if (text && /[a-z]{2}/i.test(text)) paragraphs.push(text);
+            }));
+            return paragraphs;
+        }
+
+        let pdfCancelled = false;
+
+        async function parsePdf(buffer, fileName, progress) {
+            const lib = await loadPdfJs();
+            const task = lib.getDocument({ data: new Uint8Array(buffer), isEvalSupported: false });
+            const pdf = await task.promise;
+            const info = (await pdf.getMetadata().catch(() => null))?.info || {};
+            const pages = [];
+            const canvas = document.createElement("canvas");
+            let ocrPages = 0;
+            pdfCancelled = false;
+            for (let n = 1; n <= pdf.numPages && !pdfCancelled; n++) {
+                const page = await pdf.getPage(n);
+                const content = await page.getTextContent();
+                const lines = pdfLines(content.items);
+                if (lines.reduce((sum, l) => sum + l.text.length, 0) >= 25) {
+                    pages.push(lines);
+                    progress(`Lendo a página ${n} de ${pdf.numPages}…`, false);
+                } else {
+                    progress(`Página ${n} de ${pdf.numPages} é imagem: lendo com OCR${ocrPages ? "" : " (a primeira demora mais)"}…`, true);
+                    const paragraphs = await ocrPage(page, canvas);
+                    const noNumbers = paragraphs.filter((p, i) => !((i === 0 || i === paragraphs.length - 1) && PAGE_NUMBER.test(p)));
+                    // the page number read as the end of the last paragraph: "…ask him. 12"
+                    if (noNumbers.length) noNumbers[noNumbers.length - 1] = noNumbers[noNumbers.length - 1].replace(/([.!?"”’])\s+\d{1,4}$/, "$1");
+                    noNumbers.ocr = true;
+                    pages.push(noNumbers);
+                    ocrPages++;
+                }
+                page.cleanup();
+            }
+            canvas.width = canvas.height = 0;
+            const textPages = dropFurniture(pages.map(p => (p.ocr ? [] : p)));
+            const merged = pages.map((p, i) => (p.ocr ? p : textPages[i]));
+            const blocks = pdfBlocks(merged);
+            const starts = await outlineStarts(pdf);
+            const chapters = pdfChapters(blocks, starts && pdfCancelled ? starts.filter(s => s.page < pages.length) : starts, pages.length);
+            task.destroy();
+            if (!chapters.length) throw new Error(ocrPages ? "ocr found nothing" : "empty pdf");
+            return {
+                id: `b${Date.now().toString(36)}`,
+                title: (info.Title && String(info.Title).trim()) || fileName.replace(/\.pdf$/i, ""),
+                author: (info.Author && String(info.Author).trim()) || "",
+                chapters,
+                source: "pdf",
+                addedAt: new Date().toISOString()
+            };
+        }
+
         // ---------- sentences (the unit of reading) ----------
 
         const ABBREV = /(?:^|[\s(“"])(?:Mr|Mrs|Ms|Mx|Dr|St|Jr|Sr|Prof|Mt|Ft|vs|etc|No|Nos|Vol|Ch|Fig|Gen|Col|Capt|Lt|Sgt|Rev|Hon|Gov|Sen|Rep|Inc|Ltd|Co|Corp|Ave|Rd|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|e\.g|i\.e|a\.m|p\.m)\.$/i;
@@ -4897,10 +5169,11 @@
                 <div class="book-library">
                     <div class="guide book-guide">${books.length ? `<h1>${GUIDE.books.title}</h1>` : guideHtml("books")}</div>
                     <label class="book-upload">
-                        Abrir EPUB
-                        <input type="file" accept=".epub,application/epub+zip" hidden>
+                        Abrir EPUB ou PDF
+                        <input type="file" accept=".epub,application/epub+zip,.pdf,application/pdf" hidden>
                     </label>
                     <p class="book-status" hidden></p>
+                    <button type="button" class="book-cancel" hidden>Parar aqui</button>
                     <ul class="book-list">
                         ${books.map(b => `
                             <li>
@@ -5242,19 +5515,49 @@
             }
         });
 
+        els.bookView.addEventListener("click", event => {
+            if (!event.target.closest(".book-cancel")) return;
+            pdfCancelled = true;   // keeps the pages read so far
+            event.target.closest(".book-cancel").hidden = true;
+            status("Parando depois desta página…");
+        });
+
         els.bookView.addEventListener("change", async event => {
             const input = event.target.closest('input[type="file"]');
             const file = input?.files?.[0];
             if (!file) return;
+            const isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+            const upload = els.bookView.querySelector(".book-upload");
+            const cancel = els.bookView.querySelector(".book-cancel");
             status("Abrindo o livro…");
             try {
-                if (typeof fflate === "undefined") throw new Error("unzip unavailable");
-                const parsed = parseEpub(await file.arrayBuffer(), file.name);
+                let parsed;
+                if (isPdf) {
+                    upload?.classList.add("busy");
+                    ocrLog = message => {
+                        if (/loading|initializ/i.test(message.status || "") && message.progress < 1) {
+                            status(`Preparando o OCR… ${Math.round((message.progress || 0) * 100)}%`);
+                        }
+                    };
+                    parsed = await parsePdf(await file.arrayBuffer(), file.name, (message, ocr) => {
+                        status(message);
+                        if (cancel) cancel.hidden = !ocr;
+                    });
+                } else {
+                    if (typeof fflate === "undefined") throw new Error("unzip unavailable");
+                    parsed = parseEpub(await file.arrayBuffer(), file.name);
+                }
                 await putBook(parsed);
                 await openBook(parsed.id);
             } catch (error) {
                 console.error(error);
-                status("Não consegui abrir esse arquivo. Ele precisa ser um EPUB sem proteção (DRM).");
+                status(isPdf
+                    ? "Não consegui ler esse PDF. Ele não pode ter senha ou proteção."
+                    : "Não consegui abrir esse arquivo. Ele precisa ser um EPUB sem proteção (DRM).");
+            } finally {
+                ocrLog = null;
+                upload?.classList.remove("busy");
+                if (cancel) cancel.hidden = true;
             }
             input.value = "";
         });
@@ -5321,7 +5624,7 @@
         }
 
         return {
-            open, close, translateVisible, parseEpub, bookSentences,
+            open, close, translateVisible, parseEpub, parsePdf, bookSentences,
             get active() { return active; }
         };
     })();
