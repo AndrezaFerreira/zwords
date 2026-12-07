@@ -8,7 +8,7 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = "6";
+    const DATA_VERSION = "7";
     const MEDIA_BASE_URL = "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
     const MEDIA_FALLBACK_URL = "https://zwords-translate.zwords-api.workers.dev/media/";
     const LEVEL_SIZE = 10;
