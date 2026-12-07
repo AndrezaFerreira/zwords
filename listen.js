@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "86";
+    const APP_VERSION = "87";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -5945,7 +5945,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 1;
+        const EAR_VERSION = 2;
         const audio = new Audio();
         audio.preload = "auto";
         let active = false;
@@ -6000,7 +6000,7 @@
             const node = els.earView.querySelector(".ear-pos");
             if (!index) return;
             const n = first + Math.max(current, 0);
-            node.textContent = `${fmt(n)} de ${fmt(index.total)}`;
+            node.textContent = `${fmt(n)} de ${fmt(index.all || index.total)}`;
         }
 
         function paintPlay() {
