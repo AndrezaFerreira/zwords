@@ -4909,7 +4909,7 @@
             if (!best[lower.length]) return word;
             const parts = [];
             for (let i = lower.length; i > 0; i = best[i].cut) parts.unshift(word.slice(best[i].cut, i));
-            if (parts.length < 2 || parts.length > 3) return word;
+            if (parts.length < 2 || parts.length > 4 || (parts.length > 2 && lower.length < 10)) return word;
             const ranks = parts.map(part => rank.get(part.toLowerCase()));
             // a one-letter piece only as a leading "a" ("alot" → "a lot")
             if (parts.some((part, i) => part.length === 1 && (i > 0 || !/^a$/i.test(part)))) return word;
@@ -4918,16 +4918,19 @@
             const fits = (r, part) => (part.length <= 3 ? r <= 2000 : part.length >= 7 ? true : r <= 30000);
             if (!parts.every((part, i) => fits(ranks[i], part))) return word;
             if (parts.filter((part, i) => part.length >= 7 && ranks[i] > 30000).length > 1) return word;
-            if (parts.length === 3 && ranks.some(r => r > 3000)) return word;
+            if (parts.length > 2 && parts.filter(part => part.length <= 3).length > 1) return word;   // "in vigil at or"
             if (/[A-Z]/.test(word[0]) && rank.get(parts[0].toLowerCase()) > 300) return word;   // a name, not "Ofthe"
             return parts.join(" ");
         }
 
-        const unglue = (text, rank) => text.replace(/[A-Za-z]{5,}/g, word => splitGlued(word, rank));
+        const unglue = (text, rank) => text
+            .replace(/[A-Za-z]{5,}/g, word => splitGlued(word, rank))
+            // "ofDNA", "inBritain": a small word glued to a capitalised one
+            .replace(/\b(of|in|on|at|to|by|for|from|with|and|the|as|is|was|that|into)([A-Z]{2,}\b|[A-Z][a-z]{2,})/g, "$1 $2");
 
         function unglueBook(item, rank) {
             item.chapters.forEach(chapter => chapter.blocks.forEach(block => { block.text = unglue(block.text, rank); }));
-            item.unglued = 1;
+            item.unglued = 2;
             return item;
         }
 
@@ -5270,7 +5273,7 @@
         async function openBook(id) {
             const found = await getBook(id);
             if (!found) return showLibrary();
-            if (found.source === "pdf" && !found.unglued) {
+            if (found.source === "pdf" && (found.unglued || 0) < 2) {
                 const rank = await loadWordRank().catch(() => null);
                 if (rank) { unglueBook(found, rank); putBook(found).catch(() => {}); }
             }
