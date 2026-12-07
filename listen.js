@@ -4861,6 +4861,76 @@
             return ocrPromise;
         }
 
+        // ---------- words glued together ("ofthe", "specificpairing") ----------
+        // Some PDFs (often scanned books with a text layer) leave no space between
+        // words. A word missing from the dictionary that splits into common words
+        // is split; names (capitalised) are left alone unless a common word starts them.
+
+        let wordRankPromise = null;
+        function loadWordRank() {
+            if (!wordRankPromise) {
+                wordRankPromise = fetch("data/listen/en_words.txt?v=1").then(r => {
+                    if (!r.ok) throw new Error(r.status);
+                    return r.text();
+                }).then(text => {
+                    const rank = new Map();
+                    text.split("\n").forEach((word, i) => { if (word) rank.set(word, i + 1); });
+                    return rank;
+                }).catch(error => { wordRankPromise = null; throw error; });
+            }
+            return wordRankPromise;
+        }
+
+        const GLUE_ENDINGS = [["ally", [""]], ["ly", ["", "le"]], ["ness", [""]], ["ment", [""]], ["ments", [""]], ["able", ["", "e"]],
+            ["ities", ["ity"]], ["ies", ["y"]], ["es", [""]], ["s", [""]], ["ed", ["", "e"]], ["ing", ["", "e"]], ["ers", ["", "e"]],
+            ["er", ["", "e"]], ["ation", ["", "e", "ate"]], ["less", [""]], ["ity", ["", "e"]], ["ism", [""]], ["ist", [""]]];
+
+        function splitGlued(word, rank) {
+            const lower = word.toLowerCase();
+            if (lower.length < 5 || rank.has(lower) || /[A-Z]/.test(word.slice(1))) return word;
+            // a listed word plus an ending ("heuristically", "scarcities") is a word, not two
+            for (const [end, back] of GLUE_ENDINGS) {
+                if (!lower.endsWith(end)) continue;
+                const stem = lower.slice(0, -end.length);
+                if (stem.length > 2 && back.some(add => rank.has(stem + add))) return word;
+            }
+            // best[i] = cheapest split of lower[0..i] (cost grows with rarity and with each extra word)
+            const best = [{ cost: 0, cut: -1 }];
+            for (let i = 1; i <= lower.length; i++) {
+                best[i] = null;
+                for (let j = Math.max(0, i - 24); j < i; j++) {
+                    if (!best[j]) continue;
+                    const r = rank.get(lower.slice(j, i));
+                    if (!r || (i - j < 3 && r > 300)) continue;    // short pieces only if very common (of, in, a, to)
+                    const cost = best[j].cost + Math.log(r + 1) + 4;
+                    if (!best[i] || cost < best[i].cost) best[i] = { cost, cut: j };
+                }
+            }
+            if (!best[lower.length]) return word;
+            const parts = [];
+            for (let i = lower.length; i > 0; i = best[i].cut) parts.unshift(word.slice(best[i].cut, i));
+            if (parts.length < 2 || parts.length > 3) return word;
+            const ranks = parts.map(part => rank.get(part.toLowerCase()));
+            // a one-letter piece only as a leading "a" ("alot" → "a lot")
+            if (parts.some((part, i) => part.length === 1 && (i > 0 || !/^a$/i.test(part)))) return word;
+            // Every piece a common word (a short one very common); one long piece may be rarer
+            // ("pyrimidine bases"). Otherwise it is more likely a rare word or a name.
+            const fits = (r, part) => (part.length <= 3 ? r <= 2000 : part.length >= 7 ? true : r <= 30000);
+            if (!parts.every((part, i) => fits(ranks[i], part))) return word;
+            if (parts.filter((part, i) => part.length >= 7 && ranks[i] > 30000).length > 1) return word;
+            if (parts.length === 3 && ranks.some(r => r > 3000)) return word;
+            if (/[A-Z]/.test(word[0]) && rank.get(parts[0].toLowerCase()) > 300) return word;   // a name, not "Ofthe"
+            return parts.join(" ");
+        }
+
+        const unglue = (text, rank) => text.replace(/[A-Za-z]{5,}/g, word => splitGlued(word, rank));
+
+        function unglueBook(item, rank) {
+            item.chapters.forEach(chapter => chapter.blocks.forEach(block => { block.text = unglue(block.text, rank); }));
+            item.unglued = 1;
+            return item;
+        }
+
         const median = values => {
             const sorted = values.filter(v => v > 0).sort((a, b) => a - b);
             return sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
@@ -5084,7 +5154,8 @@
             const chapters = pdfChapters(blocks, starts && pdfCancelled ? starts.filter(s => s.page < pages.length) : starts, pages.length);
             task.destroy();
             if (!chapters.length) throw new Error(ocrPages ? "ocr found nothing" : "empty pdf");
-            return {
+            const rank = await loadWordRank().catch(() => null);
+            const result = {
                 id: `b${Date.now().toString(36)}`,
                 title: (info.Title && String(info.Title).trim()) || fileName.replace(/\.pdf$/i, ""),
                 author: (info.Author && String(info.Author).trim()) || "",
@@ -5092,6 +5163,7 @@
                 source: "pdf",
                 addedAt: new Date().toISOString()
             };
+            return rank ? unglueBook(result, rank) : result;
         }
 
         // ---------- sentences (the unit of reading) ----------
@@ -5198,6 +5270,10 @@
         async function openBook(id) {
             const found = await getBook(id);
             if (!found) return showLibrary();
+            if (found.source === "pdf" && !found.unglued) {
+                const rank = await loadWordRank().catch(() => null);
+                if (rank) { unglueBook(found, rank); putBook(found).catch(() => {}); }
+            }
             book = found;
             const pos = readPosition(id);
             const ch = Math.min(pos.chapter || 0, book.chapters.length - 1);
