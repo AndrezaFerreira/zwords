@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "97";
+    const APP_VERSION = "99";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -2409,6 +2409,14 @@
 
         const target = await resolveTarget(tokens, index);
         target.tap = index;
+        if (span.dataset.past && !target.isPhrase && !target.pastKind) {
+            // Palavras: the past form after its base ("found" of find → encontrou, "read" → leu).
+            const kind = (await loadPastTable())[target.form]?.[1] === "pp" ? "pp" : "past";
+            if (target.alsoPast) target.translations = target.alsoPast.translations;
+            target.alsoPast = null;
+            target.pastKind = kind;
+            target.posHint = "verb";
+        }
         span.dataset.savedKey = target.key;
         if (sentence !== fullSentence) {
             target.full = fullSentence;
@@ -6084,7 +6092,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 4;
+        const EAR_VERSION = 6;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6159,6 +6167,8 @@
             const en = document.createElement("p");
             en.className = "en";
             fillWords(en, word);
+            // "read" / "found" right after their base: this line is the past form.
+            if (String(pt).startsWith("passado de ")) en.querySelectorAll(".w").forEach(w => { w.dataset.past = "1"; });
             const ptEl = document.createElement("p");
             ptEl.className = "pt";
             ptEl.textContent = pt;
