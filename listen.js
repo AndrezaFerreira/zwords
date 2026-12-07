@@ -4885,58 +4885,95 @@
             ["ities", ["ity"]], ["ies", ["y"]], ["es", [""]], ["s", [""]], ["ed", ["", "e"]], ["ing", ["", "e"]], ["ers", ["", "e"]],
             ["er", ["", "e"]], ["ation", ["", "e", "ate"]], ["less", [""]], ["ity", ["", "e"]], ["ism", [""]], ["ist", [""]]];
 
-        const LITTLE = new Set("a an the of in on at to by for and or but as is was are be it its he she we you they his her our my not no so if all one two new old way out off up".split(" "));
+        const LITTLE = new Set("a an the of in on at to by for and or but as is was are be it its he she we you they his her our my not no so if all one two new old way out off up has had may can yet how who why now too any few".split(" "));
+
+        // "para centric", "pre album in": a prefix glued to a word is one word
+        const GLUE_PAIRS = new Set(["it is", "is it", "to be", "of a", "is a", "in a", "on a", "as a", "of it", "in it", "on it", "to it", "by it", "is an", "of an", "a lot"]);
+        const GLUE_PREFIXES = new Set("para pre pro anti non sub super inter trans micro macro poly mono hyper hypo multi semi co re un de dis mis neo pan".split(" "));
 
         function splitGlued(word, rank) {
             const lower = word.toLowerCase();
-            if (lower.length < 5 || rank.has(lower) || /[A-Z]/.test(word.slice(1))) return word;
+            if (lower.length < 4 || rank.has(lower) || /[A-Z]/.test(word.slice(1))) return word;
             // a listed word plus an ending ("heuristically", "scarcities") is a word, not two
             for (const [end, back] of GLUE_ENDINGS) {
                 if (!lower.endsWith(end)) continue;
                 const stem = lower.slice(0, -end.length);
-                if (stem.length > 2 && back.some(add => rank.has(stem + add))) return word;
+                if (stem.length > 3 && back.some(add => rank.has(stem + add))) return word;
             }
-            // best[i] = cheapest split of lower[0..i] (cost grows with rarity and with each extra word)
-            const best = [{ cost: 0, cut: -1 }];
+            // best[i] = cheapest split of lower[0..i] (cost grows with rarity and with each extra word);
+            // odd[i] = the same with one unlisted word of 7+ letters ("myotonic"), allowed only in long runs
+            const best = [{ cost: 0, cut: -1 }], odd = [null];
+            const step = (from, j, i, cost) => ({ cost: from.cost + cost, cut: j, from });
             for (let i = 1; i <= lower.length; i++) {
-                best[i] = null;
+                best[i] = odd[i] = null;
                 for (let j = Math.max(0, i - 24); j < i; j++) {
-                    if (!best[j]) continue;
                     const r = rank.get(lower.slice(j, i));
-                    if (!r || (i - j < 3 && r > 300)) continue;    // short pieces only if very common (of, in, a, to)
-                    const cost = best[j].cost + Math.log(r + 1) + 4 + (r > 30000 ? 6 : 0);   // rare pieces ("longlist") cost more
-                    if (!best[i] || cost < best[i].cost) best[i] = { cost, cut: j };
+                    if (r && i - j < 3 && r > 300) continue;    // short pieces only if very common (of, in, a, to)
+                    const cost = r ? Math.log(r + 1) + 4 + (r > 30000 ? 6 : 0) : 40;   // rare pieces ("longlist") cost more
+                    if (r && best[j] && (!best[i] || best[j].cost + cost < best[i].cost)) best[i] = step(best[j], j, i, cost);
+                    const prev = r ? odd[j] : i - j >= 7 ? best[j] : null;
+                    if (prev && (!odd[i] || prev.cost + cost < odd[i].cost)) odd[i] = step(prev, j, i, cost);
                 }
             }
-            if (!best[lower.length]) return word;
+            const end = best[lower.length] || odd[lower.length];
+            if (!end) return word;
             const parts = [];
-            for (let i = lower.length; i > 0; i = best[i].cut) parts.unshift(word.slice(best[i].cut, i));
-            if (parts.length < 2 || parts.length > Math.max(4, lower.length / 3) || (parts.length > 2 && lower.length < 10)) return word;
-            const ranks = parts.map(part => rank.get(part.toLowerCase()));
-            // a one-letter piece only as a leading "a" ("alot" → "a lot")
-            if (parts.some((part, i) => part.length === 1 && (i > 0 || !/^a$/i.test(part)))) return word;
+            for (let node = end, i = lower.length; node && node.cut >= 0; i = node.cut, node = node.from) parts.unshift(word.slice(node.cut, i));
+            const low = parts.map(part => part.toLowerCase());
+            const ranks = low.map(part => rank.get(part));
+            const little = low.filter(part => LITTLE.has(part)).length;
+            if (!best[lower.length] && (parts.length < 5 || little < 2)) return word;
+            if (parts.length < 2 || parts.length > Math.max(4, lower.length / (little * 2 >= parts.length ? 2.5 : 3))) return word;
+            // "Itis": a four-letter run only as a known pair of little words
+            if (lower.length < 5 && !GLUE_PAIRS.has(low.join(" "))) return word;
+            // short runs of three or more pieces only from common words ("attheend")
+            if (parts.length > 2 && lower.length < 10 && ranks.some(r => r > 1000)) return word;
+            if (GLUE_PREFIXES.has(low[0])) return word;
+            // grammar: "an" before a vowel, "a" before a consonant ("andando" is not "and an do")
+            if (low.some((part, i) => i < low.length - 1 &&
+                ((part === "an" && !/^[aeiou]/.test(low[i + 1])) || (part === "a" && /^[aeiou]/.test(low[i + 1]))))) return word;
+            // a final "a" only after "of", "is", "be", "as", "and", "for", "was", "with" ("sequenceofa")
+            if (low.length > 1 && low[low.length - 1] === "a" && !/^(of|is|be|as|and|for|was|with)$/.test(low[low.length - 2])) return word;
+            // a one-letter piece only as "a": first ("alot"), last after a little word ("willbea",
+            // "sequenceofa"), or between a little or longer word and a longer word ("foundasecond")
+            if (low.some((part, i) => part.length === 1 && (part !== "a" || (i > 0 && (i === parts.length - 1
+                ? !LITTLE.has(low[i - 1])
+                : low[i + 1].length < 4 || (!LITTLE.has(low[i - 1]) && (low[i - 1].length < 4 || ranks[i - 1] > 5000))))))) return word;
             // Every piece a common word (a short one very common); one long piece may be rarer
             // ("pyrimidine bases"). Otherwise it is more likely a rare word or a name.
             const fits = (r, part) => (part.length <= 3 ? r <= 2000 : part.length >= 7 ? true : r <= 30000);
             if (!parts.every((part, i) => fits(ranks[i], part))) return word;
-            if (parts.filter((part, i) => part.length >= 7 && ranks[i] > 30000).length > 1) return word;
+            if (parts.filter((part, i) => part.length >= 7 && ranks[i] > 30000).length > (parts.length >= 5 && little >= 2 ? 2 : 1)) return word;
             // In long runs ("longlistofdiseases…") short pieces must be little words, not "in vigil at or".
-            if (parts.length > 2 && parts.filter(part => part.length <= 3 && !LITTLE.has(part.toLowerCase())).length > (parts.length > 4 ? 0 : 1)) return word;
-            if (parts.length > 2 && parts.filter(part => part.length <= 3).length > Math.ceil(parts.length / 2)) return word;
-            // Capitalised: "Ofthe", "Strictlyspeaking" yes; a name made of rarer pieces no.
-            if (/[A-Z]/.test(word[0]) && rank.get(parts[0].toLowerCase()) > 300 && (parts.length > 2 || ranks.some(r => r > 20000))) return word;
+            const short = low.filter(part => part.length <= 3);
+            if (parts.length > 2 && short.filter(part => !LITTLE.has(part)).length > (parts.length > 4 ? 0 : 1)) return word;
+            if (parts.length > 2 && ranks.some(r => r > 300) &&
+                short.length > (short.every(part => LITTLE.has(part)) ? parts.length - 1 : Math.ceil(parts.length / 2))) return word;
+            // Capitalised: "Ofthe", "Strictlyspeaking", "Byastrangequirk" yes; a name ("Crowninshield", "Handyside") no.
+            if (/[A-Z]/.test(word[0]) && ranks[0] > 1000 && parts.length < 4 && little < 2 &&
+                !(parts.length === 2 && ranks.every(r => r <= 20000) && (/ly$/.test(low[0]) || LITTLE.has(low[1])))) return word;
             return parts.join(" ");
+        }
+
+        // "ofwhatNaturegenetics", "NationalInstitutesofHealth": unglue each capitalised stretch
+        // when any stretch was glued
+        function unglueCamel(word, rank) {
+            const segs = word.split(/(?<=[a-z]{2})(?=[A-Z][a-z]{2})/);
+            if (segs.length < 2) return word;
+            const done = segs.map(seg => splitGlued(seg, rank));
+            if (!done.some(seg => seg.includes(" "))) return word;
+            return done.join(" ");
         }
 
         const unglue = (text, rank) => text
             .replace(/([a-z][,;:])([A-Za-z])/g, "$1 $2")             // "anaemia,for"
-            .replace(/[A-Za-z]{5,}/g, word => splitGlued(word, rank))
+            .replace(/[A-Za-z]{4,}/g, word => /[a-z]{2}[A-Z][a-z]{2}/.test(word) ? unglueCamel(word, rank) : splitGlued(word, rank))
             // "ofDNA", "inBritain": a small word glued to a capitalised one
             .replace(/\b(of|in|on|at|to|by|for|from|with|and|the|as|is|was|that|into)([A-Z]{2,}\b|[A-Z][a-z]{2,})/g, "$1 $2");
 
         function unglueBook(item, rank) {
             item.chapters.forEach(chapter => chapter.blocks.forEach(block => { block.text = unglue(block.text, rank); }));
-            item.unglued = 3;
+            item.unglued = 4;
             return item;
         }
 
@@ -5289,7 +5326,7 @@
         async function openBook(id) {
             const found = await getBook(id);
             if (!found) return showLibrary();
-            if (found.source === "pdf" && (found.unglued || 0) < 3) {
+            if (found.source === "pdf" && (found.unglued || 0) < 4) {
                 const rank = await loadWordRank().catch(() => null);
                 if (rank) { unglueBook(found, rank); putBook(found).catch(() => {}); }
             }

@@ -39,6 +39,8 @@ wf = [w for w in top_n_list("en", 150000) if ok(w)]
 real_rank = {w: i for i, w in enumerate(w for w in wf if w in real)}
 STARTS = set("of the in to and on at for is it that with as each some all from by".split())
 junk = set("ofthe inthe tothe andthe onthe aswell eachother ofcourse atleast infact alot inorder ofa ina ofhis ofher".split())
+# little words glued together ("itis", "oneof", "willbe"), seen in PDF text
+junk |= set("""sucha itis oneof tobe asme allin asis forme weare howto ifyou toit whois befor bethe soas dois ison doit tomy isas heis isan anto willin doto toogood allgood inan asso beno inas ifit ifthe beso isso muchas onan atas ifor soit beare theif aton donot isin heon noway ofit isto asas ifas notas sodo doone ifhe soyou notis thisis anit athe isit itin meon orto toan youcan atto doyou forno medo willbe ithe sobe itto orat toor ifan myat asat toone atis ator canin nois whynot allday soin theor youare orso meto thatis mego thebe itas wego dowe nogo theus towe hasbeen hedo justis ofan orbe orit youknow cando oron ifwe toback usat andis allor anthis anway asby ashis beabout butan butare byas byus canfor canup forand forin hadnot hasher heit hemy herin hewe howat mayme mewas muchmore orand ourso shebeen theall theone toso wehe willmore inthis inthat onthis tothis forthis bythe atthe fromthe withthe isthe asthe""".split())
 for w in wf:
     if is_real(w) or zipf_frequency(w, "en") >= 2.6:
         continue
