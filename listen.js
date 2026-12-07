@@ -5945,7 +5945,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 2;
+        const EAR_VERSION = 3;
         const audio = new Audio();
         audio.preload = "auto";
         let active = false;

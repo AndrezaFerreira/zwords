@@ -9,7 +9,8 @@ Sources: data/04_cards_irregular_verbs.json (forms, frequency), data/irregular_f
 Dictionary (IPA of irregular forms; `pip install cmudict`) and lemminflect (regular -ed spelling).
 IPA is written like the rest of the data (British, "(r)" where Americans say r).
 """
-import json, os, re
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glob
 import subprocess
 import cmudict
@@ -207,6 +208,11 @@ unique = {}
 for row in regular:
     unique.setdefault(row[2], row)
 regular = list(unique.values())
+
+# Only past forms that exist ("lefted", "missinged", "ridded" are not English).
+from past_filter import real_past
+regular = [row for row in regular if real_past(row[0], row[2])]
+irregular = [row for row in irregular if zipf_frequency(row[2], "en") > 0]
 
 # The past forms people use most come first ("used", "looked", "asked"), not "timed" or "manned".
 regular.sort(key=lambda row: -zipf_frequency(row[2], "en"))
