@@ -4984,8 +4984,9 @@
          * | caption | "religion…"), brings the rest of the sentence back next to its start.
          */
         const MONTHS = /\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\b/g;
+        const LINKING = /\s(?:of|the|and|to|in|a|an|for|with|by|from|at|on|as|or|that|than|into|between|about)$/;
         function tidyBook(item) {
-            const key = text => text.toLowerCase().replace(/\d+/g, "#").replace(MONTHS, "@").replace(/\s+/g, " ").trim();
+            const key = text => text.toLowerCase().replace(/\b[lio]?\d[\dlio]*\b|\b[li]\b/g, "#").replace(/\d+/g, "#").replace(MONTHS, "@").replace(/\s+/g, " ").trim();
             const count = new Map();
             item.chapters.forEach(chapter => chapter.blocks.forEach(block => {
                 if (!block.h && block.text.length < 100) count.set(key(block.text), (count.get(key(block.text)) || 0) + 1);
@@ -5019,6 +5020,32 @@
                     b.text = b.text.replace(/\s*©\s*\d{0,4}\s*$/, "").replace(/\s+/g, " ").trim();
                 });
                 list = list.filter(b => b.h || !isFurniture(b));
+                // a pull quote repeats a line of the article in big type ("Molecular diagnostic
+                // technology is moving so rapidly…"): drop it when the article has the same words
+                const letters = text => text.toLowerCase().replace(/[^a-z]/g, "");
+                const whole = list.map(b => letters(b.text));
+                list = list.filter((b, i) => {
+                    if (b.h || b.text.length < 30 || b.text.length > 400 || b.text.split(" ").length < 6) return true;
+                    const own = whole[i];
+                    return !whole.some((other, k) => k !== i && other.length > own.length + 20 && other.includes(own));
+                });
+                // footnotes ("* Genetics, Religion and Ethics Conference: … M.D." + "Anderson Cancer
+                // Center, … 1992.") go to the end of the article instead of cutting a sentence
+                const notes = [];
+                for (let i = 1; i < list.length - 1; i++) {
+                    const b = list[i];
+                    if (b.h || !/^[*'’†‡]\s?[A-Z]/.test(b.text) || !/[a-z,]$/.test(list[i - 1].text)) continue;
+                    let end = i + 1;
+                    if (!/[.!?]$/.test(b.text) || /\b[A-Z]\.$/.test(b.text)) if (/^[A-Z]/.test(list[end]?.text || "") && /[.!?]$/.test(list[end].text)) end++;
+                    const group = list.splice(i, end - i);
+                    notes.push({ ...group[0], text: group.map(x => x.text).join(" ").replace(/^['’]\s?/, "* ") });
+                    i--;
+                }
+                list.push(...notes);
+                // "• editorial nature volume 1 no.2 may 1992 From genetics to revelation?" → the title
+                const title = chapter.title || "";
+                if (title.length > 8 && list[0] && list[0].text.endsWith(title) && list[0].text.length < title.length + 80 &&
+                    !/[.!?]\s/.test(list[0].text.slice(0, -title.length))) list[0] = { h: true, text: title };
                 const out = [];
                 for (let i = 0; i < list.length; i++) {
                     const b = list[i];
@@ -5040,6 +5067,9 @@
                                 list.splice(k, 1);
                                 break;
                             }
+                            // a footnote ("* Genetics, Religion and Ethics Conference… M.D.") is skipped too
+                            const footnote = /^[*'’†‡]\s?[A-Z]/.test(x.text) || (/^[A-Z]/.test(x.text) && /^[*'’†‡]\s?[A-Z]/.test(list[k - 1].text) && k > i + 1);
+                            if (footnote) continue;
                             if (x.h || !/^[A-Z•■"“(]/.test(x.text) || !/[.!?]["”’)]?$/.test(x.text) || /(?:\bal|\b[A-Z])\.$/.test(x.text)) break;
                         }
                     }
@@ -5048,13 +5078,19 @@
                 const joined = [];
                 out.forEach(b => {
                     const last = joined[joined.length - 1];
-                    if (last && !last.h && !b.h && /[a-z,-]$/.test(last.text) && /^[a-z]/.test(b.text)) last.text = joinLines(last.text, b.text);
+                    // "…convened recently by the Institute of" + "Religion and the Baylor College…"
+                    const runsOn = /^[a-z]/.test(b.text) || (/^[A-Z]/.test(b.text) && LINKING.test(last?.text || "") && prose(last.text));
+                    // a page number left on the line: "…in a doctor's office under 78" + "local anaesthetic"
+                    if (last && !last.h && !b.h && /^[a-z]/.test(b.text) && /[a-z] (?:\d{1,3}|(?!1[5-9]|20)\d{4})$/.test(last.text)) last.text = last.text.replace(/ \d+$/, "");
+                    // "…adenosine deaminase (ADA)" + "deficiency, was treated…"
+                    const open = /[a-z,-]$/.test(last?.text || "") || (/\)$/.test(last?.text || "") && /^[a-z]/.test(b.text));
+                    if (last && !last.h && !b.h && open && runsOn) last.text = joinLines(last.text, b.text);
                     else joined.push(b);
                 });
                 chapter.blocks = joined.filter(b => b.text);
             });
             item.chapters = item.chapters.filter(chapter => chapter.blocks.length);
-            item.tidied = 2;
+            item.tidied = 4;
             return item;
         }
 
@@ -5464,8 +5500,8 @@
         async function openBook(id) {
             const found = await getBook(id);
             if (!found) return showLibrary();
-            if (found.source === "pdf" && ((found.tidied || 0) < 2 || (found.unglued || 0) < 4)) {
-                if ((found.tidied || 0) < 2) tidyBook(found);
+            if (found.source === "pdf" && ((found.tidied || 0) < 4 || (found.unglued || 0) < 4)) {
+                if ((found.tidied || 0) < 4) tidyBook(found);
                 const rank = found.unglued >= 4 ? null : await loadWordRank().catch(() => null);
                 if (rank) unglueBook(found, rank);
                 putBook(found).catch(() => {});
