@@ -2435,6 +2435,10 @@
 
         // Instant and offline: the 3 most used translations.
         const pick = pickTranslations(target, translation || Translate.cached(sentence));
+        if (span.dataset.plural && !target.isPhrase) {
+            pick.top = span.dataset.plural.split(" · ").slice(0, 3);
+            pick.contextual = false;
+        }
         Bubble.label(bubble, headerLabel(target.headword, targetPos(target, pick), target.level));
         if (pick.top.length) {
             Bubble.fillWords(bubble, pick.top, Boolean(pick.contextual));
@@ -2458,7 +2462,7 @@
         meaningPromise.finally(() => Bubble.waiting(bubble, false)).catch(() => {});
         meaningPromise.then(meaning => {
             if (meaning.collocation) Bubble.extra(bubble, `${meaning.collocation.phrase} · ${meaning.collocation.translation}`);
-            if (!meaning.viaNetwork || !meaning.gloss) return;
+            if (!meaning.viaNetwork || !meaning.gloss || span.dataset.plural) return;
             const others = (meaning.alternatives.length ? meaning.alternatives : pick.top)
                 .filter(t => fold(t) !== fold(meaning.gloss)).slice(0, 2);
             Bubble.fillWords(bubble, [meaning.gloss, ...others], true);
@@ -6169,6 +6173,9 @@
             fillWords(en, word);
             // "read" / "found" right after their base: this line is the past form.
             if (String(pt).startsWith("passado de ")) en.querySelectorAll(".w").forEach(w => { w.dataset.past = "1"; });
+            // "men" right after "man": the plural line shows plural translations.
+            const plural = String(pt).match(/^plural de [^·]+· (.+)$/)?.[1];
+            if (plural) en.querySelectorAll(".w").forEach(w => { w.dataset.plural = plural; });
             const ptEl = document.createElement("p");
             ptEl.className = "pt";
             ptEl.textContent = pt;
