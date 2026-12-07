@@ -1896,6 +1896,36 @@ button {
     display: block;
 }
 
+.pt-all .ear-lines .pt {
+    display: block;
+}
+
+.pt-all .ear-lines .tr-btn {
+    display: none;
+}
+
+.ear-bar .ear-ptall {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-2);
+}
+
+.ear-ptall svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.ear-bar .ear-ptall[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+}
+
 .ear-lines .line.ahead {
     display: none;
 }
