@@ -1766,3 +1766,104 @@ button {
 .embed .top {
     justify-content: space-between;
 }
+
+/* ---------- Palavras: every word by frequency, captioned like the radio ---------- */
+.tabs {
+    max-width: 320px;
+}
+
+.ear-tab .lines:not(.ear-lines),
+.ear-tab .empty,
+.ear-tab .controls,
+.ear-tab .live-pill {
+    display: none !important;
+}
+
+.ear-view {
+    position: relative;
+    padding-bottom: 40vh;
+}
+
+.ear-bar {
+    justify-content: space-between;
+}
+
+.ear-bar .ear-play {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.ear-play svg {
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+}
+
+.ear-play .i-pause,
+.ear-play.playing .i-play {
+    display: none;
+}
+
+.ear-play.playing .i-pause {
+    display: block;
+}
+
+.ear-bar .ear-pos {
+    flex: 1;
+    color: var(--text-2);
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.ear-rate {
+    padding: 4px 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.ear-status {
+    margin: 0 0 12px;
+    color: var(--text-2);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.ear-lines {
+    gap: 8px;
+}
+
+.ear-lines .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 6px;
+}
+
+.ear-lines .tr-btn {
+    margin: 0;
+}
+
+.ear-lines .pt {
+    flex-basis: 100%;
+    margin: 0 0 4px;
+}
+
+.ear-lines .pt {
+    display: none;
+}
+
+.ear-lines .line.shown .pt {
+    display: block;
+}
+
+.ear-lines .line.ahead {
+    display: none;
+}

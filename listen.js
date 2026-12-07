@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "85";
+    const APP_VERSION = "86";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -56,7 +56,9 @@
         radioButton: $("openRadio"),
         radioPanel: $("radioPanel"),
         radioStatus: $("radioStatus"),
-        bookView: $("bookView")
+        bookView: $("bookView"),
+        earView: $("earView"),
+        earButton: $("openEar")
     };
 
 
@@ -2257,7 +2259,7 @@
         // The voice starts inside the tap (iPhone requires it) and says the
         // whole expression once it is known ("gave up", not just "gave").
         // (Not while a video, the radio or an audio file plays: on iPhone the voice would pause it.)
-        if (!els.app.classList.contains("video-tab") && !els.app.classList.contains("radio-tab") && !EMBED && els.fileAudio.hidden) {
+        if (!els.app.classList.contains("video-tab") && !els.app.classList.contains("radio-tab") && !els.app.classList.contains("ear-tab") && !EMBED && els.fileAudio.hidden) {
             const plain = text => String(text || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
             const positions = Phrasal.quick(tokens, index);
             const words = positions
@@ -5937,6 +5939,257 @@
         };
     })();
 
+    // ============================================================
+    // PALAVRAS: every ZWords word, most frequent first, said by one voice,
+    // captioned like the radio (one word per line). Tap a word → library.
+    // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
+    // ============================================================
+    const Ear = (() => {
+        const EAR_VERSION = 1;
+        const audio = new Audio();
+        audio.preload = "auto";
+        let active = false;
+        let index = null;               // { parts, per, total }
+        let part = 0;                   // 1-based block number
+        let words = [];                 // [[word, pt, startMs, endMs], ...] of the block
+        let first = 1;                  // number of the block's first word
+        let current = -1;               // index in words of the line on screen
+        let lastManualScroll = 0;
+        let frame = 0;
+        let built = false;
+
+        const saved = () => { try { return JSON.parse(localStorage.getItem("zwl_ear") || "null") || {}; } catch (error) { return {}; } };
+        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate })); } catch (error) { /* ignore */ } };
+        const fmt = n => n.toLocaleString("pt-BR");
+
+        async function loadIndex() {
+            if (!index) index = await fetch(`ear/index.json?v=${EAR_VERSION}`).then(r => r.json());
+            return index;
+        }
+
+        function build() {
+            if (built) return;
+            built = true;
+            els.earView.innerHTML = `
+                <div class="book-bar ear-bar">
+                    <button type="button" class="ear-play" data-act="play" aria-label="Tocar">
+                        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>
+                        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                    </button>
+                    <button type="button" class="ear-pos" data-act="goto" aria-label="Ir para a palavra número…"></button>
+                    <select class="ear-rate" aria-label="Velocidade">
+                        <option value="0.75">0.75×</option>
+                        <option value="1" selected>1×</option>
+                        <option value="1.25">1.25×</option>
+                        <option value="1.5">1.5×</option>
+                    </select>
+                </div>
+                <p class="ear-status" hidden></p>
+                <div class="lines ear-lines bubble-host"></div>`;
+            els.earView.querySelector(".ear-rate").value = String(saved().rate || 1);
+        }
+
+        const linesEl = () => els.earView.querySelector(".ear-lines");
+        const status = text => {
+            const node = els.earView.querySelector(".ear-status");
+            node.textContent = text;
+            node.hidden = !text;
+        };
+
+        function paintPosition() {
+            const node = els.earView.querySelector(".ear-pos");
+            if (!index) return;
+            const n = first + Math.max(current, 0);
+            node.textContent = `${fmt(n)} de ${fmt(index.total)}`;
+        }
+
+        function paintPlay() {
+            els.earView.querySelector(".ear-play").classList.toggle("playing", !audio.paused);
+            els.earView.querySelector(".ear-play").setAttribute("aria-label", audio.paused ? "Tocar" : "Pausar");
+        }
+
+        function lineFor(i) {
+            const [word, pt] = words[i];
+            const el = document.createElement("div");
+            el.className = "line ahead";
+            el.dataset.i = String(i);
+            const en = document.createElement("p");
+            en.className = "en";
+            fillWords(en, word);
+            const ptEl = document.createElement("p");
+            ptEl.className = "pt";
+            ptEl.textContent = pt;
+            el.append(en, ptEl, translateButton());
+            return el;
+        }
+
+        /** Loads block `p` and shows its lines up to word `at` (index in the block). */
+        async function loadPart(p, at = 0) {
+            await loadIndex();
+            p = Math.min(Math.max(1, p), index.parts);
+            const name = String(p).padStart(3, "0");
+            status("Carregando…");
+            const data = await fetch(`ear/${name}.json?v=${EAR_VERSION}`).then(r => r.json());
+            part = p;
+            words = data.words;
+            first = data.first;
+            const host = linesEl();
+            host.replaceChildren(...words.map((_, i) => lineFor(i)));
+            audio.src = `ear/${name}.mp3?v=${EAR_VERSION}`;
+            current = -1;
+            show(Math.min(Math.max(0, at), words.length - 1), true);
+            const startAt = at > 0 ? Math.max(0, words[at][2] / 1000 - 0.25) : 0;
+            if (startAt) {
+                if (audio.readyState >= 1) audio.currentTime = startAt;
+                else audio.addEventListener("loadedmetadata", () => { audio.currentTime = startAt; }, { once: true });
+            }
+            status("");
+            mediaSession();
+        }
+
+        /** Line i becomes the current one: it and every earlier line are visible. */
+        function show(i, jump = false) {
+            if (i === current) return;
+            const host = linesEl();
+            const nodes = host.children;
+            for (let k = 0; k < nodes.length; k++) {
+                nodes[k].classList.toggle("ahead", k > i);
+                nodes[k].classList.toggle("current", k === i);
+            }
+            current = i;
+            paintPosition();
+            save();
+            if (jump || Date.now() - lastManualScroll > 5000) {
+                nodes[i]?.scrollIntoView({ block: "center", behavior: jump ? "auto" : "smooth" });
+            }
+        }
+
+        function wordAt(ms) {
+            let i = Math.max(0, current);
+            if (words[i] && words[i][2] > ms) i = 0;
+            while (i + 1 < words.length && words[i + 1][2] <= ms + 60) i++;
+            return i;
+        }
+
+        function tick() {
+            cancelAnimationFrame(frame);
+            if (!active || audio.paused) return;
+            show(wordAt(audio.currentTime * 1000));
+            frame = requestAnimationFrame(tick);
+        }
+
+        async function play() {
+            if (!words.length) {
+                const s = saved();
+                await loadPart(s.part || 1, s.word || 0);
+            }
+            audio.playbackRate = Number(els.earView.querySelector(".ear-rate").value) || 1;
+            try {
+                await audio.play();
+            } catch (error) {
+                status("Não consegui tocar o áudio. Verifique a internet e toque de novo.");
+            }
+        }
+
+        audio.addEventListener("play", () => { paintPlay(); tick(); });
+        audio.addEventListener("pause", () => { paintPlay(); save(); });
+        audio.addEventListener("ended", async () => {
+            if (!index || part >= index.parts) {
+                paintPlay();
+                status(index && index.all > index.total ? "As próximas palavras ainda estão sendo preparadas." : "Fim! Você ouviu todas as palavras.");
+                return;
+            }
+            await loadPart(part + 1, 0).catch(() => status("Não consegui carregar a próxima parte."));
+            play();
+        });
+        audio.addEventListener("error", () => { if (audio.src) status("Não consegui carregar o áudio. Verifique a internet."); });
+        // Keeps playing with the screen locked; the lock screen shows where you are.
+        audio.addEventListener("timeupdate", () => { if (document.hidden && words.length) show(wordAt(audio.currentTime * 1000)); });
+
+        function mediaSession() {
+            if (!("mediaSession" in navigator)) return;
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: `Palavras ${fmt(first)}–${fmt(first + words.length - 1)}`,
+                    artist: "ZWords", album: "Treino de ouvido"
+                });
+            } catch (error) { /* ignore */ }
+        }
+
+        async function goTo(n) {
+            await loadIndex();
+            n = Math.min(Math.max(1, Math.round(n)), index.total);
+            const wasPlaying = !audio.paused;
+            audio.pause();
+            await loadPart(Math.ceil(n / index.per), (n - 1) % index.per);
+            if (wasPlaying) play();
+        }
+
+        els.earView.addEventListener("click", event => {
+            const act = event.target.closest("[data-act]")?.dataset.act;
+            if (act === "play") {
+                if (audio.paused) play(); else audio.pause();
+                return;
+            }
+            if (act === "goto") {
+                const n = Number(prompt(`Ir para a palavra número (1 a ${fmt(index?.total || 1)}):`, String(first + Math.max(current, 0))));
+                if (n) goTo(n).catch(() => status("Não consegui carregar essa parte."));
+                return;
+            }
+            const tr = event.target.closest(".tr-btn");
+            if (tr) {
+                tr.closest(".line").classList.toggle("shown");
+                return;
+            }
+            const span = event.target.closest(".w");
+            if (span) {
+                const lineEl = span.closest(".line");
+                const entry = words[Number(lineEl.dataset.i)];
+                if (entry) wordTap(span, lineEl, entry[0], entry[1]);
+            }
+        });
+
+        els.earView.addEventListener("change", event => {
+            if (event.target.matches(".ear-rate")) {
+                audio.playbackRate = Number(event.target.value) || 1;
+                save();
+            }
+        });
+
+        els.captions.addEventListener("touchmove", () => { if (active) lastManualScroll = Date.now(); }, { passive: true });
+        els.captions.addEventListener("wheel", () => { if (active) lastManualScroll = Date.now(); }, { passive: true });
+
+        async function open() {
+            active = true;
+            build();
+            els.earView.hidden = false;
+            els.app.classList.add("ear-tab");
+            if (listening) stopListening();
+            if (!words.length) {
+                const s = saved();
+                await loadPart(s.part || 1, s.word || 0).catch(() => status("Não consegui carregar as palavras. Verifique a internet."));
+            } else {
+                linesEl().children[current]?.scrollIntoView({ block: "center" });
+                tick();
+            }
+        }
+
+        function close() {
+            active = false;
+            audio.pause();
+            cancelAnimationFrame(frame);
+            els.earView.hidden = true;
+            els.app.classList.remove("ear-tab");
+            Bubble.hide();
+        }
+
+        return {
+            open, close, goTo,
+            get active() { return active; },
+            debug: () => ({ part, first, current, time: audio.currentTime, paused: audio.paused })
+        };
+    })();
+
 
     // ============================================================
     // RADIO (live English radio, captioned ON THE DEVICE: no server, no credits)
@@ -6694,16 +6947,17 @@
 
     /** Header tabs: Ouvir (microphone), Vídeo, Livros. */
     function syncTabs() {
-        const current = Books.active ? "books" : (!els.videoPanel.hidden ? "video" : (Radio.active ? "radio" : "listen"));
+        const current = Ear.active ? "ear" : Books.active ? "books" : (!els.videoPanel.hidden ? "video" : (Radio.active ? "radio" : "listen"));
         if (!EMBED) try { localStorage.setItem("zwl_tab", current); } catch (error) { /* ignore */ }
         if (EMBED) { showGuide("embed"); return; }
-        if (current !== "books") showGuide(current);
-        [[listenButton, "listen"], [els.videoButton, "video"], [els.radioButton, "radio"], [els.booksButton, "books"]].forEach(([button, name]) => {
+        if (current !== "books" && current !== "ear") showGuide(current);
+        [[listenButton, "listen"], [els.videoButton, "video"], [els.radioButton, "radio"], [els.booksButton, "books"], [els.earButton, "ear"]].forEach(([button, name]) => {
             button.setAttribute("aria-selected", String(name === current));
         });
     }
 
     listenButton.addEventListener("click", () => {
+        if (Ear.active) Ear.close();
         if (Radio.active) Radio.close();
         if (Books.active) {
             Books.close();
@@ -6715,6 +6969,7 @@
 
     els.booksButton.addEventListener("click", () => {
         if (!Books.active) {
+            if (Ear.active) Ear.close();
             if (Radio.active) Radio.close();
             closeVideoTab();
             Books.open();
@@ -6724,6 +6979,7 @@
 
     els.videoButton.addEventListener("click", () => {
         if (els.videoPanel.hidden) {
+            if (Ear.active) Ear.close();
             if (Radio.active) Radio.close();
             if (Books.active) Books.close();
             els.videoPanel.hidden = false;
@@ -6738,12 +6994,26 @@
 
     els.radioButton.addEventListener("click", () => {
         if (!Radio.active) {
+            if (Ear.active) Ear.close();
             if (Books.active) {
                 Books.close();
                 history.replaceState(null, "", location.pathname);
             }
             closeVideoTab();
             Radio.open();
+        }
+        syncTabs();
+    });
+
+    els.earButton.addEventListener("click", () => {
+        if (!Ear.active) {
+            if (Radio.active) Radio.close();
+            if (Books.active) {
+                Books.close();
+                history.replaceState(null, "", location.pathname);
+            }
+            closeVideoTab();
+            Ear.open();
         }
         syncTabs();
     });
@@ -6790,6 +7060,8 @@
         if (els.videoUrl.value) Video.open(els.videoUrl.value);
     } else if (lastTab === "radio") {
         els.radioButton.click();
+    } else if (lastTab === "ear") {
+        els.earButton.click();
     }
     syncTabs();
     loadSavedForms().then(enrichPending).then(refreshOutdated);
@@ -6831,6 +7103,6 @@
     ensureLatestVersion();
 
     // Exposed for automated tests only.
-    window.__zwordsListen = { FileSound, Radio, tsToAdts, Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
+    window.__zwordsListen = { FileSound, Radio, Ear, tsToAdts, Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
 
 })();
