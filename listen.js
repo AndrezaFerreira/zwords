@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "91";
+    const APP_VERSION = "92";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1138,6 +1138,74 @@
         return { headword: record.headword, pos, level, top, summary, translations, senses: allSenses };
     }
 
+    // ---------- a past form's translation in the past too ("controlled" → controlou) ----------
+    const PT_PRETERITE = {
+        ser: "foi", ir: "foi", ter: "teve", estar: "esteve", fazer: "fez", dizer: "disse", poder: "pôde",
+        ver: "viu", vir: "veio", dar: "deu", saber: "soube", querer: "quis", "pôr": "pôs", por: "pôs",
+        trazer: "trouxe", haver: "houve", caber: "coube", ler: "leu", crer: "creu", manter: "manteve",
+        obter: "obteve", conter: "conteve", deter: "deteve", reter: "reteve", entreter: "entreteve",
+        desfazer: "desfez", refazer: "refez", satisfazer: "satisfez", desdizer: "desdisse",
+        contradizer: "contradisse", prever: "previu", rever: "reviu", convir: "conveio", intervir: "interveio",
+        provir: "proveio", sobrevir: "sobreveio", propor: "propôs", compor: "compôs", supor: "supôs",
+        dispor: "dispôs", expor: "expôs", impor: "impôs", opor: "opôs", repor: "repôs", depor: "depôs",
+        transpor: "transpôs", requerer: "requereu", odiar: "odiou", passear: "passeou"
+    };
+    const PT_PARTICIPLE = {
+        fazer: "feito", dizer: "dito", ver: "visto", vir: "vindo", escrever: "escrito", "pôr": "posto",
+        por: "posto", abrir: "aberto", cobrir: "coberto", ganhar: "ganho", gastar: "gasto", pagar: "pago",
+        morrer: "morto", desfazer: "desfeito", refazer: "refeito", satisfazer: "satisfeito", prever: "previsto",
+        rever: "revisto", descobrir: "descoberto", propor: "proposto", compor: "composto", supor: "suposto",
+        dispor: "disposto", expor: "exposto", impor: "imposto", opor: "oposto", repor: "reposto",
+        depor: "deposto", aceitar: "aceito", eleger: "eleito", entregar: "entregue", acender: "aceso",
+        prender: "preso", suspender: "suspenso", imprimir: "impresso", envolver: "envolvido"
+    };
+    // English past forms whose usual translation is not a plain preterite.
+    const EN_PAST_PT = {
+        was: ["era", "estava", "foi"], were: ["eram", "estavam", "foram"], been: ["sido", "estado"],
+        had: ["tinha", "teve"], could: ["podia", "poderia", "conseguiu"], would: ["ia", "faria"],
+        should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["conseguiu", "pegou", "ficou"],
+        went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"]
+    };
+
+    /** "controlar" → "controlou" (or "controlado"); "desistir de" → "desistiu de"; null if not a verb. */
+    function conjugatePast(text, participle) {
+        const words = String(text || "").trim().split(/\s+/);
+        const match = words[0]?.match(/^([a-zçãõáéíóúâêô]+?)(-(?:se|me|lhe|o|a))?$/i);
+        if (!match) return null;
+        const verb = match[1].toLowerCase();
+        const clitic = match[2] || "";
+        if (!/(?:ar|er|ir|or|ôr)$/.test(verb) || verb.length < 3) return null;
+        let out;
+        if (participle) {
+            out = PT_PARTICIPLE[verb] || (verb.endsWith("ar") ? verb.slice(0, -2) + "ado" : verb.endsWith("or") || verb.endsWith("ôr") ? verb.slice(0, -2) + "osto" : verb.slice(0, -2) + "ido");
+        } else {
+            out = PT_PRETERITE[verb] || (verb.endsWith("ar") ? verb.slice(0, -2) + "ou"
+                : verb.endsWith("er") ? verb.slice(0, -2) + "eu"
+                : verb.endsWith("ir") ? verb.slice(0, -2) + "iu"
+                : verb.slice(0, -2) + "ôs");
+        }
+        return [out + clitic, ...words.slice(1)].join(" ");
+    }
+
+    /** The target's translations moved to the past; the base form's ones when none is a verb. */
+    function pastTexts(target, texts) {
+        if (!target.pastKind) return texts;
+        const fixed = EN_PAST_PT[target.form];
+        if (fixed) return fixed;
+        const out = [...new Set(texts.map(t => conjugatePast(t, target.pastKind === "pp")).filter(Boolean))];
+        return out.length ? out : texts;
+    }
+
+    let pastKinds = null;          // English irregular form → "past" | "pp" | "both"
+    function loadPastKinds() {
+        if (!pastKinds) {
+            pastKinds = fetch("data/listen/speak_past.json?v=6").then(r => r.json())
+                .then(data => Object.fromEntries((data.irregular || []).map(row => [row[2], row[5]])))
+                .catch(() => { pastKinds = null; return {}; });
+        }
+        return pastKinds;
+    }
+
     const SUBJECTS = new Set(["i", "you", "we", "they", "he", "she", "it", "who", "people"]);
     const VERB_BEFORE = new Set(["to", "can", "could", "will", "would", "should", "must", "might", "may", "shall",
         "do", "does", "did", "don't", "doesn't", "didn't", "can't", "couldn't", "won't", "wouldn't", "shouldn't",
@@ -1203,9 +1271,11 @@
         let { key, entry } = await Dict.lemma(form);
         const hint = contextHint(tokens, index);
         // "welled", "went": a past form of the base is the verb, not "well" the adverb.
-        if (!hint.pos && key !== form && entry && (/ed$/.test(form) || (await Dict.forms())[form] === key)
+        let pastKind = null;
+        if (hint.pos !== "noun" && key !== form && entry && (/ed$/.test(form) || (await Dict.forms())[form] === key)
             && (entry[1].some(([pos]) => String(pos).toLowerCase() === "verb") || (entry[2] || []).some(([, pos]) => pos === "verb"))) {
-            hint.pos = "verb";
+            if (!hint.pos) hint.pos = "verb";
+            pastKind = /ed$/.test(form) ? "past" : ((await loadPastKinds())[form] || "past");
         }
         if (key !== form && hint.pos === "noun" && /(?:ing|ed)$/.test(form)) {
             const own = await Dict.entry(form).catch(() => null);      // "the meeting", "a painting"
@@ -1218,6 +1288,7 @@
             .filter(([text]) => !seen.has(text) && seen.add(text));
         return {
             isPhrase: false,
+            pastKind,
             posHint: hint.pos,
             lead: hint.lead,
             key,
@@ -1252,6 +1323,16 @@
             ...(hinted ? rest.filter(([, pos]) => pos === hinted) : []),
             ...(hinted ? rest.filter(([, pos]) => pos !== hinted) : rest)
         ];
+        if (target.pastKind) {
+            // "controlled": controlou · dominou · comandou (only the verb meanings, in the past).
+            const verbs = ordered.filter(([, pos]) => pos === "verb" || !pos).map(([text]) => text);
+            const top = pastTexts(target, verbs.length ? verbs : ordered.map(([text]) => text)).slice(0, 3);
+            return {
+                contextual: contextual && (contextual[1] === "verb" || !contextual[1]) ? top[0] : "",
+                top,
+                pos: "verb"
+            };
+        }
         return {
             contextual: contextual ? contextual[0] : "",
             top: ordered.slice(0, 3).map(([text]) => text),
@@ -1324,6 +1405,15 @@
         let gloss = contextual || pick.contextual || pick.top[0] || "";
         if (untranslated(gloss)) gloss = "";
         gloss = cleanGloss(gloss);
+        if (target.pastKind && gloss && !contextual) gloss = pastTexts(target, [gloss])[0] || gloss;
+        if (target.pastKind && contextual && !EN_PAST_PT[target.form]) {
+            // The AI may answer with the infinitive for a lone word ("controlar"): past it too.
+            const words = target.tokens?.filter(t => t.w).length || 0;
+            if (words <= 1) {
+                gloss = conjugatePast(gloss, target.pastKind === "pp") || gloss;
+                alternatives = alternatives.map(a => conjugatePast(a, target.pastKind === "pp") || a);
+            }
+        }
 
         const sense = chooseSense(target.senses || [], gloss, sentenceTranslation, pick.pos || target.posHint);
         return {
