@@ -1209,10 +1209,10 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=8").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=9").then(r => r.json())
                 .then(data => Object.fromEntries([
-                    ...(data.regular || []).map(row => [row[2], [row[0], "past"]]),
-                    ...(data.irregular || []).map(row => [row[2], [row[0], row[5]]])
+                    ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
+                    ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
                 ]))
                 .catch(() => { pastTable = null; return {}; });
         }
@@ -2417,6 +2417,14 @@
             target.pastKind = kind;
             target.posHint = "verb";
         }
+        if (!target.isPhrase && (target.pastKind || target.alsoPast)) {
+            // The verb meanings of the base ("sized": dimensionou, not "tamanho").
+            const verbs = String((await loadPastTable())[target.form]?.[2] || "").split(" · ").filter(Boolean);
+            if (verbs.length) {
+                const holder = target.alsoPast || target;
+                holder.translations = [...verbs.map(v => [v, "verb"]), ...(holder.translations || [])];
+            }
+        }
         span.dataset.savedKey = target.key;
         if (sentence !== fullSentence) {
             target.full = fullSentence;
@@ -2462,7 +2470,7 @@
         meaningPromise.finally(() => Bubble.waiting(bubble, false)).catch(() => {});
         meaningPromise.then(meaning => {
             if (meaning.collocation) Bubble.extra(bubble, `${meaning.collocation.phrase} · ${meaning.collocation.translation}`);
-            if (!meaning.viaNetwork || !meaning.gloss || span.dataset.plural) return;
+            if (!meaning.viaNetwork || !meaning.gloss || span.dataset.plural || span.dataset.past) return;
             const others = (meaning.alternatives.length ? meaning.alternatives : pick.top)
                 .filter(t => fold(t) !== fold(meaning.gloss)).slice(0, 2);
             Bubble.fillWords(bubble, [meaning.gloss, ...others], true);
@@ -6172,7 +6180,16 @@
             en.className = "en";
             fillWords(en, word);
             // "read" / "found" right after their base: this line is the past form.
-            if (String(pt).startsWith("passado de ")) en.querySelectorAll(".w").forEach(w => { w.dataset.past = "1"; });
+            if (String(pt).startsWith("passado de ")) {
+                en.querySelectorAll(".w").forEach(w => { w.dataset.past = "1"; });
+                // "passado de size · dimensionar" → "passado de size · dimensionou"
+                const [head, verbs] = String(pt).split(/ · (.*)/s);
+                if (verbs) loadPastTable().then(table => {
+                    const pp = table[word]?.[1] === "pp";
+                    const done = [...new Set(verbs.split(" · ").map(v => conjugatePast(v, pp) || v))];
+                    ptEl.textContent = `${pp ? "particípio" : "passado"} de ${head.slice(11)} · ${done.join(" · ")}`;
+                });
+            }
             // "men" right after "man": the plural line shows plural translations.
             const plural = String(pt).match(/^plural de [^·]+· (.+)$/)?.[1];
             if (plural) en.querySelectorAll(".w").forEach(w => { w.dataset.plural = plural; });
