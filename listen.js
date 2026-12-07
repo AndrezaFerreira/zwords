@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "90";
+    const APP_VERSION = "91";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6106,7 +6106,13 @@
             }
         }
 
-        audio.addEventListener("play", () => { clearTimeout(voiceStop); voice.pause(); paintPlay(); tick(); });
+        audio.addEventListener("play", () => {
+            clearTimeout(voiceStop);
+            voice.pause();
+            try { source?.stop(); } catch (error) { /* already stopped */ }
+            paintPlay();
+            tick();
+        });
         audio.addEventListener("pause", () => { paintPlay(); save(); });
         audio.addEventListener("ended", async () => {
             if (!index || part >= index.parts) {
@@ -6131,7 +6137,43 @@
             } catch (error) { /* ignore */ }
         }
 
+        // Paused + tap: only that word's bytes are fetched (the blocks are constant
+        // 24 kb/s = 3000 bytes per second) and played whole with Web Audio, so iPhone
+        // never cuts its start or end. The <audio> way below is the fallback.
+        let context = null;
+        let source = null;
         function say(entry) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass || !audio.src) { sayWithElement(entry); return; }
+            try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (error) { /* ignore */ }
+            context = context || new AudioContextClass();
+            if (context.state !== "running") context.resume().catch(() => {});
+            // Unlocks iPhone audio inside the tap; the real sound comes a moment later.
+            const unlock = context.createBufferSource();
+            unlock.buffer = context.createBuffer(1, 1, 22050);
+            unlock.connect(context.destination);
+            unlock.start(0);
+            try { source?.stop(); } catch (error) { /* already stopped */ }
+            const from = Math.max(0, entry[2] / 1000 - 0.3);
+            const to = entry[3] / 1000 + 0.45;
+            const url = audio.src;
+            fetch(url, { headers: { Range: `bytes=${Math.floor(from * 3000)}-${Math.ceil(to * 3000)}` } })
+                .then(response => {
+                    if (response.status !== 206) throw new Error("no range");
+                    return response.arrayBuffer();
+                })
+                .then(bytes => new Promise((resolve, reject) => context.decodeAudioData(bytes, resolve, reject)))
+                .then(buffer => {
+                    if (!audio.paused || audio.src !== url) return;
+                    source = context.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(context.destination);
+                    source.start(0);
+                })
+                .catch(() => sayWithElement(entry));
+        }
+
+        function sayWithElement(entry) {
             // A margin on both sides (the block has 2 s of silence around each word),
             // and it stops by the audio's own clock: iPhone starts the sound late.
             const start = Math.max(0, entry[2] / 1000 - 0.15);
