@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "87";
+    const APP_VERSION = "88";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -5948,6 +5948,10 @@
         const EAR_VERSION = 3;
         const audio = new Audio();
         audio.preload = "auto";
+        // Paused + tap on a word: that word, in the same voice, from the same block.
+        const voice = new Audio();
+        voice.preload = "auto";
+        let voiceStop = 0;
         let active = false;
         let index = null;               // { parts, per, total }
         let part = 0;                   // 1-based block number
@@ -6036,6 +6040,7 @@
             const host = linesEl();
             host.replaceChildren(...words.map((_, i) => lineFor(i)));
             audio.src = `ear/${name}.mp3?v=${EAR_VERSION}`;
+            voice.src = audio.src;
             current = -1;
             show(Math.min(Math.max(0, at), words.length - 1), true);
             const startAt = at > 0 ? Math.max(0, words[at][2] / 1000 - 0.25) : 0;
@@ -6091,7 +6096,7 @@
             }
         }
 
-        audio.addEventListener("play", () => { paintPlay(); tick(); });
+        audio.addEventListener("play", () => { clearTimeout(voiceStop); voice.pause(); paintPlay(); tick(); });
         audio.addEventListener("pause", () => { paintPlay(); save(); });
         audio.addEventListener("ended", async () => {
             if (!index || part >= index.parts) {
@@ -6114,6 +6119,18 @@
                     artist: "ZWords", album: "Treino de ouvido"
                 });
             } catch (error) { /* ignore */ }
+        }
+
+        function say(entry) {
+            const start = entry[2] / 1000;
+            const end = entry[3] / 1000;
+            clearTimeout(voiceStop);
+            voice.pause();
+            try { voice.currentTime = Math.max(0, start - 0.05); } catch (error) { /* not loaded yet */ }
+            voice.play().then(() => {
+                if (Math.abs(voice.currentTime - start) > 0.5) voice.currentTime = Math.max(0, start - 0.05);
+                voiceStop = setTimeout(() => voice.pause(), (end - start) * 1000 + 300);
+            }).catch(() => {});
         }
 
         async function goTo(n) {
@@ -6145,6 +6162,7 @@
             if (span) {
                 const lineEl = span.closest(".line");
                 const entry = words[Number(lineEl.dataset.i)];
+                if (entry && audio.paused) say(entry);
                 if (entry) wordTap(span, lineEl, entry[0], entry[1]);
             }
         });
