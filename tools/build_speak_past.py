@@ -124,7 +124,13 @@ for path in glob.glob(os.path.join(ROOT, "data/listen/*.json")):
             verb_pt[key] = verb
 
 
+# Hand-checked verb meanings of each base (tools/past_verbs.tsv: "size → dimensionar · medir").
+past_verbs = dict(line.rstrip("\n").split("\t", 1) for line in open(os.path.join(ROOT, "tools/past_verbs.tsv")) if "\t" in line)
+
+
 def gloss(word):
+    if word in past_verbs:
+        return past_verbs[word]
     if word in verb_pt:
         return verb_pt[word]
     row = speak.get(word)

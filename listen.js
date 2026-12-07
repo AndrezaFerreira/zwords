@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "99";
+    const APP_VERSION = "100";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1185,16 +1185,31 @@
         const clitic = match[2] || "";
         if (!/(?:ar|er|ir|or|ôr)$/.test(verb) || verb.length < 3 || PT_NOT_VERBS.has(verb)) return null;
         if (/or$/.test(verb) && !/p[oô]r$/.test(verb)) return null;           // "valor", "motor": only -por verbs
+        // Compounds of irregular verbs: "abster" → absteve, "intervir" → interveio, "descrever" → descrito.
+        const compound = (table, list) => {
+            const base = list.find(([pre, root]) => verb === pre + root && table[root]);
+            return base ? base[0] + table[base[1]] : "";
+        };
+        const PRE_IRREGULAR = [...["abs", "con", "de", "entre", "man", "ob", "re", "sus"].map(p => [p, "ter"]),
+            ...["inter", "pro", "con", "ad", "sobre"].map(p => [p, "vir"]),
+            ...["pre", "ante", "entre", "re"].map(p => [p, "ver"]),
+            ...["des", "re", "satis", "lique", "putre", "estupe"].map(p => [p, "fazer"]),
+            ...["pre", "contra", "ben", "mal"].map(p => [p, "dizer"]),
+            ...["re"].map(p => [p, "trazer"])];
+        const PRE_PARTICIPLE = [...PRE_IRREGULAR.filter(([, r]) => r !== "ter"),
+            ...["en", "des", "redes", "re"].map(p => [p, "cobrir"]),
+            ...["boqui", "re", "entre"].map(p => [p, "abrir"]),
+            ...["re"].map(p => [p, "imprimir"])];
         let out;
         if (participle) {
-            out = PT_PARTICIPLE[verb] || (verb.endsWith("ar") ? verb.slice(0, -2) + "ado" : verb.endsWith("or") || verb.endsWith("ôr") ? verb.slice(0, -2) + "osto" : verb.slice(0, -2) + "ido");
+            out = PT_PARTICIPLE[verb] || compound(PT_PARTICIPLE, PRE_PARTICIPLE) || verb.replace(/screver$/, "scrito").replace(/^.*[^o]$/, "") || (verb.endsWith("ar") ? verb.slice(0, -2) + "ado" : verb.endsWith("or") || verb.endsWith("ôr") ? verb.slice(0, -2) + "osto" : verb.slice(0, -2) + "ido");
         } else {
-            out = PT_PRETERITE[verb] || (verb.endsWith("ar") ? verb.slice(0, -2) + "ou"
+            out = PT_PRETERITE[verb] || compound(PT_PRETERITE, PRE_IRREGULAR) || (verb.endsWith("ar") ? verb.slice(0, -2) + "ou"
                 : verb.endsWith("er") ? verb.slice(0, -2) + "eu"
                 : verb.endsWith("ir") ? verb.slice(0, -2) + "iu"
                 : verb.slice(0, -2) + "ôs");
         }
-        return [out + clitic, ...words.slice(1)].join(" ");
+        return [out + (participle ? "" : clitic), ...words.slice(1)].join(" ");
     }
 
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
@@ -1209,10 +1224,10 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=8").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=9").then(r => r.json())
                 .then(data => Object.fromEntries([
-                    ...(data.regular || []).map(row => [row[2], [row[0], "past"]]),
-                    ...(data.irregular || []).map(row => [row[2], [row[0], row[5]]])
+                    ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
+                    ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
                 ]))
                 .catch(() => { pastTable = null; return {}; });
         }
@@ -2417,6 +2432,14 @@
             target.pastKind = kind;
             target.posHint = "verb";
         }
+        if (!target.isPhrase && (target.pastKind || target.alsoPast)) {
+            // The verb meanings of the base ("sized": dimensionou, not "tamanho").
+            const verbs = String((await loadPastTable())[target.form]?.[2] || "").split(" · ").filter(Boolean);
+            if (verbs.length) {
+                const holder = target.alsoPast || target;
+                holder.translations = [...verbs.map(v => [v, "verb"]), ...(holder.translations || [])];
+            }
+        }
         span.dataset.savedKey = target.key;
         if (sentence !== fullSentence) {
             target.full = fullSentence;
@@ -2435,6 +2458,10 @@
 
         // Instant and offline: the 3 most used translations.
         const pick = pickTranslations(target, translation || Translate.cached(sentence));
+        if (span.dataset.plural && !target.isPhrase) {
+            pick.top = span.dataset.plural.split(" · ").slice(0, 3);
+            pick.contextual = false;
+        }
         Bubble.label(bubble, headerLabel(target.headword, targetPos(target, pick), target.level));
         if (pick.top.length) {
             Bubble.fillWords(bubble, pick.top, Boolean(pick.contextual));
@@ -2458,7 +2485,7 @@
         meaningPromise.finally(() => Bubble.waiting(bubble, false)).catch(() => {});
         meaningPromise.then(meaning => {
             if (meaning.collocation) Bubble.extra(bubble, `${meaning.collocation.phrase} · ${meaning.collocation.translation}`);
-            if (!meaning.viaNetwork || !meaning.gloss) return;
+            if (!meaning.viaNetwork || !meaning.gloss || span.dataset.plural || span.dataset.past) return;
             const others = (meaning.alternatives.length ? meaning.alternatives : pick.top)
                 .filter(t => fold(t) !== fold(meaning.gloss)).slice(0, 2);
             Bubble.fillWords(bubble, [meaning.gloss, ...others], true);
@@ -6092,7 +6119,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 6;
+        const EAR_VERSION = 7;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6168,7 +6195,19 @@
             en.className = "en";
             fillWords(en, word);
             // "read" / "found" right after their base: this line is the past form.
-            if (String(pt).startsWith("passado de ")) en.querySelectorAll(".w").forEach(w => { w.dataset.past = "1"; });
+            if (String(pt).startsWith("passado de ")) {
+                en.querySelectorAll(".w").forEach(w => { w.dataset.past = "1"; });
+                // "passado de size · dimensionar" → "passado de size · dimensionou"
+                const [head, verbs] = String(pt).split(/ · (.*)/s);
+                if (verbs) loadPastTable().then(table => {
+                    const pp = table[word]?.[1] === "pp";
+                    const done = [...new Set(verbs.split(" · ").map(v => conjugatePast(v, pp) || v))];
+                    ptEl.textContent = `${pp ? "particípio" : "passado"} de ${head.slice(11)} · ${done.join(" · ")}`;
+                });
+            }
+            // "men" right after "man": the plural line shows plural translations.
+            const plural = String(pt).match(/^plural de [^·]+· (.+)$/)?.[1];
+            if (plural) en.querySelectorAll(".w").forEach(w => { w.dataset.plural = plural; });
             const ptEl = document.createElement("p");
             ptEl.className = "pt";
             ptEl.textContent = pt;

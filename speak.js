@@ -54,7 +54,7 @@
     const byWord = new Map();
 
     // Past forms (data/listen/speak_past.json, tools/build_speak_past.py).
-    const PAST_VERSION = "8";
+    const PAST_VERSION = "9";
     const byKey = new Map();                              // "read·both" → the past "read" card
     const keyOf = entry => entry.key || entry.word.toLowerCase();
     let pastIrregular = [];
@@ -70,7 +70,7 @@
             const key = entry.word.toLowerCase();
             if (!byWord.has(key)) byWord.set(key, entry);
         }
-        const of = (base, pt) => pt ? `${base} (${pt})` : base;
+        const of = (base, pt) => pt ? `${base} (${pt.split(" · ")[0]})` : base;
         const KIND = { past: "passado de", pp: "particípio de", both: "passado e particípio de" };
         // A form spelled like the verb (put, read) is its own card: "read·past" keeps its own score.
         pastIrregular = past.irregular.map(([base, pt, word, ipa, audioPath, kind, same]) =>
