@@ -4885,6 +4885,8 @@
             ["ities", ["ity"]], ["ies", ["y"]], ["es", [""]], ["s", [""]], ["ed", ["", "e"]], ["ing", ["", "e"]], ["ers", ["", "e"]],
             ["er", ["", "e"]], ["ation", ["", "e", "ate"]], ["less", [""]], ["ity", ["", "e"]], ["ism", [""]], ["ist", [""]]];
 
+        const LITTLE = new Set("a an the of in on at to by for and or but as is was are be it its he she we you they his her our my not no so if all one two new old way out off up".split(" "));
+
         function splitGlued(word, rank) {
             const lower = word.toLowerCase();
             if (lower.length < 5 || rank.has(lower) || /[A-Z]/.test(word.slice(1))) return word;
@@ -4902,14 +4904,14 @@
                     if (!best[j]) continue;
                     const r = rank.get(lower.slice(j, i));
                     if (!r || (i - j < 3 && r > 300)) continue;    // short pieces only if very common (of, in, a, to)
-                    const cost = best[j].cost + Math.log(r + 1) + 4;
+                    const cost = best[j].cost + Math.log(r + 1) + 4 + (r > 30000 ? 6 : 0);   // rare pieces ("longlist") cost more
                     if (!best[i] || cost < best[i].cost) best[i] = { cost, cut: j };
                 }
             }
             if (!best[lower.length]) return word;
             const parts = [];
             for (let i = lower.length; i > 0; i = best[i].cut) parts.unshift(word.slice(best[i].cut, i));
-            if (parts.length < 2 || parts.length > 4 || (parts.length > 2 && lower.length < 10)) return word;
+            if (parts.length < 2 || parts.length > Math.max(4, lower.length / 3) || (parts.length > 2 && lower.length < 10)) return word;
             const ranks = parts.map(part => rank.get(part.toLowerCase()));
             // a one-letter piece only as a leading "a" ("alot" → "a lot")
             if (parts.some((part, i) => part.length === 1 && (i > 0 || !/^a$/i.test(part)))) return word;
@@ -4918,19 +4920,23 @@
             const fits = (r, part) => (part.length <= 3 ? r <= 2000 : part.length >= 7 ? true : r <= 30000);
             if (!parts.every((part, i) => fits(ranks[i], part))) return word;
             if (parts.filter((part, i) => part.length >= 7 && ranks[i] > 30000).length > 1) return word;
-            if (parts.length > 2 && parts.filter(part => part.length <= 3).length > 1) return word;   // "in vigil at or"
-            if (/[A-Z]/.test(word[0]) && rank.get(parts[0].toLowerCase()) > 300) return word;   // a name, not "Ofthe"
+            // In long runs ("longlistofdiseases…") short pieces must be little words, not "in vigil at or".
+            if (parts.length > 2 && parts.filter(part => part.length <= 3 && !LITTLE.has(part.toLowerCase())).length > (parts.length > 4 ? 0 : 1)) return word;
+            if (parts.length > 2 && parts.filter(part => part.length <= 3).length > Math.ceil(parts.length / 2)) return word;
+            // Capitalised: "Ofthe", "Strictlyspeaking" yes; a name made of rarer pieces no.
+            if (/[A-Z]/.test(word[0]) && rank.get(parts[0].toLowerCase()) > 300 && (parts.length > 2 || ranks.some(r => r > 20000))) return word;
             return parts.join(" ");
         }
 
         const unglue = (text, rank) => text
+            .replace(/([a-z][,;:])([A-Za-z])/g, "$1 $2")             // "anaemia,for"
             .replace(/[A-Za-z]{5,}/g, word => splitGlued(word, rank))
             // "ofDNA", "inBritain": a small word glued to a capitalised one
             .replace(/\b(of|in|on|at|to|by|for|from|with|and|the|as|is|was|that|into)([A-Z]{2,}\b|[A-Z][a-z]{2,})/g, "$1 $2");
 
         function unglueBook(item, rank) {
             item.chapters.forEach(chapter => chapter.blocks.forEach(block => { block.text = unglue(block.text, rank); }));
-            item.unglued = 2;
+            item.unglued = 3;
             return item;
         }
 
@@ -5273,7 +5279,7 @@
         async function openBook(id) {
             const found = await getBook(id);
             if (!found) return showLibrary();
-            if (found.source === "pdf" && (found.unglued || 0) < 2) {
+            if (found.source === "pdf" && (found.unglued || 0) < 3) {
                 const rank = await loadWordRank().catch(() => null);
                 if (rank) { unglueBook(found, rank); putBook(found).catch(() => {}); }
             }
