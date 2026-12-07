@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "104";
+    const APP_VERSION = "105";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6143,6 +6143,7 @@
         let bg = saved().bg || (saved().mix ? "mix" : "");
         if (!/^(alpha|beta|gamma)[12]$|^mix$/.test(bg)) bg = "";
         let mix = bg === "mix";
+        let ptAll = Boolean(saved().ptAll);   // true: every line shows its translation under the English
         const BG_NOTE = {
             mix: "Tocando junto com a música de outros apps. No modo silencioso fica mudo, e para com a tela bloqueada.",
             binaural: "Use fones de ouvido: o efeito binaural só funciona com um som diferente em cada ouvido."
@@ -6193,7 +6194,7 @@
             stopSynth();
             startSynth(m[1], m[2]);
         }
-        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate, bg })); } catch (error) { /* ignore */ } };
+        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate, bg, ptAll })); } catch (error) { /* ignore */ } };
         // "ambient" mixes with other apps' audio (but obeys the silent switch and stops when locked);
         // "playback" (default) pauses them and keeps playing with the screen locked.
         const setSession = () => { try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "playback"; } catch (error) { /* ignore */ } };
@@ -6214,6 +6215,7 @@
                         <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
                     </button>
                     <button type="button" class="ear-pos" data-act="goto" aria-label="Ir para a palavra número…"></button>
+                    <button type="button" class="ear-ptall" data-act="ptall" aria-pressed="false" aria-label="Mostrar sempre a tradução">${TRANSLATE_ICON}</button>
                     <label class="ear-mix" aria-pressed="false">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
                         <select class="ear-bg" aria-label="Som de fundo">
@@ -6245,6 +6247,11 @@
             els.earView.querySelector(".ear-rate").value = String(saved().rate || 1);
             els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(Boolean(bg)));
             els.earView.querySelector(".ear-bg").value = bg;
+            paintPtAll();
+        }
+        function paintPtAll() {
+            els.earView.classList.toggle("pt-all", ptAll);
+            els.earView.querySelector(".ear-ptall").setAttribute("aria-pressed", String(ptAll));
         }
 
         const linesEl = () => els.earView.querySelector(".ear-lines");
@@ -6281,7 +6288,7 @@
                 const [head, verbs] = String(pt).split(/ · (.*)/s);
                 if (verbs) loadPastTable().then(table => {
                     const pp = table[word]?.[1] === "pp";
-                    const done = [...new Set(verbs.split(" · ").map(v => conjugatePast(v, pp) || v))];
+                    const done = EN_PAST_PT[word] || [...new Set(verbs.split(" · ").map(v => conjugatePast(v, pp) || v))];
                     ptEl.textContent = `${pp ? "particípio" : "passado"} de ${head.slice(11)} · ${done.join(" · ")}`;
                 });
             }
@@ -6467,6 +6474,12 @@
             const act = event.target.closest("[data-act]")?.dataset.act;
             if (act === "play") {
                 if (audio.paused) play(); else audio.pause();
+                return;
+            }
+            if (act === "ptall") {
+                ptAll = !ptAll;
+                paintPtAll();
+                save();
                 return;
             }
             if (act === "goto") {
