@@ -1820,6 +1820,28 @@ button {
     font-variant-numeric: tabular-nums;
 }
 
+.ear-bar .ear-mix {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-2);
+}
+
+.ear-mix svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.ear-bar .ear-mix[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+}
+
 .ear-rate {
     padding: 4px 6px;
     border: 1px solid var(--line);
