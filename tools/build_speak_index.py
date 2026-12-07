@@ -6,7 +6,7 @@ One row per single word, most used first: [word, ipa, audio number or 0, short P
 Sources: data/02_cards_words.json (word, IPA, frequency), data/audio_map.json (recordings),
 data/listen/*.json (short translations, see data/listen/SOURCES.md).
 """
-import json, re, glob, os
+import json, sys, re, glob, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cards = json.load(open(os.path.join(ROOT, "data/02_cards_words.json")))
@@ -130,6 +130,11 @@ for word, ipa, rank in sorted(best.values(), key=lambda r: r[2]):
     path = audio.get(word) or audio.get(word.lower()) or ""
     m = re.fullmatch(r"audio_all/(\d+)\.mp3", path)
     rows.append([word, ipa.strip("/"), int(m.group(1)) if m else 0, gloss.get(word.lower(), "")])
+
+# People's names only ("john", "harris") are not practice words.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from person_names import PERSON_NAMES
+rows = [row for row in rows if row[0].lower() not in PERSON_NAMES]
 
 out = os.path.join(ROOT, "data/listen/speak.json")
 json.dump({"words": rows}, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
