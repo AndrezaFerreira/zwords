@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "88";
+    const APP_VERSION = "89";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1098,6 +1098,7 @@
     /** Part of speech of a tap/target, for the header. */
     function targetPos(target, pick) {
         if (target.isPhrase) return phrasePos(target.senses);
+        if (target.posHint === "verb" && target.form && target.form !== target.key) return "verb";    // "welled", "went"
         return pick?.pos || target.translations?.[0]?.[1] || target.senses?.[0]?.[0] || "";
     }
 
@@ -1201,6 +1202,11 @@
         const form = tokens[index].w;
         let { key, entry } = await Dict.lemma(form);
         const hint = contextHint(tokens, index);
+        // "welled", "went": a past form of the base is the verb, not "well" the adverb.
+        if (!hint.pos && key !== form && entry && (/ed$/.test(form) || (await Dict.forms())[form] === key)
+            && (entry[1].some(([pos]) => String(pos).toLowerCase() === "verb") || (entry[2] || []).some(([, pos]) => pos === "verb"))) {
+            hint.pos = "verb";
+        }
         if (key !== form && hint.pos === "noun" && /(?:ing|ed)$/.test(form)) {
             const own = await Dict.entry(form).catch(() => null);      // "the meeting", "a painting"
             if (own) { key = form; entry = own; }
@@ -1325,6 +1331,7 @@
             alternatives: alternatives.filter(a => fold(a) !== fold(gloss)),
             collocation,
             pos: sense ? sense[0] : (pick.pos || target.posHint || aiPos || ""),
+            aiPos,
             definition: sense ? sense[1] : "",
             senseId: sense ? sense[3] : "",
             viaNetwork: Boolean(contextual)
@@ -2318,6 +2325,9 @@
             const others = (meaning.alternatives.length ? meaning.alternatives : pick.top)
                 .filter(t => fold(t) !== fold(meaning.gloss)).slice(0, 2);
             Bubble.fillWords(bubble, [meaning.gloss, ...others], true);
+            // The label follows the meaning shown ("well · verbo" for "transbordar").
+            const pos = target.isPhrase ? "" : (meaning.aiPos || meaning.pos);
+            if (pos) Bubble.label(bubble, headerLabel(target.headword, pos, target.level));
         }).catch(() => {});
 
         saveTarget(target, sentence, translationPromise, meaningPromise);
