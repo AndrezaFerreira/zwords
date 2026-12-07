@@ -4994,11 +4994,14 @@
             const many = Math.max(4, pages / 400);
             // repeated short lines that never end a sentence: page furniture
             const furniture = new Set([...count].filter(([k, n]) => n >= many && k.length > 1 && !/[.!?]["”’)]?$/.test(k) && k.split(" ").length <= 12).map(([k]) => k));
-            const tails = [...furniture].filter(k => k.length >= 20);
+            // the same lines inside paragraphs, digits and months as in the key ("© # nature publishing group")
+            const tailRes = [...furniture].filter(k => k.length >= 20).map(k => new RegExp(
+                k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/#/g, "\\d+").replace(/@/g, MONTHS.source).replace(/ /g, "\\s*"), "gi"));
             const isFurniture = block => {
                 const k = key(block.text);
                 return furniture.has(k) || (!/^[a-z]$/i.test(block.text) && PAGE_NUMBER.test(block.text)) || /^[\W_]*$/.test(block.text) ||
-                    (/©|\bcopyright\b/i.test(block.text) && block.text.length < 120 && !/[a-z]{3,}[.!?]$/.test(block.text));
+                    (/©|\bcopyright\b/i.test(block.text) && block.text.length < 120 && !/[a-z]{3,}[.!?]$/.test(block.text)) ||
+                    (block.text.length < 200 && /^©|all rights reserved/i.test(block.text) && (block.text.replace(/all rights reserved|part of/gi, "").match(/\b[a-z]{2,}\b/g) || []).length <= 3);
             };
             // running prose (not a title, a table row or a header): mostly lowercase words
             const prose = (text, min = 6) => {
@@ -5008,15 +5011,14 @@
             };
             item.chapters.forEach(chapter => {
                 let list = chapter.blocks.map(b => ({ ...b, text: b.text.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim() }));
-                list = list.filter(b => b.h || !isFurniture(b));
-                // furniture glued onto the end of a paragraph: "…the end. © 1992 Nature Publishing Group http://…"
+                // furniture glued into a paragraph: "…learned about the © 1992 Nature Publishing Group http://…"
                 list.forEach(b => {
                     if (b.h) return;
-                    for (const tail of tails) {
-                        const k = key(b.text);
-                        if (k.endsWith(tail) && k.length > tail.length + 20) { b.text = b.text.slice(0, b.text.length - tail.length).trim(); break; }
-                    }
+                    for (const re of tailRes) b.text = b.text.replace(re, " ");
+                    // what an earlier cleanup left behind: "…about the © 1"
+                    b.text = b.text.replace(/\s*©\s*\d{0,4}\s*$/, "").replace(/\s+/g, " ").trim();
                 });
+                list = list.filter(b => b.h || !isFurniture(b));
                 const out = [];
                 for (let i = 0; i < list.length; i++) {
                     const b = list[i];
@@ -5052,7 +5054,7 @@
                 chapter.blocks = joined.filter(b => b.text);
             });
             item.chapters = item.chapters.filter(chapter => chapter.blocks.length);
-            item.tidied = 1;
+            item.tidied = 2;
             return item;
         }
 
@@ -5462,8 +5464,8 @@
         async function openBook(id) {
             const found = await getBook(id);
             if (!found) return showLibrary();
-            if (found.source === "pdf" && (!found.tidied || (found.unglued || 0) < 4)) {
-                if (!found.tidied) tidyBook(found);
+            if (found.source === "pdf" && ((found.tidied || 0) < 2 || (found.unglued || 0) < 4)) {
+                if ((found.tidied || 0) < 2) tidyBook(found);
                 const rank = found.unglued >= 4 ? null : await loadWordRank().catch(() => null);
                 if (rank) unglueBook(found, rank);
                 putBook(found).catch(() => {});
