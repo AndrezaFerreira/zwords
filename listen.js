@@ -4977,6 +4977,85 @@
             return item;
         }
 
+        /**
+         * Cleans a PDF book's paragraphs after import: drops running headers/footers that slipped
+         * through ("© 1994 Nature Publishing Group", "npg", page numbers), joins a drop cap to its
+         * word ("T" + "he gene…"), and when a caption or box cuts a sentence ("…by the Institute of"
+         * | caption | "religion…"), brings the rest of the sentence back next to its start.
+         */
+        const MONTHS = /\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\b/g;
+        function tidyBook(item) {
+            const key = text => text.toLowerCase().replace(/\d+/g, "#").replace(MONTHS, "@").replace(/\s+/g, " ").trim();
+            const count = new Map();
+            item.chapters.forEach(chapter => chapter.blocks.forEach(block => {
+                if (!block.h && block.text.length < 100) count.set(key(block.text), (count.get(key(block.text)) || 0) + 1);
+            }));
+            const pages = item.chapters.reduce((sum, chapter) => sum + chapter.blocks.length, 0);
+            const many = Math.max(4, pages / 400);
+            // repeated short lines that never end a sentence: page furniture
+            const furniture = new Set([...count].filter(([k, n]) => n >= many && k.length > 1 && !/[.!?]["”’)]?$/.test(k) && k.split(" ").length <= 12).map(([k]) => k));
+            const tails = [...furniture].filter(k => k.length >= 20);
+            const isFurniture = block => {
+                const k = key(block.text);
+                return furniture.has(k) || (!/^[a-z]$/i.test(block.text) && PAGE_NUMBER.test(block.text)) || /^[\W_]*$/.test(block.text) ||
+                    (/©|\bcopyright\b/i.test(block.text) && block.text.length < 120 && !/[a-z]{3,}[.!?]$/.test(block.text));
+            };
+            // running prose (not a title, a table row or a header): mostly lowercase words
+            const prose = (text, min = 6) => {
+                const words = text.split(" ");
+                return words.length >= min && !/\bvolume\s+\d/i.test(text) &&
+                    (text.match(/(?:^|\s)[a-z][a-z'’-]*/g) || []).length >= words.length * 0.5;
+            };
+            item.chapters.forEach(chapter => {
+                let list = chapter.blocks.map(b => ({ ...b, text: b.text.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim() }));
+                list = list.filter(b => b.h || !isFurniture(b));
+                // furniture glued onto the end of a paragraph: "…the end. © 1992 Nature Publishing Group http://…"
+                list.forEach(b => {
+                    if (b.h) return;
+                    for (const tail of tails) {
+                        const k = key(b.text);
+                        if (k.endsWith(tail) && k.length > tail.length + 20) { b.text = b.text.slice(0, b.text.length - tail.length).trim(); break; }
+                    }
+                });
+                const out = [];
+                for (let i = 0; i < list.length; i++) {
+                    const b = list[i];
+                    const last = out[out.length - 1];
+                    // drop cap: "T" then "he gene…"
+                    if (last && !last.h && /^[A-Za-z]$/.test(last.text) && !b.h && /^[a-z]/.test(b.text)) {
+                        last.text = last.text.toUpperCase() + b.text;
+                        continue;
+                    }
+                    out.push(b);
+                    // a sentence cut by a caption/box: its rest is the next lowercase paragraph within 4
+                    // Only when everything in between is a whole paragraph of its own (a caption or box:
+                    // starts with a capital, ends a sentence), never a title or a table row.
+                    if (!b.h && b.text.length >= 60 && prose(b.text) && /[a-z,]$/.test(b.text)) {
+                        for (let k = i + 1; k <= i + 4 && k < list.length; k++) {
+                            const x = list[k];
+                            if (k > i + 1 && !x.h && /^[a-z]/.test(x.text) && prose(x.text, 3)) {
+                                b.text = joinLines(b.text, x.text);
+                                list.splice(k, 1);
+                                break;
+                            }
+                            if (x.h || !/^[A-Z•■"“(]/.test(x.text) || !/[.!?]["”’)]?$/.test(x.text) || /(?:\bal|\b[A-Z])\.$/.test(x.text)) break;
+                        }
+                    }
+                }
+                // a paragraph that still runs on into the next one
+                const joined = [];
+                out.forEach(b => {
+                    const last = joined[joined.length - 1];
+                    if (last && !last.h && !b.h && /[a-z,-]$/.test(last.text) && /^[a-z]/.test(b.text)) last.text = joinLines(last.text, b.text);
+                    else joined.push(b);
+                });
+                chapter.blocks = joined.filter(b => b.text);
+            });
+            item.chapters = item.chapters.filter(chapter => chapter.blocks.length);
+            item.tidied = 1;
+            return item;
+        }
+
         const median = values => {
             const sorted = values.filter(v => v > 0).sort((a, b) => a - b);
             return sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
@@ -5219,6 +5298,7 @@
                 link.click();
                 setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 60000);
             }
+            tidyBook(result);
             return rank ? unglueBook(result, rank) : result;
         }
 
@@ -5326,9 +5406,11 @@
         async function openBook(id) {
             const found = await getBook(id);
             if (!found) return showLibrary();
-            if (found.source === "pdf" && (found.unglued || 0) < 4) {
-                const rank = await loadWordRank().catch(() => null);
-                if (rank) { unglueBook(found, rank); putBook(found).catch(() => {}); }
+            if (found.source === "pdf" && (!found.tidied || (found.unglued || 0) < 4)) {
+                if (!found.tidied) tidyBook(found);
+                const rank = found.unglued >= 4 ? null : await loadWordRank().catch(() => null);
+                if (rank) unglueBook(found, rank);
+                putBook(found).catch(() => {});
             }
             book = found;
             const pos = readPosition(id);
