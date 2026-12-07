@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "93";
+    const APP_VERSION = "94";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1167,6 +1167,15 @@
         went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"]
     };
 
+    // Words ending like an infinitive that are not verbs.
+    const PT_NOT_VERBS = new Set(["similar", "familiar", "popular", "particular", "regular", "singular", "peculiar",
+        "militar", "lugar", "mar", "bar", "par", "polar", "solar", "lunar", "escolar", "celular", "nuclear", "exemplar",
+        "auxiliar", "titular", "vulgar", "angular", "circular", "muscular", "secular", "molecular", "linear", "ímpar",
+        "ar", "dólar", "açúcar", "colher", "mulher", "elixir", "lar", "altar", "luar", "milhar", "pilar", "colar",
+        "jantar", "olhar", "estar-se", "talher", "ter-se", "major", "menor", "maior", "melhor", "pior", "cor", "dor",
+        "amor", "flor", "valor", "calor", "senhor", "favor", "autor", "ator", "motor", "setor", "sabor", "humor",
+        "interior", "exterior", "superior", "inferior", "anterior", "posterior", "posterior", "redor", "tumor", "vapor"]);
+
     /** "controlar" → "controlou" (or "controlado"); "desistir de" → "desistiu de"; null if not a verb. */
     function conjugatePast(text, participle) {
         const words = String(text || "").trim().split(/\s+/);
@@ -1174,7 +1183,8 @@
         if (!match) return null;
         const verb = match[1].toLowerCase();
         const clitic = match[2] || "";
-        if (!/(?:ar|er|ir|or|ôr)$/.test(verb) || verb.length < 3) return null;
+        if (!/(?:ar|er|ir|or|ôr)$/.test(verb) || verb.length < 3 || PT_NOT_VERBS.has(verb)) return null;
+        if (/or$/.test(verb) && !/p[oô]r$/.test(verb)) return null;           // "valor", "motor": only -por verbs
         let out;
         if (participle) {
             out = PT_PARTICIPLE[verb] || (verb.endsWith("ar") ? verb.slice(0, -2) + "ado" : verb.endsWith("or") || verb.endsWith("ôr") ? verb.slice(0, -2) + "osto" : verb.slice(0, -2) + "ido");
@@ -1291,8 +1301,14 @@
             const row = (await loadPastTable())[form];
             if (row && row[0] !== form) {
                 const baseEntry = await Dict.entry(row[0]).catch(() => null);
-                const list = translationsFor(row[0], baseEntry).filter(([, pos]) => pos === "verb" || !pos);
+                const list = translationsFor(row[0], baseEntry)
+                    .filter(([text, pos]) => (pos === "verb" || !pos) && conjugatePast(text, false));
                 if (list.length) alsoPast = { base: row[0], kind: row[1] === "pp" ? "pp" : "past", translations: list };
+                // "upped" has its own entry ("aumentar"): it is a past form, so its verbs go to the past.
+                else {
+                    pastKind = row[1] === "pp" ? "pp" : "past";
+                    if (!hint.pos) hint.pos = "verb";
+                }
             }
         }
         // "thriving": its own translations ("próspero") first, then those of "thrive".
@@ -7294,6 +7310,6 @@
     ensureLatestVersion();
 
     // Exposed for automated tests only.
-    window.__zwordsListen = { FileSound, Radio, Ear, tsToAdts, Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
+    window.__zwordsListen = { FileSound, Radio, Ear, pickTranslations, tsToAdts, Books, ZWordsLink, Video, groupCues, WikiTranslations, Wiki, ensureExtras, newSenses, markSentence, extractMarked, chunkSentence, focusSentence, refreshOutdated, MEANING_VERSION, addFinal, setInterim, explain, explainTarget, resolveTarget, Phrasal, Dict, Translate, Store, splitSentences, tokenize };
 
 })();
