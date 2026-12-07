@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen123";
+    "zwords-static-v20261128-listen124";
 
 // v2: a small cache of the last ~2,000 files used. The old v1 (the full
 // 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
@@ -173,6 +173,17 @@ self.addEventListener(
             requestURL.origin
             !==
             self.location.origin
+        ) {
+            return;
+        }
+
+
+        // Palavras (ear training): long audio blocks streamed with Range
+        // requests -- straight from the network, never cached here.
+        if (
+            requestURL.pathname.includes(
+                "/ear/"
+            )
         ) {
             return;
         }
