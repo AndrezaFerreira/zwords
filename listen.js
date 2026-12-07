@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "105";
+    const APP_VERSION = "106";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6187,6 +6187,19 @@
             gain.gain.setTargetAtTime(level === "2" ? 0.068 : 0.034, context.currentTime, 0.8);
             synth = { ctx: context, gain, nodes, key: kind + level };
         }
+        // iPhone suspends the audio context while paused and only lets it start
+        // again inside a tap, so the play tap wakes it before the voice starts.
+        function wakeSynth() {
+            if (!/^(alpha|beta|gamma)[12]$/.test(bg || "")) return;
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            context = context || new AudioContextClass();
+            if (context.state !== "running") context.resume().catch(() => {});
+            const unlock = context.createBufferSource();
+            unlock.buffer = context.createBuffer(1, 1, 22050);
+            unlock.connect(context.destination);
+            unlock.start(0);
+        }
         function syncBg() {
             const m = /^(alpha|beta|gamma)([12])$/.exec(bg || "");
             if (!m || audio.paused) { stopSynth(); return; }
@@ -6473,7 +6486,7 @@
         els.earView.addEventListener("click", event => {
             const act = event.target.closest("[data-act]")?.dataset.act;
             if (act === "play") {
-                if (audio.paused) play(); else audio.pause();
+                if (audio.paused) { wakeSynth(); play(); } else audio.pause();
                 return;
             }
             if (act === "ptall") {
