@@ -15,6 +15,11 @@ ADJECTIVES = {"wicked", "renowned", "famed", "disinterested", "tiered", "throate
               "flanged", "liquored", "trousered"}
 
 
+# Irregular verbs whose "-ed" (or old) variant is a misspelling or archaic: "payed" (paid), "flied" (flew).
+WRONG_IRREGULAR = {"payed", "grinded", "forbad", "flied", "waked", "spitted", "bended", "forewent", "forwent",
+                   "teared", "winded", "overlayed", "blest"}
+
+
 def is_verb(base):
     return bool(wordnet.lemmas(base.replace(" ", "_"), "v"))
 

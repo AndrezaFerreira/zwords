@@ -54,7 +54,7 @@
     const byWord = new Map();
 
     // Past forms (data/listen/speak_past.json, tools/build_speak_past.py).
-    const PAST_VERSION = "6";
+    const PAST_VERSION = "7";
     const byKey = new Map();                              // "read·both" → the past "read" card
     const keyOf = entry => entry.key || entry.word.toLowerCase();
     let pastIrregular = [];
