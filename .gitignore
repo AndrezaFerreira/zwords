@@ -3,3 +3,4 @@ audio/
 images/
 tools/.cache/
 .claude/settings.local.json
+tools/__pycache__/
