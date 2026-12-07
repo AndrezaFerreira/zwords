@@ -1185,16 +1185,31 @@
         const clitic = match[2] || "";
         if (!/(?:ar|er|ir|or|ôr)$/.test(verb) || verb.length < 3 || PT_NOT_VERBS.has(verb)) return null;
         if (/or$/.test(verb) && !/p[oô]r$/.test(verb)) return null;           // "valor", "motor": only -por verbs
+        // Compounds of irregular verbs: "abster" → absteve, "intervir" → interveio, "descrever" → descrito.
+        const compound = (table, list) => {
+            const base = list.find(([pre, root]) => verb === pre + root && table[root]);
+            return base ? base[0] + table[base[1]] : "";
+        };
+        const PRE_IRREGULAR = [...["abs", "con", "de", "entre", "man", "ob", "re", "sus"].map(p => [p, "ter"]),
+            ...["inter", "pro", "con", "ad", "sobre"].map(p => [p, "vir"]),
+            ...["pre", "ante", "entre", "re"].map(p => [p, "ver"]),
+            ...["des", "re", "satis", "lique", "putre", "estupe"].map(p => [p, "fazer"]),
+            ...["pre", "contra", "ben", "mal"].map(p => [p, "dizer"]),
+            ...["re"].map(p => [p, "trazer"])];
+        const PRE_PARTICIPLE = [...PRE_IRREGULAR.filter(([, r]) => r !== "ter"),
+            ...["en", "des", "redes", "re"].map(p => [p, "cobrir"]),
+            ...["boqui", "re", "entre"].map(p => [p, "abrir"]),
+            ...["re"].map(p => [p, "imprimir"])];
         let out;
         if (participle) {
-            out = PT_PARTICIPLE[verb] || (verb.endsWith("ar") ? verb.slice(0, -2) + "ado" : verb.endsWith("or") || verb.endsWith("ôr") ? verb.slice(0, -2) + "osto" : verb.slice(0, -2) + "ido");
+            out = PT_PARTICIPLE[verb] || compound(PT_PARTICIPLE, PRE_PARTICIPLE) || verb.replace(/screver$/, "scrito").replace(/^.*[^o]$/, "") || (verb.endsWith("ar") ? verb.slice(0, -2) + "ado" : verb.endsWith("or") || verb.endsWith("ôr") ? verb.slice(0, -2) + "osto" : verb.slice(0, -2) + "ido");
         } else {
-            out = PT_PRETERITE[verb] || (verb.endsWith("ar") ? verb.slice(0, -2) + "ou"
+            out = PT_PRETERITE[verb] || compound(PT_PRETERITE, PRE_IRREGULAR) || (verb.endsWith("ar") ? verb.slice(0, -2) + "ou"
                 : verb.endsWith("er") ? verb.slice(0, -2) + "eu"
                 : verb.endsWith("ir") ? verb.slice(0, -2) + "iu"
                 : verb.slice(0, -2) + "ôs");
         }
-        return [out + clitic, ...words.slice(1)].join(" ");
+        return [out + (participle ? "" : clitic), ...words.slice(1)].join(" ");
     }
 
     /** The target's translations moved to the past; the base form's ones when none is a verb. */

@@ -70,7 +70,7 @@
             const key = entry.word.toLowerCase();
             if (!byWord.has(key)) byWord.set(key, entry);
         }
-        const of = (base, pt) => pt ? `${base} (${pt})` : base;
+        const of = (base, pt) => pt ? `${base} (${pt.split(" · ")[0]})` : base;
         const KIND = { past: "passado de", pp: "particípio de", both: "passado e particípio de" };
         // A form spelled like the verb (put, read) is its own card: "read·past" keeps its own score.
         pastIrregular = past.irregular.map(([base, pt, word, ipa, audioPath, kind, same]) =>
