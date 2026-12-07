@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "102";
+    const APP_VERSION = "103";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6138,8 +6138,24 @@
 
         const saved = () => { try { return JSON.parse(localStorage.getItem("zwl_ear") || "null") || {}; } catch (error) { return {}; } };
         let mixNote = 0;
-        let mix = Boolean(saved().mix);       // true: plays along with music from other apps
-        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate, mix })); } catch (error) { /* ignore */ } };
+        // Background: "" (none), a study sound under the voice ("brown1" … "rain2": sound + level),
+        // or "mix" (plays along with music from other apps).
+        let bg = saved().bg || (saved().mix ? "mix" : "");
+        let mix = bg === "mix";
+        const bgAudio = new Audio();
+        bgAudio.loop = true;
+        bgAudio.preload = "none";
+        const BG_NOTE = {
+            mix: "Tocando junto com a música de outros apps. No modo silencioso fica mudo, e para com a tela bloqueada."
+        };
+        function syncBg() {
+            const sound = bg && bg !== "mix" ? `ear/bg/${bg}.mp3?v=1` : "";
+            if (!sound || audio.paused) { bgAudio.pause(); }
+            if (!sound) return;
+            if (!bgAudio.src.endsWith(sound)) bgAudio.src = sound;
+            if (!audio.paused) bgAudio.play().catch(() => {});
+        }
+        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate, bg })); } catch (error) { /* ignore */ } };
         // "ambient" mixes with other apps' audio (but obeys the silent switch and stops when locked);
         // "playback" (default) pauses them and keeps playing with the screen locked.
         const setSession = () => { try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "playback"; } catch (error) { /* ignore */ } };
@@ -6160,9 +6176,25 @@
                         <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
                     </button>
                     <button type="button" class="ear-pos" data-act="goto" aria-label="Ir para a palavra número…"></button>
-                    <button type="button" class="ear-mix" data-act="mix" aria-pressed="false" aria-label="Tocar junto com a música de outros apps">
+                    <label class="ear-mix" aria-pressed="false">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-                    </button>
+                        <select class="ear-bg" aria-label="Som de fundo">
+                            <option value="">Sem som de fundo</option>
+                            <optgroup label="Ruído marrom">
+                                <option value="brown1">Ruído marrom · baixo</option>
+                                <option value="brown2">Ruído marrom · médio</option>
+                            </optgroup>
+                            <optgroup label="Ruído rosa">
+                                <option value="pink1">Ruído rosa · baixo</option>
+                                <option value="pink2">Ruído rosa · médio</option>
+                            </optgroup>
+                            <optgroup label="Chuva">
+                                <option value="rain1">Chuva · baixo</option>
+                                <option value="rain2">Chuva · médio</option>
+                            </optgroup>
+                            <option value="mix">Música de outro app</option>
+                        </select>
+                    </label>
                     <select class="ear-rate" aria-label="Velocidade">
                         <option value="0.75">0.75×</option>
                         <option value="1" selected>1×</option>
@@ -6173,7 +6205,8 @@
                 <p class="ear-status" hidden></p>
                 <div class="lines ear-lines bubble-host"></div>`;
             els.earView.querySelector(".ear-rate").value = String(saved().rate || 1);
-            els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(mix));
+            els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(Boolean(bg)));
+            els.earView.querySelector(".ear-bg").value = bg;
         }
 
         const linesEl = () => els.earView.querySelector(".ear-lines");
@@ -6300,8 +6333,9 @@
             try { source?.stop(); } catch (error) { /* already stopped */ }
             paintPlay();
             tick();
+            syncBg();
         });
-        audio.addEventListener("pause", () => { paintPlay(); save(); });
+        audio.addEventListener("pause", () => { paintPlay(); save(); syncBg(); });
         audio.addEventListener("ended", async () => {
             if (!index || part >= index.parts) {
                 paintPlay();
@@ -6397,17 +6431,6 @@
                 if (audio.paused) play(); else audio.pause();
                 return;
             }
-            if (act === "mix") {
-                mix = !mix;
-                els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(mix));
-                save();
-                setSession();
-                if (!audio.paused) { audio.pause(); play(); }   // the new mode takes effect on play
-                status(mix ? "Tocando junto com a música de outros apps. No modo silencioso fica mudo, e para com a tela bloqueada." : "");
-                clearTimeout(mixNote);
-                if (mix) mixNote = setTimeout(() => status(""), 5000);
-                return;
-            }
             if (act === "goto") {
                 const n = Number(prompt(`Ir para a palavra número (1 a ${fmt(index?.total || 1)}):`, String(first + Math.max(current, 0))));
                 if (n) goTo(n).catch(() => status("Não consegui carregar essa parte."));
@@ -6428,6 +6451,19 @@
         });
 
         els.earView.addEventListener("change", event => {
+            if (event.target.matches(".ear-bg")) {
+                bg = event.target.value;
+                mix = bg === "mix";
+                els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(Boolean(bg)));
+                save();
+                setSession();
+                if (mix && !audio.paused) { audio.pause(); play(); }   // the new mode takes effect on play
+                syncBg();
+                status(BG_NOTE[bg] || "");
+                clearTimeout(mixNote);
+                if (BG_NOTE[bg]) mixNote = setTimeout(() => status(""), 5000);
+                return;
+            }
             if (event.target.matches(".ear-rate")) {
                 audio.playbackRate = Number(event.target.value) || 1;
                 save();
