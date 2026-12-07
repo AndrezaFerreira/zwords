@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "89";
+    const APP_VERSION = "90";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6132,14 +6132,22 @@
         }
 
         function say(entry) {
-            const start = entry[2] / 1000;
-            const end = entry[3] / 1000;
+            // A margin on both sides (the block has 2 s of silence around each word),
+            // and it stops by the audio's own clock: iPhone starts the sound late.
+            const start = Math.max(0, entry[2] / 1000 - 0.15);
+            const end = entry[3] / 1000 + 0.35;
             clearTimeout(voiceStop);
             voice.pause();
-            try { voice.currentTime = Math.max(0, start - 0.05); } catch (error) { /* not loaded yet */ }
+            try { voice.currentTime = start; } catch (error) { /* not loaded yet */ }
+            const watch = () => {
+                if (voice.paused) return;
+                if (voice.currentTime >= end) { voice.pause(); return; }
+                requestAnimationFrame(watch);
+            };
             voice.play().then(() => {
-                if (Math.abs(voice.currentTime - start) > 0.5) voice.currentTime = Math.max(0, start - 0.05);
-                voiceStop = setTimeout(() => voice.pause(), (end - start) * 1000 + 300);
+                if (Math.abs(voice.currentTime - start) > 0.5) voice.currentTime = start;
+                watch();
+                voiceStop = setTimeout(() => voice.pause(), (end - start) * 1000 + 2000);   // safety net
             }).catch(() => {});
         }
 
