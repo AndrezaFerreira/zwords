@@ -5070,7 +5070,8 @@
                 const [a, b, c, d, x, y] = item.transform;
                 const size = Math.hypot(c, d) || item.height || 10;
                 const width = item.width || 0;
-                if (line && Math.abs(y - line.y) < size * 0.5 && x > line.x1 - size) {
+                // a wide gap on the same line is the gutter between two columns: a new line
+                if (line && Math.abs(y - line.y) < size * 0.5 && x > line.x1 - size && x - line.x1 < size * 1.2) {
                     const gap = x - line.x1;
                     if (gap > size * 0.12 && !/\s$/.test(line.text) && !/^\s/.test(item.str)) line.text += " ";
                     line.text += item.str;
@@ -5082,7 +5083,57 @@
                 }
             }
             lines.forEach(l => { l.text = l.text.replace(/\s+/g, " ").trim(); });
-            return lines.filter(l => l.text);
+            return orderColumns(lines.filter(l => l.text));
+        }
+
+        /**
+         * Two columns read row by row (old scans: "…prostate cancer. shown to reduce…") → the
+         * left column first, then the right one. A line across both columns (a title) keeps its
+         * place and starts a new pair of columns below it.
+         */
+        function orderColumns(lines) {
+            if (lines.length < 10) return lines;
+            const x0 = Math.min(...lines.map(l => l.x0));
+            const x1 = Math.max(...lines.map(l => l.x1));
+            const width = x1 - x0;
+            const size = median(lines.map(l => l.size)) || 10;
+            // where the right column starts: the most common start in the middle of the page
+            const starts = new Map();
+            lines.forEach(l => {
+                if (l.x0 > x0 + width * 0.3 && l.x0 < x0 + width * 0.7) {
+                    const k = Math.round(l.x0 / size);
+                    starts.set(k, (starts.get(k) || 0) + 1);
+                }
+            });
+            const top = [...starts].sort((a, b) => b[1] - a[1])[0];
+            if (!top || top[1] < 5) return lines;
+            const gutter = (top[0] - 1) * size;
+            const side = l => (l.x0 >= gutter ? "R" : l.x1 <= gutter + size * 0.5 ? "L" : "S");
+            let sides = lines.map(side);
+            // above or below the right column (running header, page number): keeps its place
+            const rightYs = lines.filter((l, i) => sides[i] === "R").map(l => l.y);
+            const topY = Math.max(...rightYs), bottomY = Math.min(...rightYs);
+            sides = sides.map((s, i) => (s === "L" && (lines[i].y > topY + size * 1.5 || lines[i].y < bottomY - size * 1.5) ? "S" : s));
+            const n = side => sides.filter(s => s === side).length;
+            if (n("L") < 5 || n("R") < 5 || n("S") > lines.length * 0.2) return lines;
+            // already in column order (all the left column, then the right): nothing to do
+            const switches = sides.filter((s, i) => i && s !== "S" && sides[i - 1] !== "S" && s !== sides[i - 1]).length;
+            if (switches < 4) return lines;
+            const colLeft = { L: Math.min(...lines.filter((l, i) => sides[i] === "L").map(l => l.x0)), R: Math.min(...lines.filter((l, i) => sides[i] === "R").map(l => l.x0)) };
+            const colRight = { L: Math.max(...lines.filter((l, i) => sides[i] === "L").map(l => l.x1)), R: x1 };
+            const out = [];
+            let left = [], right = [];
+            const flush = () => { out.push(...left, ...right); left = []; right = []; };
+            lines.forEach((l, i) => {
+                const s = sides[i];
+                if (s === "S") { flush(); out.push(l); return; }
+                l.col = s;
+                l.colLeft = colLeft[s];
+                l.colRight = colRight[s];
+                (s === "L" ? left : right).push(l);
+            });
+            flush();
+            return out;
         }
 
         const pageKey = text => text.toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ").trim();
@@ -5141,9 +5192,14 @@
                     let start = !block || heading || block.h;
                     if (!start && prev) {
                         const gap = prev.y - l.y;
-                        const indented = l.x0 > left + body * 0.8 && l.x0 < left + body * 6;
-                        const shortEnd = prev.x1 < right - Math.max(body * 2.5, (right - left) * 0.3) && /[.!?:"”’)]$/.test(prev.text);
-                        start = gap > lineGap * 1.45 || gap < 0 || indented || shortEnd;
+                        const lineLeft = l.colLeft ?? left;
+                        const prevRight = prev.colRight ?? right;
+                        const prevLeft = prev.colLeft ?? left;
+                        const indented = l.x0 > lineLeft + body * 0.8 && l.x0 < lineLeft + body * 6;
+                        const shortEnd = prev.x1 < prevRight - Math.max(body * 2.5, (prevRight - prevLeft) * 0.3) && /[.!?:"”’)]$/.test(prev.text);
+                        // up to the top of the next column: the same paragraph unless the last one ended
+                        const nextColumn = gap < 0 && l.col && prev.col && l.col !== prev.col && !/[.!?:"”’)]$/.test(prev.text);
+                        start = gap > lineGap * 1.45 || (gap < 0 && !nextColumn) || indented || shortEnd;
                     } else if (!start && !prev) {
                         // first line of a page: carries on unless the last paragraph clearly ended
                         start = /[.!?"”’)]$/.test(block.text) && l.x0 > left + body * 0.8;
