@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "103";
+    const APP_VERSION = "104";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6141,19 +6141,57 @@
         // Background: "" (none), a study sound under the voice ("brown1" … "rain2": sound + level),
         // or "mix" (plays along with music from other apps).
         let bg = saved().bg || (saved().mix ? "mix" : "");
+        if (!/^(alpha|beta|gamma)[12]$|^mix$/.test(bg)) bg = "";
         let mix = bg === "mix";
-        const bgAudio = new Audio();
-        bgAudio.loop = true;
-        bgAudio.preload = "none";
         const BG_NOTE = {
-            mix: "Tocando junto com a música de outros apps. No modo silencioso fica mudo, e para com a tela bloqueada."
+            mix: "Tocando junto com a música de outros apps. No modo silencioso fica mudo, e para com a tela bloqueada.",
+            binaural: "Use fones de ouvido: o efeito binaural só funciona com um som diferente em cada ouvido."
         };
+        // Binaural beats made live (no file, so no click when a loop restarts):
+        // a tone in each ear, a few Hz apart; the brain hears the difference as a slow pulse.
+        const BEATS = { alpha: [180, 10], beta: [200, 14], gamma: [220, 40] };   // [left Hz, beat Hz]
+        let synth = null;
+        function stopSynth() {
+            if (!synth) return;
+            const { ctx: c, gain, nodes } = synth;
+            synth = null;
+            gain.gain.setTargetAtTime(0, c.currentTime, 0.4);
+            setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch (error) { /* stopped */ } }), 2500);
+        }
+        function startSynth(kind, level) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            context = context || new AudioContextClass();
+            if (context.state !== "running") context.resume().catch(() => {});
+            const [left, beat] = BEATS[kind];
+            const gain = context.createGain();
+            gain.gain.value = 0;
+            const merger = context.createChannelMerger(2);
+            merger.connect(gain).connect(context.destination);
+            const nodes = [];
+            const tone = (freq, amp, channels) => {
+                const osc = context.createOscillator();
+                osc.frequency.value = freq;
+                const g = context.createGain();
+                g.gain.value = amp;
+                osc.connect(g);
+                channels.forEach(ch => g.connect(merger, 0, ch));
+                osc.start();
+                nodes.push(osc);
+            };
+            tone(left, 0.5, [0]);
+            tone(left + beat, 0.5, [1]);
+            tone(left * 1.5, 0.12, [0, 1]);   // a soft fifth in both ears: warmer than a bare tone
+            // About 18 dB (low) or 12 dB (medium) under the voice.
+            gain.gain.setTargetAtTime(level === "2" ? 0.068 : 0.034, context.currentTime, 0.8);
+            synth = { ctx: context, gain, nodes, key: kind + level };
+        }
         function syncBg() {
-            const sound = bg && bg !== "mix" ? `ear/bg/${bg}.mp3?v=1` : "";
-            if (!sound || audio.paused) { bgAudio.pause(); }
-            if (!sound) return;
-            if (!bgAudio.src.endsWith(sound)) bgAudio.src = sound;
-            if (!audio.paused) bgAudio.play().catch(() => {});
+            const m = /^(alpha|beta|gamma)([12])$/.exec(bg || "");
+            if (!m || audio.paused) { stopSynth(); return; }
+            if (synth?.key === bg) return;
+            stopSynth();
+            startSynth(m[1], m[2]);
         }
         const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate, bg })); } catch (error) { /* ignore */ } };
         // "ambient" mixes with other apps' audio (but obeys the silent switch and stops when locked);
@@ -6180,17 +6218,17 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
                         <select class="ear-bg" aria-label="Som de fundo">
                             <option value="">Sem som de fundo</option>
-                            <optgroup label="Ruído marrom">
-                                <option value="brown1">Ruído marrom · baixo</option>
-                                <option value="brown2">Ruído marrom · médio</option>
+                            <optgroup label="Binaural · foco (beta 14 Hz)">
+                                <option value="beta1">Foco · baixo</option>
+                                <option value="beta2">Foco · médio</option>
                             </optgroup>
-                            <optgroup label="Ruído rosa">
-                                <option value="pink1">Ruído rosa · baixo</option>
-                                <option value="pink2">Ruído rosa · médio</option>
+                            <optgroup label="Binaural · calma (alfa 10 Hz)">
+                                <option value="alpha1">Calma · baixo</option>
+                                <option value="alpha2">Calma · médio</option>
                             </optgroup>
-                            <optgroup label="Chuva">
-                                <option value="rain1">Chuva · baixo</option>
-                                <option value="rain2">Chuva · médio</option>
+                            <optgroup label="Binaural · gama 40 Hz">
+                                <option value="gamma1">Gama · baixo</option>
+                                <option value="gamma2">Gama · médio</option>
                             </optgroup>
                             <option value="mix">Música de outro app</option>
                         </select>
@@ -6459,9 +6497,10 @@
                 setSession();
                 if (mix && !audio.paused) { audio.pause(); play(); }   // the new mode takes effect on play
                 syncBg();
-                status(BG_NOTE[bg] || "");
+                const note = BG_NOTE[bg] || (bg ? BG_NOTE.binaural : "");
+                status(note);
                 clearTimeout(mixNote);
-                if (BG_NOTE[bg]) mixNote = setTimeout(() => status(""), 5000);
+                if (note) mixNote = setTimeout(() => status(""), 5000);
                 return;
             }
             if (event.target.matches(".ear-rate")) {
