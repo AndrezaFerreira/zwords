@@ -212,8 +212,9 @@ regular = list(unique.values())
 # Only past forms that exist ("lefted", "missinged", "ridded" are not English).
 from past_filter import real_past
 regular = [row for row in regular if real_past(row[0], row[2])]
-from past_filter import WRONG_IRREGULAR
-irregular = [row for row in irregular if zipf_frequency(row[2], "en") > 0 and row[2] not in WRONG_IRREGULAR]
+from past_filter import WRONG_IRREGULAR, WRONG_IRREGULAR_PAIRS
+irregular = [row for row in irregular if zipf_frequency(row[2], "en") > 0 and row[2] not in WRONG_IRREGULAR
+             and (row[0], row[2]) not in WRONG_IRREGULAR_PAIRS]
 
 # The past forms people use most come first ("used", "looked", "asked"), not "timed" or "manned".
 regular.sort(key=lambda row: -zipf_frequency(row[2], "en"))
