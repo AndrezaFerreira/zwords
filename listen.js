@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "115";
+    const APP_VERSION = "116";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "10";
+    const DICT_VERSION = "11";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1165,7 +1165,11 @@
         had: ["tinha", "teve"], could: ["podia", "poderia", "conseguiu"], would: ["ia", "faria"],
         should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["conseguiu", "pegou", "ficou"],
         went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
-        taken: ["levado", "tomado", "pegado"], wanted: ["queria", "quis"]
+        taken: ["levado", "tomado", "pegado"], wanted: ["queria", "quis"],
+        costed: ["orçou"], interested: ["interessado", "interessou"], based: ["baseado", "baseou"],
+        experienced: ["vivenciou", "experiente"], released: ["lançou", "liberou"], damned: ["maldito", "condenou"],
+        figured: ["imaginou", "calculou"], stepped: ["deu um passo", "pisou"], bedded: ["deitou"],
+        fired: ["atirou", "demitiu"], sexed: ["determinou o sexo"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -1203,14 +1207,15 @@
             ...["re"].map(p => [p, "imprimir"])];
         let out;
         if (participle) {
-            out = PT_PARTICIPLE[verb] || compound(PT_PARTICIPLE, PRE_PARTICIPLE) || verb.replace(/screver$/, "scrito").replace(/^.*[^o]$/, "") || (verb.endsWith("ar") ? verb.slice(0, -2) + "ado" : verb.endsWith("or") || verb.endsWith("ôr") ? verb.slice(0, -2) + "osto" : verb.slice(0, -2) + "ido");
+            out = PT_PARTICIPLE[verb] || compound(PT_PARTICIPLE, PRE_PARTICIPLE) || verb.replace(/screver$/, "scrito").replace(/^.*[^o]$/, "") || (verb.endsWith("ar") ? verb.slice(0, -2) + "ado" : verb.endsWith("or") || verb.endsWith("ôr") ? verb.slice(0, -2) + "osto" : /[aeiou]ir$/.test(verb) ? verb.slice(0, -2) + "ído" : verb.slice(0, -2) + "ido");
         } else {
             out = PT_PRETERITE[verb] || compound(PT_PRETERITE, PRE_IRREGULAR) || (verb.endsWith("ar") ? verb.slice(0, -2) + "ou"
                 : verb.endsWith("er") ? verb.slice(0, -2) + "eu"
                 : verb.endsWith("ir") ? verb.slice(0, -2) + "iu"
                 : verb.slice(0, -2) + "ôs");
         }
-        return [out + (participle ? "" : clitic), ...words.slice(1)].join(" ");
+        // Brazilian order: "se aproximou", not "aproximou-se".
+        return [participle ? out : clitic === "-se" ? "se " + out : out + clitic, ...words.slice(1)].join(" ");
     }
 
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
@@ -6120,7 +6125,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 16;
+        const EAR_VERSION = 17;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
