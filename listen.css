@@ -1815,6 +1815,9 @@ button {
 
 .ear-bar .ear-pos {
     flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 0.85rem !important;
     color: var(--text-2);
     font-size: 0.92rem;
     font-variant-numeric: tabular-nums;
@@ -1902,6 +1905,22 @@ button {
 
 .pt-all .ear-lines .tr-btn {
     display: none;
+}
+
+.ear-bar .ear-ptaudio {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.ear-bar .ear-ptaudio[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
 }
 
 .ear-bar .ear-ptall {
