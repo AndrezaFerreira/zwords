@@ -6342,7 +6342,7 @@
             first = data.first;
             const host = linesEl();
             host.replaceChildren(...words.map((_, i) => lineFor(i)));
-            audio.src = `${base()}/${name}.m4a?v=${EAR_VERSION}`;
+            audio.src = `${base()}/${name}.${withPt ? "m4a" : "mp3"}?v=${EAR_VERSION}`;
             voice.src = audio.src;
             current = -1;
             show(Math.min(Math.max(0, at), words.length - 1), true);
