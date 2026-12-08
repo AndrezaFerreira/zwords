@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "108";
+    const APP_VERSION = "109";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6202,7 +6202,10 @@
         }
         function syncBg() {
             const m = /^(alpha|beta|gamma)([12])$/.exec(bg || "");
-            if (!m || audio.paused) { stopSynth(); return; }
+            // Once started, it keeps going while the words are paused;
+            // only "Sem som de fundo" stops it.
+            if (!m) { stopSynth(); return; }
+            if (audio.paused && !synth) return;
             if (synth?.key === bg) return;
             stopSynth();
             startSynth(m[1], m[2]);
@@ -6522,7 +6525,8 @@
                 save();
                 setSession();
                 if (mix && !audio.paused) { audio.pause(); play(); }   // the new mode takes effect on play
-                syncBg();
+                stopSynth();
+                if (/^(alpha|beta|gamma)[12]$/.test(bg)) { wakeSynth(); startSynth(bg.slice(0, -1), bg.slice(-1)); }
                 const note = BG_NOTE[bg] || (bg ? BG_NOTE.binaural : "");
                 status(note);
                 clearTimeout(mixNote);
