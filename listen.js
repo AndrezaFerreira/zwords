@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "118";
+    const APP_VERSION = "119";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "13";
+    const DICT_VERSION = "14";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1181,7 +1181,13 @@
         dressed: ["se vestiu", "vestiu"], worried: ["preocupado", "preocupou"], surprised: ["surpreso", "surpreendeu"],
         stressed: ["estressado", "enfatizou"], limited: ["limitado", "limitou"], armed: ["armado", "armou"],
         crowded: ["lotado", "aglomerou"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou", "ferida"],
-        shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"]
+        shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
+        soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
+        mistaken: ["enganado"], concerned: ["preocupado", "preocupou"], determined: ["determinado", "determinou"],
+        supposed: ["suposto", "supôs"], hanged: ["enforcou"], afforded: ["proporcionou"], attended: ["compareceu", "frequentou"],
+        exercised: ["se exercitou", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["se uniu"],
+        faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou"], patterned: ["estampado"], crashed: ["bateu", "travou"],
+        packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -6137,7 +6143,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 19;
+        const EAR_VERSION = 20;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
