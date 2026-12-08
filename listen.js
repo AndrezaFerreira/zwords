@@ -6129,7 +6129,7 @@
         let active = false;
         let index = null;               // { parts, per, total } of the current set
         const indexes = {};
-        // "ear": English only; "ear_pt": English, 1 s, its Portuguese translation, then 3 s.
+        // "ear": English only; "ear_pt": English, 3 s, its Portuguese translation, 3 s.
         let withPt = false;
         const base = () => (withPt ? "ear_pt" : "ear");
         let part = 0;                   // 1-based block number
