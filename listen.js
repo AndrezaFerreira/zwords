@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "117";
+    const APP_VERSION = "118";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "12";
+    const DICT_VERSION = "13";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1174,7 +1174,14 @@
         drunk: ["bebido", "bêbado"], worn: ["usado", "vestido"], wondered: ["se perguntou", "imaginou"],
         claimed: ["afirmou", "reivindicou"], expected: ["esperado", "esperou"], weighted: ["ponderado", "pesou"],
         joined: ["se juntou", "entrou"], sat: ["se sentou", "sentou"], shopped: ["fez compras"],
-        addressed: ["abordou", "endereçou"], gunned: ["atirou em"], pained: ["magoou"]
+        addressed: ["abordou", "endereçou"], gunned: ["atirou em"], pained: ["magoou"],
+        born: ["nascido"], silvered: ["prateou"], skied: ["esquiou"], smarted: ["ardeu"], squared: ["elevou ao quadrado"],
+        profiled: ["traçou o perfil"], seated: ["sentado", "sentou"], spirited: ["animado"], handled: ["lidou com", "manuseou"],
+        gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["se ocupou"],
+        dressed: ["se vestiu", "vestiu"], worried: ["preocupado", "preocupou"], surprised: ["surpreso", "surpreendeu"],
+        stressed: ["estressado", "enfatizou"], limited: ["limitado", "limitou"], armed: ["armado", "armou"],
+        crowded: ["lotado", "aglomerou"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou", "ferida"],
+        shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -6130,7 +6137,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 18;
+        const EAR_VERSION = 19;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
