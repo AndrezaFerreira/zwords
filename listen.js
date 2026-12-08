@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "114";
+    const APP_VERSION = "115";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "9";
+    const DICT_VERSION = "10";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1164,7 +1164,8 @@
         was: ["era", "estava", "foi"], were: ["eram", "estavam", "foram"], been: ["sido", "estado"],
         had: ["tinha", "teve"], could: ["podia", "poderia", "conseguiu"], would: ["ia", "faria"],
         should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["conseguiu", "pegou", "ficou"],
-        went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"]
+        went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
+        taken: ["levado", "tomado", "pegado"], wanted: ["queria", "quis"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -1172,7 +1173,7 @@
         "militar", "lugar", "mar", "bar", "par", "polar", "solar", "lunar", "escolar", "celular", "nuclear", "exemplar",
         "auxiliar", "titular", "vulgar", "angular", "circular", "muscular", "secular", "molecular", "linear", "ímpar",
         "ar", "dólar", "açúcar", "colher", "mulher", "elixir", "lar", "altar", "luar", "milhar", "pilar", "colar",
-        "jantar", "olhar", "estar-se", "talher", "ter-se", "major", "menor", "maior", "melhor", "pior", "cor", "dor",
+        "estar-se", "talher", "ter-se", "major", "menor", "maior", "melhor", "pior", "cor", "dor",
         "amor", "flor", "valor", "calor", "senhor", "favor", "autor", "ator", "motor", "setor", "sabor", "humor",
         "interior", "exterior", "superior", "inferior", "anterior", "posterior", "posterior", "redor", "tumor", "vapor"]);
 
@@ -6119,7 +6120,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 15;
+        const EAR_VERSION = 16;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
