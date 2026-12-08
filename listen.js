@@ -6127,7 +6127,11 @@
         voice.preload = "auto";
         let voiceStop = 0;
         let active = false;
-        let index = null;               // { parts, per, total }
+        let index = null;               // { parts, per, total } of the current set
+        const indexes = {};
+        // "ear": English only; "ear_pt": English, 1 s, its Portuguese translation, then 3 s.
+        let withPt = false;
+        const base = () => (withPt ? "ear_pt" : "ear");
         let part = 0;                   // 1-based block number
         let words = [];                 // [[word, pt, startMs, endMs], ...] of the block
         let first = 1;                  // number of the block's first word
@@ -6143,7 +6147,8 @@
         let bg = saved().bg || (saved().mix ? "mix" : "");
         if (!/^(alpha|beta|gamma)[12]$|^mix$/.test(bg)) bg = "";
         let mix = bg === "mix";
-        let ptAll = Boolean(saved().ptAll);   // true: every line shows its translation under the English
+        let ptAll = Boolean(saved().ptAll);
+        withPt = Boolean(saved().pt);   // true: every line shows its translation under the English
         const BG_NOTE = {
             mix: "Tocando junto com a música de outros apps. No modo silencioso fica mudo, e para com a tela bloqueada.",
             binaural: "Use fones de ouvido: o efeito binaural só funciona com um som diferente em cada ouvido."
@@ -6210,14 +6215,16 @@
             stopSynth();
             startSynth(m[1], m[2]);
         }
-        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate, bg, ptAll })); } catch (error) { /* ignore */ } };
+        const save = () => { try { localStorage.setItem("zwl_ear", JSON.stringify({ part, word: Math.max(current, 0), rate: audio.playbackRate, bg, ptAll, pt: withPt })); } catch (error) { /* ignore */ } };
         // "ambient" mixes with other apps' audio (but obeys the silent switch and stops when locked);
         // "playback" (default) pauses them and keeps playing with the screen locked.
         const setSession = () => { try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "playback"; } catch (error) { /* ignore */ } };
         const fmt = n => n.toLocaleString("pt-BR");
 
         async function loadIndex() {
-            if (!index) index = await fetch(`ear/index.json?v=${EAR_VERSION}`).then(r => r.json());
+            const key = base();
+            if (!indexes[key]) indexes[key] = await fetch(`${key}/index.json?v=${EAR_VERSION}`).then(r => r.json());
+            index = indexes[key];
             return index;
         }
 
@@ -6231,6 +6238,7 @@
                         <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
                     </button>
                     <button type="button" class="ear-pos" data-act="goto" aria-label="Ir para a palavra número…"></button>
+                    <button type="button" class="ear-ptaudio" data-act="ptaudio" aria-pressed="false" aria-label="Ouvir também a tradução em português">PT</button>
                     <button type="button" class="ear-ptall" data-act="ptall" aria-pressed="false" aria-label="Mostrar sempre a tradução">${TRANSLATE_ICON}</button>
                     <label class="ear-mix" aria-pressed="false">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
@@ -6264,6 +6272,10 @@
             els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(Boolean(bg)));
             els.earView.querySelector(".ear-bg").value = bg;
             paintPtAll();
+            paintPtAudio();
+        }
+        function paintPtAudio() {
+            els.earView.querySelector(".ear-ptaudio").setAttribute("aria-pressed", String(withPt));
         }
         function paintPtAll() {
             els.earView.classList.toggle("pt-all", ptAll);
@@ -6324,13 +6336,13 @@
             p = Math.min(Math.max(1, p), index.parts);
             const name = String(p).padStart(3, "0");
             status("Carregando…");
-            const data = await fetch(`ear/${name}.json?v=${EAR_VERSION}`).then(r => r.json());
+            const data = await fetch(`${base()}/${name}.json?v=${EAR_VERSION}`).then(r => r.json());
             part = p;
             words = data.words;
             first = data.first;
             const host = linesEl();
             host.replaceChildren(...words.map((_, i) => lineFor(i)));
-            audio.src = `ear/${name}.mp3?v=${EAR_VERSION}`;
+            audio.src = `${base()}/${name}.m4a?v=${EAR_VERSION}`;
             voice.src = audio.src;
             current = -1;
             show(Math.min(Math.max(0, at), words.length - 1), true);
@@ -6420,11 +6432,11 @@
             } catch (error) { /* ignore */ }
         }
 
-        // Paused + tap: only that word's bytes are fetched (the blocks are constant
-        // 24 kb/s = 3000 bytes per second) and played whole with Web Audio, so iPhone
-        // never cuts its start or end. The <audio> way below is the fallback.
+        // Paused + tap: the block is decoded once (Web Audio) and the word is played
+        // from it whole, so iPhone never cuts its start or end. The <audio> way below is the fallback.
         let context = null;
         let source = null;
+        let decoded = { url: "", promise: null };
         function say(entry) {
             const AudioContextClass = window.AudioContext || window.webkitAudioContext;
             if (!AudioContextClass || !audio.src) { sayWithElement(entry); return; }
@@ -6438,20 +6450,23 @@
             unlock.start(0);
             try { source?.stop(); } catch (error) { /* already stopped */ }
             const from = Math.max(0, entry[2] / 1000 - 0.3);
-            const to = entry[3] / 1000 + 0.45;
+            const to = ((withPt && entry[5]) || entry[3]) / 1000 + 0.45;   // with its translation in "inglês + português"
             const url = audio.src;
-            fetch(url, { headers: { Range: `bytes=${Math.floor(from * 3000)}-${Math.ceil(to * 3000)}` } })
-                .then(response => {
-                    if (response.status !== 206) throw new Error("no range");
-                    return response.arrayBuffer();
-                })
-                .then(bytes => new Promise((resolve, reject) => context.decodeAudioData(bytes, resolve, reject)))
+            if (decoded.url !== url) {
+                decoded = {
+                    url,
+                    promise: fetch(url).then(response => response.arrayBuffer())
+                        .then(bytes => new Promise((resolve, reject) => context.decodeAudioData(bytes, resolve, reject)))
+                };
+                decoded.promise.catch(() => { decoded = { url: "", promise: null }; });
+            }
+            decoded.promise
                 .then(buffer => {
                     if (!audio.paused || audio.src !== url) return;
                     source = context.createBufferSource();
                     source.buffer = buffer;
                     source.connect(context.destination);
-                    source.start(0);
+                    source.start(0, from, to - from);
                 })
                 .catch(() => sayWithElement(entry));
         }
@@ -6461,7 +6476,7 @@
             // A margin on both sides (the block has 2 s of silence around each word),
             // and it stops by the audio's own clock: iPhone starts the sound late.
             const start = Math.max(0, entry[2] / 1000 - 0.15);
-            const end = entry[3] / 1000 + 0.35;
+            const end = ((withPt && entry[5]) || entry[3]) / 1000 + 0.35;
             clearTimeout(voiceStop);
             voice.pause();
             try { voice.currentTime = start; } catch (error) { /* not loaded yet */ }
@@ -6490,6 +6505,20 @@
             const act = event.target.closest("[data-act]")?.dataset.act;
             if (act === "play") {
                 if (audio.paused) { wakeSynth(); play(); } else audio.pause();
+                return;
+            }
+            if (act === "ptaudio") {
+                // Same word, the other set of blocks.
+                const n = first + Math.max(current, 0);
+                const wasPlaying = !audio.paused;
+                audio.pause();
+                withPt = !withPt;
+                paintPtAudio();
+                status(withPt ? "Inglês e, em seguida, a tradução em português." : "");
+                clearTimeout(mixNote);
+                mixNote = setTimeout(() => status(""), 4000);
+                goTo(n).then(() => { save(); if (wasPlaying) play(); })
+                    .catch(() => status("Não consegui carregar essa parte."));
                 return;
             }
             if (act === "ptall") {

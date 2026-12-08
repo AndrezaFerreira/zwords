@@ -181,9 +181,8 @@ self.addEventListener(
         // Palavras (ear training): long audio blocks streamed with Range
         // requests -- straight from the network, never cached here.
         if (
-            requestURL.pathname.includes(
-                "/ear/"
-            )
+            requestURL.pathname.includes("/ear/") ||
+            requestURL.pathname.includes("/ear_pt/")
         ) {
             return;
         }
