@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "155";
+    const APP_VERSION = "156";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "32";
+    const DICT_VERSION = "33";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1162,6 +1162,7 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        raised: ["levantou", "criou"],
         hosted: ["sediou", "hospedou"],
         stoned: ["apedrejou", "chapado"],
         troubled: ["incomodou", "perturbado"],
@@ -1209,8 +1210,8 @@
         born: ["nascido"], silvered: ["prateou"], skied: ["esquiou"], smarted: ["ardeu"], squared: ["elevou ao quadrado"],
         profiled: ["traçou o perfil"], seated: ["sentou", "sentado"], spirited: ["animado"], handled: ["lidou com", "manuseou"],
         gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["se ocupou"],
-        dressed: ["se vestiu", "vestiu"], worried: ["se preocupou", "preocupado"], surprised: ["surpreendeu"],
-        stressed: ["estressou"], limited: ["limitou"], armed: ["armou"],
+        dressed: ["se vestiu", "vestido"], worried: ["se preocupou", "preocupado"], surprised: ["surpreendeu", "surpreso"],
+        stressed: ["estressou"], limited: ["limitou"], armed: ["armou", "armado"],
         crowded: ["lotou"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou", "ferida"],
         shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
@@ -6290,7 +6291,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 56;
+        const EAR_VERSION = 57;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
