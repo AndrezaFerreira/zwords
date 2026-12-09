@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "141";
+    const APP_VERSION = "142";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "29";
+    const DICT_VERSION = "30";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1162,6 +1162,9 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        seasoned: ["temperou", "experiente"],
+        sided: ["ficou do lado de"],
+        headed: ["se dirigiu", "chefiou"],
         pleased: ["agradou", "satisfeito"],
         teamed: ["se uniu"],
         topped: ["superou"],
@@ -1249,7 +1252,7 @@
         disturbed: ["perturbou", "perturbado"], discouraged: ["desencorajou", "desanimado"],
         offended: ["ofendeu", "ofendido"], fulfilled: ["cumpriu", "realizado"],
         gotten: ["conseguido", "obtido", "pegado"], lived: ["morou", "viveu"], told: ["contou", "disse", "informou"],
-        called: ["ligou", "chamou", "telefonou"], ordered: ["pediu", "ordenou", "encomendou"],
+        called: ["ligou", "chamou"], ordered: ["pediu", "ordenou", "encomendou"],
         faced: ["enfrentou", "encarou", "confrontou"], talked: ["conversou", "falou", "discutiu"],
         met: ["conheceu", "encontrou", "atendeu"], missed: ["sentiu falta", "perdeu", "errou"],
         pressed: ["apertou", "pressionou", "prensou"], taxed: ["taxou", "tributou", "sobrecarregou"],
@@ -6267,7 +6270,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 42;
+        const EAR_VERSION = 43;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
