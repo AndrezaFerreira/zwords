@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "124";
+    const APP_VERSION = "125";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "16";
+    const DICT_VERSION = "17";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1202,7 +1202,12 @@
         soled: ["pôs sola"], slaved: ["deu duro"], defaulted: ["deu calote"], jetted: ["viajou de jato"],
         convinced: ["convencido", "convenceu"], powdered: ["em pó"], varied: ["variado", "variou"],
         related: ["relacionado", "relacionou"], copyrighted: ["protegido por direitos autorais"],
-        bit: ["mordeu", "um pouco"], screwed: ["parafusou", "se ferrou"]
+        bit: ["mordeu", "um pouco"], screwed: ["parafusou", "se ferrou"],
+        cropped: ["cortou", "cortado"], tweeted: ["tuitou"], fleshed: ["detalhou"], bugged: ["incomodou", "grampeou"],
+        privileged: ["privilegiado"], qualified: ["qualificado", "qualificou"], biased: ["tendencioso"],
+        compounded: ["agravou", "compôs"], barreled: ["disparou"], souped: ["turbinou"], strained: ["forçou", "tenso"],
+        blanked: ["deu branco", "ignorou"], plugged: ["conectou", "tapou"], lectured: ["deu palestra", "deu sermão"],
+        blessed: ["abençoou", "abençoado"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -6158,7 +6163,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 25;
+        const EAR_VERSION = 26;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
