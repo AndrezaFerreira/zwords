@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "138";
+    const APP_VERSION = "139";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1161,7 +1161,7 @@
     };
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
-        was: ["foi", "era", "estava"], were: ["era"], been: ["sido"],
+        was: ["foi", "estava"], were: ["foi", "estava"], been: ["sido", "estado"],
         had: ["teve", "tinha"], could: ["podia", "poderia", "conseguiu"], would: ["ia", "faria"],
         should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["conseguiu", "pegou", "ficou"],
         went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
@@ -1302,7 +1302,8 @@
         chanted: ["entoou", "cantou", "recitou"], congratulated: ["felicitou", "parabenizou"],
         hummed: ["zumbiu", "cantarolou", "murmurou"], nominated: ["indicou", "nomeou"], purged: ["expurgou", "purgou"],
         commuted: ["comutou", "se deslocou", "viajou"], vowed: ["prometeu", "jurou"],
-        amended: ["alterou", "emendou", "corrigiu"], blurred: ["borrou", "embaçou", "desfocou"]
+        amended: ["alterou", "emendou", "corrigiu"], blurred: ["borrou", "embaçou", "desfocou"],
+        knew: ["soube", "conheceu"], known: ["sabido", "conhecido"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -6258,7 +6259,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 39;
+        const EAR_VERSION = 40;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
