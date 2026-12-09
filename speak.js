@@ -8,7 +8,7 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = "23";
+    const DATA_VERSION = "24";
     const MEDIA_BASE_URL = "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
     const MEDIA_FALLBACK_URL = "https://zwords-translate.zwords-api.workers.dev/media/";
     const LEVEL_SIZE = 10;
@@ -54,7 +54,7 @@
     const byWord = new Map();
 
     // Past forms (data/listen/speak_past.json, tools/build_speak_past.py).
-    const PAST_VERSION = "12";
+    const PAST_VERSION = "13";
     const byKey = new Map();                              // "read·both" → the past "read" card
     const keyOf = entry => entry.key || entry.word.toLowerCase();
     let pastIrregular = [];

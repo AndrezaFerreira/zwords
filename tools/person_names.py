@@ -13,4 +13,5 @@ batman khan gop wright aka ipad coke
 java linux superman sen gdp ave oz cal cum
 usb uber playstation medicare randy sally chi yang
 gif url atm calif yahoo comp comped
+buddha finn wellington amp amped sim ne'er anglo rand
 """.split())
