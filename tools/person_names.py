@@ -17,4 +17,8 @@ buddha finn wellington amp amped sim ne'er anglo rand
 paypal grammy medicaid madonna hulk chandler hank cpu vip rom govt capt dept lib temp dis dissed amino eco meta ole
 ipod mack holt taliban api rna uni
 gmt html plc suv wwii expo hydro homo crypto pseudo meth sic sicced noel willy stein nigga
+hey okay hello yes no yup nope oops whoa gee bam dang damn darn alas bye goodbye dunno shit fuck bitch hell crap ugh bravo bingo boom pal dude buddy o'clock
+coca fiat ebola cola jeep kindle python heroin marvel mac tinder bourbon scotch champagne zen yuan yen euro dollar
+american english british french german chinese japanese russian italian indian african european irish canadian mexican scottish jewish christian muslim catholic islamic arab latin greek dutch swedish polish korean israeli iraqi afghan pakistani turkish egyptian brazilian persian belgian hindi bulgarian austrian hungarian lebanese czech hebrew finnish hawaiian filipino philippine tamil scots dominican armenian argentine mormon protestant presbyterian buddhism evangelical marxist welsh swiss thai vietnamese cuban portuguese norwegian danish asian roman soviet nazi biblical
+china europe japan britain iran brazil vietnam greece argentina cuba chile guinea hungary morocco congo cyprus bengal ecuador miami colorado berlin orleans mississippi manhattan dakota shanghai amsterdam bristol idaho hong pacific amazon hollywood broadway arctic mediterranean capitol vatican christmas halloween easter thanksgiving earth mars mercury venus jupiter god christ bible satan allah eden apocalypse dna ness
 """.split())
