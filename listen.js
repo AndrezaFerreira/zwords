@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "157";
+    const APP_VERSION = "158";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,7 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        mooned: ["devaneou"],
         mixed: ["misturou", "misto"],
         raised: ["levantou", "criou"],
         hosted: ["sediou", "hospedou"],
@@ -1212,8 +1213,8 @@
         profiled: ["traçou o perfil"], seated: ["sentou", "sentado"], spirited: ["animado"], handled: ["lidou com", "manuseou"],
         gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["se ocupou"],
         dressed: ["se vestiu", "vestido"], worried: ["se preocupou", "preocupado"], surprised: ["surpreendeu", "surpreso"],
-        stressed: ["estressou", "estressado"], limited: ["limitou"], armed: ["armou", "armado"],
-        crowded: ["lotou"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou", "ferida"],
+        stressed: ["estressou", "estressado"], limited: ["limitou", "limitado"], armed: ["armou", "armado"],
+        crowded: ["lotou", "lotado"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou", "ferida"],
         shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
         mistaken: ["enganado"], concerned: ["preocupou"], determined: ["determinou"],
@@ -1285,7 +1286,7 @@
         featured: ["destacou", "apresentou", "incluiu"], prevented: ["evitou", "impediu", "preveniu"],
         appreciated: ["agradeceu", "apreciou", "valorizou"], guarded: ["protegeu", "guardou", "vigiou"],
         ensured: ["garantiu", "assegurou"], emailed: ["mandou e-mail", "enviou e-mail"],
-        appealed: ["atraiu", "apelou", "recorreu"], pooled: ["reuniu", "juntou"], scheduled: ["programou", "agendou"],
+        appealed: ["apelou", "recorreu", "atraiu"], pooled: ["reuniu", "juntou"], scheduled: ["programou", "agendou"],
         abused: ["maltratou", "abusou"], performed: ["realizou", "executou", "atuou"],
         secured: ["garantiu", "assegurou", "fixou"], displayed: ["mostrou", "exibiu"], assumed: ["supôs", "assumiu"],
         briefed: ["instruiu", "informou", "resumiu"], witnessed: ["presenciou", "testemunhou", "assistiu"],
@@ -6292,7 +6293,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 58;
+        const EAR_VERSION = 59;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
