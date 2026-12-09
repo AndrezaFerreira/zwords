@@ -15,4 +15,5 @@ usb uber playstation medicare randy sally chi yang
 gif url atm calif yahoo comp comped
 buddha finn wellington amp amped sim ne'er anglo rand
 paypal grammy medicaid madonna hulk chandler hank cpu vip rom govt capt dept lib temp dis dissed amino eco meta ole
+ipod mack holt taliban api rna uni
 """.split())
