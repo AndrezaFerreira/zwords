@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "144";
+    const APP_VERSION = "145";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,7 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        broke: ["quebrou", "falido"],
         moved: ["moveu", "se mudou"],
         aired: ["transmitiu", "arejou"],
         seasoned: ["temperou", "experiente"],
@@ -1256,7 +1257,7 @@
         gotten: ["conseguido", "obtido", "pegado"], lived: ["morou", "viveu"], told: ["contou", "disse", "informou"],
         called: ["ligou", "chamou"], ordered: ["pediu", "ordenou", "encomendou"],
         faced: ["enfrentou", "encarou", "confrontou"], talked: ["conversou", "falou", "discutiu"],
-        met: ["conheceu", "encontrou", "atendeu"], missed: ["sentiu falta", "perdeu", "errou"],
+        met: ["conheceu", "encontrou", "atendeu"], missed: ["sentiu falta", "perdeu"],
         pressed: ["apertou", "pressionou", "prensou"], taxed: ["taxou", "tributou", "sobrecarregou"],
         listened: ["escutou", "ouviu"], noted: ["observou", "anotou", "notou"], doubled: ["dobrou", "duplicou"],
         crossed: ["atravessou", "cruzou"], contacted: ["entrou em contato", "contatou"],
@@ -6272,7 +6273,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 45;
+        const EAR_VERSION = 46;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
