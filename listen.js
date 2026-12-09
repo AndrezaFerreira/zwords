@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "123";
+    const APP_VERSION = "124";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "15";
+    const DICT_VERSION = "16";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1198,7 +1198,11 @@
         paced: ["andou de um lado para o outro"], landscaped: ["fez paisagismo"], cottoned: ["entendeu"],
         leathered: ["surrou"], boomed: ["prosperou", "ribombou"], shaken: ["abalado", "sacudido"],
         married: ["casou", "casado"], engaged: ["noivo", "engajado"], committed: ["cometeu", "comprometido"],
-        deserted: ["abandonou", "deserto"], hooked: ["fisgou", "viciado"]
+        deserted: ["abandonou", "deserto"], hooked: ["fisgou", "viciado"],
+        soled: ["pôs sola"], slaved: ["deu duro"], defaulted: ["deu calote"], jetted: ["viajou de jato"],
+        convinced: ["convencido", "convenceu"], powdered: ["em pó"], varied: ["variado", "variou"],
+        related: ["relacionado", "relacionou"], copyrighted: ["protegido por direitos autorais"],
+        bit: ["mordeu", "um pouco"], screwed: ["parafusou", "se ferrou"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -6154,7 +6158,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 24;
+        const EAR_VERSION = 25;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
