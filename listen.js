@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "136";
+    const APP_VERSION = "137";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1161,29 +1161,29 @@
     };
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
-        was: ["era", "estava", "foi"], were: ["era"], been: ["foi"],
+        was: ["era", "estava", "foi"], were: ["era"], been: ["sido"],
         had: ["tinha", "teve"], could: ["podia", "poderia", "conseguiu"], would: ["ia", "faria"],
         should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["conseguiu", "pegou", "ficou"],
-        went: ["foi"], gone: ["foi"], made: ["fez", "feito"], said: ["disse", "dito"],
-        taken: ["levou"], wanted: ["queria", "quis"],
+        went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
+        taken: ["levado"], wanted: ["queria", "quis"],
         costed: ["orçou"], interested: ["se interessou"], based: ["baseou"],
         experienced: ["vivenciou", "experiente"], released: ["lançou", "liberou"], damned: ["maldito", "condenou"],
         figured: ["imaginou", "calculou"], stepped: ["deu um passo", "pisou"], bedded: ["deitou"],
         fired: ["atirou", "demitiu"], sexed: ["determinou o sexo"],
         fitted: ["ajustou", "encaixou"], radioed: ["comunicou por rádio"], imaged: ["retratou"], lettered: ["rotulou"],
-        drunk: ["bebeu", "bêbado"], worn: ["usou"], wondered: ["se perguntou", "imaginou"],
+        drunk: ["bebido", "bêbado"], worn: ["usado"], wondered: ["se perguntou", "imaginou"],
         claimed: ["afirmou", "reivindicou"], expected: ["esperou"], weighted: ["ponderou"],
         joined: ["se juntou", "entrou"], sat: ["se sentou", "sentou"], shopped: ["fez compras"],
         addressed: ["abordou", "endereçou"], gunned: ["atirou em"], pained: ["magoou"],
-        born: ["nasceu"], silvered: ["prateou"], skied: ["esquiou"], smarted: ["ardeu"], squared: ["elevou ao quadrado"],
+        born: ["nascido"], silvered: ["prateou"], skied: ["esquiou"], smarted: ["ardeu"], squared: ["elevou ao quadrado"],
         profiled: ["traçou o perfil"], seated: ["sentou"], spirited: ["animou"], handled: ["lidou com", "manuseou"],
         gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["se ocupou"],
         dressed: ["se vestiu", "vestiu"], worried: ["se preocupou"], surprised: ["surpreendeu"],
         stressed: ["estressou"], limited: ["limitou"], armed: ["armou"],
         crowded: ["lotou"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou", "ferida"],
         shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
-        soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingiu"],
-        mistaken: ["se enganou"], concerned: ["preocupou"], determined: ["determinou"],
+        soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
+        mistaken: ["enganado"], concerned: ["preocupou"], determined: ["determinou"],
         supposed: ["supôs"], hanged: ["enforcou"], afforded: ["proporcionou"], attended: ["compareceu", "frequentou"],
         exercised: ["se exercitou", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["se uniu"],
         faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou"], patterned: ["estampou"], crashed: ["bateu", "travou"],
@@ -1196,7 +1196,7 @@
         ghosted: ["sumiu", "assombrou"], bade: ["disse"], belted: ["afivelou"], buttered: ["passou manteiga"],
         layered: ["dispôs em camadas"], benched: ["deixou no banco"], medaled: ["ganhou medalha"],
         paced: ["andou de um lado para o outro"], landscaped: ["fez paisagismo"], cottoned: ["entendeu"],
-        leathered: ["surrou"], boomed: ["prosperou", "ribombou"], shaken: ["abalou"],
+        leathered: ["surrou"], boomed: ["prosperou", "ribombou"], shaken: ["abalado"],
         married: ["casou", "casado"], engaged: ["noivou", "se engajou"], committed: ["cometeu", "comprometido"],
         deserted: ["abandonou", "deserto"], hooked: ["fisgou", "viciado"],
         soled: ["pôs sola"], slaved: ["deu duro"], defaulted: ["deu calote"], jetted: ["viajou de jato"],
@@ -1222,7 +1222,7 @@
         distinguished: ["distinguiu", "ilustre"], outraged: ["indignou", "indignado"],
         humoured: ["fez a vontade"], glued: ["colou"], cubed: ["cortou em cubos"], microwaved: ["esquentou no micro-ondas"],
         backpacked: ["viajou de mochila"], replayed: ["repetiu"], drifted: ["ficou à deriva"], underwent: ["passou por"],
-        undergone: ["passou por"], prejudiced: ["prejudicou"], doomed: ["condenou", "condenado"],
+        undergone: ["passado por"], prejudiced: ["prejudicou"], doomed: ["condenou", "condenado"],
         exhausted: ["esgotou", "exausto"], spoiled: ["estragou", "mimado"], spoilt: ["estragou", "mimado"],
         restricted: ["restringiu", "restrito"], neglected: ["negligenciou", "abandonado"], forged: ["forjou", "falsificado"],
         flushed: ["deu descarga", "corado"],
@@ -1253,7 +1253,6 @@
 
     /** "controlar" → "controlou" (or "controlado"); "desistir de" → "desistiu de"; null if not a verb. */
     function conjugatePast(text, participle) {
-        participle = false;    // every past form is said in the 3rd person singular: "seen" → "viu"
         const words = String(text || "").trim().split(/\s+/);
         const match = words[0]?.match(/^([a-zçãõáéíóúâêô]+?)(-(?:se|me|lhe|o|a))?$/i);
         if (!match) return null;
@@ -6196,7 +6195,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 37;
+        const EAR_VERSION = 38;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
