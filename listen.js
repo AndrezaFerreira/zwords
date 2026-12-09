@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "154";
+    const APP_VERSION = "155";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,10 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        hosted: ["sediou", "hospedou"],
+        stoned: ["apedrejou", "chapado"],
+        troubled: ["incomodou", "perturbado"],
+        bridged: ["uniu"],
         applied: ["aplicou", "se candidatou"],
         remained: ["continuou", "ficou"],
         rose: ["rosa", "subiu"],
@@ -1203,7 +1207,7 @@
         joined: ["entrou em", "se juntou"], sat: ["sentou", "se sentou"], shopped: ["fez compras"],
         addressed: ["abordou", "endereçou"], gunned: ["atirou em"], pained: ["magoou"],
         born: ["nascido"], silvered: ["prateou"], skied: ["esquiou"], smarted: ["ardeu"], squared: ["elevou ao quadrado"],
-        profiled: ["traçou o perfil"], seated: ["sentou", "sentado"], spirited: ["animou"], handled: ["lidou com", "manuseou"],
+        profiled: ["traçou o perfil"], seated: ["sentou", "sentado"], spirited: ["animado"], handled: ["lidou com", "manuseou"],
         gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["se ocupou"],
         dressed: ["se vestiu", "vestiu"], worried: ["se preocupou", "preocupado"], surprised: ["surpreendeu"],
         stressed: ["estressou"], limited: ["limitou"], armed: ["armou"],
@@ -6286,7 +6290,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 55;
+        const EAR_VERSION = 56;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
