@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "148";
+    const APP_VERSION = "149";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1191,8 +1191,8 @@
         fired: ["demitiu", "atirou"], sexed: ["determinou o sexo"],
         fitted: ["ajustou", "encaixou"], radioed: ["comunicou por rádio"], imaged: ["retratou"], lettered: ["rotulou"],
         drunk: ["bebido", "bêbado"], worn: ["usado"], wondered: ["se perguntou", "imaginou"],
-        claimed: ["afirmou", "reivindicou"], expected: ["esperou"], weighted: ["ponderou"],
-        joined: ["se juntou", "entrou"], sat: ["sentou", "se sentou"], shopped: ["fez compras"],
+        claimed: ["afirmou", "reivindicou"], expected: ["esperou", "esperado"], weighted: ["pesou", "ponderado"],
+        joined: ["entrou em", "se juntou"], sat: ["sentou", "se sentou"], shopped: ["fez compras"],
         addressed: ["abordou", "endereçou"], gunned: ["atirou em"], pained: ["magoou"],
         born: ["nascido"], silvered: ["prateou"], skied: ["esquiou"], smarted: ["ardeu"], squared: ["elevou ao quadrado"],
         profiled: ["traçou o perfil"], seated: ["sentou"], spirited: ["animou"], handled: ["lidou com", "manuseou"],
@@ -6278,7 +6278,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 49;
+        const EAR_VERSION = 50;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
