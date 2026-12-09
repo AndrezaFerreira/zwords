@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "126";
+    const APP_VERSION = "127";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "18";
+    const DICT_VERSION = "19";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1210,7 +1210,10 @@
         blessed: ["abençoou", "abençoado"],
         urged: ["insistiu", "instou"], allied: ["aliado", "aliou"], bucketed: ["choveu forte"], inked: ["assinou", "entintou"],
         dolled: ["se arrumou"], dove: ["mergulhou", "pomba"], accomplished: ["realizou", "talentoso"],
-        scared: ["assustou", "assustado"]
+        scared: ["assustou", "assustado"],
+        harvested: ["colheu"], pilled: ["fez bolinha"], chinned: ["fez barra"], needled: ["provocou", "agulhou"],
+        preyed: ["atacou", "caçou"], gutted: ["eviscerou", "arrasado"], tired: ["cansou", "cansado"],
+        retired: ["se aposentou", "aposentado"], satisfied: ["satisfez", "satisfeito"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -6166,7 +6169,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 27;
+        const EAR_VERSION = 28;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
