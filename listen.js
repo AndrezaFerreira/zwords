@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "128";
+    const APP_VERSION = "129";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "20";
+    const DICT_VERSION = "21";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1216,7 +1216,10 @@
         retired: ["se aposentou", "aposentado"], satisfied: ["satisfez", "satisfeito"],
         waded: ["atravessou a água"], previewed: ["pré-visualizou"], pasted: ["colou"], pencilled: ["escreveu a lápis"],
         fared: ["se saiu"], glanced: ["deu uma olhada"], pioneered: ["foi pioneiro"], ground: ["moeu", "chão"],
-        bored: ["entediou", "entediado"], delighted: ["encantou", "encantado"], impressed: ["impressionou", "impressionado"]
+        bored: ["entediou", "entediado"], delighted: ["encantou", "encantado"], impressed: ["impressionou", "impressionado"],
+        spooned: ["serviu com colher"], regulated: ["regulou"], relaid: ["recolocou"], disliked: ["não gostou"],
+        terraced: ["em terraços"], curtained: ["cobriu com cortina"], fatigued: ["cansado"],
+        distinguished: ["distinguiu", "ilustre"], outraged: ["indignou", "indignado"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -1277,7 +1280,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=11").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=12").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6172,7 +6175,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 29;
+        const EAR_VERSION = 30;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
