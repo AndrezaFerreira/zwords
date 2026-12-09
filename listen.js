@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "153";
+    const APP_VERSION = "154";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,9 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        applied: ["aplicou", "se candidatou"],
+        remained: ["continuou", "ficou"],
+        rose: ["rosa", "subiu"],
         touched: ["tocou", "comovido"],
         sprung: ["saltado"],
         spent: ["gastou", "passou"],
@@ -1200,7 +1203,7 @@
         joined: ["entrou em", "se juntou"], sat: ["sentou", "se sentou"], shopped: ["fez compras"],
         addressed: ["abordou", "endereçou"], gunned: ["atirou em"], pained: ["magoou"],
         born: ["nascido"], silvered: ["prateou"], skied: ["esquiou"], smarted: ["ardeu"], squared: ["elevou ao quadrado"],
-        profiled: ["traçou o perfil"], seated: ["sentou"], spirited: ["animou"], handled: ["lidou com", "manuseou"],
+        profiled: ["traçou o perfil"], seated: ["sentou", "sentado"], spirited: ["animou"], handled: ["lidou com", "manuseou"],
         gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["se ocupou"],
         dressed: ["se vestiu", "vestiu"], worried: ["se preocupou", "preocupado"], surprised: ["surpreendeu"],
         stressed: ["estressou"], limited: ["limitou"], armed: ["armou"],
@@ -1388,7 +1391,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=18").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=19").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6283,7 +6286,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 54;
+        const EAR_VERSION = 55;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
