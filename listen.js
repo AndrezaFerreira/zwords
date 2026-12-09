@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "145";
+    const APP_VERSION = "146";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,9 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        provided: ["forneceu", "desde que"],
+        stuffed: ["encheu", "recheado"],
+        grounded: ["aterrou", "de castigo"],
         broke: ["quebrou", "falido"],
         moved: ["moveu", "se mudou"],
         aired: ["transmitiu", "arejou"],
@@ -1180,7 +1183,7 @@
         should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["conseguiu", "pegou", "ficou"],
         went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
         taken: ["pego", "levado"], wanted: ["quis", "queria"],
-        costed: ["orçou"], interested: ["se interessou"], based: ["baseou"],
+        costed: ["orçou"], interested: ["se interessou", "interessado"], based: ["baseou"],
         experienced: ["vivenciou", "experiente"], released: ["lançou", "liberou"], damned: ["maldito", "condenou"],
         figured: ["imaginou", "calculou"], stepped: ["pisou", "deu um passo"], bedded: ["deitou"],
         fired: ["demitiu", "atirou"], sexed: ["determinou o sexo"],
@@ -6273,7 +6276,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 46;
+        const EAR_VERSION = 47;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
