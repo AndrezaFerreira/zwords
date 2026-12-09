@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "122";
+    const APP_VERSION = "123";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1192,7 +1192,13 @@
         retailed: ["vendeu no varejo"], trended: ["virou tendência"], caked: ["empastado"], greyed: ["ficou grisalho"],
         capped: ["limitou", "cobriu"], showered: ["tomou banho"], shocked: ["chocado", "chocou"],
         transitioned: ["fez a transição"], referred: ["se referiu", "encaminhou"], burnt: ["queimou", "queimado"],
-        managed: ["conseguiu", "gerenciou"], tied: ["amarrou", "empatou"], celebrated: ["celebrou", "famoso"]
+        managed: ["conseguiu", "gerenciou"], tied: ["amarrou", "empatou"], celebrated: ["celebrou", "famoso"],
+        ghosted: ["sumiu", "assombrou"], bade: ["disse"], belted: ["afivelou"], buttered: ["passou manteiga"],
+        layered: ["em camadas"], benched: ["deixou no banco"], medaled: ["ganhou medalha"],
+        paced: ["andou de um lado para o outro"], landscaped: ["fez paisagismo"], cottoned: ["entendeu"],
+        leathered: ["surrou"], boomed: ["prosperou", "ribombou"], shaken: ["abalado", "sacudido"],
+        married: ["casou", "casado"], engaged: ["noivo", "engajado"], committed: ["cometeu", "comprometido"],
+        deserted: ["abandonou", "deserto"], hooked: ["fisgou", "viciado"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -6148,7 +6154,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 23;
+        const EAR_VERSION = 24;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
