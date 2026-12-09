@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "119";
+    const APP_VERSION = "120";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "14";
+    const DICT_VERSION = "15";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1187,7 +1187,12 @@
         supposed: ["suposto", "supôs"], hanged: ["enforcou"], afforded: ["proporcionou"], attended: ["compareceu", "frequentou"],
         exercised: ["se exercitou", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["se uniu"],
         faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou"], patterned: ["estampado"], crashed: ["bateu", "travou"],
-        packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"]
+        packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"],
+        quitted: ["desistiu"], pantsed: ["abaixou a calça"], coaled: ["abasteceu de carvão"], cabled: ["telegrafou"],
+        retailed: ["vendeu no varejo"], trended: ["virou tendência"], caked: ["empastado"], greyed: ["ficou grisalho"],
+        capped: ["limitou", "cobriu"], showered: ["tomou banho"], shocked: ["chocado", "chocou"],
+        transitioned: ["fez a transição"], referred: ["se referiu", "encaminhou"], burnt: ["queimou", "queimado"],
+        managed: ["conseguiu", "gerenciou"], tied: ["amarrou", "empatou"], celebrated: ["celebrou", "famoso"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -6143,7 +6148,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 20;
+        const EAR_VERSION = 21;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
