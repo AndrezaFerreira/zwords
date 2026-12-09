@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "134";
+    const APP_VERSION = "135";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "26";
+    const DICT_VERSION = "27";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1235,7 +1235,11 @@
         stranded: ["encalhou", "ilhado"], confused: ["confundiu", "confuso"],
         disappointed: ["decepcionou", "decepcionado"], addicted: ["viciou", "viciado"], pooped: ["fez cocô", "exausto"],
         wigged: ["surtou"], faxed: ["enviou por fax"], flawed: ["com defeito"], disgusted: ["enojou", "enojado"],
-        handicapped: ["prejudicou", "deficiente"], isolated: ["isolou", "isolado"], refreshed: ["atualizou", "revigorado"], motivated: ["motivou", "motivado"]
+        handicapped: ["prejudicou", "deficiente"], isolated: ["isolou", "isolado"], refreshed: ["atualizou", "revigorado"], motivated: ["motivou", "motivado"],
+        shampooed: ["lavou com xampu"], garnered: ["reuniu"], orphaned: ["ficou órfão"], overdosed: ["teve overdose"],
+        autopsied: ["fez autópsia"], crusaded: ["fez campanha"], sponged: ["limpou com esponja"],
+        disturbed: ["perturbou", "perturbado"], discouraged: ["desencorajou", "desanimado"],
+        offended: ["ofendeu", "ofendido"], fulfilled: ["cumpriu", "realizado"]
     };
 
     // Words ending like an infinitive that are not verbs.
@@ -1296,7 +1300,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=16").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=17").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6191,7 +6195,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 35;
+        const EAR_VERSION = 36;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
