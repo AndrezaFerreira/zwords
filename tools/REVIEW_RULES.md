@@ -13,7 +13,7 @@ Checadas em cada bloco revisado. Toda proposta é trazida no chat antes de ser a
 5. Pronomes na forma mais falada (it → isso, me → mim).
 6. Plurais traduzidos no plural.
 7. Verbos com "se" no infinitivo usam a forma com hífen: tornar-se, importar-se, casar-se
-   (na tela, no balão e na fala). Passados conjugados continuam "se tornou", "se instalou".
+   (na tela, no balão e na fala). Passados conjugados também: tornou-se, instalou-se.
 
 ## Passados
 8. Simple past na 3ª pessoa do singular (ate → comeu, were → foi/estava).
@@ -22,6 +22,11 @@ Checadas em cada bloco revisado. Toda proposta é trazida no chat antes de ser a
 11. Passado com outro sentido, como drunk: verbo e adjetivo (drunk → bebeu/bebido, bêbado).
 12. Alinhamento com o presente: o passado começa pela mesma tradução do verbo no presente
     (live → morar, lived → morou).
+12a. Quando o verbo no presente fala dois sentidos de verbo, o passado também fala os dois
+    (play → jogar, tocar; played → jogou, tocou). Se o segundo sentido for substantivo
+    (lock → fechadura, trancar), o passado fala só o verbo (locked → trancou).
+12b. Todo verbo irregular da lista tem os seus passados logo depois dele
+    (lead → led → liderou). Se faltar, propor a inclusão.
 
 ## Duas pronúncias (heterônimos)
 13. Quando a mesma palavra tem duas pronúncias com sentidos diferentes, cada sentido vem depois

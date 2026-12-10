@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "180";
+    const APP_VERSION = "181";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,28 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        led: ["liderou", "conduziu"],
+        sped: ["acelerou"],
+        fed: ["alimentou"],
+        bred: ["criou"],
+        fled: ["fugiu"],
+        bled: ["sangrou"],
+        misled: ["enganou"],
+        lain: ["deitado"],
+        played: ["jogou", "tocou"],
+        left: ["saiu", "deixou"],
+        returned: ["voltou", "devolveu"],
+        picked: ["escolheu", "pegou"],
+        charged: ["cobrou", "carregou"],
+        stood: ["ficou de pé", "aguentou"],
+        saved: ["salvou", "economizou"],
+        swore: ["jurou", "xingou"],
+        cried: ["chorou", "gritou"],
+        guessed: ["adivinhou", "achou"],
+        appeared: ["apareceu", "pareceu"],
+        developed: ["desenvolveu", "revelou"],
+        sounded: ["soou", "pareceu"],
+        drew: ["desenhou", "empatou"],
         pumped: ["bombeou", "empolgado"],
         pitted: ["opôs", "sem caroço"],
         stemmed: ["resultou de", "conteve"],
@@ -1327,9 +1349,9 @@
         cruised: ["navegou", "cruzou"], snapped: ["quebrou", "estalou", "fotografou"],
         patched: ["consertou", "remendou"], preserved: ["preservou", "conservou"],
         traced: ["traçou", "rastreou", "decalcou"], rivaled: ["competiu", "rivalizou"], leased: ["arrendou", "alugou"],
-        apologized: ["pediu desculpas", "desculpou-se"], yielded: ["cedeu", "rendeu", "produziu"],
+        apologized: ["pediu desculpas", "desculpou-se"], yielded: ["cedeu", "rendeu"],
         tortured: ["atormentou", "torturou", "supliciou"], abstracted: ["resumiu", "abstraiu"],
-        leaned: ["apoiou", "inclinou", "encostou"], leant: ["apoiou", "inclinou", "encostou"],
+        leaned: ["inclinou", "apoiou-se"], leant: ["inclinou", "apoiou-se"],
         breached: ["rompeu", "violou", "infringiu"], smashed: ["quebrou", "esmagou", "destruiu"],
         tendered: ["apresentou", "ofereceu", "entregou"], merited: ["valeu", "mereceu"],
         assured: ["garantiu", "assegurou"], cheated: ["enganou", "trapaceou", "colar"],
@@ -1424,7 +1446,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=25").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=26").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6319,7 +6341,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 80;
+        const EAR_VERSION = 81;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
