@@ -185,7 +185,7 @@ wave	onda, acenar
 row	fila, remar
 blow	soprar, golpe
 burnt	queimou, queimado
-bound	amarrou, destinado, saltar
+bound	destinado, saltar
 managed	gerenciou, conseguiu
 tied	amarrou, empatou
 celebrated	comemorou, famoso
@@ -311,7 +311,7 @@ outlet	tomada, saída
 mob	multidão, máfia
 lobby	saguão, lobby
 anchor	âncora, apresentador
-ground	moeu, chão, aterrar
+ground	chão, aterrar
 bored	entediou, entediado
 delighted	encantou, encantado
 impressed	impressionou, impressionado
@@ -887,3 +887,5 @@ upgraded	melhorou, atualizou
 tended	costumava, cuidou de
 fancied	gostou de
 addressed	endereçou, abordou
+ground|past	moeu
+bound|past	amarrou, destinado
