@@ -1,0 +1,48 @@
+# Regras de revisão da lista de palavras (Ouvir / Pronúncia)
+
+Checadas em cada bloco revisado. Toda proposta é trazida no chat antes de ser aplicada.
+
+## Áudio
+1. Sequência fixa: inglês, 3 s, português, 3 s.
+2. Português com voz masculina brasileira: Microsoft Antonio (pt-BR-AntonioNeural), 30% mais lento.
+
+## Tradução
+3. A primeira tradução tem que estar certa e ser a mais usada no Brasil. Corrigir sentido trocado,
+   falso cognato, grafia de Portugal ou antiga e frases longas no lugar de uma palavra.
+4. Dois significados bem diferentes: falar os dois, com 3 s entre eles (can → poder, lata).
+5. Pronomes na forma mais falada (it → isso, me → mim).
+6. Plurais traduzidos no plural.
+7. Verbos com "se" no infinitivo usam a forma com hífen: tornar-se, importar-se, casar-se
+   (na tela, no balão e na fala). Passados conjugados continuam "se tornou", "se instalou".
+
+## Passados
+8. Simple past na 3ª pessoa do singular (ate → comeu, were → foi/estava).
+9. Past participle como particípio (eaten → comido, seen → visto).
+10. Forma única para os dois usos na 3ª pessoa (looked → olhou).
+11. Passado com outro sentido, como drunk: verbo e adjetivo (drunk → bebeu/bebido, bêbado).
+12. Alinhamento com o presente: o passado começa pela mesma tradução do verbo no presente
+    (live → morar, lived → morou).
+
+## Duas pronúncias (heterônimos)
+13. Quando a mesma palavra tem duas pronúncias com sentidos diferentes, cada sentido vem depois
+    da sua própria pronúncia: inglês 1, 3 s, português 1, 3 s, inglês 2, 3 s, português 2
+    (bow: bəʊ, arco · baʊ, reverência). A tela mostra "arco (bəʊ) · reverência (baʊ)".
+    - Se a lista já tem uma linha para cada sentido (read/read passado, wound, dove, dogged),
+      cada linha fica com a sua pronúncia e o seu sentido.
+    - Conferir também quando só um sentido é falado: o áudio em inglês tem que ter a pronúncia
+      desse sentido (ex.: export falado "exportar" precisa soar ɪkˈspɔːt, não ˈekspɔːt).
+    - Tabelas: tools/heteronyms.tsv (uma linha, duas pronúncias) e tools/heteronyms_split.tsv
+      (linhas separadas ou pronúncia única corrigida).
+
+## O que remover
+14. Nomes de pessoas, marcas, siglas, abreviações e prefixos.
+15. Nacionalidades, povos, línguas, lugares, datas, planetas e interjeições.
+    Exceção: meses e dias da semana ficam.
+16. Palavras com erro de leitura e passados de palavras já removidas.
+17. Nomes de pessoa, de lugar e marcas que aparecem na tradução da tela também saem
+    (ex.: "véspera · Eva" → "véspera").
+- Exceções: palavras de religião ficam e são tratadas como normais; frutas ficam.
+
+## Controle
+18. Depois de cada remoção, conferir a palavra que entra no fim do trecho revisado.
+19. Sempre trazer as propostas no chat antes de aplicar.
