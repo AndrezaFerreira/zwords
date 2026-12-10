@@ -25,6 +25,10 @@ Checadas em cada bloco revisado. Toda proposta é trazida no chat antes de ser a
 12a. Quando o verbo no presente fala dois sentidos de verbo, o passado também fala os dois
     (play → jogar, tocar; played → jogou, tocou). Se o segundo sentido for substantivo
     (lock → fechadura, trancar), o passado fala só o verbo (locked → trancou).
+12c. O passado tem que ser a mesma palavra em português que a base. Se a base é substantivo
+    ou adjetivo (evidence → prova; evidenced → evidenciou), a base passa a falar o verbo também
+    (evidence → prova, evidenciar). Passados raros feitos de substantivo (jobbed, guyed, sexed)
+    saem da lista.
 12b. Todo verbo irregular da lista tem os seus passados logo depois dele
     (lead → led → liderou). Se faltar, propor a inclusão.
 

@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "181";
+    const APP_VERSION = "182";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "43";
+    const DICT_VERSION = "44";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1162,6 +1162,7 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        fancied: ["gostou de"],
         led: ["liderou", "conduziu"],
         sped: ["acelerou"],
         fed: ["alimentou"],
@@ -1235,7 +1236,7 @@
         aired: ["transmitiu", "arejou"],
         seasoned: ["temperou", "experiente"],
         sided: ["ficou do lado de"],
-        headed: ["dirigiu-se", "chefiou"],
+        headed: ["foi para", "chefiou"],
         pleased: ["agradou", "satisfeito"],
         teamed: ["uniu-se"],
         topped: ["superou"],
@@ -1250,13 +1251,13 @@
         taken: ["pego", "levado"], wanted: ["quis", "queria"],
         costed: ["orçou"], interested: ["interessou-se", "interessado"], based: ["baseou", "baseado"],
         experienced: ["vivenciou", "experiente"], released: ["lançou", "liberou"], damned: ["maldito", "condenou"],
-        figured: ["imaginou", "descobriu"], stepped: ["pisou", "deu um passo"], bedded: ["deitou"],
+        figured: ["descobriu", "imaginou"], stepped: ["pisou", "deu um passo"], bedded: ["deitou"],
         fired: ["demitiu", "atirou"], sexed: ["determinou o sexo"],
-        fitted: ["ajustou", "encaixou"], radioed: ["comunicou por rádio"], imaged: ["retratou"], lettered: ["rotulou"],
+        fitted: ["coube", "ajustou"], radioed: ["comunicou por rádio"], imaged: ["retratou"], lettered: ["rotulou"],
         drunk: ["bebido", "bêbado"], worn: ["usado"], wondered: ["perguntou-se", "imaginou"],
         claimed: ["afirmou", "reivindicou"], expected: ["esperou", "esperado"], weighted: ["pesou", "ponderado"],
         joined: ["entrou em", "juntou-se"], sat: ["sentou", "sentou-se"], shopped: ["fez compras"],
-        addressed: ["abordou", "endereçou"], gunned: ["atirou em"], pained: ["magoou"],
+        addressed: ["endereçou", "abordou"], gunned: ["atirou em"], pained: ["magoou"],
         born: ["nascido"], silvered: ["prateou"], skied: ["esquiou"], smarted: ["ardeu"], squared: ["elevou ao quadrado"],
         profiled: ["traçou o perfil"], seated: ["sentou", "sentado"], spirited: ["animado"], handled: ["lidou com", "manuseou"],
         gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["ocupou-se"],
@@ -1268,18 +1269,18 @@
         mistaken: ["enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou", "determinado"],
         supposed: ["supôs", "suposto"], hanged: ["enforcou"], afforded: ["teve condições", "proporcionou"], attended: ["frequentou", "compareceu"],
         exercised: ["exercitou-se", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["uniu-se"],
-        faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou"], patterned: ["estampou"], crashed: ["bateu", "travou"],
+        faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou de"], patterned: ["estampou"], crashed: ["bateu", "travou"],
         packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"],
         quitted: ["largou", "desistiu"], pantsed: ["abaixou a calça"], coaled: ["abasteceu de carvão"], cabled: ["telegrafou"],
         retailed: ["vendeu no varejo"], trended: ["virou tendência"], caked: ["empastou"], greyed: ["ficou grisalho"],
         capped: ["limitou", "cobriu"], showered: ["tomou banho"],
         transitioned: ["fez a transição"], referred: ["referiu-se", "encaminhou"], burnt: ["queimou", "queimado"],
-        managed: ["gerenciou", "conseguiu"], tied: ["amarrou", "empatou"], celebrated: ["celebrou", "famoso"],
+        managed: ["gerenciou", "conseguiu"], tied: ["amarrou", "empatou"], celebrated: ["comemorou", "famoso"],
         ghosted: ["sumiu", "assombrou"], bade: ["disse"], belted: ["afivelou"], buttered: ["passou manteiga"],
         layered: ["dispôs em camadas"], benched: ["deixou no banco"], medaled: ["ganhou medalha"],
         paced: ["andou de um lado para o outro"], landscaped: ["fez paisagismo"], cottoned: ["entendeu"],
         leathered: ["surrou"], boomed: ["prosperou", "ribombou"], shaken: ["sacudido", "abalado"],
-        married: ["casou", "casado"], engaged: ["noivou", "engajou-se"], committed: ["cometeu", "comprometido"],
+        married: ["casou", "casado"], engaged: ["engajou", "noivo"], committed: ["cometeu", "comprometido"],
         deserted: ["abandonou", "deserto"], hooked: ["fisgou", "viciado"],
         soled: ["pôs sola"], slaved: ["deu duro"], defaulted: ["deu calote"], jetted: ["viajou de jato"],
         convinced: ["convenceu"], powdered: ["pulverizou"], varied: ["variou"],
@@ -1345,7 +1346,7 @@
         slipped: ["deslizou", "escorregou"], submitted: ["enviou", "submeteu", "apresentou"],
         overcame: ["superou", "venceu"], tuned: ["afinou", "sintonizou", "ajustou"], forgave: ["desculpou", "perdoou"],
         forgiven: ["desculpado", "perdoado"], sheltered: ["protegeu", "abrigou"],
-        upgraded: ["atualizou", "melhorou", "promoveu"], climbed: ["subiu", "escalou", "trepou"],
+        upgraded: ["melhorou", "atualizou"], climbed: ["subiu", "escalou", "trepou"],
         cruised: ["navegou", "cruzou"], snapped: ["quebrou", "estalou", "fotografou"],
         patched: ["consertou", "remendou"], preserved: ["preservou", "conservou"],
         traced: ["traçou", "rastreou", "decalcou"], rivaled: ["competiu", "rivalizou"], leased: ["arrendou", "alugou"],
@@ -1446,7 +1447,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=26").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=27").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6341,7 +6342,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 81;
+        const EAR_VERSION = 82;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
