@@ -1162,6 +1162,7 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        steamed: ["cozinhou no vapor", "vaporizou"],
         prepared: ["preparou", "preparado"],
         objected: ["se opôs", "objetou"],
         framed: ["emoldurou", "incriminou"],
