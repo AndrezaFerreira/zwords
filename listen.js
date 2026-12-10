@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "167";
+    const APP_VERSION = "168";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,8 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        shocked: ["chocou", "chocado"],
+        guaranteed: ["garantiu", "garantido"],
         chambered: ["carregou"],
         established: ["estabeleceu", "estabelecido"],
         rushed: ["se apressou", "apressado"],
@@ -6302,7 +6304,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 68;
+        const EAR_VERSION = 69;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
