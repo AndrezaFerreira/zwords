@@ -1162,6 +1162,8 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        read: ["leu"],
+        dogged: ["perseguiu"],
         trapped: ["prendeu", "preso"],
         settled: ["resolveu", "se instalou"],
         stripped: ["tirou a roupa", "despiu"],
@@ -1232,7 +1234,7 @@
         gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["se ocupou"],
         dressed: ["se vestiu", "vestido"], worried: ["se preocupou", "preocupado"], surprised: ["surpreendeu", "surpreso"],
         stressed: ["estressou", "estressado"], limited: ["limitou", "limitado"], armed: ["armou", "armado"],
-        crowded: ["lotou", "lotado"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou", "ferida"],
+        crowded: ["lotou", "lotado"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou"],
         shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
         mistaken: ["enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou", "determinado"],
@@ -1261,7 +1263,7 @@
         blanked: ["deu branco", "ignorou"], plugged: ["conectou", "tapou"], lectured: ["deu palestra", "deu sermão"],
         blessed: ["abençoou", "abençoado"],
         urged: ["insistiu", "instou"], allied: ["se aliou"], bucketed: ["choveu forte"], inked: ["assinou", "entintou"],
-        dolled: ["se arrumou"], dove: ["mergulhou", "pomba"], accomplished: ["realizou", "talentoso"],
+        dolled: ["se arrumou"], dove: ["mergulhou"], accomplished: ["realizou", "talentoso"],
         scared: ["assustou", "assustado"],
         harvested: ["colheu"], pilled: ["fez bolinha"], chinned: ["fez barra"], needled: ["provocou", "agulhou"],
         preyed: ["atacou", "caçou"], gutted: ["eviscerou", "arrasado"], tired: ["cansou", "cansado"],
