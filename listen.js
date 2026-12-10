@@ -1162,6 +1162,8 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        settled: ["resolveu", "se instalou"],
+        stripped: ["tirou a roupa", "despiu"],
         repented: ["se arrependeu"],
         remarried: ["se casou novamente"],
         delayed: ["atrasou", "atrasado"],

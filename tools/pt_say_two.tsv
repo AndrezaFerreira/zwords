@@ -123,7 +123,7 @@ trip	viagem, tropeçar
 drop	deixar cair, gota
 gas	gás, gasolina
 western	ocidental, faroeste
-wonder	se perguntar, maravilha
+wonder	perguntar-se, maravilha
 lay	deitou, colocar
 stuck	grudou, preso
 wound	enrolou, ferida
@@ -418,7 +418,7 @@ handicapped	prejudicou, deficiente
 isolated	isolou, isolado
 refreshed	atualizou, revigorado
 groom	noivo, cuidar
-refrain	refrão, se abster
+refrain	refrão, abster-se
 squash	abóbora, esmagar
 fuse	fusível, pavio
 colon	dois pontos, cólon
@@ -468,9 +468,9 @@ hard	difícil, duro
 once	uma vez, assim que
 power	poder, energia
 show	mostrar, programa
-care	cuidado, se importar
-become	se tornar
-mind	mente, se importar
+care	cuidado, importar-se
+become	tornar-se
+mind	mente, importar-se
 headed	se dirigiu, chefiou
 sided	ficou do lado de
 seasoned	temperou, experiente
@@ -478,7 +478,7 @@ call	ligar, chamar
 called	ligou, chamou
 face	rosto, enfrentar
 aired	transmitiu, arejou
-move	mover, se mudar
+move	mover, mudar-se
 moved	moveu, se mudou
 leave	sair, deixar
 pay	pagar, salário
@@ -523,7 +523,7 @@ spent	gastou, passou
 kid	criança, brincar
 welcome	bem-vindo, de nada
 sprung	saltado
-approach	abordagem, se aproximar
+approach	abordagem, aproximar-se
 pro	profissional, a favor
 grand	grande, mil
 touched	tocou, comovido
@@ -540,7 +540,7 @@ application	aplicação, inscrição
 rose	rosa, subiu
 remained	continuou, ficou
 seated	sentou, sentado
-apply	aplicar, se candidatar
+apply	aplicar, candidatar-se
 applied	aplicou, se candidatou
 spirited	animado
 bridged	uniu
@@ -552,7 +552,7 @@ gift	presente, dom
 surprised	surpreendeu, surpreso
 armed	armou, armado
 dressed	se vestiu, vestido
-dress	vestido, se vestir
+dress	vestido, vestir-se
 raise	levantar, criar
 raised	levantou, criou
 develop	desenvolver, revelar
@@ -584,7 +584,7 @@ delivery	entrega, parto
 afforded	teve condições, proporcionou
 assume	supor, assumir
 assumed	supôs, assumiu
-object	objeto, se opor
+object	objeto, opor-se
 objected	se opôs
 navy	marinha, azul-marinho
 turkey	peru
@@ -625,3 +625,7 @@ decline	declínio, recusar
 remarried	se casou novamente
 resort	resort, recurso
 repented	se arrependeu
+settled	resolveu, se instalou
+stripped	tirou a roupa
+fancy	chique, estar a fim de
+regard	considerar, respeito
