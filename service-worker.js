@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen201";
+    "zwords-static-v20261128-listen202";
 
 // v2: a small cache of the last ~2,000 files used. The old v1 (the full
 // 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
