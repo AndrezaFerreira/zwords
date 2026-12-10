@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "162";
+    const APP_VERSION = "163";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,7 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        objected: ["se opôs", "objetou"],
         framed: ["emoldurou", "incriminou"],
         reserved: ["reservou", "reservado"],
         failed: ["falhou", "reprovou"],
@@ -1221,7 +1222,7 @@
         shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
         mistaken: ["enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou", "determinado"],
-        supposed: ["supôs"], hanged: ["enforcou"], afforded: ["proporcionou"], attended: ["frequentou", "compareceu"],
+        supposed: ["supôs"], hanged: ["enforcou"], afforded: ["teve condições", "proporcionou"], attended: ["frequentou", "compareceu"],
         exercised: ["se exercitou", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["se uniu"],
         faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou"], patterned: ["estampou"], crashed: ["bateu", "travou"],
         packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"],
@@ -6296,7 +6297,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 63;
+        const EAR_VERSION = 64;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
