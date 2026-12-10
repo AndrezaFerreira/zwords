@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "173";
+    const APP_VERSION = "174";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,7 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        trapped: ["prendeu", "preso"],
         settled: ["resolveu", "se instalou"],
         stripped: ["tirou a roupa", "despiu"],
         repented: ["se arrependeu"],
@@ -1247,7 +1248,7 @@
         ghosted: ["sumiu", "assombrou"], bade: ["disse"], belted: ["afivelou"], buttered: ["passou manteiga"],
         layered: ["dispôs em camadas"], benched: ["deixou no banco"], medaled: ["ganhou medalha"],
         paced: ["andou de um lado para o outro"], landscaped: ["fez paisagismo"], cottoned: ["entendeu"],
-        leathered: ["surrou"], boomed: ["prosperou", "ribombou"], shaken: ["abalado"],
+        leathered: ["surrou"], boomed: ["prosperou", "ribombou"], shaken: ["sacudido", "abalado"],
         married: ["casou", "casado"], engaged: ["noivou", "se engajou"], committed: ["cometeu", "comprometido"],
         deserted: ["abandonou", "deserto"], hooked: ["fisgou", "viciado"],
         soled: ["pôs sola"], slaved: ["deu duro"], defaulted: ["deu calote"], jetted: ["viajou de jato"],
@@ -6310,7 +6311,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 73;
+        const EAR_VERSION = 74;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
