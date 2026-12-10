@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "158";
+    const APP_VERSION = "159";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1217,7 +1217,7 @@
         crowded: ["lotou", "lotado"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou", "ferida"],
         shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
-        mistaken: ["enganado"], concerned: ["preocupou"], determined: ["determinou"],
+        mistaken: ["enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou"],
         supposed: ["supôs"], hanged: ["enforcou"], afforded: ["proporcionou"], attended: ["frequentou", "compareceu"],
         exercised: ["se exercitou", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["se uniu"],
         faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou"], patterned: ["estampou"], crashed: ["bateu", "travou"],
@@ -1286,7 +1286,7 @@
         featured: ["destacou", "apresentou", "incluiu"], prevented: ["evitou", "impediu", "preveniu"],
         appreciated: ["agradeceu", "apreciou", "valorizou"], guarded: ["protegeu", "guardou", "vigiou"],
         ensured: ["garantiu", "assegurou"], emailed: ["mandou e-mail", "enviou e-mail"],
-        appealed: ["apelou", "recorreu", "atraiu"], pooled: ["reuniu", "juntou"], scheduled: ["programou", "agendou"],
+        appealed: ["apelou", "recorreu", "atraiu"], pooled: ["reuniu", "juntou"], scheduled: ["agendou", "programou"],
         abused: ["maltratou", "abusou"], performed: ["realizou", "executou", "atuou"],
         secured: ["garantiu", "assegurou", "fixou"], displayed: ["mostrou", "exibiu"], assumed: ["supôs", "assumiu"],
         briefed: ["instruiu", "informou", "resumiu"], witnessed: ["presenciou", "testemunhou", "assistiu"],
@@ -6293,7 +6293,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 59;
+        const EAR_VERSION = 60;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
