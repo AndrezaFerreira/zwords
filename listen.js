@@ -1162,6 +1162,7 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        prepared: ["preparou", "preparado"],
         objected: ["se opôs", "objetou"],
         framed: ["emoldurou", "incriminou"],
         reserved: ["reservou", "reservado"],
@@ -1222,11 +1223,11 @@
         shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
         mistaken: ["enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou", "determinado"],
-        supposed: ["supôs"], hanged: ["enforcou"], afforded: ["teve condições", "proporcionou"], attended: ["frequentou", "compareceu"],
+        supposed: ["supôs", "suposto"], hanged: ["enforcou"], afforded: ["teve condições", "proporcionou"], attended: ["frequentou", "compareceu"],
         exercised: ["se exercitou", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["se uniu"],
         faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou"], patterned: ["estampou"], crashed: ["bateu", "travou"],
         packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"],
-        quitted: ["desistiu"], pantsed: ["abaixou a calça"], coaled: ["abasteceu de carvão"], cabled: ["telegrafou"],
+        quitted: ["largou", "desistiu"], pantsed: ["abaixou a calça"], coaled: ["abasteceu de carvão"], cabled: ["telegrafou"],
         retailed: ["vendeu no varejo"], trended: ["virou tendência"], caked: ["empastou"], greyed: ["ficou grisalho"],
         capped: ["limitou", "cobriu"], showered: ["tomou banho"], shocked: ["chocou"],
         transitioned: ["fez a transição"], referred: ["se referiu", "encaminhou"], burnt: ["queimou", "queimado"],
