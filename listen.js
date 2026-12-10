@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "168";
+    const APP_VERSION = "169";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1235,7 +1235,7 @@
         packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"],
         quitted: ["largou", "desistiu"], pantsed: ["abaixou a calça"], coaled: ["abasteceu de carvão"], cabled: ["telegrafou"],
         retailed: ["vendeu no varejo"], trended: ["virou tendência"], caked: ["empastou"], greyed: ["ficou grisalho"],
-        capped: ["limitou", "cobriu"], showered: ["tomou banho"], shocked: ["chocou"],
+        capped: ["limitou", "cobriu"], showered: ["tomou banho"],
         transitioned: ["fez a transição"], referred: ["se referiu", "encaminhou"], burnt: ["queimou", "queimado"],
         managed: ["gerenciou", "conseguiu"], tied: ["amarrou", "empatou"], celebrated: ["celebrou", "famoso"],
         ghosted: ["sumiu", "assombrou"], bade: ["disse"], belted: ["afivelou"], buttered: ["passou manteiga"],
