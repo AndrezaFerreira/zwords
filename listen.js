@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "179";
+    const APP_VERSION = "180";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "42";
+    const DICT_VERSION = "43";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1162,6 +1162,8 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        pumped: ["bombeou", "empolgado"],
+        pitted: ["opôs", "sem caroço"],
         stemmed: ["resultou de", "conteve"],
         relaxed: ["relaxou", "relaxado"],
         alarmed: ["alarmou", "alarmado"],
@@ -1318,8 +1320,8 @@
         tagged: ["marcou", "etiquetou", "rotulou"], comforted: ["consolou", "confortou", "aliviou"],
         regretted: ["arrependeu-se", "lamentou"], robbed: ["assaltou", "roubou"],
         steadied: ["acalmou", "firmou", "estabilizou"], relied: ["dependeu", "confiou"],
-        slipped: ["deslizou", "escorregou"], submitted: ["submeteu", "enviou", "apresentou"],
-        overcame: ["venceu", "superou"], tuned: ["ajustou", "afinou", "sintonizou"], forgave: ["desculpou", "perdoou"],
+        slipped: ["deslizou", "escorregou"], submitted: ["enviou", "submeteu", "apresentou"],
+        overcame: ["superou", "venceu"], tuned: ["afinou", "sintonizou", "ajustou"], forgave: ["desculpou", "perdoou"],
         forgiven: ["desculpado", "perdoado"], sheltered: ["protegeu", "abrigou"],
         upgraded: ["atualizou", "melhorou", "promoveu"], climbed: ["subiu", "escalou", "trepou"],
         cruised: ["navegou", "cruzou"], snapped: ["quebrou", "estalou", "fotografou"],
@@ -6317,7 +6319,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 79;
+        const EAR_VERSION = 80;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
