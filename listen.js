@@ -1162,6 +1162,14 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        jammed: ["emperrou", "congestionou"],
+        collapsed: ["desabou", "ruiu"],
+        rammed: ["bateu", "socou"],
+        coined: ["cunhou", "inventou"],
+        booted: ["chutou", "expulsou"],
+        crushed: ["esmagou", "amassou"],
+        chilled: ["esfriou", "gelado"],
+        sprayed: ["borrifou", "pulverizou"],
         fancied: ["gostou de"],
         led: ["liderou", "conduziu"],
         sped: ["acelerou"],
@@ -1287,7 +1295,7 @@
         related: ["relacionou"], copyrighted: ["registrou direitos autorais"],
         bit: ["mordeu", "um pouco"], screwed: ["parafusou", "ferrou-se"],
         cropped: ["cortou", "cortado"], tweeted: ["tuitou"], fleshed: ["detalhou"], bugged: ["incomodou", "grampeou"],
-        privileged: ["privilegiou"], qualified: ["qualificou"], biased: ["influenciou"],
+        privileged: ["privilegiou"], qualified: ["qualificou"], biased: ["influenciou", "tendencioso"],
         compounded: ["agravou", "compôs"], barreled: ["disparou"], souped: ["turbinou"], strained: ["forçou", "tenso"],
         blanked: ["deu branco", "ignorou"], plugged: ["conectou", "tapou"], lectured: ["deu palestra", "deu sermão"],
         blessed: ["abençoou", "abençoado"],
