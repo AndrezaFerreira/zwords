@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "184";
+    const APP_VERSION = "185";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "46";
+    const DICT_VERSION = "47";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1458,7 +1458,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=28").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=29").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6353,7 +6353,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 84;
+        const EAR_VERSION = 85;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
