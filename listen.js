@@ -1162,6 +1162,8 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        disciplined: ["disciplinou", "disciplinado"],
+        wounded: ["feriu", "ferido"],
         pursued: ["perseguiu", "buscou"],
         jammed: ["emperrou", "congestionou"],
         collapsed: ["desabou", "ruiu"],
