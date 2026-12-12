@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "186";
+    const APP_VERSION = "187";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1455,6 +1455,16 @@
         return out.length ? out : texts;
     }
 
+    let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
+    function loadHomophones() {
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=1").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        return homophones;
+    }
+    /** "soa como two (dois) · too (também)" */
+    function soundsLike(list) {
+        return list?.length ? `soa como ${list.map(([w, pt]) => `${w} (${pt})`).join(" · ")}` : "";
+    }
+
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
@@ -2709,6 +2719,11 @@
             });
         }
 
+        if (!target.isPhrase) {
+            const said = String(span.textContent || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "").toLowerCase();
+            loadHomophones().then(table => Bubble.sound(bubble, soundsLike(table[span.dataset.past ? `${said}|past` : said])));
+        }
+
         // In the background (once): the exact word used in this sentence.
         const translationPromise = translation
             ? Promise.resolve(translation)
@@ -2874,7 +2889,17 @@
             later(6000);
         }
 
-        return { show, label, fill, fillWords, extra, waiting, hide };
+        /** A line under the translation: "soa como there (lá)". */
+        function sound(el, text) {
+            if (current?.el !== el || !text) return;
+            const node = document.createElement("span");
+            node.className = "bubble-sound";
+            node.textContent = text;
+            el.querySelector(".bubble-text").after(node);
+            place(current);
+        }
+
+        return { show, label, fill, fillWords, extra, waiting, hide, sound };
     })();
 
     function setMode(next) {
@@ -6561,6 +6586,16 @@
             ptEl.className = "pt";
             ptEl.textContent = pt;
             el.append(en, ptEl, translateButton());
+            // "their" · soa como there (lá): words that sound the same.
+            const isPast = String(pt).startsWith("passado de ");
+            loadHomophones().then(table => {
+                const text = soundsLike(table[isPast ? `${word}|past` : word]);
+                if (!text) return;
+                const hm = document.createElement("p");
+                hm.className = "pt hm";
+                hm.textContent = text;
+                ptEl.after(hm);
+            });
             return el;
         }
 

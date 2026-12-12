@@ -55,3 +55,9 @@ Checadas em cada bloco revisado. Toda proposta é trazida no chat antes de ser a
 ## Controle
 18. Depois de cada remoção, conferir a palavra que entra no fim do trecho revisado.
 19. Sempre trazer as propostas no chat antes de aplicar.
+
+## Homófonos
+20. Palavras com a mesma pronúncia (to / two / too) mostram na tela e no balão a linha "soa como two (dois) · too (também)". O áudio não muda.
+    - Lista em `data/listen/homophones.json` (chave `palavra`, ou `palavra|past` para a linha do passado, como read → red).
+    - Só pares que soam igual no inglês americano (sotaque do áudio). Ficam de fora grafias britânica/americana da mesma palavra, nomes, siglas e palavras raras.
+    - Em cada bloco revisado, conferir se palavras novas formam pares de som igual.
