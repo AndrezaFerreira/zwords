@@ -61,3 +61,6 @@ Checadas em cada bloco revisado. Toda proposta é trazida no chat antes de ser a
     - Lista em `data/listen/homophones.json` (chave `palavra`, ou `palavra|past` para a linha do passado, como read → red).
     - Só pares que soam igual no inglês americano (sotaque do áudio). Ficam de fora grafias britânica/americana da mesma palavra, nomes, siglas e palavras raras.
     - Em cada bloco revisado, conferir se palavras novas formam pares de som igual.
+
+## Pronúncia na lista
+21. Cada palavra da lista mostra a pronúncia ao lado do inglês ("the /ðiː/"). Depois de remontar os blocos em inglês ou em inglês + português, rodar `python3 tools/add_ear_ipa.py . ear` e `python3 tools/add_ear_ipa.py . ear_pt`.

@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "187";
+    const APP_VERSION = "188";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6378,7 +6378,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 86;
+        const EAR_VERSION = 87;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6568,6 +6568,14 @@
             const en = document.createElement("p");
             en.className = "en";
             fillWords(en, word);
+            // "the /ðiː/": the pronunciation after the English word (last item of the row).
+            const ipa = words[i][withPt ? 6 : 4];
+            if (typeof ipa === "string" && ipa) {
+                const ipaEl = document.createElement("span");
+                ipaEl.className = "ipa";
+                ipaEl.textContent = `/${ipa}/`;
+                en.append(ipaEl);
+            }
             // "read" / "found" right after their base: this line is the past form.
             if (String(pt).startsWith("passado de ")) {
                 en.querySelectorAll(".w").forEach(w => { w.dataset.past = "1"; });
