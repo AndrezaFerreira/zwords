@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "189";
+    const APP_VERSION = "190";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1162,6 +1162,12 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        disabled: ["desativou", "desabilitou"],
+        bespoke: ["indicou", "encomendou"],
+        clove: ["rachou", "partiu"],
+        cleft: ["rachou", "partiu"],
+        abode: ["permaneceu", "suportou"],
+        crew: ["cantou"],
         disciplined: ["disciplinou", "disciplinado"],
         wounded: ["feriu", "ferido"],
         pursued: ["perseguiu", "buscou"],
@@ -1231,7 +1237,7 @@
         bridged: ["uniu"],
         applied: ["aplicou", "candidatou-se"],
         remained: ["continuou", "ficou"],
-        rose: ["rosa", "subiu"],
+        rose: ["subiu", "levantou-se"],
         touched: ["tocou", "comovido"],
         sprung: ["saltado"],
         spent: ["gastou", "passou"],
@@ -1265,7 +1271,7 @@
         figured: ["descobriu", "imaginou"], stepped: ["pisou", "deu um passo"], bedded: ["deitou"],
         fired: ["demitiu", "atirou"], sexed: ["determinou o sexo"],
         fitted: ["coube", "ajustou"], radioed: ["comunicou por rádio"], imaged: ["retratou"], lettered: ["rotulou"],
-        drunk: ["bebido", "bêbado"], worn: ["usado", "gasto"], wondered: ["perguntou-se", "imaginou"],
+        drunk: ["bebido"], worn: ["usado", "vestido"], wondered: ["perguntou-se", "imaginou"],
         claimed: ["afirmou", "reivindicou"], expected: ["esperou", "esperado"], weighted: ["pesou", "ponderado"],
         joined: ["entrou em", "juntou-se"], sat: ["sentou", "sentou-se"], shopped: ["fez compras"],
         addressed: ["endereçou", "abordou"], gunned: ["atirou em"], pained: ["magoou"],
@@ -1273,9 +1279,9 @@
         profiled: ["traçou o perfil"], seated: ["sentou", "sentado"], spirited: ["animado"], handled: ["lidou com", "manuseou"],
         gardened: ["cuidou do jardim"], ironed: ["passou a ferro"], suited: ["combinou", "conveio"], busied: ["ocupou-se"],
         dressed: ["vestiu-se", "vestido"], worried: ["preocupou-se", "preocupado"], surprised: ["surpreendeu", "surpreso"],
-        stressed: ["estressou", "estressado"], limited: ["limitou", "limitado"], armed: ["armou", "armado"],
-        crowded: ["lotou", "lotado"], lay: ["deitou", "colocar"], stuck: ["grudou", "preso"], wound: ["enrolou"],
-        shot: ["atirou", "tiro"], bore: ["suportou", "chato"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
+        stressed: ["estressou", "estressado"], limited: ["limitou", "limitado"], armed: ["armou", "equipou"],
+        crowded: ["lotou", "lotado"], lay: ["deitou", "deitou-se"], stuck: ["grudou", "preso"], wound: ["enrolou"],
+        shot: ["atirou", "tiro"], bore: ["suportou", "carregou"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
         mistaken: ["enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou", "determinado"],
         supposed: ["supôs", "suposto"], hanged: ["enforcou"], afforded: ["teve condições", "proporcionou"], attended: ["frequentou", "compareceu"],
@@ -1296,7 +1302,7 @@
         soled: ["pôs sola"], slaved: ["deu duro"], defaulted: ["deu calote"], jetted: ["viajou de jato"],
         convinced: ["convenceu"], powdered: ["pulverizou"], varied: ["variou", "variado"],
         related: ["relacionou", "relacionado"], copyrighted: ["registrou direitos autorais"],
-        bit: ["mordeu", "um pouco"], screwed: ["parafusou", "ferrou-se"],
+        bit: ["mordeu", "picou"], screwed: ["parafusou", "ferrou-se"],
         cropped: ["cortou", "cortado"], tweeted: ["tuitou"], fleshed: ["detalhou"], bugged: ["incomodou", "grampeou"],
         privileged: ["privilegiou"], qualified: ["qualificou"], biased: ["influenciou", "tendencioso"],
         compounded: ["agravou", "compôs"], barreled: ["disparou"], souped: ["turbinou"], strained: ["forçou", "tenso"],
@@ -1321,7 +1327,7 @@
         restricted: ["restringiu", "restrito"], neglected: ["negligenciou", "abandonado"], forged: ["forjou", "falsificado"],
         flushed: ["deu descarga", "corado"],
         relieved: ["aliviou", "aliviado"], scarred: ["marcou", "marcado"], disadvantaged: ["prejudicou"],
-        armoured: ["blindou"], bound: ["amarrou", "destinado"], bummed: ["mendigou", "chateado"],
+        armoured: ["blindou"], bound: ["amarrou", "ligou"], bummed: ["mendigou", "chateado"],
         distracted: ["distraiu", "distraído"], thrilled: ["emocionou", "empolgado"], accused: ["acusou", "acusado"],
         attached: ["anexou", "apegado"],
         apprenticed: ["foi aprendiz"], finned: ["pôs barbatanas"], graveled: ["cobriu de cascalho"],
@@ -1457,7 +1463,7 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=2").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=3").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     /** "soa como two (dois) · too (também)" */
@@ -2721,7 +2727,7 @@
 
         if (!target.isPhrase) {
             const said = String(span.textContent || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "").toLowerCase();
-            loadHomophones().then(table => Bubble.sound(bubble, soundsLike(table[span.dataset.past ? `${said}|past` : said])));
+            loadHomophones().then(table => Bubble.sound(bubble, soundsLike(table[span.dataset.past ? `${said}|past` : span.dataset.plural ? `${said}|plural` : said])));
         }
 
         // In the background (once): the exact word used in this sentence.
@@ -6378,7 +6384,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 88;
+        const EAR_VERSION = 89;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6595,9 +6601,9 @@
             ptEl.textContent = pt;
             el.append(en, ptEl, translateButton());
             // "their" · soa como there (lá): words that sound the same.
-            const isPast = String(pt).startsWith("passado de ");
+            const rowKey = String(pt).startsWith("passado de ") ? `${word}|past` : String(pt).startsWith("plural de ") ? `${word}|plural` : word;
             loadHomophones().then(table => {
-                const text = soundsLike(table[isPast ? `${word}|past` : word]);
+                const text = soundsLike(table[rowKey]);
                 if (!text) return;
                 const hm = document.createElement("p");
                 hm.className = "pt hm";

@@ -8,7 +8,7 @@ right	certo, direita
 back	de volta, costas
 last	último, durar
 while	enquanto, um tempo
-left	esquerda, saiu
+left	esquerda
 lot	muito, lote
 set	conjunto, colocar
 case	caso, estojo
@@ -86,7 +86,7 @@ cover	cobrir, capa
 current	atual, corrente
 type	tipo, digitar
 turn	virar, vez
-drunk	bebido, bêbado
+drunk	bêbado
 rock	pedra, rock, balançar
 glass	copo, vidro
 cell	célula, cela
@@ -124,11 +124,11 @@ drop	deixar cair, gota
 gas	gás, gasolina
 western	ocidental, faroeste
 wonder	perguntar-se, maravilha
-lay	deitou, colocar
+lay	colocar
 stuck	grudou, preso
 wound	enrolou, ferida
 shot	atirou, tiro
-bore	suportou, chato
+bore	chato, furar
 fixed	consertou, fixo
 gifted	presenteou, talentoso
 jack	macaco, valete, levantar
@@ -235,7 +235,7 @@ refuse	recusar, lixo
 foster	promover, adotivo
 odd	estranho, ímpar
 sake	por causa de, saquê
-bit	mordeu, um pouco
+bit	um pouco
 screwed	parafusou, ferrou-se
 seal	selo, foca
 bat	morcego, taco, bater
@@ -376,7 +376,7 @@ thrilled	emocionou, empolgado
 accused	acusou, acusado
 attached	anexou, apegado
 prop	apoio, adereço
-dice	dados, cortar em cubos
+dice	cortar em cubos
 pinch	beliscar, pitada
 liner	transatlântico, delineador
 mortar	argamassa, morteiro
@@ -536,7 +536,7 @@ ride	andar, carona
 appear	aparecer, parecer
 square	quadrado, praça, elevar ao quadrado
 application	aplicação, inscrição
-rose	rosa, subiu
+rose	rosa
 remained	continuou, ficou
 seated	sentou, sentado
 apply	aplicar, candidatar-se
@@ -549,7 +549,7 @@ host	anfitrião, sediar
 hosted	sediou, hospedou
 gift	presente, dom
 surprised	surpreendeu, surpreso
-armed	armou, armado
+armed	armado
 dressed	vestiu-se, vestido
 dress	vestido, vestir-se
 raise	levantar, criar
@@ -637,7 +637,7 @@ tissue	tecido, lenço de papel
 stemmed	resultou de, conteve
 relaxed	relaxou, relaxado
 alarmed	alarmou, alarmado
-disabled	com deficiência, desativado
+disabled	com deficiência
 craft	artesanato, embarcação, fabricar
 default	padrão, inadimplência
 fool	bobo, enganar
@@ -887,7 +887,7 @@ tended	costumava, cuidou de
 fancied	gostou de
 addressed	endereçou, abordou
 ground|past	moeu
-bound|past	amarrou, destinado
+bound|past	amarrou
 crush	esmagar, paixão
 patch	remendo, consertar
 boot	bota, chutar
@@ -907,8 +907,8 @@ screw	parafuso, parafusar
 forgive	perdoar
 pursue	perseguir, buscar
 pursued|past	perseguiu, buscou
-worn	usado, gasto
-worn|past	usado, gasto
+worn	gasto
+worn|past	usado
 varied|past	variou, variado
 related|past	relacionou, relacionado
 venture	arriscar, empreendimento
@@ -923,3 +923,20 @@ disciplined|past	disciplinou, disciplinado
 get	pegar
 found	fundar
 found|past	encontrou
+rose|past	subiu
+lay|past	deitou
+drunk|past	bebido
+armed|past	armou
+bit|past	mordeu
+bore|past	suportou
+crew|past	cantou
+disabled|past	desativou
+abode|past	permaneceu
+cleft	fenda
+cleft|past	rachou
+clove	cravo
+clove|past	rachou
+bespoke	sob medida
+bespoke|past	indicou
+qualified	qualificado
+qualified|past	qualificou
