@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "188";
+    const APP_VERSION = "189";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "48";
+    const DICT_VERSION = "49";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1251,7 +1251,7 @@
         pleased: ["agradou", "satisfeito"],
         teamed: ["uniu-se"],
         topped: ["superou"],
-        found: ["encontrou", "fundou"],
+        found: ["encontrou", "achou"],
         worked: ["trabalhou", "funcionou"],
         looked: ["olhou", "pareceu"],
         used: ["usou", "costumava"],
@@ -1457,7 +1457,7 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=1").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=2").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     /** "soa como two (dois) · too (também)" */
@@ -6378,7 +6378,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 87;
+        const EAR_VERSION = 88;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
