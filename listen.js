@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "185";
+    const APP_VERSION = "186";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "47";
+    const DICT_VERSION = "48";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1255,11 +1255,11 @@
         worked: ["trabalhou", "funcionou"],
         looked: ["olhou", "pareceu"],
         used: ["usou", "costumava"],
-  was: ["foi", "estava"], were: ["foi", "estava"], been: ["sido", "estado"],
-        had: ["teve", "tinha"], could: ["podia", "poderia", "conseguiu"], would: ["ia", "faria"],
-        should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["conseguiu", "pegou", "ficou"],
+  was: ["era", "foi", "estava"], were: ["era", "foram", "estavam"], been: ["sido", "estado"],
+        had: ["teve", "tinha"], could: ["poderia", "podia", "conseguiu"], would: ["iria", "ia", "faria"],
+        should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["pegou", "conseguiu", "ficou"],
         went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
-        taken: ["pego", "levado"], wanted: ["quis", "queria"],
+        taken: ["pego", "levado"], wanted: ["queria", "quis"],
         costed: ["orçou"], interested: ["interessou-se", "interessado"], based: ["baseou", "baseado"],
         experienced: ["vivenciou", "experiente"], released: ["lançou", "liberou"], damned: ["maldito", "condenou"],
         figured: ["descobriu", "imaginou"], stepped: ["pisou", "deu um passo"], bedded: ["deitou"],
@@ -1334,7 +1334,7 @@
         autopsied: ["fez autópsia"], crusaded: ["fez campanha"], sponged: ["limpou com esponja"],
         disturbed: ["perturbou", "perturbado"], discouraged: ["desencorajou", "desanimado"],
         offended: ["ofendeu", "ofendido"], fulfilled: ["cumpriu", "realizado"],
-        gotten: ["conseguido", "obtido", "pegado"], lived: ["morou", "viveu"], told: ["contou", "disse", "informou"],
+        gotten: ["pegado", "conseguido", "obtido"], lived: ["morou", "viveu"], told: ["contou", "disse", "informou"],
         called: ["ligou", "chamou"], ordered: ["pediu", "ordenou", "encomendou"],
         faced: ["enfrentou", "encarou", "confrontou"], talked: ["conversou", "falou", "discutiu"],
         met: ["conheceu", "encontrou", "atendeu"], missed: ["sentiu falta", "perdeu"],
@@ -1458,7 +1458,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=29").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=30").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6353,7 +6353,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 85;
+        const EAR_VERSION = 86;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
