@@ -1948,3 +1948,16 @@ button {
 .ear-lines .line.ahead {
     display: none;
 }
+
+.ear-lines .pt.hm {
+    font-size: 0.85em;
+    opacity: 0.75;
+    margin-top: -2px;
+}
+
+.bubble-sound {
+    display: block;
+    font-size: 0.85em;
+    opacity: 0.75;
+    margin-top: 4px;
+}
