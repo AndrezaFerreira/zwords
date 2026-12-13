@@ -446,7 +446,7 @@ time	tempo, cronometrar
 should	deveria
 take	pegar, levar
 took	pegou, levou
-taken	pego, levado
+taken	pegado, levado
 place	lugar, colocar
 work	trabalho, funcionar
 worked	trabalhou, funcionou
@@ -590,7 +590,7 @@ turkey	peru
 supposed	supôs, suposto
 prepared	preparou, preparado
 quit	largar, desistir
-quitted	largou, desistiu
+quitted	largado, desistido
 dumb	burro, mudo
 shame	vergonha, pena, envergonhar
 steamed	cozinhou no vapor
@@ -881,7 +881,7 @@ engage	engajar, envolver
 please	por favor, agradar
 score	placar, marcar
 hang	pendurar, enforcar
-fitted	coube, ajustou
+fitted	cabido, ajustado
 upgraded	melhorou, atualizou
 tended	costumava, cuidou de
 fancied	gostou de
@@ -940,3 +940,5 @@ bespoke	sob medida
 bespoke|past	indicou
 qualified	qualificado
 qualified|past	qualificou
+lit	acendeu, acendido
+mistaken|past	confundido, enganado

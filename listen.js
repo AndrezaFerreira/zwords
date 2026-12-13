@@ -1162,6 +1162,9 @@
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
         took: ["pegou", "levou"],
+        bestrode: ["montou", "cavalgou"],
+        striven: ["lutado", "esforçado"],
+        lit: ["acendeu", "acendido"],
         disabled: ["desativou", "desabilitou"],
         bespoke: ["indicou", "encomendou"],
         clove: ["rachou", "partiu"],
@@ -1265,12 +1268,12 @@
         had: ["teve", "tinha"], could: ["poderia", "podia", "conseguiu"], would: ["iria", "ia", "faria"],
         should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["pegou", "conseguiu", "ficou"],
         went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
-        taken: ["pego", "levado"], wanted: ["queria", "quis"],
+        taken: ["pegado", "levado"], wanted: ["queria", "quis"],
         costed: ["orçou"], interested: ["interessou-se", "interessado"], based: ["baseou", "baseado"],
         experienced: ["vivenciou", "experiente"], released: ["lançou", "liberou"], damned: ["maldito", "condenou"],
         figured: ["descobriu", "imaginou"], stepped: ["pisou", "deu um passo"], bedded: ["deitou"],
         fired: ["demitiu", "atirou"], sexed: ["determinou o sexo"],
-        fitted: ["coube", "ajustou"], radioed: ["comunicou por rádio"], imaged: ["retratou"], lettered: ["rotulou"],
+        fitted: ["cabido", "ajustado"], radioed: ["comunicou por rádio"], imaged: ["retratou"], lettered: ["rotulou"],
         drunk: ["bebido"], worn: ["usado", "vestido"], wondered: ["perguntou-se", "imaginou"],
         claimed: ["afirmou", "reivindicou"], expected: ["esperou", "esperado"], weighted: ["pesou", "ponderado"],
         joined: ["entrou em", "juntou-se"], sat: ["sentou", "sentou-se"], shopped: ["fez compras"],
@@ -1283,12 +1286,12 @@
         crowded: ["lotou", "lotado"], lay: ["deitou", "deitou-se"], stuck: ["grudou", "preso"], wound: ["enrolou"],
         shot: ["atirou", "tiro"], bore: ["suportou", "carregou"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
-        mistaken: ["enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou", "determinado"],
+        mistaken: ["confundido", "enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou", "determinado"],
         supposed: ["supôs", "suposto"], hanged: ["enforcou"], afforded: ["teve condições", "proporcionou"], attended: ["frequentou", "compareceu"],
         exercised: ["exercitou-se", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["uniu-se"],
         faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou de"], patterned: ["estampou"], crashed: ["bateu", "travou"],
         packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"],
-        quitted: ["largou", "desistiu"], pantsed: ["abaixou a calça"], coaled: ["abasteceu de carvão"], cabled: ["telegrafou"],
+        quitted: ["largado", "desistido"], pantsed: ["abaixou a calça"], coaled: ["abasteceu de carvão"], cabled: ["telegrafou"],
         retailed: ["vendeu no varejo"], trended: ["virou tendência"], caked: ["empastou"], greyed: ["ficou grisalho"],
         capped: ["limitou", "cobriu"], showered: ["tomou banho"],
         transitioned: ["fez a transição"], referred: ["referiu-se", "encaminhou"], burnt: ["queimou", "queimado"],
@@ -1463,7 +1466,7 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=3").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=4").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     /** "soa como two (dois) · too (também)" */
