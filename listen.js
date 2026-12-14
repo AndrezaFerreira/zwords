@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "192";
+    const APP_VERSION = "193";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "50";
+    const DICT_VERSION = "51";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1369,7 +1369,7 @@
         upgraded: ["melhorou", "atualizou"], climbed: ["subiu", "escalou", "trepou"],
         cruised: ["navegou", "cruzou"], snapped: ["quebrou", "estalou", "fotografou"],
         patched: ["consertou", "remendou"], preserved: ["preservou", "conservou"],
-        traced: ["traçou", "rastreou", "decalcou"], rivaled: ["competiu", "rivalizou"], leased: ["arrendou", "alugou"],
+        traced: ["rastreou", "traçou", "decalcou"], rivaled: ["competiu", "rivalizou"], leased: ["arrendou", "alugou"],
         apologized: ["pediu desculpas", "desculpou-se"], yielded: ["cedeu", "rendeu"],
         tortured: ["atormentou", "torturou", "supliciou"], abstracted: ["resumiu", "abstraiu"],
         leaned: ["inclinou", "apoiou-se"], leant: ["inclinou", "apoiou-se"],
@@ -1477,7 +1477,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=32").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=33").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6387,7 +6387,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 91;
+        const EAR_VERSION = 92;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
