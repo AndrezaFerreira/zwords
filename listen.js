@@ -1307,7 +1307,7 @@
         related: ["relacionou", "relacionado"], copyrighted: ["registrou direitos autorais"],
         bit: ["mordeu", "picou"], screwed: ["parafusou", "ferrou-se"],
         cropped: ["cortou", "cortado"], tweeted: ["tuitou"], fleshed: ["detalhou"], bugged: ["incomodou", "grampeou"],
-        privileged: ["privilegiou"], qualified: ["qualificou"], biased: ["influenciou", "tendencioso"],
+        privileged: ["privilegiado"], qualified: ["qualificou"], biased: ["influenciou", "tendencioso"],
         compounded: ["agravou", "compôs"], barreled: ["disparou"], souped: ["turbinou"], strained: ["forçou", "tenso"],
         blanked: ["deu branco", "ignorou"], plugged: ["conectou", "tapou"], lectured: ["deu palestra", "deu sermão"],
         blessed: ["abençoou", "abençoado"],
