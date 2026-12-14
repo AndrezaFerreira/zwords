@@ -896,7 +896,6 @@ ram	carneiro, bater
 bias	preconceito, influenciar
 chill	frio, esfriar
 collapse	colapso, desabar
-compound	composto, agravar
 biased|past	influenciou, tendencioso
 chilled|past	esfriou, gelado
 substitute	substituto, substituir
@@ -939,7 +938,7 @@ clove|past	rachou
 bespoke	sob medida
 bespoke|past	indicou
 qualified	qualificado
-qualified|past	qualificou
+qualified|past	qualificou, qualificado
 lit	acendeu, acendido
 mistaken|past	confundido, enganado
 highlight	destaque, destacar
@@ -948,3 +947,10 @@ holder	suporte, titular
 backup	backup, reserva
 villa	casa de campo
 privileged|past	privilegiado
+raid	invasão, invadir
+patent	patente, patentear
+trace	rastrear, vestígio
+traced|past	rastreou
+adopted|past	adotou, adotado
+bulk	maior parte, a granel
+overnight	durante a noite, da noite para o dia
