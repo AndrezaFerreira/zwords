@@ -1369,7 +1369,7 @@
         upgraded: ["melhorou", "atualizou"], climbed: ["subiu", "escalou", "trepou"],
         cruised: ["navegou", "cruzou"], snapped: ["quebrou", "estalou", "fotografou"],
         patched: ["consertou", "remendou"], preserved: ["preservou", "conservou"],
-        traced: ["rastreou", "traçou", "decalcou"], rivaled: ["competiu", "rivalizou"], leased: ["arrendou", "alugou"],
+        traced: ["rastreou", "traçou", "decalcou"], rivaled: ["competiu", "rivalizou"], leased: ["alugou", "arrendou"],
         apologized: ["pediu desculpas", "desculpou-se"], yielded: ["cedeu", "rendeu"],
         tortured: ["atormentou", "torturou", "supliciou"], abstracted: ["resumiu", "abstraiu"],
         leaned: ["inclinou", "apoiou-se"], leant: ["inclinou", "apoiou-se"],
