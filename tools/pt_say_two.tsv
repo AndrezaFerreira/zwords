@@ -90,7 +90,6 @@ cell	célula, cela
 bar	bar, barra
 hall	salão, corredor
 floor	chão, andar
-block	bloco, quarteirão
 store	loja, guardar
 spot	lugar, mancha, avistar
 coach	técnico, ônibus, treinar
@@ -1027,3 +1026,12 @@ doubt	dúvida, duvidar
 plant	planta, fábrica, plantar
 award	prêmio, premiar
 groan	gemer
+block	bloco, quarteirão, bloquear
+challenge	desafio, desafiar
+comment	comentário, comentar
+condition	condição, condicionar
+attempt	tentativa, tentar
+exchange	troca, trocar
+distance	distância, distanciar
+interview	entrevista, entrevistar
+murder	assassinato, assassinar
