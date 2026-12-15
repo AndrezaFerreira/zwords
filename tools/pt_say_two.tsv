@@ -78,7 +78,6 @@ save	salvar, economizar
 record	gravar, recorde
 character	personagem, caráter
 goal	objetivo, gol
-race	corrida, raça
 sign	sinal, assinar
 cover	cobrir, capa
 current	atual, corrente
@@ -1005,3 +1004,8 @@ value	valor, valorizar
 model	modelo, modelar
 review	revisão, revisar
 sound	som, soar, parecer
+style	estilo, estilizar
+vote	voto, votar
+complete	completo, completar
+code	código, codificar
+race	corrida, raça, correr
