@@ -67,3 +67,6 @@ Checadas em cada bloco revisado. Toda proposta é trazida no chat antes de ser a
 
 ## 22. Contexto entre parênteses
 Quando a mesma tradução em português serve para duas palavras em inglês com sentidos diferentes (papel: role × paper; banco: bank × bench), a tela e o balão mostram o contexto entre parênteses depois dessa tradução: role → "papel (função)", paper → "papel (folha)". A primeira tradução não muda de lugar. O áudio não fala o contexto (say_texts.js remove tudo que está entre parênteses). Palavras de ligação e muito gerais (ser, só, bem, certo, claro, mesmo, próximo…) ficam sem contexto. Em cada bloco revisado, conferir se as traduções novas repetem uma tradução já usada com outro sentido.
+
+## 23. Tela do passado igual ao áudio
+A linha do passado na tela mostra os mesmos sentidos que o áudio fala, na mesma ordem (thought fala "pensou, pensamento" → tela "passado de think · pensou · pensamento"). Quando o áudio fala um sentido que não é verbo (drunk, broke, lost, thought), a correção vai em `EN_PAST_PT` no listen.js. Em cada bloco revisado, rodar a conferência (pastcheck.js) e corrigir os que aparecerem.
