@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "215";
+    const APP_VERSION = "216";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1161,6 +1161,16 @@
     };
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
+        saw: ["viu", "serra"],
+        thought: ["pensou", "pensamento"],
+        might: ["poderia", "força"],
+        aged: ["envelheceu", "idoso"],
+        dated: ["namorou", "antiquado"],
+        respected: ["respeitou", "respeitado"],
+        focused: ["focou", "focado"],
+        drawn: ["desenhado", "empatado"],
+        adopted: ["adotou", "adotado"],
+        qualified: ["qualificou", "qualificado"],
         took: ["pegou", "levou"],
         bestrode: ["montou", "cavalgou"],
         striven: ["lutado", "esforçado"],
@@ -1266,7 +1276,7 @@
         used: ["usou", "costumava"],
   was: ["era", "foi", "estava"], were: ["era", "foram", "estavam"], been: ["sido", "estado"],
         had: ["teve", "tinha"], could: ["poderia", "podia", "conseguiu"], would: ["iria", "ia", "faria"],
-        should: ["deveria"], might: ["poderia"], did: ["fez"], got: ["pegou", "conseguiu", "ficou"],
+        should: ["deveria"], did: ["fez"], got: ["pegou", "conseguiu", "ficou"],
         went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
         taken: ["pegado", "levado"], wanted: ["queria", "quis"],
         costed: ["orçou"], interested: ["interessou-se", "interessado"], based: ["baseou", "baseado"],
@@ -1307,7 +1317,7 @@
         related: ["relacionou", "relacionado"], copyrighted: ["registrou direitos autorais"],
         bit: ["mordeu", "picou"], screwed: ["parafusou", "ferrou-se"],
         cropped: ["cortou", "cortado"], tweeted: ["tuitou"], fleshed: ["detalhou"], bugged: ["incomodou", "grampeou"],
-        privileged: ["privilegiado"], qualified: ["qualificou"], biased: ["influenciou", "tendencioso"],
+        privileged: ["privilegiado"], biased: ["influenciou", "tendencioso"],
         compounded: ["agravou", "compôs"], barreled: ["disparou"], souped: ["turbinou"], strained: ["forçou", "tenso"],
         blanked: ["deu branco", "ignorou"], plugged: ["conectou", "tapou"], lectured: ["deu palestra", "deu sermão"],
         blessed: ["abençoou", "abençoado"],
