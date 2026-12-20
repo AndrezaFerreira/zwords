@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "224";
+    const APP_VERSION = "225";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6583,7 +6583,7 @@
             const node = els.earView.querySelector(".ear-pos");
             if (!index) return;
             const n = first + Math.max(current, 0);
-            node.textContent = `${fmt(n)} de ${fmt(index.all || index.total)}`;
+            node.textContent = `${fmt(n)} / ${fmt(index.all || index.total)}`;
         }
 
         function paintPlay() {
@@ -6641,12 +6641,6 @@
                 for (const [sense, sentence, translation] of list) {
                     const item = document.createElement("div");
                     item.className = "ex-item";
-                    if (list.length > 1) {
-                        const label = document.createElement("p");
-                        label.className = "ex-sense";
-                        label.textContent = sense.replace(/\s*\([^)]*\)/g, "");
-                        item.append(label);
-                    }
                     const enEx = document.createElement("p");
                     enEx.className = "ex-en";
                     sentence.split(hit).forEach((part, k) => {
@@ -6660,6 +6654,7 @@
                     item.append(enEx, ptEx);
                     exEl.append(item);
                 }
+                if (el.classList.contains("current")) fitCard();
             });
             loadHomophones().then(table => {
                 const text = soundsLike(table[rowKey]);
@@ -6668,6 +6663,7 @@
                 hm.className = "pt hm";   // below a thin line, apart from the meanings
                 hm.textContent = text;
                 exEl.after(hm);
+                if (el.classList.contains("current")) fitCard();
             });
             return el;
         }
@@ -6751,9 +6747,7 @@
             current = i;
             paintPosition();
             save();
-            if (jump || Date.now() - lastManualScroll > 5000) {
-                nodes[i]?.scrollIntoView({ block: "center", behavior: jump ? "auto" : "smooth" });
-            }
+            fitCard();
         }
 
         function wordAt(ms) {
@@ -6876,6 +6870,22 @@
             }).catch(() => {});
         }
 
+        /** The card always fits the screen: its text shrinks (everything is sized in em) until it does. */
+        function fitCard() {
+            const card = linesEl()?.children[current];
+            if (!card || !active) return;
+            els.captions.scrollTop = 0;
+            let size = 16;
+            card.style.fontSize = `${size}px`;
+            const hint = els.earView.querySelector(".ear-hint");
+            const room = els.captions.getBoundingClientRect().bottom - card.getBoundingClientRect().top - (hint ? hint.offsetHeight + 14 : 0) - 12;
+            while (card.offsetHeight > room && size > 9) {
+                size -= 0.5;
+                card.style.fontSize = `${size}px`;
+            }
+        }
+        window.addEventListener("resize", () => { if (active) fitCard(); });
+
         /** Previous (-1) or next (+1) word: playing, the audio jumps there; paused, the word is said. */
         async function step(d) {
             if (!words.length || !index) return;
@@ -6930,6 +6940,7 @@
             if (act === "ptall") {
                 ptAll = !ptAll;
                 paintPtAll();
+                fitCard();
                 save();
                 return;
             }
@@ -6941,6 +6952,7 @@
             const tr = event.target.closest(".tr-btn");
             if (tr) {
                 tr.closest(".line").classList.toggle("shown");
+                fitCard();
                 return;
             }
             const span = event.target.closest(".w");
@@ -7007,7 +7019,7 @@
                 const s = saved();
                 await loadPart(s.part || 1, s.word || 0).catch(() => status("Não consegui carregar as palavras. Verifique a internet."));
             } else {
-                linesEl().children[current]?.scrollIntoView({ block: "center" });
+                fitCard();
                 tick();
             }
         }
