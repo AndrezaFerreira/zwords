@@ -2157,3 +2157,63 @@ button {
     color: var(--text-2);
     font-size: 0.95rem;
 }
+
+/* The card's examples: one per meaning, the word highlighted. */
+.ear-lines .line.current .pt.ex {
+    display: none;
+    align-self: stretch;
+    margin: 22px 0 0;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface-2);
+    text-align: left;
+}
+
+.ear-lines .line.current.shown .pt.ex,
+.pt-all .ear-lines .line.current .pt.ex {
+    display: block;
+}
+
+.ear-lines .line.current .pt.ex:empty {
+    display: none;
+}
+
+.ear-lines .ex-title {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.ear-lines .ex-item + .ex-item {
+    margin-top: 14px;
+}
+
+.ear-lines .ex-sense {
+    margin: 0 0 2px;
+    color: var(--text-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.ear-lines .ex-en {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.08rem;
+    line-height: 1.4;
+}
+
+.ear-lines .ex-en b {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.ear-lines .ex-pt {
+    margin: 4px 0 0;
+    color: var(--text-2);
+    font-size: 0.98rem;
+    line-height: 1.4;
+}

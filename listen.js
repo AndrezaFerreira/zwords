@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "223";
+    const APP_VERSION = "224";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1478,6 +1478,12 @@
     function loadHomophones() {
         if (!homophones) homophones = fetch("data/listen/homophones.json?v=27").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
+    }
+    // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
+    let examples = null;
+    function loadExamples() {
+        if (!examples) examples = fetch("data/listen/examples.json?v=1").then(r => r.json()).catch(() => { examples = null; return {}; });
+        return examples;
     }
     /** "soa como two (dois) · too (também)" */
     function soundsLike(list) {
@@ -6618,16 +6624,50 @@
             const ptEl = document.createElement("p");
             ptEl.className = "pt";
             paintPt(ptEl, pt);
-            el.append(en, ptEl, translateButton());
+            // One example per meaning, the word highlighted, with its translation.
+            const exEl = document.createElement("div");
+            exEl.className = "pt ex";
+            el.append(en, ptEl, exEl, translateButton());
             // "their" · soa como there (lá): words that sound the same.
             const rowKey = String(pt).startsWith("passado de ") ? `${word}|past` : String(pt).startsWith("plural de ") ? `${word}|plural` : word;
+            loadExamples().then(table => {
+                const list = table[rowKey];
+                if (!list?.length) return;
+                const title = document.createElement("p");
+                title.className = "ex-title";
+                title.textContent = list.length > 1 ? "Exemplos" : "Exemplo";
+                exEl.append(title);
+                const hit = new RegExp(`(?<![A-Za-z'])(${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![A-Za-z])`, "i");
+                for (const [sense, sentence, translation] of list) {
+                    const item = document.createElement("div");
+                    item.className = "ex-item";
+                    if (list.length > 1) {
+                        const label = document.createElement("p");
+                        label.className = "ex-sense";
+                        label.textContent = sense.replace(/\s*\([^)]*\)/g, "");
+                        item.append(label);
+                    }
+                    const enEx = document.createElement("p");
+                    enEx.className = "ex-en";
+                    sentence.split(hit).forEach((part, k) => {
+                        if (!part) return;
+                        if (k % 2) { const b = document.createElement("b"); b.textContent = part; enEx.append(b); }
+                        else enEx.append(part);
+                    });
+                    const ptEx = document.createElement("p");
+                    ptEx.className = "ex-pt";
+                    ptEx.textContent = translation;
+                    item.append(enEx, ptEx);
+                    exEl.append(item);
+                }
+            });
             loadHomophones().then(table => {
                 const text = soundsLike(table[rowKey]);
                 if (!text) return;
                 const hm = document.createElement("p");
                 hm.className = "pt hm";   // below a thin line, apart from the meanings
                 hm.textContent = text;
-                ptEl.after(hm);
+                exEl.after(hm);
             });
             return el;
         }
