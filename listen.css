@@ -1969,3 +1969,138 @@ button {
     opacity: 0.6;
     white-space: nowrap;
 }
+
+/* ---------- Palavras: one big word at a time, swipe to move ---------- */
+.ear-view {
+    padding-bottom: 24px;
+}
+
+.ear-stage {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 58vh;
+}
+
+.ear-stage .ear-lines {
+    flex: 1;
+    min-width: 0;
+    gap: 0;
+}
+
+.ear-step {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-2);
+    opacity: 0.55;
+}
+
+.ear-step svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ear-step:hover {
+    opacity: 1;
+    background: var(--surface-2);
+}
+
+.ear-lines .line:not(.current) {
+    display: none;
+}
+
+.ear-lines .line.current {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0;
+    min-height: 46vh;
+    padding: 34px 18px 26px;
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    text-align: center;
+    opacity: 1;
+}
+
+.ear-lines .line.current .en {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(2.4rem, 12vw, 3.6rem);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.ear-lines .line.current .en .ipa {
+    margin: 10px 0 0;
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--text-2);
+    opacity: 1;
+    white-space: normal;
+    font-family: "Lucida Sans Unicode", "Segoe UI", "Arial Unicode MS", sans-serif;
+}
+
+.ear-lines .line.current .pt {
+    flex-basis: auto;
+    margin: 22px 0 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.ear-lines .line.current .pt.hm {
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+.ear-lines .line.current .tr-btn {
+    margin: 22px auto 0;
+}
+
+.ear-lines .line.in-next {
+    animation: ear-in-next 0.28s ease-out;
+}
+
+.ear-lines .line.in-prev {
+    animation: ear-in-prev 0.28s ease-out;
+}
+
+@keyframes ear-in-next {
+    from { opacity: 0; transform: translateX(28px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes ear-in-prev {
+    from { opacity: 0; transform: translateX(-28px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ear-lines .line.in-next,
+    .ear-lines .line.in-prev {
+        animation: none;
+    }
+}
+
+.ear-hint {
+    margin: 14px 0 0;
+    color: var(--text-2);
+    font-size: 0.8rem;
+    text-align: center;
+    opacity: 0.7;
+}
+
+@media (max-width: 520px) {
+    .ear-step {
+        display: none;
+    }
+}
