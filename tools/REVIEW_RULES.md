@@ -87,3 +87,7 @@ Em cada revisão de 100, além de conferir as traduções que estão na tela, pe
 - Exemplo: but tinha só "mas · porém" e faltava "exceto" ("Everyone came but me").
 - Só entram sentidos frequentes no inglês falado e escrito do dia a dia, não sentidos técnicos, raros ou de gíria.
 - O sentido novo entra na tela, no áudio (quando for diferente dos que já são falados), no balão de tradução e ganha uma frase de exemplo.
+
+## 26. Tradução dos exemplos específica
+
+Na frase de exemplo, a tradução fica tão específica quanto o inglês: homework → "lição de casa" (não só "lição"). Não encurtar nem generalizar o termo.
