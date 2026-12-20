@@ -1,8 +1,8 @@
 # word	kokoro1	ipa1	pt1	kokoro2	ipa2	pt2  (both: one row plays both pronunciations, each before its meaning)
 live	lˈɪv	lɪv	morar	lˈaɪv	laɪv	ao vivo
 close	klˈoʊz	kləʊz	fechar	klˈoʊs	kləʊs	perto
-record	ɹᵻkˈɔːɹd	rɪˈkɔːd	gravar	ɹˈɛkɚd	ˈrekɔːd	recorde
-lead	lˈiːd	liːd	liderar	lˈɛd	led	chumbo
+record	ɹᵻkˈɔːɹd	rɪˈkɔːd	gravar	ɹˈɛkɚd	ˈrekɔːd	recorde, registro
+lead	lˈiːd	liːd	liderar, levar a	lˈɛd	led	chumbo
 present	pɹˈɛzənt	ˈpreznt	presente	pɹᵻzˈɛnt	prɪˈzent	apresentar
 content	kˈɑːntɛnt	ˈkɒntent	conteúdo	kəntˈɛnt	kənˈtent	satisfeito
 minute	mˈɪnɪt	ˈmɪnɪt	minuto	maɪnˈuːt	maɪˈnjuːt	minúsculo
@@ -35,7 +35,7 @@ delegate	dˈɛlɪɡət	ˈdelɪɡət	delegado	dˈɛlɪɡˌeɪt	ˈdelɪɡeɪt	dele
 elaborate	ᵻlˈæbɚɹət	ɪˈlæbərət	elaborado	ᵻlˈæbɚɹˌeɪt	ɪˈlæbəreɪt	elaborar
 approximate	ɐpɹˈɑːksɪmət	əˈprɒksɪmət	aproximado	ɐpɹˈɑːksɪmˌeɪt	əˈprɒksɪmeɪt	aproximar
 used	jˈuːzd	juːzd	usou	jˈuːst	juːst	costumava
-address	ˈædɹɛs	ˈædres	endereço	ɐdɹˈɛs	əˈdres	discurso
+address	ˈædɹɛs	ˈædres	endereço	ɐdɹˈɛs	əˈdres	discurso, tratar de
 update	ʌpdˈeɪt	ʌpˈdeɪt	atualizar	ˈʌpdeɪt	ˈʌpdeɪt	atualização
 upgrade	ʌpɡɹˈeɪd	ʌpˈɡreɪd	melhorar	ˈʌpɡɹeɪd	ˈʌpɡreɪd	melhoria
 offset	ɔfsˈɛt	ɒfˈset	compensar	ˈɔfsɛt	ˈɒfset	compensação
@@ -70,7 +70,7 @@ frequent	fɹˈiːkwənt	ˈfriːkwənt	frequente	fɹikwˈɛnt	friˈkwent	frequent
 compound	kˈɑːmpaʊnd	ˈkɒmpaʊnd	composto	kəmpˈaʊnd	kəmˈpaʊnd	agravar
 house	hˈaʊs	haʊs	casa	hˈaʊz	haʊz	abrigar
 project	pɹˈɑːdʒɛkt	ˈprɒdʒekt	projeto	pɹədʒˈɛkt	prəˈdʒekt	projetar
-subject	sˈʌbdʒɛkt	ˈsʌbdʒekt	assunto	səbdʒˈɛkt	səbˈdʒekt	submeter
+subject	sˈʌbdʒɛkt	ˈsʌbdʒekt	assunto, matéria	səbdʒˈɛkt	səbˈdʒekt	submeter
 contract	kˈɑːntɹækt	ˈkɒntrækt	contrato	kəntɹˈækt	kənˈtrækt	contrair
 separate	sˈɛpɹət	ˈseprət	separado	sˈɛpɚɹˌeɪt	ˈsepəreɪt	separar
 produce	pɹədˈuːs	prəˈduːs	produzir	pɹˈoʊdus	ˈprɒdjuːs	produtos agrícolas
