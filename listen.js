@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "222";
+    const APP_VERSION = "223";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6609,7 +6609,7 @@
                 if (verbs) loadPastTable().then(table => {
                     const pp = table[word]?.[1] === "pp";
                     const done = EN_PAST_PT[word] || [...new Set(verbs.split(" · ").map(v => conjugatePast(v, pp) || v))];
-                    ptEl.textContent = `${pp ? "particípio" : "passado"} de ${head.slice(11)} · ${done.join(" · ")}`;
+                    paintPt(ptEl, `${pp ? "particípio" : "passado"} de ${head.slice(11)} · ${done.join(" · ")}`);
                 });
             }
             // "men" right after "man": the plural line shows plural translations.
@@ -6617,7 +6617,7 @@
             if (plural) en.querySelectorAll(".w").forEach(w => { w.dataset.plural = plural; });
             const ptEl = document.createElement("p");
             ptEl.className = "pt";
-            ptEl.textContent = pt;
+            paintPt(ptEl, pt);
             el.append(en, ptEl, translateButton());
             // "their" · soa como there (lá): words that sound the same.
             const rowKey = String(pt).startsWith("passado de ") ? `${word}|past` : String(pt).startsWith("plural de ") ? `${word}|plural` : word;
@@ -6625,11 +6625,46 @@
                 const text = soundsLike(table[rowKey]);
                 if (!text) return;
                 const hm = document.createElement("p");
-                hm.className = "pt hm";
+                hm.className = "pt hm";   // below a thin line, apart from the meanings
                 hm.textContent = text;
                 ptEl.after(hm);
             });
             return el;
+        }
+
+        // The card's translation: a small tag for "passado de lose" / "plural de man",
+        // then one meaning per line (at most 4; the rest share the last line),
+        // with a pronunciation "(ɪnˈkriːs)" or a context "(grupo)" small and grey.
+        const IPA_CHARS = /[ˈˌːəɪʊʃʒθðŋæɒʌɜɔɑɐɚɝ]/;
+        function paintPt(el, text) {
+            el.replaceChildren();
+            let rest = String(text);
+            const head = rest.match(/^(passado|particípio|plural) de ([^·]+?)(?: · |$)(.*)$/s);
+            if (head) {
+                const tag = document.createElement("span");
+                tag.className = "pt-tag";
+                tag.textContent = `${head[1]} de ${head[2].trim()}`;
+                el.append(tag);
+                rest = head[3];
+            }
+            let items = rest.split(" · ").map(s => s.trim()).filter(Boolean);
+            if (items.length > 4) items = [...items.slice(0, 3), items.slice(3).join(" · ")];
+            for (const item of items) {
+                const line = document.createElement("span");
+                line.className = "pt-sense";
+                // "aumentar (ɪnˈkriːs)" / "roda (grupo)": the bracket part goes small and grey.
+                item.split(/(\([^()]*\))/).forEach(part => {
+                    if (!part) return;
+                    const bracket = /^\((.*)\)$/.exec(part);
+                    if (!bracket) { if (part.trim()) line.append(part.trim()); return; }
+                    const small = document.createElement("span");
+                    const ipa = IPA_CHARS.test(bracket[1]);
+                    small.className = ipa ? "pt-ipa" : "pt-ctx";
+                    small.textContent = ipa ? `/${bracket[1]}/` : `(${bracket[1]})`;
+                    line.append(small);
+                });
+                el.append(line);
+            }
         }
 
         /** Loads block `p` and shows its lines up to word `at` (index in the block). */
