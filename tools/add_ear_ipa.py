@@ -6,6 +6,9 @@ ear = sys.argv[2] if len(sys.argv) > 2 else f"{repo}/ear"
 ipa, ipa_past = {}, {}
 for w, i, *_ in json.load(open(f"{repo}/data/listen/speak.json"))["words"]:
     if i: ipa.setdefault(w, i)
+for line in open(f"{repo}/tools/ipa_extra.tsv"):          # list words missing from speak.json
+    if line.startswith("#") or not line.strip(): continue
+    w, i = line.rstrip("\n").split("\t"); ipa.setdefault(w, i); ipa_past.setdefault(w, i)
 past = json.load(open(f"{repo}/data/listen/speak_past.json"))
 for r in past["irregular"] + past["regular"]:
     if r[3] and "/" not in r[3]: ipa_past.setdefault(r[2], r[3])
