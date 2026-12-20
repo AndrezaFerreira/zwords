@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "221";
+    const APP_VERSION = "222";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -6416,6 +6416,7 @@
         let current = -1;               // index in words of the line on screen
         let lastManualScroll = 0;
         let frame = 0;
+        let holdUntil = 0;              // after a swipe while playing: wait for the seek
         let built = false;
 
         const saved = () => { try { return JSON.parse(localStorage.getItem("zwl_ear") || "null") || {}; } catch (error) { return {}; } };
@@ -6545,7 +6546,12 @@
                     </select>
                 </div>
                 <p class="ear-status" hidden></p>
-                <div class="lines ear-lines bubble-host"></div>`;
+                <div class="ear-stage">
+                    <button type="button" class="ear-step" data-act="prev" aria-label="Palavra anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="lines ear-lines bubble-host"></div>
+                    <button type="button" class="ear-step" data-act="next" aria-label="Próxima palavra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+                <p class="ear-hint">Arraste para o lado para voltar ou avançar</p>`;
             els.earView.querySelector(".ear-rate").value = String(saved().rate || 1);
             els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(Boolean(bg)));
             els.earView.querySelector(".ear-bg").value = bg;
@@ -6656,9 +6662,16 @@
             if (i === current) return;
             const host = linesEl();
             const nodes = host.children;
+            const back = current >= 0 && i < current;
             for (let k = 0; k < nodes.length; k++) {
                 nodes[k].classList.toggle("ahead", k > i);
                 nodes[k].classList.toggle("current", k === i);
+                nodes[k].classList.remove("in-next", "in-prev");
+            }
+            // One word at a time: the new card slides in from the side it came from.
+            if (nodes[i] && current >= 0) {
+                void nodes[i].offsetWidth;
+                nodes[i].classList.add(back ? "in-prev" : "in-next");
             }
             current = i;
             paintPosition();
@@ -6678,7 +6691,7 @@
         function tick() {
             cancelAnimationFrame(frame);
             if (!active || audio.paused) return;
-            show(wordAt(audio.currentTime * 1000));
+            if (Date.now() > holdUntil) show(wordAt(audio.currentTime * 1000));
             frame = requestAnimationFrame(tick);
         }
 
@@ -6788,6 +6801,24 @@
             }).catch(() => {});
         }
 
+        /** Previous (-1) or next (+1) word: playing, the audio jumps there; paused, the word is said. */
+        async function step(d) {
+            if (!words.length || !index) return;
+            const i = current + d;
+            if (i >= 0 && i < words.length) {
+                const wasPlaying = !audio.paused;
+                show(i, true);
+                if (wasPlaying) { holdUntil = Date.now() + 400; audio.currentTime = Math.max(0, words[i][2] / 1000 - 0.25); }
+                else say(words[i]);
+                return;
+            }
+            const n = first + current + d;
+            if (n < 1 || n > index.total) return;
+            const wasPlaying = !audio.paused;
+            await goTo(n);
+            if (!wasPlaying && words[current]) say(words[current]);
+        }
+
         async function goTo(n) {
             await loadIndex();
             n = Math.min(Math.max(1, Math.round(n)), index.total);
@@ -6801,6 +6832,10 @@
             const act = event.target.closest("[data-act]")?.dataset.act;
             if (act === "play") {
                 if (audio.paused) { wakeSynth(); play(); } else audio.pause();
+                return;
+            }
+            if (act === "prev" || act === "next") {
+                step(act === "prev" ? -1 : 1).catch(() => status("Não consegui carregar essa parte."));
                 return;
             }
             if (act === "ptaudio") {
@@ -6862,6 +6897,26 @@
                 audio.playbackRate = Number(event.target.value) || 1;
                 save();
             }
+        });
+
+        // Swipe sideways on the word: right → previous word, left → next word.
+        let swipe = null;
+        els.earView.addEventListener("touchstart", event => {
+            if (event.touches.length !== 1 || event.target.closest(".ear-bar")) { swipe = null; return; }
+            swipe = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        }, { passive: true });
+        els.earView.addEventListener("touchend", event => {
+            if (!swipe) return;
+            const t = event.changedTouches[0];
+            const dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+            swipe = null;
+            if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            step(dx > 0 ? -1 : 1).catch(() => status("Não consegui carregar essa parte."));
+        }, { passive: true });
+        document.addEventListener("keydown", event => {
+            if (!active || event.target.closest("input, select, textarea")) return;
+            if (event.key === "ArrowLeft") step(-1).catch(() => {});
+            if (event.key === "ArrowRight") step(1).catch(() => {});
         });
 
         els.captions.addEventListener("touchmove", () => { if (active) lastManualScroll = Date.now(); }, { passive: true });
