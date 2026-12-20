@@ -70,3 +70,13 @@ Quando a mesma tradução em português serve para duas palavras em inglês com 
 
 ## 23. Tela do passado igual ao áudio
 A linha do passado na tela mostra os mesmos sentidos que o áudio fala, na mesma ordem (thought fala "pensou, pensamento" → tela "passado de think · pensou · pensamento"). Quando o áudio fala um sentido que não é verbo (drunk, broke, lost, thought), a correção vai em `EN_PAST_PT` no listen.js. Em cada bloco revisado, rodar a conferência (pastcheck.js) e corrigir os que aparecerem.
+
+## 24. Exemplo para cada sentido
+
+Cada sentido mostrado no cartão (no máximo 4 linhas) tem uma frase de exemplo em inglês e a tradução em português do Brasil, escritas por nós.
+- A frase usa a palavra exatamente como ela aparece na lista (increase, não increases; lost, não lose).
+- Mostra aquele sentido: passado simples para "perdeu", particípio/adjetivo para "perdido", verbo ou substantivo conforme a pronúncia em palavras com duas pronúncias, e o contexto entre parênteses.
+- Frases curtas (4 a 10 palavras), do dia a dia, nível fácil, sem nomes reais, marcas, lugares, religião ou política.
+- A tradução é natural no Brasil e usa a palavra do sentido.
+- Ficam em data/listen/examples.json ({"chave": [["sentido", "frase", "tradução"], …]}), com a chave igual à do "soa como" (palavra, palavra|past, palavra|plural).
+- Em cada revisão de 100, escrevemos os exemplos das palavras do trecho e conferimos os que mudaram de sentido.
