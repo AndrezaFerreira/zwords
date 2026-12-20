@@ -80,3 +80,10 @@ Cada sentido mostrado no cartão (no máximo 4 linhas) tem uma frase de exemplo 
 - A tradução é natural no Brasil e usa a palavra do sentido.
 - Ficam em data/listen/examples.json ({"chave": [["sentido", "frase", "tradução"], …]}), com a chave igual à do "soa como" (palavra, palavra|past, palavra|plural).
 - Em cada revisão de 100, escrevemos os exemplos das palavras do trecho e conferimos os que mudaram de sentido.
+
+## 25. Sentido comum que falta
+
+Em cada revisão de 100, além de conferir as traduções que estão na tela, perguntamos: falta algum sentido essencial para a comunicação do dia a dia?
+- Exemplo: but tinha só "mas · porém" e faltava "exceto" ("Everyone came but me").
+- Só entram sentidos frequentes no inglês falado e escrito do dia a dia, não sentidos técnicos, raros ou de gíria.
+- O sentido novo entra na tela, no áudio (quando for diferente dos que já são falados), no balão de tradução e ganha uma frase de exemplo.
