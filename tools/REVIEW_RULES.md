@@ -97,3 +97,9 @@ Na frase de exemplo, a tradução fica tão específica quanto o inglês: homewo
 - A tradução do exemplo usa a palavra do sentido mostrado. Se o português natural usa outro verbo, troque a frase: "She did the dishes" vira "lavou a louça", não "fez"; use "She did her homework" → "fez a lição de casa".
 - Nenhuma outra palavra da frase pode ter a mesma tradução do sentido: "fair and just" daria "justo e justo".
 - watch no sentido de filme, TV, jogo ou série é "assistir", nunca "ver".
+
+## 28. Prints enviados pela usuária
+
+- Quando a usuária manda prints sem instrução, troque a tradução de cada exemplo mostrado pela tradução da extensão do navegador (a caixa cinza com destaque roxo).
+- Mexa só nos exemplos que aparecem nos prints.
+- ocean é sempre "oceano"; sea é "mar".
