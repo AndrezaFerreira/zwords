@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "226";
+    const APP_VERSION = "227";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "69";
+    const DICT_VERSION = "70";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1161,7 +1161,14 @@
     };
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
-        saw: ["viu", "serra"],
+        thrown: ["jogado", "lançado", "dado (festa)"],
+        threw: ["jogou", "lançou", "deu (festa)"],
+        caught: ["pegou", "apanhou", "entendeu"],
+        grown: ["crescido", "cultivado", "ficado"],
+        grew: ["cresceu", "cultivou", "ficou"],
+        dropped: ["deixou cair", "largou", "deixou (alguém)"],
+        held: ["segurou", "manteve", "realizou"],
+        saw: ["viu", "entendeu", "serra"],
         thought: ["pensou", "pensamento"],
         might: ["poderia", "força"],
         aged: ["envelheceu", "idoso"],
@@ -1193,7 +1200,7 @@
         chilled: ["esfriou", "gelado"],
         sprayed: ["borrifou", "pulverizou"],
         fancied: ["gostou de"],
-        led: ["liderou", "conduziu"],
+        led: ["liderou", "conduziu", "levou a"],
         sped: ["acelerou"],
         fed: ["alimentou"],
         bred: ["criou"],
@@ -1275,9 +1282,9 @@
         looked: ["olhou", "pareceu"],
         used: ["usou", "costumava"],
   was: ["era", "foi", "estava"], were: ["era", "foram", "estavam"], been: ["sido", "estado"],
-        had: ["teve", "tinha"], could: ["poderia", "podia", "conseguiu"], would: ["iria", "ia", "faria"],
+        had: ["teve", "tinha", "tomou (refeição)"], could: ["poderia", "podia", "conseguiu"], would: ["iria", "ia", "faria"],
         should: ["deveria"], did: ["fez"], got: ["pegou", "conseguiu", "ficou"],
-        went: ["foi"], gone: ["ido"], made: ["fez", "feito"], said: ["disse", "dito"],
+        went: ["foi"], gone: ["ido"], made: ["fez", "feito", "ganhou (dinheiro)"], said: ["disse", "dito"],
         taken: ["pegado", "levado"], wanted: ["queria", "quis"],
         costed: ["orçou"], interested: ["interessou-se", "interessado"], based: ["baseou", "baseado"],
         experienced: ["vivenciou", "experiente"], released: ["lançou", "liberou"], damned: ["maldito", "condenou"],
@@ -1297,7 +1304,7 @@
         shot: ["atirou", "tiro"], bore: ["suportou", "carregou"], fixed: ["consertou", "fixo"], gifted: ["presenteou", "talentoso"],
         soloed: ["fez solo"], circled: ["circulou"], belled: ["pôs um sino"], tooled: ["equipou"], stricken: ["atingido"],
         mistaken: ["confundido", "enganado"], concerned: ["preocupou", "preocupado"], determined: ["determinou", "determinado"],
-        supposed: ["supôs", "suposto"], hanged: ["enforcou"], afforded: ["teve condições", "proporcionou"], attended: ["frequentou", "compareceu"],
+        supposed: ["supôs", "suposto", "deveria (supposed to)"], hanged: ["enforcou"], afforded: ["teve condições", "proporcionou"], attended: ["frequentou", "compareceu"],
         exercised: ["exercitou-se", "exerceu"], nicked: ["roubou"], streamed: ["transmitiu"], bonded: ["uniu-se"],
         faked: ["fingiu", "falsificou"], tended: ["costumava", "cuidou de"], patterned: ["estampou"], crashed: ["bateu", "travou"],
         packed: ["fez as malas", "lotado"], advanced: ["avançou", "avançado"], detailed: ["detalhou", "detalhado"],
@@ -1353,10 +1360,10 @@
         autopsied: ["fez autópsia"], crusaded: ["fez campanha"], sponged: ["limpou com esponja"],
         disturbed: ["perturbou", "perturbado"], discouraged: ["desencorajou", "desanimado"],
         offended: ["ofendeu", "ofendido"], fulfilled: ["cumpriu", "realizado"],
-        gotten: ["pegado", "conseguido", "obtido"], lived: ["morou", "viveu"], told: ["contou", "disse", "informou"],
+        gotten: ["pegado", "conseguido", "ficado"], lived: ["morou", "viveu"], told: ["contou", "disse", "informou"],
         called: ["ligou", "chamou"], ordered: ["pediu", "ordenou", "encomendou"],
         faced: ["enfrentou", "encarou", "confrontou"], talked: ["conversou", "falou", "discutiu"],
-        met: ["conheceu", "encontrou", "atendeu"], missed: ["sentiu falta", "perdeu"],
+        met: ["conheceu", "encontrou", "atendeu"], missed: ["sentiu falta", "perdeu", "errou"],
         pressed: ["apertou", "pressionou", "prensou"], taxed: ["taxou", "tributou", "sobrecarregou"],
         listened: ["escutou", "ouviu"], noted: ["observou", "anotou", "notou"], doubled: ["dobrou", "duplicou"],
         crossed: ["atravessou", "cruzou"], contacted: ["entrou em contato", "contatou"],
@@ -1482,7 +1489,7 @@
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=2").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=3").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     /** "soa como two (dois) · too (também)" */
@@ -6403,7 +6410,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 120;
+        const EAR_VERSION = 121;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
