@@ -1161,6 +1161,7 @@
     };
     // English past forms whose usual translation is not a plain preterite.
     const EN_PAST_PT = {
+        rejoined: ["voltou para"], unplugged: ["tirou da tomada"],
         seen: ["visto", "entendido"],
         thrown: ["jogado", "lançado", "dado (festa)"],
         threw: ["jogou", "lançou", "deu (festa)"],
