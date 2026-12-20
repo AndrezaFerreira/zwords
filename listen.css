@@ -2217,3 +2217,148 @@ button {
     font-size: 0.98rem;
     line-height: 1.4;
 }
+
+/* ---------- Palavras: the card fits the screen (sized in em, shrunk by fitCard) ---------- */
+.ear-stage {
+    min-height: 0;
+    align-items: flex-start;
+}
+
+.ear-lines .line.current {
+    min-height: 0;
+    padding: 1.6em 1.1em 1.3em;
+    border-radius: 22px;
+    font-size: 16px;
+}
+
+.ear-lines .line.current .en {
+    font-size: 2.6em;
+}
+
+.ear-lines .line.current .en .ipa {
+    margin-top: 0.2em;
+    font-size: 0.42em;
+}
+
+.ear-lines .line.current .pt {
+    margin-top: 0.9em;
+    font-size: 1em;
+}
+
+.ear-lines .line.current .pt:not(.hm) {
+    gap: 0.25em;
+}
+
+.ear-lines .pt-tag {
+    font-size: 0.68em;
+}
+
+.ear-lines .pt-sense {
+    font-size: 1.2em;
+}
+
+.ear-lines .line.current .pt.ex {
+    margin-top: 1em;
+    padding: 0.75em 0.95em;
+    border-radius: 14px;
+}
+
+.ear-lines .ex-title {
+    margin-bottom: 0.35em;
+    font-size: 0.78em;
+}
+
+.ear-lines .ex-item + .ex-item {
+    margin-top: 0.6em;
+}
+
+.ear-lines .ex-en {
+    font-size: 0.9em;
+    line-height: 1.35;
+}
+
+.ear-lines .ex-pt {
+    margin-top: 0.1em;
+    font-size: 0.82em;
+    line-height: 1.35;
+}
+
+.ear-lines .line.current .pt.hm {
+    margin-top: 1em;
+    padding-top: 0.7em;
+    font-size: 0.85em;
+}
+
+.ear-lines .line.current .tr-btn {
+    margin: 0.9em auto 0;
+}
+
+.ear-hint {
+    margin-top: 10px;
+    font-size: 0.72rem;
+}
+
+/* Compact player bar */
+.ear-bar {
+    gap: 4px;
+    margin-bottom: 8px;
+    padding: 6px 12px;
+}
+
+.ear-bar .ear-play {
+    width: 34px;
+    height: 34px;
+}
+
+.ear-play svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ear-bar .ear-pos {
+    padding: 2px 4px;
+    font-size: 0.78rem !important;
+}
+
+.ear-bar .ear-ptaudio,
+.ear-bar .ear-ptall,
+.ear-bar .ear-mix {
+    width: 30px;
+    height: 30px;
+}
+
+.ear-bar .ear-ptaudio {
+    font-size: 0.7rem;
+}
+
+.ear-ptall svg,
+.ear-mix svg {
+    width: 17px;
+    height: 17px;
+}
+
+.ear-rate {
+    padding: 2px 4px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+}
+
+.ear-bar .ear-pos {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.ear-bar .ear-rate {
+    flex: none;
+    width: auto;
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 3px 8px;
+    text-align: center;
+}
+
+.ear-bar .ear-pos {
+    flex: 1 1 auto;
+    padding: 2px;
+}
