@@ -740,7 +740,16 @@ button {
     -webkit-touch-callout: none;
 }
 
-.tile.peek {
-    opacity: 0.12;
-    transition: opacity 0.12s ease;
+.tile.dragging {
+    z-index: 9999 !important;
+    transition: none;
+    background: #c9f2c7;
+    border-color: #7fcf7b;
+    color: #1d5a1b;
+    box-shadow: 0 5px 0 #6db869, 0 14px 26px rgba(20, 80, 20, 0.3);
+    filter: none;
+}
+
+.tile.returning {
+    transition: transform 0.2s ease;
 }
