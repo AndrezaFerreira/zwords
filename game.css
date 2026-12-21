@@ -778,3 +778,37 @@ button {
     font-weight: 500;
     color: var(--text-3);
 }
+
+/* translation on its own line under the word, star button on the right */
+.learned li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: center;
+}
+
+.learned li > button:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.learned li > span {
+    grid-column: 1;
+    grid-row: 2;
+    overflow-wrap: anywhere;
+}
+
+.learned li > .study-toggle {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+}
+
+.learned li > .example {
+    grid-column: 1 / -1;
+    grid-row: 3;
+}
