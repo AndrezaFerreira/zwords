@@ -607,3 +607,29 @@ button {
     background: var(--accent);
     color: #fff;
 }
+
+/* ---------- example sentence under each word ---------- */
+.learned li {
+    flex-wrap: wrap;
+}
+
+.learned .example {
+    flex-basis: 100%;
+    margin: 2px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 0.84rem;
+    line-height: 1.35;
+}
+
+.learned .example .ex-en {
+    flex: none;
+    color: var(--text);
+    font-style: italic;
+}
+
+.learned .example .ex-pt {
+    flex: none;
+    color: var(--text-3);
+}
