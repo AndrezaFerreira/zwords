@@ -19,6 +19,9 @@
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
     const SENSES_VERSION = 1;
     const SENSE_GAP = 4; // levels between one meaning and the next
+    // Words the player marks to study come back every few levels until removed.
+    const STUDY_EVERY = 3;
+    const STUDY_MAX = 3; // per level
 
     const $ = id => document.getElementById(id);
     const boardEl = $("board");
@@ -31,7 +34,7 @@
             const s = JSON.parse(localStorage.getItem(STORE_KEY));
             if (s && Number.isInteger(s.cursor) && Number.isInteger(s.level)) return s;
         } catch (error) { /* ignore */ }
-        return { cursor: 0, level: 1, learned: 0, queue: [] };
+        return { cursor: 0, level: 1, learned: 0, queue: [], study: [] };
     }
 
     function saveState() {
@@ -98,7 +101,7 @@
             if (seenEn.has(enKey) || seenPt.has(ptKey)) continue;
             seenEn.add(enKey);
             seenPt.add(ptKey);
-            out.push({ en: row[0], pt, part: p, start: row[2], end: row[3] });
+            out.push({ en: row[0], pt, part: p, start: row[2], end: row[3], g: g - 1 });
         }
         return { words: out, next: g };
     }
@@ -162,7 +165,56 @@
             if (!row || row[0] !== q.en) continue;
             seenEn.add(enKey);
             seenPt.add(ptKey);
-            out.push({ en: q.en, pt: q.pt, part, start: row[2], end: row[3], extra: q.key });
+            out.push({ en: q.en, pt: q.pt, part, start: row[2], end: row[3], g: q.g, extra: q.key });
+        }
+        return out;
+    }
+
+    // ---------- words to study ----------
+    function studyKey(w) {
+        return `${w.en.toLowerCase()}|${w.pt.toLowerCase()}`;
+    }
+
+    function isStudying(w) {
+        return (saved.study || []).some(s => s.key === studyKey(w));
+    }
+
+    function setStudy(w, on) {
+        saved.study = (saved.study || []).filter(s => s.key !== studyKey(w));
+        if (on) saved.study.push({ key: studyKey(w), en: w.en, pt: w.pt, g: w.g, due: saved.level + STUDY_EVERY - 1 });
+        saveState();
+        renderStudyCount();
+    }
+
+    /** The word's row; the list can move a little when words are added, so look nearby too. */
+    async function findRow(en, g) {
+        const idx = await loadIndex();
+        const total = idx.all || idx.total;
+        const first = await rowAt(g);
+        if (first.row && first.row[0] === en) return first;
+        const p = Math.floor(g / idx.per) + 1;
+        for (const q of [p, p - 1, p + 1, p - 2, p + 2]) {
+            if (q < 1 || (q - 1) * idx.per >= total) continue;
+            const data = await loadPart(q);
+            const i = data.words.findIndex(r => r[0] === en && !/^(passado|particípio|plural) de /.test(r[1]));
+            if (i >= 0) return { row: data.words[i], part: q };
+        }
+        return { row: null, part: p };
+    }
+
+    async function dueStudy(count, seenEn, seenPt) {
+        const out = [];
+        const due = (saved.study || []).filter(s => s.due <= saved.level).sort((a, b) => a.due - b.due);
+        for (const s of due) {
+            if (out.length >= count) break;
+            const enKey = s.en.toLowerCase();
+            const ptKey = s.pt.toLowerCase();
+            if (seenEn.has(enKey) || seenPt.has(ptKey)) continue;
+            const { row, part } = await findRow(s.en, s.g);
+            if (!row) continue;
+            seenEn.add(enKey);
+            seenPt.add(ptKey);
+            out.push({ en: s.en, pt: s.pt, part, start: row[2], end: row[3], g: s.g, study: s.key });
         }
         return out;
     }
@@ -351,15 +403,16 @@
             const n = pairsFor(saved.level);
             const seenEn = new Set();
             const seenPt = new Set();
+            const study = await dueStudy(Math.min(STUDY_MAX, Math.floor(n / 3)), seenEn, seenPt);
             const extra = await dueSenses(Math.floor(n / 3), seenEn, seenPt);
-            const got = await nextWords(saved.cursor, n - extra.length, seenEn, seenPt);
-            words = got.words.concat(extra);
+            const got = await nextWords(saved.cursor, n - study.length - extra.length, seenEn, seenPt);
+            words = got.words.concat(extra, study);
             next = got.next;
         }
         if (!words.length) {
             $("loading").hidden = true;
             showOverlay("🏆", "Você terminou a lista!", "Não há mais palavras novas para jogar.", [], [
-                ["Começar de novo", () => { saved = { cursor: 0, level: 1, learned: 0, queue: [] }; saveState(); startLevel(); }]
+                ["Começar de novo", () => { saved = { cursor: 0, level: 1, learned: 0, queue: [], study: saved.study || [] }; saveState(); startLevel(); }]
             ]);
             busy = false;
             return;
@@ -697,11 +750,15 @@
     }
 
     // ---------- end of a level ----------
+    let overlayArgs = null;
+
     function hideOverlay() {
         $("overlay").hidden = true;
+        overlayArgs = null;
     }
 
-    function showOverlay(emoji, title, text, list, actions) {
+    function showOverlay(emoji, title, text, list, actions, studyToggle = false) {
+        overlayArgs = [emoji, title, text, list, actions, studyToggle];
         $("overlayEmoji").textContent = emoji;
         $("overlayTitle").textContent = title;
         $("overlayText").textContent = text;
@@ -711,10 +768,27 @@
             const b = document.createElement("button");
             b.type = "button";
             b.textContent = w.en;
-            b.addEventListener("click", () => sayEnglish(w));
+            b.addEventListener("click", async () => {
+                if (Number.isFinite(w.start) || !Number.isInteger(w.g)) return sayEnglish(w);
+                const { row, part } = await findRow(w.en, w.g);
+                if (row) sayEnglish({ part, start: row[2], end: row[3] });
+            });
             const s = document.createElement("span");
-            s.textContent = w.extra ? `${w.pt} · outro sentido` : w.pt;
+            s.textContent = w.study ? `${w.pt} · estudando` : w.extra ? `${w.pt} · outro sentido` : w.pt;
             li.append(b, s);
+            if (studyToggle) {
+                const t = document.createElement("button");
+                t.type = "button";
+                t.className = "study-toggle";
+                const paint = () => {
+                    const on = isStudying(w);
+                    t.setAttribute("aria-pressed", String(on));
+                    t.textContent = on ? "★ Estudando" : "☆ Estudar";
+                };
+                paint();
+                t.addEventListener("click", () => { setStudy(w, !isStudying(w)); paint(); });
+                li.append(t);
+            }
             return li;
         }));
         ul.hidden = !list.length;
@@ -734,7 +808,9 @@
         sfx.win();
         confetti();
         const words = level.words;
-        const fresh = words.filter(w => !w.extra);
+        const fresh = words.filter(w => !w.extra && !w.study);
+        const studied = new Set(words.filter(w => w.study).map(w => w.study));
+        (saved.study || []).forEach(s => { if (studied.has(s.key)) s.due = saved.level + STUDY_EVERY; });
         const done = new Set(words.filter(w => w.extra).map(w => w.extra));
         saved.queue = (saved.queue || []).filter(q => !done.has(q.key));
         fresh.forEach(w => scheduleSenses(w.en, saved.level));
@@ -745,9 +821,9 @@
         renderHud();
         setTimeout(() => {
             showOverlay("🎉", `Fase ${saved.level - 1} concluída!`,
-                `Você juntou ${words.length} pares. Toque numa palavra para ouvir.`,
+                `Você juntou ${words.length} pares. Toque numa palavra para ouvir, ou em ☆ para estudar: ela volta a cada ${STUDY_EVERY} fases.`,
                 words,
-                [[`Ir para a fase ${saved.level}`, () => startLevel()]]);
+                [[`Ir para a fase ${saved.level}`, () => startLevel()]], true);
         }, 500);
     }
 
@@ -783,6 +859,26 @@
     $("undoBtn").addEventListener("click", undo);
     $("shuffleBtn").addEventListener("click", shuffleBoard);
     $("hintBtn").addEventListener("click", hint);
+
+    function renderStudyCount() {
+        const n = (saved.study || []).length;
+        $("studyCount").textContent = String(n);
+        $("studyCount").hidden = !n;
+    }
+
+    function openStudy() {
+        const back = overlayArgs;
+        const list = (saved.study || []).slice().sort((a, b) => a.en.localeCompare(b.en));
+        const close = () => (back ? showOverlay(...back) : hideOverlay());
+        showOverlay("📚", "Palavras para estudar",
+            list.length
+                ? `Elas voltam a cada ${STUDY_EVERY} fases. Toque em ★ para tirar uma da lista.`
+                : "Nenhuma ainda. No fim de cada fase, toque em ☆ ao lado de uma palavra para estudá-la.",
+            list, [["Fechar", close]], true);
+    }
+
+    $("studyBtn").addEventListener("click", openStudy);
+    renderStudyCount();
 
     const soundBtn = $("soundToggle");
     function paintSound() {

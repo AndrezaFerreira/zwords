@@ -235,6 +235,7 @@ button {
 
 .board {
     position: relative;
+    isolation: isolate;
 }
 
 .loading {
@@ -555,4 +556,54 @@ button {
         transition: none;
         animation: none;
     }
+}
+
+/* ---------- words to study ---------- */
+.study-btn {
+    position: relative;
+}
+
+.study-btn .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 18px;
+    text-align: center;
+}
+
+.study-btn .badge[hidden] {
+    display: none;
+}
+
+.learned li {
+    align-items: center;
+}
+
+.learned span {
+    flex: 1;
+    min-width: 0;
+}
+
+.learned .study-toggle {
+    flex: none;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.learned .study-toggle[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
 }
