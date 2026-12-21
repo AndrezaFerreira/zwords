@@ -725,3 +725,22 @@ button {
 .tray-hint[hidden] {
     display: none;
 }
+
+/* ---------- hold to see what is under a tile ---------- */
+.board {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.tile {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.tile.peek {
+    opacity: 0.12;
+    transition: opacity 0.12s ease;
+}
