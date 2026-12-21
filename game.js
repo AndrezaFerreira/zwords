@@ -1,0 +1,736 @@
+/* ============================================================
+   ZWORDS JOGO
+   Pares inglês ↔ português em peças empilhadas. Toque numa peça
+   livre para levá-la à bandeja; a palavra e a tradução dela somem
+   juntas. Cada fase usa as próximas palavras da lista do treino
+   de ouvido, então nenhuma palavra se repete entre as fases.
+   ============================================================ */
+
+(() => {
+    "use strict";
+
+    // Same value as EAR_VERSION in listen.js: bump both together.
+    const EAR_VERSION = 128;
+    const STORE_KEY = "zwords-game-v1";
+    const SOUND_KEY = "zwords-game-sound";
+    const TRAY_SIZE = 5;
+    const POWERS = 3;
+    const MAX_PT = 22;
+
+    const $ = id => document.getElementById(id);
+    const boardEl = $("board");
+    const trayEl = $("tray");
+    const fxEl = $("fx");
+
+    // ---------- saved progress ----------
+    function loadState() {
+        try {
+            const s = JSON.parse(localStorage.getItem(STORE_KEY));
+            if (s && Number.isInteger(s.cursor) && Number.isInteger(s.level)) return s;
+        } catch (error) { /* ignore */ }
+        return { cursor: 0, level: 1, learned: 0 };
+    }
+
+    function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (error) { /* ignore */ }
+    }
+
+    let saved = loadState();
+    let soundOn = true;
+    try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; } catch (error) { /* ignore */ }
+
+    // ---------- word list (the same list as the ear training) ----------
+    let index = null;
+    const parts = new Map();
+
+    async function loadIndex() {
+        if (!index) index = await fetch(`ear/index.json?v=${EAR_VERSION}`).then(r => r.json());
+        return index;
+    }
+
+    async function loadPart(p) {
+        if (!parts.has(p)) {
+            const name = String(p).padStart(3, "0");
+            parts.set(p, fetch(`ear/${name}.json?v=${EAR_VERSION}`).then(r => r.json()));
+        }
+        return parts.get(p);
+    }
+
+    /** First Portuguese sense of a screen line, without notes in parentheses. */
+    function firstSense(display) {
+        const head = String(display || "").split(" · ")[0];
+        return head.replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function playable(row) {
+        const [en, display] = row;
+        if (!en || !display) return null;
+        if (/^(passado|particípio|plural) de /.test(display)) return null;
+        const pt = firstSense(display);
+        if (!pt || pt.length > MAX_PT) return null;
+        if (pt.toLowerCase() === en.toLowerCase()) return null;
+        return pt;
+    }
+
+    /**
+     * The next `count` playable pairs starting at global word `from`.
+     * Returns the pairs and the global index right after the last one used.
+     */
+    async function nextWords(from, count) {
+        const idx = await loadIndex();
+        const per = idx.per;
+        const total = idx.all || idx.total;
+        const out = [];
+        const seenEn = new Set();
+        const seenPt = new Set();
+        let g = from;
+        while (out.length < count && g < total) {
+            const p = Math.floor(g / per) + 1;
+            const data = await loadPart(p);
+            const row = data.words[g - (p - 1) * per];
+            g++;
+            if (!row) continue;
+            const pt = playable(row);
+            if (!pt) continue;
+            const enKey = row[0].toLowerCase();
+            const ptKey = pt.toLowerCase();
+            if (seenEn.has(enKey) || seenPt.has(ptKey)) continue;
+            seenEn.add(enKey);
+            seenPt.add(ptKey);
+            out.push({ en: row[0], pt, part: p, start: row[2], end: row[3] });
+        }
+        return { words: out, next: g };
+    }
+
+    // ---------- sound effects (made on the fly, no files) ----------
+    let ctx = null;
+
+    function audioCtx() {
+        if (!ctx) {
+            const C = window.AudioContext || window.webkitAudioContext;
+            if (C) ctx = new C();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume();
+        return ctx;
+    }
+
+    function tone(freq, start, dur, type = "sine", gain = 0.18, slideTo = null) {
+        const c = audioCtx();
+        if (!c || !soundOn) return;
+        const t = c.currentTime + start;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(gain, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g).connect(c.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+    }
+
+    const sfx = {
+        tap() { tone(520, 0, 0.08, "triangle", 0.16, 760); },
+        match() { tone(880, 0, 0.14, "sine", 0.2); tone(1320, 0.09, 0.22, "sine", 0.18); },
+        blocked() { tone(180, 0, 0.12, "square", 0.05); },
+        undo() { tone(700, 0, 0.1, "triangle", 0.14, 420); },
+        shuffle() { [0, 0.05, 0.1, 0.15].forEach((s, i) => tone(400 + i * 120, s, 0.08, "triangle", 0.1)); },
+        hint() { tone(990, 0, 0.12, "sine", 0.14); tone(990, 0.16, 0.12, "sine", 0.14); },
+        lose() { tone(330, 0, 0.3, "sawtooth", 0.09, 110); tone(220, 0.25, 0.45, "sawtooth", 0.08, 80); },
+        win() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.3, "triangle", 0.17)); }
+    };
+
+    // ---------- the English voice (cut from the ear training audio) ----------
+    const voices = new Map();
+    let voiceTimer = 0;
+
+    function voiceFor(part) {
+        if (!voices.has(part)) {
+            const a = new Audio();
+            a.preload = "auto";
+            a.src = `ear/${String(part).padStart(3, "0")}.m4a?v=${EAR_VERSION}`;
+            voices.set(part, a);
+        }
+        return voices.get(part);
+    }
+
+    function sayEnglish(word) {
+        if (!soundOn || !word || !Number.isFinite(word.start)) return;
+        voices.forEach(a => a.pause());
+        clearTimeout(voiceTimer);
+        const a = voiceFor(word.part);
+        const go = () => {
+            a.currentTime = word.start / 1000;
+            a.play().catch(() => {});
+            voiceTimer = setTimeout(() => a.pause(), Math.max(300, word.end - word.start + 80));
+        };
+        if (a.readyState >= 1) go();
+        else {
+            a.addEventListener("loadedmetadata", go, { once: true });
+            a.load();
+        }
+    }
+
+    // ---------- level state ----------
+    let level = null; // { words, next, tiles, tray, history, powers, done }
+    let busy = false;
+
+    function pairsFor(n) {
+        return Math.min(5 + n, 16);
+    }
+
+    function shuffleArray(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    /**
+     * Tile positions in tile units. Layer 0 is a full grid; the upper layers
+     * sit half a tile over it, like a pyramid. Picks the grid (3 or 4 columns)
+     * whose base holds about 60% of the tiles.
+     */
+    function makeLayout(n) {
+        let best = null;
+        for (const cols of [3, 4]) {
+            for (let rows = 2; rows <= 10; rows++) {
+                const base = cols * rows;
+                const cap = base + (cols - 1) * (rows - 1) + Math.max(0, (cols - 2) * (rows - 2));
+                if (base > n || cap < n) continue;
+                const score = Math.abs(base / n - 0.6) + (cols === 4 && n < 20 ? 0.2 : 0);
+                if (!best || score < best.score) best = { cols, rows, score };
+            }
+        }
+        if (!best) best = { cols: 4, rows: Math.ceil(n / 4) };
+        const { cols, rows } = best;
+        const grid0 = [];
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) grid0.push({ x, y, z: 0 });
+        const grid1 = [];
+        for (let y = 0; y < rows - 1; y++) for (let x = 0; x < cols - 1; x++) grid1.push({ x: x + 0.5, y: y + 0.5, z: 1 });
+        const grid2 = [];
+        for (let y = 0; y < rows - 2; y++) for (let x = 0; x < cols - 2; x++) grid2.push({ x: x + 1, y: y + 1, z: 2 });
+        const c0 = Math.min(grid0.length, n);
+        let c1 = Math.min(grid1.length, n - c0);
+        const c2 = Math.min(grid2.length, n - c0 - c1);
+        // a few tiles on the third layer make it more fun once it can have them
+        let move = n >= 18 ? Math.min(c1 - c2, Math.round(n * 0.1), grid2.length - c2) : 0;
+        move = Math.max(0, move);
+        c1 -= move;
+        // keep the upper tiles central: the middle of the board first
+        const mid = (cols - 1) / 2;
+        const midY = (rows - 1) / 2;
+        const central = list => shuffleArray(list)
+            .map(c => ({ c, d: Math.abs(c.x - mid) + Math.abs(c.y - midY) + Math.random() * 1.2 }))
+            .sort((p, q) => p.d - q.d)
+            .map(p => p.c);
+        const picked = [
+            ...grid0.slice(0, c0),
+            ...central(grid1).slice(0, c1),
+            ...central(grid2).slice(0, c2 + move)
+        ];
+        return { cols, rows, cells: picked };
+    }
+
+    function covers(a, b) {
+        // does `a` cover `b`?
+        return a.z > b.z && Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1;
+    }
+
+    /**
+     * An order in which the cells can be taken one by one, always from the
+     * top. Giving each pair two consecutive cells of this order makes the
+     * level always solvable.
+     */
+    function removalOrder(cells) {
+        const left = cells.slice();
+        const order = [];
+        while (left.length) {
+            const free = left.filter(c => !left.some(o => o !== c && covers(o, c)));
+            const pick = free[Math.floor(Math.random() * free.length)];
+            order.push(pick);
+            left.splice(left.indexOf(pick), 1);
+        }
+        return order;
+    }
+
+    function dealCards(cells, cards, firstCards = []) {
+        // cards: list of [cardA, cardB] pairs; firstCards: single cards that must come out first
+        const order = removalOrder(cells);
+        let i = 0;
+        for (const card of firstCards) {
+            Object.assign(card, order[i++]);
+        }
+        for (const pair of shuffleArray(cards.slice())) {
+            const two = shuffleArray(pair.slice());
+            Object.assign(two[0], order[i++]);
+            Object.assign(two[1], order[i++]);
+        }
+    }
+
+    async function startLevel(retry = false) {
+        busy = true;
+        $("loading").hidden = false;
+        boardEl.replaceChildren();
+        hideOverlay();
+        let words;
+        let next;
+        if (retry && level) {
+            words = level.words;
+            next = level.next;
+        } else {
+            const got = await nextWords(saved.cursor, pairsFor(saved.level));
+            words = got.words;
+            next = got.next;
+        }
+        if (!words.length) {
+            $("loading").hidden = true;
+            showOverlay("🏆", "Você terminou a lista!", "Não há mais palavras novas para jogar.", [], [
+                ["Começar de novo", () => { saved = { cursor: 0, level: 1, learned: 0 }; saveState(); startLevel(); }]
+            ]);
+            busy = false;
+            return;
+        }
+        const tiles = [];
+        const pairs = [];
+        words.forEach((w, i) => {
+            const en = { id: `e${i}`, pair: i, lang: "en", text: w.en, word: w };
+            const pt = { id: `p${i}`, pair: i, lang: "pt", text: w.pt, word: w };
+            tiles.push(en, pt);
+            pairs.push([en, pt]);
+        });
+        const layout = makeLayout(tiles.length);
+        dealCards(layout.cells, pairs);
+        level = {
+            words,
+            next,
+            tiles,
+            rows: layout.rows,
+            cols: layout.cols,
+            tray: [],
+            history: [],
+            powers: { shuffle: POWERS, hint: POWERS, undo: POWERS },
+            done: 0
+        };
+        // warm up the voice for this level
+        new Set(words.map(w => w.part)).forEach(voiceFor);
+        $("loading").hidden = true;
+        renderAll();
+        busy = false;
+    }
+
+    // ---------- drawing ----------
+    let unit = { w: 80, h: 58 };
+
+    function measure() {
+        const width = Math.min(boardEl.parentElement.clientWidth, 528);
+        const cols = level ? level.cols : 4;
+        const w = Math.floor((width - 6) / cols);
+        const h = Math.round(w * (cols === 3 ? 0.6 : 0.72));
+        unit = { w, h };
+    }
+
+    function onBoard() {
+        return level.tiles.filter(t => !t.inTray && !t.gone);
+    }
+
+    function isFree(t, board = onBoard()) {
+        return !board.some(o => o !== t && covers(o, t));
+    }
+
+    function fontSize(text, w) {
+        const len = text.length;
+        const byWidth = (w * 1.75) / Math.max(len, 4);
+        const longest = Math.max(...text.split(/\s+/).map(s => s.length));
+        const byWord = (w * 1.6) / Math.max(longest, 4);
+        return Math.max(10, Math.min(17, byWidth * (len > 12 ? 1.35 : 1), byWord));
+    }
+
+    function tileEl(t, w, h) {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = `tile ${t.lang}`;
+        el.dataset.id = t.id;
+        el.style.width = `${w}px`;
+        el.style.height = `${h}px`;
+        el.style.fontSize = `${fontSize(t.text, w)}px`;
+        const flag = document.createElement("span");
+        flag.className = "flag";
+        flag.textContent = t.lang === "en" ? "EN" : "PT";
+        el.append(flag, document.createTextNode(t.text));
+        el.setAttribute("aria-label", `${t.lang === "en" ? "Inglês" : "Português"}: ${t.text}`);
+        return el;
+    }
+
+    function renderBoard() {
+        measure();
+        const gap = 4;
+        const w = unit.w - gap;
+        const h = unit.h - gap;
+        const lift = 5;
+        boardEl.style.width = `${unit.w * level.cols}px`;
+        boardEl.style.height = `${unit.h * level.rows + 12}px`;
+        const board = onBoard();
+        const els = board
+            .slice()
+            .sort((a, b) => a.z - b.z || a.y - b.y || a.x - b.x)
+            .map(t => {
+                const el = tileEl(t, w, h);
+                el.style.left = `${t.x * unit.w + gap / 2}px`;
+                el.style.top = `${t.y * unit.h + 8 - t.z * lift}px`;
+                el.style.zIndex = String(t.z * 100 + Math.round(t.y * 10));
+                const free = isFree(t, board);
+                el.classList.add(free ? "free" : "blocked");
+                if (!free) el.setAttribute("aria-disabled", "true");
+                return el;
+            });
+        boardEl.replaceChildren(...els);
+    }
+
+    function renderTray() {
+        const slots = [];
+        for (let i = 0; i < TRAY_SIZE; i++) {
+            const slot = document.createElement("div");
+            slot.className = "slot";
+            const t = level.tray[i];
+            if (t) {
+                slot.classList.add("filled");
+                const el = tileEl(t, 10, 10);
+                el.style.width = "";
+                el.style.height = "";
+                el.style.fontSize = `${Math.min(13, fontSize(t.text, 58))}px`;
+                el.tabIndex = -1;
+                slot.append(el);
+            }
+            slots.push(slot);
+        }
+        trayEl.replaceChildren(...slots);
+        trayEl.classList.toggle("danger", level.tray.length >= TRAY_SIZE - 1);
+        $("trayHint").textContent = level.tray.length >= TRAY_SIZE - 1
+            ? "Cuidado: a bandeja está quase cheia"
+            : "Toque numa palavra em inglês e na tradução dela";
+    }
+
+    function renderHud() {
+        $("levelLabel").textContent = `Fase ${saved.level}`;
+        $("wordsLabel").textContent = `${saved.learned.toLocaleString("pt-BR")} ${saved.learned === 1 ? "palavra aprendida" : "palavras aprendidas"}`;
+        const total = level.words.length;
+        $("progressBar").style.width = `${total ? (100 * level.done) / total : 0}%`;
+        for (const k of ["shuffle", "hint", "undo"]) {
+            $(`${k}Count`).textContent = String(level.powers[k]);
+            $(`${k}Btn`).disabled = level.powers[k] <= 0;
+        }
+        $("undoBtn").disabled = level.powers.undo <= 0 || !level.history.length;
+    }
+
+    function renderAll() {
+        renderBoard();
+        renderTray();
+        renderHud();
+    }
+
+    // ---------- effects ----------
+    const COLORS = ["#6d45e0", "#ff9f1c", "#1f9d55", "#e5484d", "#2bb3ff", "#ffd23f"];
+
+    function sparks(x, y, count = 14) {
+        for (let i = 0; i < count; i++) {
+            const s = document.createElement("span");
+            s.className = "spark";
+            const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+            const d = 30 + Math.random() * 40;
+            s.style.left = `${x}px`;
+            s.style.top = `${y}px`;
+            s.style.background = COLORS[i % COLORS.length];
+            s.style.setProperty("--dx", `${Math.cos(a) * d}px`);
+            s.style.setProperty("--dy", `${Math.sin(a) * d}px`);
+            fxEl.append(s);
+            setTimeout(() => s.remove(), 700);
+        }
+    }
+
+    function confetti() {
+        const n = 70;
+        for (let i = 0; i < n; i++) {
+            const c = document.createElement("span");
+            c.className = "confetti";
+            c.style.left = `${Math.random() * 100}%`;
+            c.style.background = COLORS[i % COLORS.length];
+            c.style.animationDuration = `${1.6 + Math.random() * 1.6}s`;
+            c.style.animationDelay = `${Math.random() * 0.5}s`;
+            c.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`);
+            c.style.setProperty("--spin", `${(Math.random() - 0.5) * 900}deg`);
+            fxEl.append(c);
+            setTimeout(() => c.remove(), 3800);
+        }
+    }
+
+    let toastTimer = 0;
+    function toast(text) {
+        const el = $("toast");
+        el.textContent = text;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+    }
+
+    // ---------- playing ----------
+    function slotRect(i) {
+        const slot = trayEl.children[i];
+        return slot ? slot.getBoundingClientRect() : null;
+    }
+
+    function fly(fromEl, toRect) {
+        return new Promise(resolve => {
+            const r = fromEl.getBoundingClientRect();
+            const clone = fromEl.cloneNode(true);
+            clone.classList.remove("free", "hint");
+            clone.classList.add("flyer");
+            clone.style.left = `${r.left}px`;
+            clone.style.top = `${r.top}px`;
+            clone.style.width = `${r.width}px`;
+            clone.style.height = `${r.height}px`;
+            clone.style.zIndex = "50";
+            document.body.append(clone);
+            fromEl.style.visibility = "hidden";
+            requestAnimationFrame(() => {
+                const sx = toRect.width / r.width;
+                const sy = toRect.height / r.height;
+                clone.style.transformOrigin = "0 0";
+                clone.style.transform = `translate(${toRect.left - r.left}px, ${toRect.top - r.top}px) scale(${sx}, ${sy})`;
+            });
+            setTimeout(() => { clone.remove(); resolve(); }, 280);
+        });
+    }
+
+    async function pick(t) {
+        if (busy || !level) return;
+        if (!isFree(t)) {
+            sfx.blocked();
+            return;
+        }
+        busy = true;
+        audioCtx();
+        const partnerAt = level.tray.findIndex(o => o.pair === t.pair);
+        const willMatch = partnerAt >= 0;
+        if (willMatch) {
+            sfx.match();
+            sayEnglish(t.word);
+        } else {
+            sfx.tap();
+        }
+        const target = slotRect(level.tray.length);
+        const el = boardEl.querySelector(`[data-id="${t.id}"]`);
+        if (el && target) await fly(el, target);
+        t.inTray = true;
+        level.tray.push(t);
+        level.history.push(t);
+        renderBoard();
+        renderTray();
+
+        if (willMatch) {
+            const a = trayEl.children[partnerAt].querySelector(".tile");
+            const b = trayEl.children[level.tray.length - 1].querySelector(".tile");
+            [a, b].forEach(x => x && x.classList.add("pop"));
+            const r = trayEl.children[level.tray.length - 1].getBoundingClientRect();
+            const r2 = trayEl.children[partnerAt].getBoundingClientRect();
+            sparks((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+            sparks((r2.left + r2.right) / 2, (r2.top + r2.bottom) / 2, 10);
+            await new Promise(res => setTimeout(res, 380));
+            const partner = level.tray[partnerAt];
+            partner.gone = true;
+            t.gone = true;
+            level.tray = level.tray.filter(o => !o.gone);
+            level.history = level.history.filter(o => !o.gone);
+            level.done++;
+            renderTray();
+            renderHud();
+            if (level.done === level.words.length) {
+                busy = false;
+                levelWon();
+                return;
+            }
+        } else if (level.tray.length >= TRAY_SIZE) {
+            renderHud();
+            busy = false;
+            levelLost();
+            return;
+        }
+        renderHud();
+        busy = false;
+    }
+
+    function undo() {
+        if (busy || !level || level.powers.undo <= 0) return;
+        const t = level.history.pop();
+        if (!t) {
+            toast("Nada para desfazer");
+            return;
+        }
+        t.inTray = false;
+        level.tray = level.tray.filter(o => o !== t);
+        level.powers.undo--;
+        sfx.undo();
+        hideOverlay();
+        renderAll();
+    }
+
+    function shuffleBoard() {
+        if (busy || !level || level.powers.shuffle <= 0) return;
+        const board = onBoard();
+        if (board.length < 2) return;
+        const cells = board.map(t => ({ x: t.x, y: t.y, z: t.z }));
+        // partners of the tray tiles come out first, then whole pairs
+        const first = board.filter(t => level.tray.some(o => o.pair === t.pair));
+        const pairs = [];
+        const seen = new Set();
+        for (const t of board) {
+            if (first.includes(t) || seen.has(t.pair)) continue;
+            seen.add(t.pair);
+            pairs.push(board.filter(o => o.pair === t.pair));
+        }
+        dealCards(cells, pairs, shuffleArray(first.slice()));
+        level.powers.shuffle--;
+        sfx.shuffle();
+        boardEl.animate?.([{ transform: "scale(0.96)", opacity: 0.6 }, { transform: "none", opacity: 1 }], { duration: 260 });
+        renderAll();
+    }
+
+    function hint() {
+        if (busy || !level || level.powers.hint <= 0) return;
+        const board = onBoard();
+        const free = board.filter(t => isFree(t, board));
+        let show = free.filter(t => level.tray.some(o => o.pair === t.pair)).slice(0, 1);
+        if (!show.length) {
+            for (const t of free) {
+                const mate = free.find(o => o !== t && o.pair === t.pair);
+                if (mate) { show = [t, mate]; break; }
+            }
+        }
+        if (!show.length) {
+            toast("Nenhum par livre agora. Tente embaralhar.");
+            return;
+        }
+        level.powers.hint--;
+        sfx.hint();
+        renderHud();
+        for (const t of show) {
+            const el = boardEl.querySelector(`[data-id="${t.id}"]`);
+            if (el) {
+                el.classList.remove("hint");
+                void el.offsetWidth;
+                el.classList.add("hint");
+            }
+        }
+    }
+
+    // ---------- end of a level ----------
+    function hideOverlay() {
+        $("overlay").hidden = true;
+    }
+
+    function showOverlay(emoji, title, text, list, actions) {
+        $("overlayEmoji").textContent = emoji;
+        $("overlayTitle").textContent = title;
+        $("overlayText").textContent = text;
+        const ul = $("learnedList");
+        ul.replaceChildren(...list.map(w => {
+            const li = document.createElement("li");
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = w.en;
+            b.addEventListener("click", () => sayEnglish(w));
+            const s = document.createElement("span");
+            s.textContent = w.pt;
+            li.append(b, s);
+            return li;
+        }));
+        ul.hidden = !list.length;
+        const box = $("overlayActions");
+        box.replaceChildren(...actions.map(([label, fn, ghost]) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = ghost ? "btn ghost" : "btn";
+            b.textContent = label;
+            b.addEventListener("click", fn);
+            return b;
+        }));
+        $("overlay").hidden = false;
+    }
+
+    function levelWon() {
+        sfx.win();
+        confetti();
+        const words = level.words;
+        saved.cursor = level.next;
+        saved.learned += words.length;
+        saved.level += 1;
+        saveState();
+        renderHud();
+        setTimeout(() => {
+            showOverlay("🎉", `Fase ${saved.level - 1} concluída!`,
+                `Você juntou ${words.length} pares. Toque numa palavra para ouvir.`,
+                words,
+                [[`Ir para a fase ${saved.level}`, () => startLevel()]]);
+        }, 500);
+    }
+
+    function levelLost() {
+        sfx.lose();
+        trayEl.querySelectorAll(".slot").forEach(s => s.classList.add("warn"));
+        const actions = [["Tentar de novo", () => startLevel(true)]];
+        if (level.powers.undo > 0 && level.history.length) {
+            actions.unshift([`Desfazer a última (${level.powers.undo})`, () => undo(), true]);
+        }
+        setTimeout(() => {
+            showOverlay("😮", "A bandeja encheu!",
+                "Junte cada palavra em inglês com a tradução antes que a bandeja encha.",
+                [], actions);
+        }, 450);
+    }
+
+    // ---------- events ----------
+    boardEl.addEventListener("click", event => {
+        const el = event.target.closest(".tile");
+        if (!el || !level) return;
+        const t = level.tiles.find(o => o.id === el.dataset.id);
+        if (t) pick(t);
+    });
+
+    trayEl.addEventListener("click", event => {
+        const el = event.target.closest(".tile");
+        if (!el || !level) return;
+        const t = level.tiles.find(o => o.id === el.dataset.id);
+        if (t && t.lang === "en") sayEnglish(t.word);
+    });
+
+    $("undoBtn").addEventListener("click", undo);
+    $("shuffleBtn").addEventListener("click", shuffleBoard);
+    $("hintBtn").addEventListener("click", hint);
+
+    const soundBtn = $("soundToggle");
+    function paintSound() {
+        soundBtn.setAttribute("aria-pressed", String(soundOn));
+        soundBtn.setAttribute("aria-label", soundOn ? "Som ligado" : "Som desligado");
+    }
+    soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (error) { /* ignore */ }
+        paintSound();
+        if (soundOn) sfx.tap();
+        else voices.forEach(a => a.pause());
+    });
+    paintSound();
+
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { if (level) renderBoard(); }, 120);
+    });
+
+    startLevel().catch(() => {
+        $("loading").textContent = "Não consegui carregar as palavras. Verifique a internet e tente de novo.";
+    });
+})();
