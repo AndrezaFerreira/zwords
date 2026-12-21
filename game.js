@@ -1045,6 +1045,44 @@
             list, [["Fechar", close]], true);
     }
 
+    /** Every pair already won: the new words up to the saved cursor, each followed by its meanings already played. */
+    async function learnedWords() {
+        await loadPos();
+        await loadSenses();
+        const { words } = await nextWords(0, saved.learned || 0);
+        const mine = words.filter(w => w.g < saved.cursor);
+        const waiting = new Set((saved.queue || []).map(q => q.key));
+        const out = [];
+        for (const w of mine.reverse()) {
+            out.push(w);
+            const s = senses[w.en];
+            if (!s) continue;
+            for (let k = 0; k < s[1].length; k++) {
+                const key = `${w.en}|${k}`;
+                if (waiting.has(key)) continue;
+                const orig = s[1][k];
+                const label = PHRASES[`${w.en}|${orig}`];
+                const pt = label ? senseText(orig).replace(/\s*\([^)]*\)/g, "") : senseText(orig);
+                const { row, part } = await rowAt(s[0]);
+                if (!row || row[0] !== w.en) continue;
+                out.push(decorate({ en: w.en, pt, orig, label, part, start: row[2], end: row[3], g: s[0], extra: key, ipa: label ? "" : row[4] }, row[1], false));
+            }
+        }
+        return out;
+    }
+
+    async function openLearned() {
+        const back = overlayArgs;
+        const close = () => (back ? showOverlay(...back) : hideOverlay());
+        const list = await learnedWords();
+        showOverlay("✅", "Palavras aprendidas",
+            list.length
+                ? `${list.length} pares, do mais novo para o mais antigo. Toque em ☆ para estudar uma de novo: ela volta a cada ${STUDY_EVERY} fases.`
+                : "Nenhuma ainda. Termine uma fase para ver as palavras aqui.",
+            list, [["Fechar", close]], true);
+    }
+
+    $("learnedBtn").addEventListener("click", openLearned);
     $("studyBtn").addEventListener("click", openStudy);
     renderStudyCount();
 

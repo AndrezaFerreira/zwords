@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="game.css?v=10">
+    <link rel="stylesheet" href="game.css?v=11">
 </head>
 
 <body>
@@ -26,6 +26,9 @@
                 <strong id="levelLabel">Fase 1</strong>
                 <span id="wordsLabel">0 palavras aprendidas</span>
             </div>
+            <button type="button" class="round" id="learnedBtn" aria-label="Palavras aprendidas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h1A1.5 1.5 0 0 1 8 6.5v1A1.5 1.5 0 0 1 6.5 9h-1A1.5 1.5 0 0 1 4 7.5zM10 6a1 1 0 0 1 1-1h8a1 1 0 1 1 0 2h-8a1 1 0 0 1-1-1zm0 6a1 1 0 0 1 1-1h8a1 1 0 1 1 0 2h-8a1 1 0 0 1-1-1zm0 6a1 1 0 0 1 1-1h8a1 1 0 1 1 0 2h-8a1 1 0 0 1-1-1zM4 12.5A1.5 1.5 0 0 1 5.5 11h1A1.5 1.5 0 0 1 8 12.5v1A1.5 1.5 0 0 1 6.5 15h-1A1.5 1.5 0 0 1 4 13.5zm0 6A1.5 1.5 0 0 1 5.5 17h1A1.5 1.5 0 0 1 8 18.5v1A1.5 1.5 0 0 1 6.5 21h-1A1.5 1.5 0 0 1 4 19.5z"/></svg>
+            </button>
             <button type="button" class="round study-btn" id="studyBtn" aria-label="Palavras para estudar">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v15a1 1 0 0 1-1.5.9L12 17.8l-5.5 3.1A1 1 0 0 1 5 20V4a1 1 0 0 1 1-1z"/></svg>
                 <span class="badge" id="studyCount" hidden>0</span>
@@ -86,7 +89,7 @@
 
     </main>
 
-    <script src="game.js?v=12"></script>
+    <script src="game.js?v=13"></script>
 
 </body>
 

@@ -812,3 +812,18 @@ button {
     grid-column: 1 / -1;
     grid-row: 3;
 }
+
+/* three buttons in the header: keep the subtitle on one line */
+.top {
+    gap: 8px;
+}
+
+.top-title {
+    min-width: 0;
+}
+
+#wordsLabel {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
