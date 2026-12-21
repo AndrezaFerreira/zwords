@@ -101,9 +101,35 @@
             if (seenEn.has(enKey) || seenPt.has(ptKey)) continue;
             seenEn.add(enKey);
             seenPt.add(ptKey);
-            out.push({ en: row[0], pt, part: p, start: row[2], end: row[3], g: g - 1 });
+            out.push(decorate({ en: row[0], pt, part: p, start: row[2], end: row[3], g: g - 1 }, row[1], true));
         }
         return { words: out, next: g };
+    }
+
+    // ---------- part of speech and meaning number ----------
+    const POS_VERSION = 1;
+    const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
+    let posData = null;
+
+    async function loadPos() {
+        if (!posData) {
+            try {
+                posData = await fetch(`data/game/pos.json?v=${POS_VERSION}`).then(r => r.json());
+            } catch (error) {
+                posData = {};
+            }
+        }
+        return posData;
+    }
+
+    /** Adds the part of speech and the number of the meaning (1 = most common) to a pair. */
+    function decorate(w, display, first) {
+        const list = String(display || "").split(" · ").map(x => x.replace(/\s*\([^)]*\)/g, "").trim().toLowerCase());
+        const i = list.indexOf(w.pt.replace(/\s*\([^)]*\)/g, "").trim().toLowerCase());
+        w.num = i >= 0 ? i + 1 : 1;
+        w.pos = (posData && (first ? posData[w.en] : posData[`${w.en}|${w.pt}`] || posData[`${w.en}|${w.orig || w.pt}`])) || "s";
+        if (!first && !posData[`${w.en}|${w.orig || w.pt}`] && w.num === 1) w.pos = posData[w.en] || "s";
+        return w;
     }
 
     // ---------- other meanings of a word ----------
@@ -131,7 +157,7 @@
         s[1].forEach((pt, k) => {
             const key = `${en}|${k}`;
             if (saved.queue.some(q => q.key === key)) return;
-            saved.queue.push({ key, en, pt: senseText(pt), g: s[0], due: fromLevel + SENSE_GAP * (k + 1) });
+            saved.queue.push({ key, en, pt: senseText(pt), orig: pt, g: s[0], due: fromLevel + SENSE_GAP * (k + 1) });
         });
     }
 
@@ -165,7 +191,8 @@
             if (!row || row[0] !== q.en) continue;
             seenEn.add(enKey);
             seenPt.add(ptKey);
-            out.push({ en: q.en, pt: q.pt, part, start: row[2], end: row[3], g: q.g, extra: q.key });
+            const orig = q.orig || (senses[q.en] || [0, []])[1][Number(q.key.split("|").pop())] || q.pt;
+            out.push(decorate({ en: q.en, pt: q.pt, orig, part, start: row[2], end: row[3], g: q.g, extra: q.key }, row[1], false));
         }
         return out;
     }
@@ -231,7 +258,9 @@
             if (!row) continue;
             seenEn.add(enKey);
             seenPt.add(ptKey);
-            out.push({ en: s.en, pt: s.pt, part, start: row[2], end: row[3], g: s.g, study: s.key });
+            const w = decorate({ en: s.en, pt: s.pt, part, start: row[2], end: row[3], g: s.g, study: s.key }, row[1], false);
+            if (w.num === 1) w.pos = posData[s.en] || w.pos;
+            out.push(w);
         }
         return out;
     }
@@ -416,6 +445,7 @@
             words = level.words;
             next = level.next;
         } else {
+            await loadPos();
             await ensureQueue();
             const n = pairsFor(saved.level);
             const seenEn = new Set();
@@ -492,7 +522,7 @@
     function tileEl(t, w, h) {
         const el = document.createElement("button");
         el.type = "button";
-        el.className = `tile ${t.lang}`;
+        el.className = `tile ${t.lang} pos-${t.word.pos || "s"}`;
         el.dataset.id = t.id;
         el.style.width = `${w}px`;
         el.style.height = `${h}px`;
@@ -501,7 +531,13 @@
         flag.className = "flag";
         flag.textContent = t.lang === "en" ? "EN" : "PT";
         el.append(flag, document.createTextNode(t.text));
-        el.setAttribute("aria-label", `${t.lang === "en" ? "Inglês" : "Português"}: ${t.text}`);
+        if (t.word.num) {
+            const num = document.createElement("span");
+            num.className = "num";
+            num.textContent = String(t.word.num);
+            el.append(num);
+        }
+        el.setAttribute("aria-label", `${t.lang === "en" ? "Inglês" : "Português"}: ${t.text}, ${POS_NAMES[t.word.pos] || "substantivo"}, sentido ${t.word.num || 1}`);
         return el;
     }
 
@@ -549,9 +585,9 @@
         }
         trayEl.replaceChildren(...slots);
         trayEl.classList.toggle("danger", level.tray.length >= TRAY_SIZE - 1);
-        $("trayHint").textContent = level.tray.length >= TRAY_SIZE - 1
-            ? "Cuidado: a bandeja está quase cheia"
-            : "Toque numa palavra em inglês e na tradução dela";
+        const full = level.tray.length >= TRAY_SIZE - 1;
+        $("trayHint").hidden = !full;
+        $("legend").hidden = full;
     }
 
     function renderHud() {

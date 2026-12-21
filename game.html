@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="game.css?v=4">
+    <link rel="stylesheet" href="game.css?v=5">
 </head>
 
 <body>
@@ -40,7 +40,14 @@
 
         <section class="tray-wrap" aria-label="Bandeja">
             <div class="tray" id="tray"></div>
-            <p class="tray-hint" id="trayHint">Toque numa palavra em inglês e na tradução dela</p>
+            <p class="tray-hint" id="trayHint" hidden>Cuidado: a bandeja está quase cheia</p>
+            <ul class="legend" id="legend" aria-label="Cores por tipo de palavra">
+                <li class="pos-v">verbo</li>
+                <li class="pos-s">substantivo</li>
+                <li class="pos-a">adjetivo</li>
+                <li class="pos-d">advérbio</li>
+                <li class="pos-o">outra</li>
+            </ul>
         </section>
 
         <section class="board-wrap">
@@ -79,7 +86,7 @@
 
     </main>
 
-    <script src="game.js?v=4"></script>
+    <script src="game.js?v=5"></script>
 
 </body>
 

@@ -24,6 +24,11 @@
     --bad: #e5484d;
     --line: rgba(29, 29, 31, 0.08);
     --shadow: 0 10px 30px rgba(40, 20, 90, 0.16);
+    --pos-v: #1f9d55;
+    --pos-s: #2b7fe0;
+    --pos-a: #e5762b;
+    --pos-d: #c2399a;
+    --pos-o: #8a8693;
     color-scheme: light dark;
 }
 
@@ -48,6 +53,11 @@
         --tile-side-pt: #1f170c;
         --line: rgba(255, 255, 255, 0.09);
         --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        --pos-v: #3fcf7f;
+        --pos-s: #5aa2ff;
+        --pos-a: #ff9a52;
+        --pos-d: #f06ac8;
+        --pos-o: #a6a2ae;
     }
 }
 
@@ -342,8 +352,8 @@ button {
     position: relative;
     display: grid;
     place-items: center;
-    width: 60px;
-    height: 60px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 4px 0 #4a2aa8, 0 8px 16px rgba(60, 30, 150, 0.25);
@@ -355,8 +365,8 @@ button {
 }
 
 .power svg {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
     fill: #fff;
 }
 
@@ -364,15 +374,15 @@ button {
     position: absolute;
     top: -4px;
     right: -4px;
-    min-width: 22px;
-    height: 22px;
-    padding: 0 6px;
-    border-radius: 11px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
     background: var(--bad);
     color: #fff;
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     font-weight: 800;
-    line-height: 22px;
+    line-height: 18px;
     text-align: center;
 }
 
@@ -632,4 +642,86 @@ button {
 .learned .example .ex-pt {
     flex: none;
     color: var(--text-3);
+}
+
+/* ---------- part of speech colors and meaning number ---------- */
+.pos-v { --pos: var(--pos-v); }
+.pos-s { --pos: var(--pos-s); }
+.pos-a { --pos: var(--pos-a); }
+.pos-d { --pos: var(--pos-d); }
+.pos-o { --pos: var(--pos-o); }
+
+.tile::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 5px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--pos);
+}
+
+.tile .num {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    min-width: 13px;
+    height: 13px;
+    padding: 0 3px;
+    border-radius: 7px;
+    background: var(--pos);
+    color: #fff;
+    font-size: 0.56rem;
+    font-weight: 800;
+    line-height: 13px;
+    text-align: center;
+}
+
+.slot .tile::after {
+    left: 6px;
+    right: 6px;
+    bottom: 3px;
+    height: 3px;
+}
+
+.slot .tile .num {
+    top: 2px;
+    right: 2px;
+    min-width: 11px;
+    height: 11px;
+    font-size: 0.5rem;
+    line-height: 11px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.74rem;
+    color: var(--text-2);
+    min-height: 1.2em;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend li::before {
+    content: "";
+    width: 12px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--pos);
+}
+
+.legend[hidden],
+.tray-hint[hidden] {
+    display: none;
 }
