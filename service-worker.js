@@ -786,9 +786,12 @@ async function navigationRequest(
 
     // The "Ouvir" page is its own document: never store it as index.html.
     const pageKey =
-        new URL(request.url).pathname.endsWith("/listen.html")
-            ? "./listen.html"
-            : "./index.html";
+        (() => {
+            const page = new URL(request.url).pathname.split("/").pop();
+            return ["listen.html", "speak.html", "game.html"].includes(page)
+                ? "./" + page
+                : "./index.html";
+        })();
 
 
     try {
