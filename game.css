@@ -753,3 +753,20 @@ button {
 .tile.returning {
     transition: transform 0.2s ease;
 }
+
+/* meaning number in the end-of-level list */
+.learned .num {
+    display: inline-block;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--pos);
+    color: #fff;
+    font-size: 0.66rem;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 16px;
+    text-align: center;
+    vertical-align: 2px;
+}

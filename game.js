@@ -827,7 +827,14 @@
                 if (row) sayEnglish({ part, start: row[2], end: row[3] });
             });
             const s = document.createElement("span");
-            s.textContent = w.study ? `${w.pt} · estudando` : w.extra ? `${w.pt} · outro sentido` : w.pt;
+            s.textContent = w.study ? `${w.pt} · estudando` : w.pt;
+            if (w.num) {
+                const n = document.createElement("i");
+                n.className = `num pos-${w.pos || "s"}`;
+                n.textContent = String(w.num);
+                n.title = `Sentido ${w.num}`;
+                s.append(" ", n);
+            }
             li.append(b, s);
             loadExamples().then(all => {
                 const e = exampleFor(all, w);
