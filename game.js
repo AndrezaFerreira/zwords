@@ -28,7 +28,7 @@
         "load|um monte": "loads of",
         "welcome|de nada": "you're welcome",
         "about|prestes a": "about to",
-        "either|também não": "me either",
+        "either|também não": "I don't either",
         "used|costumava": "used to",
         "head|ir para": "head to"
     };
