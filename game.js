@@ -17,8 +17,21 @@
     const POWERS = 3;
     const MAX_PT = 22;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
-    const SENSES_VERSION = 1;
+    const SENSES_VERSION = 2;
     const SENSE_GAP = 4; // levels between one meaning and the next
+    // Meanings that only exist inside an expression: the English tile shows the expression.
+    const PHRASES = {
+        "course|claro": "of course",
+        "couple|alguns": "a couple of",
+        "couple|alguns (a couple of)": "a couple of",
+        "afraid|infelizmente": "I'm afraid",
+        "load|um monte": "loads of",
+        "welcome|de nada": "you're welcome",
+        "about|prestes a": "about to",
+        "either|também não": "me either",
+        "used|costumava": "used to",
+        "head|ir para": "head to"
+    };
     // Words the player marks to study come back every few levels until removed.
     const STUDY_EVERY = 3;
     const STUDY_MAX = 3; // per level
@@ -107,7 +120,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 1;
+    const POS_VERSION = 2;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
@@ -192,7 +205,8 @@
             seenEn.add(enKey);
             seenPt.add(ptKey);
             const orig = q.orig || (senses[q.en] || [0, []])[1][Number(q.key.split("|").pop())] || q.pt;
-            out.push(decorate({ en: q.en, pt: q.pt, orig, part, start: row[2], end: row[3], g: q.g, extra: q.key }, row[1], false));
+            const label = PHRASES[`${q.en}|${orig}`];
+            out.push(decorate({ en: q.en, pt: label ? q.pt.replace(/\s*\([^)]*\)/g, "") : q.pt, orig, label, part, start: row[2], end: row[3], g: q.g, extra: q.key }, row[1], false));
         }
         return out;
     }
@@ -320,7 +334,8 @@
     }
 
     function sayEnglish(word) {
-        if (!soundOn || !word || !Number.isFinite(word.start)) return;
+        // An expression (of course) has no recording of its own: say nothing rather than half of it.
+        if (!soundOn || !word || word.label || !Number.isFinite(word.start)) return;
         voices.forEach(a => a.pause());
         clearTimeout(voiceTimer);
         const a = voiceFor(word.part);
@@ -467,7 +482,7 @@
         const tiles = [];
         const pairs = [];
         words.forEach((w, i) => {
-            const en = { id: `e${i}`, pair: i, lang: "en", text: w.en, word: w };
+            const en = { id: `e${i}`, pair: i, lang: "en", text: w.label || w.en, word: w };
             const pt = { id: `p${i}`, pair: i, lang: "pt", text: w.pt, word: w };
             tiles.push(en, pt);
             pairs.push([en, pt]);
@@ -820,7 +835,7 @@
             const li = document.createElement("li");
             const b = document.createElement("button");
             b.type = "button";
-            b.textContent = w.en;
+            b.textContent = w.label || w.en;
             b.addEventListener("click", async () => {
                 if (Number.isFinite(w.start) || !Number.isInteger(w.g)) return sayEnglish(w);
                 const { row, part } = await findRow(w.en, w.g);
