@@ -910,37 +910,35 @@
     }
 
     // ---------- events ----------
-    // ---------- hold a tile to see what is under it ----------
-    // Hold a finger on the board (or slide it): the top tile under the finger turns see-through.
-    // Letting go does not pick anything.
-    const PEEK_DELAY = 280;
+    // ---------- drag a tile to see what is under it ----------
+    // Hold a tile, or slide it: it follows the finger (tinted green) so the tiles under it show.
+    // Letting go puts it back and does not pick it; a quick tap still picks.
+    const PEEK_DELAY = 250;
     const PEEK_MOVE = 8;
-    let peek = null; // { id, x, y, timer, on, el }
-
-    function topTileAt(x, y) {
-        return document.elementsFromPoint(x, y).find(e => e.classList && e.classList.contains("tile") && boardEl.contains(e)) || null;
-    }
-
-    function peekAt(x, y) {
-        const el = topTileAt(x, y);
-        if (el === peek.el) return;
-        if (peek.el) peek.el.classList.remove("peek");
-        peek.el = el;
-        if (el) el.classList.add("peek");
-    }
+    let peek = null; // { id, el, sx, sy, x, y, timer, on }
 
     function startPeek() {
-        if (!peek || peek.on) return;
+        if (!peek || peek.on || !peek.el) return;
         peek.on = true;
-        boardEl.classList.add("peeking");
-        peekAt(peek.x, peek.y);
+        peek.el.classList.add("dragging");
+        movePeek();
+    }
+
+    function movePeek() {
+        if (!peek || !peek.on) return;
+        peek.el.style.transform = `translate(${peek.x - peek.sx}px, ${peek.y - peek.sy}px) scale(1.04)`;
     }
 
     function endPeek() {
         if (!peek) return;
         clearTimeout(peek.timer);
-        if (peek.el) peek.el.classList.remove("peek");
-        boardEl.classList.remove("peeking");
+        const el = peek.el;
+        if (peek.on && el) {
+            el.classList.remove("dragging");
+            el.classList.add("returning");
+            el.style.transform = "";
+            setTimeout(() => el.classList.remove("returning"), 220);
+        }
         peek = null;
     }
 
@@ -949,7 +947,9 @@
     boardEl.addEventListener("pointerdown", event => {
         if (!level || event.button > 0) return;
         endPeek();
-        peek = { id: event.pointerId, x: event.clientX, y: event.clientY, sx: event.clientX, sy: event.clientY, on: false, el: null };
+        const el = event.target.closest(".tile");
+        if (!el) return;
+        peek = { id: event.pointerId, el, x: event.clientX, y: event.clientY, sx: event.clientX, sy: event.clientY, on: false };
         peek.timer = setTimeout(startPeek, PEEK_DELAY);
     });
 
@@ -958,7 +958,7 @@
         peek.x = event.clientX;
         peek.y = event.clientY;
         if (!peek.on && Math.hypot(peek.x - peek.sx, peek.y - peek.sy) > PEEK_MOVE) startPeek();
-        if (peek.on) peekAt(peek.x, peek.y);
+        else movePeek();
     });
 
     const stopPeek = event => {
