@@ -225,7 +225,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=15").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=16").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
