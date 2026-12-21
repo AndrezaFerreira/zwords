@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen276";
+    "zwords-static-v20261128-listen276g";
 
 // v2: a small cache of the last ~2,000 files used. The old v1 (the full
 // 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
@@ -786,9 +786,12 @@ async function navigationRequest(
 
     // The "Ouvir" page is its own document: never store it as index.html.
     const pageKey =
-        new URL(request.url).pathname.endsWith("/listen.html")
-            ? "./listen.html"
-            : "./index.html";
+        (() => {
+            const page = new URL(request.url).pathname.split("/").pop();
+            return ["listen.html", "speak.html", "game.html"].includes(page)
+                ? "./" + page
+                : "./index.html";
+        })();
 
 
     try {
