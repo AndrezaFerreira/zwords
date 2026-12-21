@@ -910,7 +910,74 @@
     }
 
     // ---------- events ----------
+    // ---------- hold a tile to see what is under it ----------
+    // Hold a finger on the board (or slide it): the top tile under the finger turns see-through.
+    // Letting go does not pick anything.
+    const PEEK_DELAY = 280;
+    const PEEK_MOVE = 8;
+    let peek = null; // { id, x, y, timer, on, el }
+
+    function topTileAt(x, y) {
+        return document.elementsFromPoint(x, y).find(e => e.classList && e.classList.contains("tile") && boardEl.contains(e)) || null;
+    }
+
+    function peekAt(x, y) {
+        const el = topTileAt(x, y);
+        if (el === peek.el) return;
+        if (peek.el) peek.el.classList.remove("peek");
+        peek.el = el;
+        if (el) el.classList.add("peek");
+    }
+
+    function startPeek() {
+        if (!peek || peek.on) return;
+        peek.on = true;
+        boardEl.classList.add("peeking");
+        peekAt(peek.x, peek.y);
+    }
+
+    function endPeek() {
+        if (!peek) return;
+        clearTimeout(peek.timer);
+        if (peek.el) peek.el.classList.remove("peek");
+        boardEl.classList.remove("peeking");
+        peek = null;
+    }
+
+    let skipClick = false;
+
+    boardEl.addEventListener("pointerdown", event => {
+        if (!level || event.button > 0) return;
+        endPeek();
+        peek = { id: event.pointerId, x: event.clientX, y: event.clientY, sx: event.clientX, sy: event.clientY, on: false, el: null };
+        peek.timer = setTimeout(startPeek, PEEK_DELAY);
+    });
+
+    window.addEventListener("pointermove", event => {
+        if (!peek || event.pointerId !== peek.id) return;
+        peek.x = event.clientX;
+        peek.y = event.clientY;
+        if (!peek.on && Math.hypot(peek.x - peek.sx, peek.y - peek.sy) > PEEK_MOVE) startPeek();
+        if (peek.on) peekAt(peek.x, peek.y);
+    });
+
+    const stopPeek = event => {
+        if (!peek || (event.pointerId !== undefined && event.pointerId !== peek.id)) return;
+        if (peek.on) {
+            skipClick = true;
+            setTimeout(() => { skipClick = false; }, 400);
+        }
+        endPeek();
+    };
+    window.addEventListener("pointerup", stopPeek);
+    window.addEventListener("pointercancel", stopPeek);
+    boardEl.addEventListener("contextmenu", event => event.preventDefault());
+
     boardEl.addEventListener("click", event => {
+        if (skipClick) {
+            skipClick = false;
+            return;
+        }
         const el = event.target.closest(".tile");
         if (!el || !level) return;
         const t = level.tiles.find(o => o.id === el.dataset.id);
