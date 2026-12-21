@@ -143,6 +143,11 @@
         // Words with two pronunciations keep the one of this meaning: "ao vivo (laɪv)".
         const item = String(display || "").split(" · ")[i >= 0 ? i : 0] || "";
         const own = item.match(/\(([^)]*[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ][^)]*)\)/);
+        // Two pronunciations: remember which one this meaning uses, to play only that one.
+        if (w.ipa && w.ipa.includes(" · ")) {
+            const k = own ? w.ipa.split(" · ").indexOf(own[1]) : 0;
+            w.het = (k >= 0 ? k : 0) + 1;
+        }
         if (own) w.ipa = own[1];
         else if (w.ipa && w.ipa.includes(" · ")) w.ipa = w.ipa.split(" · ")[0];
         w.pos = (posData && (first ? posData[w.en] : posData[`${w.en}|${w.pt}`] || posData[`${w.en}|${w.orig || w.pt}`])) || "s";
@@ -340,9 +345,23 @@
 
     function sayEnglish(word) {
         // An expression (of course) has no recording of its own: say nothing rather than half of it.
-        if (!soundOn || !word || word.label || !Number.isFinite(word.start)) return;
+        if (!soundOn || !word || word.label) return;
         voices.forEach(a => a.pause());
         clearTimeout(voiceTimer);
+        if (word.het) {
+            // The word list says both pronunciations in a row: play only this meaning's one.
+            const key = `het/${word.en}_${word.het}`;
+            if (!voices.has(key)) {
+                const h = new Audio(`data/game/${key}.m4a?v=1`);
+                h.preload = "auto";
+                voices.set(key, h);
+            }
+            const h = voices.get(key);
+            h.currentTime = 0;
+            h.play().catch(() => {});
+            return;
+        }
+        if (!Number.isFinite(word.start)) return;
         const a = voiceFor(word.part);
         const go = () => {
             a.currentTime = word.start / 1000;
@@ -850,7 +869,9 @@
             b.addEventListener("click", async () => {
                 if (Number.isFinite(w.start) || !Number.isInteger(w.g)) return sayEnglish(w);
                 const { row, part } = await findRow(w.en, w.g);
-                if (row) sayEnglish({ part, start: row[2], end: row[3] });
+                if (!row) return;
+                await loadPos();
+                sayEnglish(decorate({ en: w.en, pt: w.pt, part, start: row[2], end: row[3], ipa: row[4] }, row[1], false));
             });
             const s = document.createElement("span");
             s.textContent = w.pt;
