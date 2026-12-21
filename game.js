@@ -114,7 +114,7 @@
             if (seenEn.has(enKey) || seenPt.has(ptKey)) continue;
             seenEn.add(enKey);
             seenPt.add(ptKey);
-            out.push(decorate({ en: row[0], pt, part: p, start: row[2], end: row[3], g: g - 1 }, row[1], true));
+            out.push(decorate({ en: row[0], pt, part: p, start: row[2], end: row[3], g: g - 1, ipa: row[4] }, row[1], true));
         }
         return { words: out, next: g };
     }
@@ -140,6 +140,11 @@
         const list = String(display || "").split(" · ").map(x => x.replace(/\s*\([^)]*\)/g, "").trim().toLowerCase());
         const i = list.indexOf(w.pt.replace(/\s*\([^)]*\)/g, "").trim().toLowerCase());
         w.num = i >= 0 ? i + 1 : 1;
+        // Words with two pronunciations keep the one of this meaning: "ao vivo (laɪv)".
+        const item = String(display || "").split(" · ")[i >= 0 ? i : 0] || "";
+        const own = item.match(/\(([^)]*[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ][^)]*)\)/);
+        if (own) w.ipa = own[1];
+        else if (w.ipa && w.ipa.includes(" · ")) w.ipa = w.ipa.split(" · ")[0];
         w.pos = (posData && (first ? posData[w.en] : posData[`${w.en}|${w.pt}`] || posData[`${w.en}|${w.orig || w.pt}`])) || "s";
         if (!first && !posData[`${w.en}|${w.orig || w.pt}`] && w.num === 1) w.pos = posData[w.en] || "s";
         return w;
@@ -206,7 +211,7 @@
             seenPt.add(ptKey);
             const orig = q.orig || (senses[q.en] || [0, []])[1][Number(q.key.split("|").pop())] || q.pt;
             const label = PHRASES[`${q.en}|${orig}`];
-            out.push(decorate({ en: q.en, pt: label ? q.pt.replace(/\s*\([^)]*\)/g, "") : q.pt, orig, label, part, start: row[2], end: row[3], g: q.g, extra: q.key }, row[1], false));
+            out.push(decorate({ en: q.en, pt: label ? q.pt.replace(/\s*\([^)]*\)/g, "") : q.pt, orig, label, part, start: row[2], end: row[3], g: q.g, extra: q.key, ipa: label ? "" : row[4] }, row[1], false));
         }
         return out;
     }
@@ -272,7 +277,7 @@
             if (!row) continue;
             seenEn.add(enKey);
             seenPt.add(ptKey);
-            const w = decorate({ en: s.en, pt: s.pt, part, start: row[2], end: row[3], g: s.g, study: s.key }, row[1], false);
+            const w = decorate({ en: s.en, pt: s.pt, part, start: row[2], end: row[3], g: s.g, study: s.key, ipa: row[4] }, row[1], false);
             if (w.num === 1) w.pos = posData[s.en] || w.pos;
             out.push(w);
         }
@@ -836,6 +841,12 @@
             const b = document.createElement("button");
             b.type = "button";
             b.textContent = w.label || w.en;
+            if (w.ipa) {
+                const ipa = document.createElement("small");
+                ipa.className = "ipa";
+                ipa.textContent = String(w.ipa).startsWith("/") ? w.ipa : `/${w.ipa}/`;
+                b.append(ipa);
+            }
             b.addEventListener("click", async () => {
                 if (Number.isFinite(w.start) || !Number.isInteger(w.g)) return sayEnglish(w);
                 const { row, part } = await findRow(w.en, w.g);
