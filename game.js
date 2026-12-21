@@ -842,7 +842,7 @@
                 if (row) sayEnglish({ part, start: row[2], end: row[3] });
             });
             const s = document.createElement("span");
-            s.textContent = w.study ? `${w.pt} · estudando` : w.pt;
+            s.textContent = w.pt;
             if (w.num) {
                 const n = document.createElement("i");
                 n.className = `num pos-${w.pos || "s"}`;
