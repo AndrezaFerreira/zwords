@@ -16,6 +16,9 @@
     const TRAY_SIZE = 5;
     const POWERS = 3;
     const MAX_PT = 22;
+    // Other meanings that are completely different (watch → relógio) come back as their own pair.
+    const SENSES_VERSION = 1;
+    const SENSE_GAP = 4; // levels between one meaning and the next
 
     const $ = id => document.getElementById(id);
     const boardEl = $("board");
@@ -28,7 +31,7 @@
             const s = JSON.parse(localStorage.getItem(STORE_KEY));
             if (s && Number.isInteger(s.cursor) && Number.isInteger(s.level)) return s;
         } catch (error) { /* ignore */ }
-        return { cursor: 0, level: 1, learned: 0 };
+        return { cursor: 0, level: 1, learned: 0, queue: [] };
     }
 
     function saveState() {
@@ -76,13 +79,11 @@
      * The next `count` playable pairs starting at global word `from`.
      * Returns the pairs and the global index right after the last one used.
      */
-    async function nextWords(from, count) {
+    async function nextWords(from, count, seenEn = new Set(), seenPt = new Set()) {
         const idx = await loadIndex();
         const per = idx.per;
         const total = idx.all || idx.total;
         const out = [];
-        const seenEn = new Set();
-        const seenPt = new Set();
         let g = from;
         while (out.length < count && g < total) {
             const p = Math.floor(g / per) + 1;
@@ -100,6 +101,70 @@
             out.push({ en: row[0], pt, part: p, start: row[2], end: row[3] });
         }
         return { words: out, next: g };
+    }
+
+    // ---------- other meanings of a word ----------
+    let senses = null;
+
+    async function loadSenses() {
+        if (!senses) {
+            try {
+                senses = await fetch(`data/game/senses.json?v=${SENSES_VERSION}`).then(r => r.json());
+            } catch (error) {
+                senses = {};
+            }
+        }
+        return senses;
+    }
+
+    /** Text for a meaning tile: keeps the hint in parentheses when it fits. */
+    function senseText(pt) {
+        return pt.length > MAX_PT ? pt.replace(/\s*\([^)]*\)/g, "").trim() : pt;
+    }
+
+    function scheduleSenses(en, fromLevel) {
+        const s = senses && senses[en];
+        if (!s) return;
+        s[1].forEach((pt, k) => {
+            const key = `${en}|${k}`;
+            if (saved.queue.some(q => q.key === key)) return;
+            saved.queue.push({ key, en, pt: senseText(pt), g: s[0], due: fromLevel + SENSE_GAP * (k + 1) });
+        });
+    }
+
+    /** Players from before this feature: their past words get their other meanings spread out. */
+    async function ensureQueue() {
+        await loadSenses();
+        if (Array.isArray(saved.queue)) return;
+        saved.queue = [];
+        const old = Object.entries(senses).filter(([, v]) => v[0] < saved.cursor).sort((a, b) => a[1][0] - b[1][0]);
+        old.forEach(([en], i) => scheduleSenses(en, saved.level - SENSE_GAP + 1 + Math.floor(i / 2)));
+        saveState();
+    }
+
+    async function rowAt(g) {
+        const idx = await loadIndex();
+        const p = Math.floor(g / idx.per) + 1;
+        const data = await loadPart(p);
+        return { row: data.words[g - (p - 1) * idx.per], part: p };
+    }
+
+    /** Meanings due by this level, at most a third of the pairs, never two of the same word. */
+    async function dueSenses(count, seenEn, seenPt) {
+        const out = [];
+        const due = saved.queue.filter(q => q.due <= saved.level).sort((a, b) => a.due - b.due);
+        for (const q of due) {
+            if (out.length >= count) break;
+            const enKey = q.en.toLowerCase();
+            const ptKey = q.pt.toLowerCase();
+            if (seenEn.has(enKey) || seenPt.has(ptKey)) continue;
+            const { row, part } = await rowAt(q.g);
+            if (!row || row[0] !== q.en) continue;
+            seenEn.add(enKey);
+            seenPt.add(ptKey);
+            out.push({ en: q.en, pt: q.pt, part, start: row[2], end: row[3], extra: q.key });
+        }
+        return out;
     }
 
     // ---------- sound effects (made on the fly, no files) ----------
@@ -282,14 +347,19 @@
             words = level.words;
             next = level.next;
         } else {
-            const got = await nextWords(saved.cursor, pairsFor(saved.level));
-            words = got.words;
+            await ensureQueue();
+            const n = pairsFor(saved.level);
+            const seenEn = new Set();
+            const seenPt = new Set();
+            const extra = await dueSenses(Math.floor(n / 3), seenEn, seenPt);
+            const got = await nextWords(saved.cursor, n - extra.length, seenEn, seenPt);
+            words = got.words.concat(extra);
             next = got.next;
         }
         if (!words.length) {
             $("loading").hidden = true;
             showOverlay("🏆", "Você terminou a lista!", "Não há mais palavras novas para jogar.", [], [
-                ["Começar de novo", () => { saved = { cursor: 0, level: 1, learned: 0 }; saveState(); startLevel(); }]
+                ["Começar de novo", () => { saved = { cursor: 0, level: 1, learned: 0, queue: [] }; saveState(); startLevel(); }]
             ]);
             busy = false;
             return;
@@ -643,7 +713,7 @@
             b.textContent = w.en;
             b.addEventListener("click", () => sayEnglish(w));
             const s = document.createElement("span");
-            s.textContent = w.pt;
+            s.textContent = w.extra ? `${w.pt} · outro sentido` : w.pt;
             li.append(b, s);
             return li;
         }));
@@ -664,8 +734,12 @@
         sfx.win();
         confetti();
         const words = level.words;
+        const fresh = words.filter(w => !w.extra);
+        const done = new Set(words.filter(w => w.extra).map(w => w.extra));
+        saved.queue = (saved.queue || []).filter(q => !done.has(q.key));
+        fresh.forEach(w => scheduleSenses(w.en, saved.level));
         saved.cursor = level.next;
-        saved.learned += words.length;
+        saved.learned += fresh.length;
         saved.level += 1;
         saveState();
         renderHud();
