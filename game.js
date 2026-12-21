@@ -170,6 +170,23 @@
         return out;
     }
 
+    // ---------- example sentences (the same as the word list) ----------
+    let examples = null;
+
+    function loadExamples() {
+        if (!examples) examples = fetch("data/listen/examples.json?v=14").then(r => r.json()).catch(() => ({}));
+        return examples;
+    }
+
+    const bare = t => String(t || "").replace(/\s*\([^)]*\)/g, "").trim().toLowerCase();
+
+    /** The example for the meaning shown on the tile, or the first one. */
+    function exampleFor(all, w) {
+        const list = all[w.en] || all[w.en.toLowerCase()];
+        if (!list || !list.length) return null;
+        return list.find(e => bare(e[0]) === bare(w.pt)) || (w.extra || w.study ? null : list[0]);
+    }
+
     // ---------- words to study ----------
     function studyKey(w) {
         return `${w.en.toLowerCase()}|${w.pt.toLowerCase()}`;
@@ -776,6 +793,20 @@
             const s = document.createElement("span");
             s.textContent = w.study ? `${w.pt} · estudando` : w.extra ? `${w.pt} · outro sentido` : w.pt;
             li.append(b, s);
+            loadExamples().then(all => {
+                const e = exampleFor(all, w);
+                if (!e) return;
+                const p = document.createElement("p");
+                p.className = "example";
+                const en = document.createElement("span");
+                en.className = "ex-en";
+                en.textContent = e[1];
+                const pt = document.createElement("span");
+                pt.className = "ex-pt";
+                pt.textContent = e[2];
+                p.append(en, pt);
+                li.append(p);
+            });
             if (studyToggle) {
                 const t = document.createElement("button");
                 t.type = "button";
@@ -807,6 +838,7 @@
     function levelWon() {
         sfx.win();
         confetti();
+        loadExamples();
         const words = level.words;
         const fresh = words.filter(w => !w.extra && !w.study);
         const studied = new Set(words.filter(w => w.study).map(w => w.study));
