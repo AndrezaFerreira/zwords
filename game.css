@@ -770,3 +770,11 @@ button {
     text-align: center;
     vertical-align: 2px;
 }
+
+/* pronunciation next to the English word in the list */
+.learned .ipa {
+    margin-left: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-3);
+}
