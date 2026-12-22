@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "250";
+    const APP_VERSION = "251";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -1478,8 +1478,12 @@
     }
 
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
+    // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
+    let pastPt = {};
+    fetch("data/listen/past_pt.json?v=1").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
+        if (pastPt[target.form]) return pastPt[target.form].split(" · ");
         const fixed = EN_PAST_PT[target.form];
         if (fixed) return fixed;
         const out = [...new Set(texts.map(t => conjugatePast(t, target.pastKind === "pp")).filter(Boolean))];
