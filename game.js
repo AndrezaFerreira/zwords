@@ -633,7 +633,7 @@
 
     function renderHud() {
         $("levelLabel").textContent = `Fase ${saved.level}`;
-        $("wordsLabel").textContent = `${saved.learned.toLocaleString("pt-BR")} ${saved.learned === 1 ? "palavra aprendida" : "palavras aprendidas"}`;
+        $("wordsLabel").textContent = `${saved.learned.toLocaleString("pt-BR")} ${saved.learned === 1 ? "aprendida" : "aprendidas"}`;
         const total = level.words.length;
         $("progressBar").style.width = `${total ? (100 * level.done) / total : 0}%`;
         for (const k of ["shuffle", "hint", "undo"]) {
