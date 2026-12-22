@@ -123,7 +123,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 6;
+    const POS_VERSION = 7;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
