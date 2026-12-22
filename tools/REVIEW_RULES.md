@@ -71,11 +71,12 @@ Valem para a lista de palavras, o balão de tradução, o jogo e os decks. A rev
 31. **Entra na grafia britânica.** A grafia americana de uma palavra que já está na lista não é palavra nova.
 32. **Fica de fora:** grupo de pessoas, abreviações de palavras que já existem, sons, erros do roteiro e palavras estrangeiras.
 33. **Entra pela frequência**, com pronúncia, áudio, balão, exemplo, "soa como" e tipo de palavra no jogo.
+34. **The Big Bang Theory:** as palavras aprovadas de cada temporada vão para tools/pending_tbbt.tsv e entram todas de uma vez, com uma única remontagem, depois da última temporada.
 
 ## I. Controle
 
-34. **Sempre trazer as propostas no chat** antes de aplicar.
-35. **Depois de cada remoção**, conferir a palavra que entra no fim do trecho revisado.
+35. **Sempre trazer as propostas no chat** antes de aplicar.
+36. **Depois de cada remoção**, conferir a palavra que entra no fim do trecho revisado.
 
 ---
 
