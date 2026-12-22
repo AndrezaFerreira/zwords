@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "92";
+    const DICT_VERSION = "93";
 
     const Dict = (() => {
         const shards = new Map();
