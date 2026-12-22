@@ -107,7 +107,7 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 
 ### Palavras para mover
 - Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12. Não fazemos reconstrução só para isso: cada palavra é movida quando a revisão de 100 em 100 chegar na posição nova dela (would-be → nº 14.001, entre mucus e mulberry).
-- **Remoções que esperam a posição nova:** quando uma palavra está no lugar errado, ela **sai da lista já** e fica anotada aqui. Ela volta a entrar quando a revisão chegar na posição certa. Ferramenta: `remove_row.py` (no rascunho) tira uma palavra e empurra todos os blocos uma linha, reaproveitando o áudio gravado (~5 min).
+- **Remoções que esperam a posição nova:** quando uma palavra está no lugar errado, ela **sai da lista já** e fica anotada aqui. Ela volta a entrar quando a revisão chegar na posição certa. Ferramenta: `remove_row.py REPO palavra1 palavra2 …` (no rascunho) tira todas as palavras do trecho numa passada só, reaproveitando o áudio gravado (~5 min, não importa quantas palavras).
   - would-be: saiu em 22/12 · volta no nº 14.001 (entre mucus e mulberry) · aspirante · suposto · /ˈwʊd biː/
   - make-up: saiu em 22/12 · volta no nº 2.000 (nível A2) · maquiagem · /ˈmeɪk ʌp/ · a duplicata makeup (sem hífen) saiu de vez
   - say-so: saiu em 22/12 · volta no nº 14.000 (fora do EVP, rara) · autorização · palavra (de alguém)
