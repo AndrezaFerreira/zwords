@@ -36,5 +36,6 @@ for (const dir of ["ear", "ear_pt"]) {
     if (dirty) fs.writeFileSync(p, JSON.stringify(d));
   }
 }
+fs.writeFileSync(repo + "/data/listen/past_pt.json", JSON.stringify(out));
 fs.writeFileSync(repo + "/tools/past_display.tsv", Object.entries(out).map(([w, t]) => w + "\t" + t).join("\n") + "\n");
 console.log("past rows changed", changed);

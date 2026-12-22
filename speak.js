@@ -8,7 +8,7 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = "99";
+    const DATA_VERSION = "100";
     const MEDIA_BASE_URL = "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
     const MEDIA_FALLBACK_URL = "https://zwords-translate.zwords-api.workers.dev/media/";
     const LEVEL_SIZE = 10;
@@ -61,9 +61,10 @@
     let pastRegular = [];
 
     async function loadWords() {
-        const [data, past] = await Promise.all([
+        const [data, past, pastPt] = await Promise.all([
             fetch(`data/listen/speak.json?v=${DATA_VERSION}`).then(response => response.json()),
-            fetch(`data/listen/speak_past.json?v=${PAST_VERSION}`).then(response => response.json()).catch(() => ({ irregular: [], regular: [] }))
+            fetch(`data/listen/speak_past.json?v=${PAST_VERSION}`).then(response => response.json()).catch(() => ({ irregular: [], regular: [] })),
+            fetch("data/listen/past_pt.json?v=1").then(response => response.json()).catch(() => ({}))
         ]);
         words = data.words.map(([word, ipa, audio, pt], rank) => ({ word, ipa, audio, pt, rank }));
         for (const entry of words) {
@@ -73,10 +74,12 @@
         const of = (base, pt) => pt ? `${base} (${pt.split(" · ")[0]})` : base;
         const KIND = { past: "passado de", pp: "particípio de", both: "passado e particípio de" };
         // A form spelled like the verb (put, read) is its own card: "read·past" keeps its own score.
+        // Same text as the list and the audio: "passado de go · foi".
+        const said = (word, base, pt) => pastPt[word] ? `${base} · ${pastPt[word]}` : of(base, pt);
         pastIrregular = past.irregular.map(([base, pt, word, ipa, audioPath, kind, same]) =>
-            ({ word, ipa, audioPath, base, kind, pt: `${KIND[kind]} ${of(base, pt)}`, key: same ? `${word}·${kind}` : undefined }));
+            ({ word, ipa, audioPath, base, kind, pt: `${KIND[kind]} ${said(word, base, pt)}`, key: same ? `${word}·${kind}` : undefined }));
         pastRegular = past.regular.map(([base, pt, word, ipa, ending]) =>
-            ({ word, ipa, base, ending, pt: `passado de ${of(base, pt)}` }));
+            ({ word, ipa, base, ending, pt: `passado de ${said(word, base, pt)}` }));
         // Past forms can be searched for, and are understood when heard.
         for (const entry of [...pastIrregular, ...pastRegular]) {
             if (entry.key) byKey.set(entry.key, entry);
