@@ -19,7 +19,7 @@ Valem para a lista de palavras, o balão de tradução, o jogo e os decks. A rev
 
 ## 3. Posição na lista
 - Ordem por frequência: as mais usadas primeiro.
-- Palavras com hífen vão pela frequência da palavra inteira ou pelo nível do English Vocabulary Profile: A1 → nº 1.000, A2 → 2.000, B1 → 4.000, B2 → 7.000, C1 → 10.000, C2 → 14.000 (would-be → nº 14.001).
+- Palavras com hífen vão pela frequência da palavra inteira ou pelo nível do English Vocabulary Profile: A1 → nº 1.000, A2 → 2.000, B1 → 4.000, B2 → 7.000, C1 → 10.000, C2 → 14.000.
 
 ## 4. Pronúncia
 - Aparece ao lado da palavra, na lista e no jogo ("the /ðiː/").
@@ -107,17 +107,10 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - Tipo de palavra no jogo: tools/game_pos_overrides.tsv.
 
 ### Palavras para mover
-- Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12. Não fazemos reconstrução só para isso: cada palavra é movida quando a revisão de 100 em 100 chegar na posição nova dela (would-be → nº 14.001, entre mucus e mulberry).
-- **Remoções que esperam a posição nova:** quando uma palavra está no lugar errado, ela **sai da lista já** e fica anotada aqui. Ela volta a entrar quando a revisão chegar na posição certa. Ferramenta: `remove_row.py REPO palavra1 palavra2 …` (no rascunho) tira todas as palavras do trecho numa passada só, reaproveitando o áudio gravado (~5 min, não importa quantas palavras).
-  - would-be: saiu em 22/12 · volta no nº 14.001 (entre mucus e mulberry) · aspirante · suposto · /ˈwʊd biː/
-  - make-up: saiu em 22/12 · volta no nº 2.000 (nível A2) · maquiagem · /ˈmeɪk ʌp/ · a duplicata makeup (sem hífen) saiu de vez
-  - say-so: saiu em 22/12 · volta no nº 14.000 (fora do EVP, rara) · autorização · palavra (de alguém)
-  - made-up: saiu em 22/12 · volta no nº 10.000 (fora do EVP) · inventado · maquiado
-  - long-time: saiu em 22/12 · volta no nº 10.000 (C1) · de longa data · antigo
-  - well-being: saiu em 22/12 · volta no nº 10.000 (C1) · bem-estar
-  - well-off: saiu em 22/12 · volta no nº 10.000 (C1) · rico · bem de vida
-  - part-time: saiu em 22/12 · volta no nº 4.000 (B1) · de meio período
-  - day-to-day: saiu em 22/12 · volta no nº 10.000 (C1) · do dia a dia · cotidiano
+- Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12. Feito em 22/12 (ver abaixo).
+- **Palavras com hífen reordenadas (22/12):** todas as 150 foram conferidas. 114 que estavam cedo demais foram para a posição do nível (A2 → 2.000, B1 → 4.000, B2 → 7.000, C1 → 10.000, C2 → 14.000; fora do EVP: conhecidas → 10.000, raras → 14.000). As 9 que tinham saído voltaram (make-up, part-time, long-time, well-being, well-off, made-up, day-to-day, would-be, say-so). Saíram de vez: hi-tech (duplicata de high-tech), lying-in, bow-wow, goose-step, four-dimensional, fire-eater. Ferramenta: `reorder.py` (no rascunho) move os pedaços de áudio já gravados, sem gravar nada.
+- **Mudar de posição daqui para frente:** usar `reorder.py` (mover) ou `remove_row.py` (tirar), numa passada só por trecho.
+- **Português no fim do bloco 17:** com a reordenação, o português vai até o nº 8.417 (antes ia até 8.500). As 83 que faltam entram na reconstrução completa.
 - **Pendente: reconstrução completa do áudio** (~1h15), para tirar a voz "rouca" das recompressões (remoções e trechos de 50). Na mesma reconstrução, guardar uma cópia sem compressão de cada bloco no rascunho e passar a fazer remoções e trechos nessa cópia, comprimindo uma vez só no final.
 - **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
