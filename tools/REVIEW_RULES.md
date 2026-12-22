@@ -37,6 +37,8 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 - Sentidos técnicos, raros e de gíria ficam de fora.
 - Sinônimos (mas · porém) ficam na tela, mas o áudio fala só o primeiro.
 - **Teste da troca:** dois sentidos são diferentes quando não dá para trocar um pelo outro na frase do exemplo. "A festa **foi** ótima" não vira "a festa **era** ótima", então era e foi são sentidos diferentes. "Gosto de chá, **mas**/**porém** prefiro café" funciona com os dois, então mas e porém são sinônimos.
+  - O teste é feito **nas duas direções**, cada uma na frase do próprio sentido. Could: "Você **poderia**/**podia** me ajudar?" funciona, mas "Quando criança, eu **podia**/**poderia** correr rápido" não funciona, então podia é um sentido diferente.
+  - Nenhum sentido sai sem passar pelo teste nas duas frases. Na dúvida, o sentido fica.
 
 ## 8. Forma das palavras
 - Pronomes e artigos na forma mais falada (it → isso, these → esses · estes).
