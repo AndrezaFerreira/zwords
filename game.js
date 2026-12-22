@@ -275,7 +275,29 @@
         return { row: null, part: p };
     }
 
+    /**
+     * Saved study words keep the translation they had when they were saved.
+     * When a translation is changed later ("aval" → "autorização"), bring them up to date.
+     */
+    let studyRefreshed = false;
+    async function refreshStudy() {
+        if (studyRefreshed || !(saved.study || []).length) return;
+        studyRefreshed = true;
+        let changed = false;
+        for (const s of saved.study) {
+            const { row } = await findRow(s.en, s.g);
+            if (!row) continue;
+            const items = String(row[1] || "").split(" · ");
+            if (items.some(x => bare(x) === bare(s.pt))) continue;
+            s.pt = firstSense(row[1]);
+            s.key = `${s.en.toLowerCase()}|${s.pt.toLowerCase()}`;
+            changed = true;
+        }
+        if (changed) { saveState(); renderStudyCount(); }
+    }
+
     async function dueStudy(count, seenEn, seenPt) {
+        await refreshStudy();
         const out = [];
         const due = (saved.study || []).filter(s => s.due <= saved.level).sort((a, b) => a.due - b.due);
         for (const s of due) {
@@ -1053,8 +1075,9 @@
         $("studyCount").hidden = !n;
     }
 
-    function openStudy() {
+    async function openStudy() {
         const back = overlayArgs;
+        await refreshStudy();
         const list = (saved.study || []).slice().sort((a, b) => a.en.localeCompare(b.en));
         const close = () => (back ? showOverlay(...back) : hideOverlay());
         showOverlay("📚", "Palavras para estudar",
@@ -1093,6 +1116,7 @@
     async function openLearned() {
         const back = overlayArgs;
         const close = () => (back ? showOverlay(...back) : hideOverlay());
+        await refreshStudy();
         const list = await learnedWords();
         showOverlay("✅", "Palavras aprendidas",
             list.length
