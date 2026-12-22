@@ -10,14 +10,14 @@
     "use strict";
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 140;
+    const EAR_VERSION = 141;
     const STORE_KEY = "zwords-game-v1";
     const SOUND_KEY = "zwords-game-sound";
     const TRAY_SIZE = 5;
     const POWERS = 3;
     const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
-    const SENSES_VERSION = 9;
+    const SENSES_VERSION = 10;
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
     const PHRASES = {
@@ -122,7 +122,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 13;
+    const POS_VERSION = 14;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
@@ -230,7 +230,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=26").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=27").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
