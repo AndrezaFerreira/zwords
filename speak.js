@@ -8,7 +8,7 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = "104";
+    const DATA_VERSION = "105";
     const MEDIA_BASE_URL = "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
     const MEDIA_FALLBACK_URL = "https://zwords-translate.zwords-api.workers.dev/media/";
     const LEVEL_SIZE = 10;
@@ -64,7 +64,7 @@
         const [data, past, pastPt] = await Promise.all([
             fetch(`data/listen/speak.json?v=${DATA_VERSION}`).then(response => response.json()),
             fetch(`data/listen/speak_past.json?v=${PAST_VERSION}`).then(response => response.json()).catch(() => ({ irregular: [], regular: [] })),
-            fetch("data/listen/past_pt.json?v=5").then(response => response.json()).catch(() => ({}))
+            fetch("data/listen/past_pt.json?v=6").then(response => response.json()).catch(() => ({}))
         ]);
         words = data.words.map(([word, ipa, audio, pt], rank) => ({ word, ipa, audio, pt, rank }));
         for (const entry of words) {

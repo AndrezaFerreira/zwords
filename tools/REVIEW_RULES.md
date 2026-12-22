@@ -56,6 +56,7 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 - Particípio como particípio (eaten → comido, lit → acendido).
 - Verbo **regular** com past e particípio iguais: forma única (looked → olhou).
 - Verbo **irregular** com past e particípio iguais: mostra os dois (made → fez · feito; said → disse · dito; found → encontrou · encontrado). Cada um tem seu exemplo. Se passar de 3 sentidos no áudio, decidir na revisão.
+- Quando as regras 10 e 11 se juntam e passam de 3 formas, o passado mostra e fala todas (kept → manteve · mantido · guardou · continuou).
 
 ## 11. O passado acompanha o presente
 - Começa pela tradução do presente (live → morar, lived → morou).
@@ -115,6 +116,8 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
   - long-time: saiu em 22/12 · volta no nº 10.000 (C1) · de longa data · antigo
   - well-being: saiu em 22/12 · volta no nº 10.000 (C1) · bem-estar
   - well-off: saiu em 22/12 · volta no nº 10.000 (C1) · rico · bem de vida
+  - part-time: saiu em 22/12 · volta no nº 4.000 (B1) · de meio período
+  - day-to-day: saiu em 22/12 · volta no nº 10.000 (C1) · do dia a dia · cotidiano
 - **Pendente: reconstrução completa do áudio** (~1h15), para tirar a voz "rouca" das recompressões (remoções e trechos de 50). Na mesma reconstrução, guardar uma cópia sem compressão de cada bloco no rascunho e passar a fazer remoções e trechos nessa cópia, comprimindo uma vez só no final.
 - **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
