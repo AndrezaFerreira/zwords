@@ -12,12 +12,13 @@
     // Same value as EAR_VERSION in listen.js: bump both together.
     const EAR_VERSION = 146;
     const STORE_KEY = "zwords-game-v1";
+    const RESET_ID = "2026-12-22";
     const SOUND_KEY = "zwords-game-sound";
     const TRAY_SIZE = 5;
     const POWERS = 3;
     const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
-    const SENSES_VERSION = 11;
+    const SENSES_VERSION = 12;
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
     const PHRASES = {
@@ -45,9 +46,11 @@
     function loadState() {
         try {
             const s = JSON.parse(localStorage.getItem(STORE_KEY));
+            // One-time reset for everyone after the word list was reordered (22/12); the study list is kept.
+            if (s && s.reset !== RESET_ID) return { cursor: 0, level: 1, learned: 0, queue: [], study: s.study || [], reset: RESET_ID };
             if (s && Number.isInteger(s.cursor) && Number.isInteger(s.level)) return s;
         } catch (error) { /* ignore */ }
-        return { cursor: 0, level: 1, learned: 0, queue: [], study: [] };
+        return { cursor: 0, level: 1, learned: 0, queue: [], study: [], reset: RESET_ID };
     }
 
     function saveState() {
@@ -55,6 +58,7 @@
     }
 
     let saved = loadState();
+    saveState();
     let soundOn = true;
     try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; } catch (error) { /* ignore */ }
 
@@ -73,6 +77,29 @@
             parts.set(p, fetch(`ear/${name}.json?v=${EAR_VERSION}`).then(r => r.json()));
         }
         return parts.get(p);
+    }
+
+    async function wordAt(g) {
+        const idx = await loadIndex();
+        const p = Math.floor(g / idx.per) + 1;
+        if (p > idx.parts) return null;
+        const row = (await loadPart(p)).words[g - (p - 1) * idx.per];
+        return row ? row[0] : null;
+    }
+
+    /** The saved position follows the word where the player stopped, so a reordered or shorter list skips nothing. */
+    async function syncCursor() {
+        if (!saved.cursorWord) { saved.cursorWord = await wordAt(saved.cursor); return; }
+        if (await wordAt(saved.cursor) === saved.cursorWord) return;
+        const idx = await loadIndex();
+        const here = Math.floor(saved.cursor / idx.per) + 1;
+        const order = [here, here - 1, here + 1, here - 2, here + 2];
+        for (let p = 1; p <= idx.parts; p++) if (!order.includes(p)) order.push(p);
+        for (const p of order) {
+            if (p < 1 || p > idx.parts) continue;
+            const i = (await loadPart(p)).words.findIndex(r => r[0] === saved.cursorWord);
+            if (i >= 0) { saved.cursor = (p - 1) * idx.per + i; saveState(); return; }
+        }
     }
 
     /** First Portuguese sense of a screen line, without notes in parentheses. */
@@ -505,6 +532,7 @@
             next = level.next;
         } else {
             await loadPos();
+            await syncCursor();
             await ensureQueue();
             const n = pairsFor(saved.level);
             const seenEn = new Set();
@@ -518,7 +546,7 @@
         if (!words.length) {
             $("loading").hidden = true;
             showOverlay("🏆", "Você terminou a lista!", "Não há mais palavras novas para jogar.", [], [
-                ["Começar de novo", () => { saved = { cursor: 0, level: 1, learned: 0, queue: [], study: saved.study || [] }; saveState(); startLevel(); }]
+                ["Começar de novo", () => { saved = { cursor: 0, level: 1, learned: 0, queue: [], study: saved.study || [], reset: RESET_ID }; saveState(); startLevel(); }]
             ]);
             busy = false;
             return;
@@ -957,6 +985,8 @@
         saved.queue = (saved.queue || []).filter(q => !done.has(q.key));
         fresh.forEach(w => scheduleSenses(w.en, saved.level));
         saved.cursor = level.next;
+        saved.cursorWord = null;
+        wordAt(saved.cursor).then(w => { if (w) { saved.cursorWord = w; saveState(); } });
         saved.learned += fresh.length;
         saved.level += 1;
         saveState();
@@ -1133,7 +1163,7 @@
             [], [
                 ["Cancelar", close, true],
                 ["Sim, resetar tudo", () => {
-                    saved = { cursor: 0, level: 1, learned: 0, queue: [], study: [] };
+                    saved = { cursor: 0, level: 1, learned: 0, queue: [], study: [], reset: RESET_ID };
                     saveState();
                     renderStudyCount();
                     hideOverlay();
