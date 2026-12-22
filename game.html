@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="game.css?v=13">
+    <link rel="stylesheet" href="game.css?v=14">
 </head>
 
 <body>
@@ -32,9 +32,6 @@
             <button type="button" class="round study-btn" id="studyBtn" aria-label="Palavras para estudar">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v15a1 1 0 0 1-1.5.9L12 17.8l-5.5 3.1A1 1 0 0 1 5 20V4a1 1 0 0 1 1-1z"/></svg>
                 <span class="badge" id="studyCount" hidden>0</span>
-            </button>
-            <button type="button" class="round" id="resetBtn" aria-label="Resetar o jogo">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-7.7 10.2 1 1 0 1 1 1.9-.6A6 6 0 1 0 7.8 7.7H10a1 1 0 1 1 0 2H5.5a1 1 0 0 1-1-1V4.2a1 1 0 1 1 2 0v1.9A8 8 0 0 1 12 4z"/></svg>
             </button>
             <button type="button" class="round" id="soundToggle" aria-label="Som ligado" aria-pressed="true">
                 <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5A1.5 1.5 0 0 1 5.5 8H8l4.2-3.4A1 1 0 0 1 14 5.4v13.2a1 1 0 0 1-1.8.8L8 16H5.5A1.5 1.5 0 0 1 4 14.5zM16.5 8.6a1 1 0 0 1 1.4.1 5 5 0 0 1 0 6.6 1 1 0 1 1-1.5-1.3 3 3 0 0 0 0-4 1 1 0 0 1 .1-1.4z"/></svg>
@@ -80,6 +77,9 @@
 
         <div class="overlay" id="overlay" hidden>
             <div class="card" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+                <button type="button" class="card-close" id="overlayClose" aria-label="Fechar" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.3 6.3a1 1 0 0 1 1.4 0L12 10.6l4.3-4.3a1 1 0 1 1 1.4 1.4L13.4 12l4.3 4.3a1 1 0 0 1-1.4 1.4L12 13.4l-4.3 4.3a1 1 0 0 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4z"/></svg>
+                </button>
                 <div class="card-emoji" id="overlayEmoji">🎉</div>
                 <h2 id="overlayTitle">Fase concluída!</h2>
                 <p id="overlayText"></p>
@@ -92,7 +92,7 @@
 
     </main>
 
-    <script src="game.js?v=25"></script>
+    <script src="game.js?v=26"></script>
 
 </body>
 

@@ -633,7 +633,7 @@
 
     function renderHud() {
         $("levelLabel").textContent = `Fase ${saved.level}`;
-        $("wordsLabel").textContent = `${saved.learned.toLocaleString("pt-BR")} ${saved.learned === 1 ? "aprendida" : "aprendidas"}`;
+        $("wordsLabel").textContent = `${saved.learned.toLocaleString("pt-BR")} ${saved.learned === 1 ? "palavra aprendida" : "palavras aprendidas"}`;
         const total = level.words.length;
         $("progressBar").style.width = `${total ? (100 * level.done) / total : 0}%`;
         for (const k of ["shuffle", "hint", "undo"]) {
@@ -915,6 +915,10 @@
             return li;
         }));
         ul.hidden = !list.length;
+        const closeAction = actions.find(([label]) => label === "Fechar" || label === "Cancelar");
+        const x = $("overlayClose");
+        x.hidden = !closeAction;
+        x.onclick = closeAction ? closeAction[1] : null;
         const box = $("overlayActions");
         box.replaceChildren(...actions.map(([label, fn, ghost]) => {
             const b = document.createElement("button");
@@ -1102,11 +1106,10 @@
             list.length
                 ? `${list.length} pares, do mais novo para o mais antigo. Toque em ☆ para estudar uma de novo: ela volta a cada ${STUDY_EVERY} fases.`
                 : "Nenhuma ainda. Termine uma fase para ver as palavras aqui.",
-            list, [["Fechar", close]], true);
+            list, [["Fechar", close], ["Resetar o jogo", confirmReset, true]], true);
     }
 
-    $("learnedBtn").addEventListener("click", openLearned);
-    $("resetBtn").addEventListener("click", () => {
+    function confirmReset() {
         const back = overlayArgs;
         const close = () => (back ? showOverlay(...back) : hideOverlay());
         showOverlay("⚠️", "Resetar o jogo?",
@@ -1122,7 +1125,9 @@
                     toast("Jogo resetado");
                 }]
             ]);
-    });
+    }
+
+    $("learnedBtn").addEventListener("click", openLearned);
     $("studyBtn").addEventListener("click", openStudy);
     renderStudyCount();
 
