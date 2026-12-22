@@ -68,6 +68,8 @@ Checadas em cada bloco revisado. Toda proposta é trazida no chat antes de ser a
 ## 22. Contexto entre parênteses
 Quando a mesma tradução em português serve para duas palavras em inglês com sentidos diferentes (papel: role × paper; banco: bank × bench), a tela e o balão mostram o contexto entre parênteses depois dessa tradução: role → "papel (função)", paper → "papel (folha)". A primeira tradução não muda de lugar. O áudio não fala o contexto (say_texts.js remove tudo que está entre parênteses). Palavras de ligação e muito gerais (ser, só, bem, certo, claro, mesmo, próximo…) ficam sem contexto. Em cada bloco revisado, conferir se as traduções novas repetem uma tradução já usada com outro sentido.
 
+22b. Também ganha contexto todo sentido que, sozinho, pode ser entendido de outro jeito: sobre (em cima) × sobre (assunto), ficar (tornar-se), programa (TV), troco (dinheiro), colher (frutas), cela (prisão), nota (dinheiro). Vale para a lista, o balão e o jogo, inclusive para o 1º sentido. No jogo, a peça mostra o contexto sempre que cabe (até 22 letras); parênteses de pronúncia ("usar (juːz)") nunca aparecem na peça. A revisão vai de 100 em 100 palavras, a partir da 1ª.
+
 ## 23. Tela do passado igual ao áudio
 A linha do passado na tela mostra os mesmos sentidos que o áudio fala, na mesma ordem (thought fala "pensou, pensamento" → tela "passado de think · pensou · pensamento"). Quando o áudio fala um sentido que não é verbo (drunk, broke, lost, thought), a correção vai em `EN_PAST_PT` no listen.js. Em cada bloco revisado, rodar a conferência (pastcheck.js) e corrigir os que aparecerem.
 
@@ -103,3 +105,6 @@ Na frase de exemplo, a tradução fica tão específica quanto o inglês: homewo
 - Quando a usuária manda prints sem instrução, troque a tradução de cada exemplo mostrado pela tradução da extensão do navegador (a caixa cinza com destaque roxo).
 - Mexa só nos exemplos que aparecem nos prints.
 - ocean é sempre "oceano"; sea é "mar".
+
+## 29. Padrão do app: voz americana, escrita britânica
+A pronúncia (voz e áudio) é americana. A escrita das palavras segue a grafia britânica: colour, favourite, theatre, programme, judgement, afterwards, parlour, archaeologist, smouldering. Palavras novas (das temporadas de Friends ou de qualquer revisão) entram na grafia britânica quando ela existir; a grafia americana que aparecer num roteiro não é palavra nova.
