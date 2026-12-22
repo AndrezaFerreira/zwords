@@ -419,6 +419,7 @@
     // ---------- the English voice (cut from the ear training audio) ----------
     const voices = new Map();
     let voiceTimer = 0;
+    let voiceToken = 0;
 
     function voiceFor(part) {
         if (!voices.has(part)) {
@@ -450,15 +451,31 @@
         }
         if (!Number.isFinite(word.start)) return;
         const a = voiceFor(word.part);
+        const token = ++voiceToken;
+        const stopAt = word.end / 1000 + 0.08;
+        // Stop at the end of the word, counted from when the sound really starts
+        // (a seek far into the block can take longer than the word itself).
+        a.onplaying = () => {
+            if (token !== voiceToken) return;
+            clearTimeout(voiceTimer);
+            voiceTimer = setTimeout(() => a.pause(), Math.max(300, word.end - word.start + 120));
+        };
+        a.ontimeupdate = () => { if (token === voiceToken && a.currentTime >= stopAt) a.pause(); };
         const go = () => {
+            if (token !== voiceToken) return;
+            a.pause();
+            a.muted = false;
             a.currentTime = word.start / 1000;
             a.play().catch(() => {});
-            voiceTimer = setTimeout(() => a.pause(), Math.max(300, word.end - word.start + 80));
         };
         if (a.readyState >= 1) go();
         else {
+            // iPhone only lets sound play from the tap itself: start the block silently
+            // now, then jump to the word as soon as the block's length is known.
             a.addEventListener("loadedmetadata", go, { once: true });
-            a.load();
+            a.muted = true;
+            a.play().catch(() => {});
+            if (a.readyState === 0 && a.networkState !== 2) a.load();
         }
     }
 
