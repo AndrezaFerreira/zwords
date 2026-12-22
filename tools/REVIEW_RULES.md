@@ -68,12 +68,13 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 - Todo verbo irregular tem seus passados logo depois dele, com as 3 formas quando são diferentes (go → went → gone; strive → strove → striven). Só saem passados regulares raros (jobbed).
 - A linha do passado mostra exatamente o que o áudio fala, conjugado e na mesma ordem: "passado de go · foi", "passado de have · teve · tomou (refeição)". Conferir com pastcheck.js.
 
-## 13. Áudio
+## 13. Áudio e cards do jogo
 - Inglês com voz americana; português com a voz Microsoft Antonio (pt-BR-AntonioNeural), 30% mais lenta.
 - Sequência: inglês, 3 s, português, 3 s. Entre dois sentidos, 3 s.
 - Fala até 3 sentidos que passam no teste da troca (regra 7): saw → viu, entendeu, serra; was → era, foi, estava. Sinônimos não.
 - Nunca fala o que está entre parênteses.
 - Pronomes e artigos: uma forma só (a → um, my → meu, these → esses).
+- **Cards do jogo:** o card principal mostra a 1ª tradução da tela com o contexto (regra 9). Cada sentido que passa no teste da troca vira card extra (`data/game/senses.json`, com o texto igual ao da tela). Sinônimo nunca vira card. Todo ajuste da lista (tela, contexto, sentidos, palavras que saem ou mudam de lugar) vale para o jogo no mesmo trecho de 50.
 
 ## 14. Um exemplo por sentido
 - Até 4 exemplos por palavra, com frase curta (4 a 10 palavras), do dia a dia, sem nomes reais, marcas, lugares, religião ou política.
@@ -109,7 +110,7 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 ### Palavras para mover
 - Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12. Feito em 22/12 (ver abaixo).
 - **Palavras com hífen reordenadas (22/12):** todas as 150 foram conferidas. 114 que estavam cedo demais foram para a posição do nível (A2 → 2.000, B1 → 4.000, B2 → 7.000, C1 → 10.000, C2 → 14.000; fora do EVP: conhecidas → 10.000, raras → 14.000). As 9 que tinham saído voltaram (make-up, part-time, long-time, well-being, well-off, made-up, day-to-day, would-be, say-so). Saíram de vez: hi-tech (duplicata de high-tech), lying-in, bow-wow, goose-step, four-dimensional, fire-eater. Ferramenta: `reorder.py` (no rascunho) move os pedaços de áudio já gravados, sem gravar nada.
-- **Cards do jogo seguem todos os ajustes (22/12):** o card principal mostra a 1ª tradução da tela com o contexto; cada sentido que passa no teste da troca vira card extra (`data/game/senses.json`, com o texto igual ao da tela); sinônimo nunca vira card. Todo ajuste da lista (tela, contexto, sentidos, palavras que saem ou mudam de lugar) vale para o jogo no mesmo trecho de 50. Pendente: conferir os cards das palavras 1 a 241 e trazer a lista para aprovação.
+- **Pendente: cards do jogo das palavras 1 a 241** (regra 13): conferir e trazer a lista para aprovação.
 - **Jogo:** guarda a palavra onde a pessoa parou (cursorWord) e a procura quando a lista muda, então reordenar ou tirar palavras não pula nada. Depois de mudar a ordem, atualizar as posições de `data/game/senses.json` (primeira posição de cada palavra). Em 22/12 o jogo foi zerado para todos (a lista de estudo ficou).
 - **Mudar de posição daqui para frente:** usar `reorder.py` (mover) ou `remove_row.py` (tirar), numa passada só por trecho.
 - **Português no fim do bloco 17:** com a reordenação, o português vai até o nº 8.417 (antes ia até 8.500). As 83 que faltam entram na reconstrução completa.
