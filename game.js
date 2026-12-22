@@ -270,15 +270,35 @@
         return list.find(e => bare(e[0]) === bare(w.pt)) || (w.extra || w.study ? null : list[0]);
     }
 
-    /** The English example of the pair just made, with the word in bold. */
+    /** The English example of the pair just made, with the word in bold, and a mark to study the word. */
+    let sentenceWord = null;
+
+    function paintMark() {
+        const mark = $("sentenceMark");
+        const on = Boolean(sentenceWord && isStudying(sentenceWord));
+        mark.setAttribute("aria-pressed", String(on));
+        mark.setAttribute("aria-label", on ? "Tirar dos estudos" : "Estudar esta palavra");
+    }
+
+    function clearSentence() {
+        sentenceWord = null;
+        $("sentenceText").textContent = "";
+        $("sentenceMark").hidden = true;
+    }
+
     async function showSentence(w) {
         const el = $("sentence");
+        const text = $("sentenceText");
+        sentenceWord = w;
+        $("sentenceMark").hidden = false;
+        paintMark();
         const all = await loadExamples();
+        if (sentenceWord !== w) return;
         const e = exampleFor(all, w) || exampleFor(all, { ...w, en: `${w.en}|past` });
-        if (!e) { el.textContent = ""; return; }
+        if (!e) { text.textContent = ""; return; }
         const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
         const word = w.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        el.innerHTML = esc(e[1]).replace(new RegExp(`\\b(${word})\\b`, "i"), "<b>$1</b>");
+        text.innerHTML = esc(e[1]).replace(new RegExp(`\\b(${word})\\b`, "i"), "<b>$1</b>");
         el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
     }
 
@@ -533,7 +553,7 @@
     }
 
     async function startLevel(retry = false) {
-        $("sentence").textContent = "";
+        clearSentence();
         busy = true;
         $("loading").hidden = false;
         boardEl.replaceChildren();
@@ -1109,6 +1129,11 @@
         if (t && t.lang === "en") sayEnglish(t.word);
     });
 
+    $("sentenceMark").addEventListener("click", () => {
+        if (!sentenceWord) return;
+        setStudy(sentenceWord, !isStudying(sentenceWord));
+        paintMark();
+    });
     $("undoBtn").addEventListener("click", undo);
     $("shuffleBtn").addEventListener("click", shuffleBoard);
     $("hintBtn").addEventListener("click", hint);

@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="game.css?v=16">
+    <link rel="stylesheet" href="game.css?v=17">
 </head>
 
 <body>
@@ -58,7 +58,12 @@
             <p class="loading" id="loading">Carregando palavras…</p>
         </section>
 
-        <p class="sentence" id="sentence" aria-live="polite"></p>
+        <div class="sentence" id="sentence">
+            <span id="sentenceText" aria-live="polite"></span>
+            <button type="button" class="sentence-mark" id="sentenceMark" aria-label="Estudar esta palavra" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v15a1 1 0 0 1-1.5.9L12 17.8l-5.5 3.1A1 1 0 0 1 5 20V4a1 1 0 0 1 1-1z"/></svg>
+            </button>
+        </div>
 
         <nav class="powers" aria-label="Ajudas">
             <button type="button" class="power" id="shuffleBtn" aria-label="Embaralhar">
@@ -94,7 +99,7 @@
 
     </main>
 
-    <script src="game.js?v=44"></script>
+    <script src="game.js?v=45"></script>
 
 </body>
 

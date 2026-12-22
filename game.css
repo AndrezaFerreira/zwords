@@ -870,9 +870,17 @@ button {
 
 /* ---------- sentence of the last pair ---------- */
 .sentence {
-    min-height: 1.4em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 1.6em;
     margin: 0 0 6px;
     padding: 0 6px;
+}
+
+.sentence > span {
+    min-width: 0;
     text-align: center;
     font-size: 0.95rem;
     line-height: 1.4;
@@ -888,8 +896,39 @@ button {
     font-weight: 800;
 }
 
-.sentence.show {
+.sentence.show > span {
     animation: sentence-in 0.35s ease;
+}
+
+.sentence-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+}
+
+.sentence-mark[hidden] {
+    display: none;
+}
+
+.sentence-mark svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+
+.sentence-mark[aria-pressed="true"] {
+    background: var(--accent);
+}
+
+.sentence-mark[aria-pressed="true"] svg {
+    fill: #fff;
+    stroke: #fff;
 }
 
 @keyframes sentence-in {
