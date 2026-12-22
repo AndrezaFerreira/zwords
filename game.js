@@ -617,8 +617,14 @@
     let unit = { w: 80, h: 58 };
 
     function measure() {
-        const width = Math.min(boardEl.parentElement.clientWidth, 528);
-        const w = Math.floor((width - 6) / 3);
+        const wrap = boardEl.parentElement;
+        const width = Math.min(wrap.clientWidth, 528);
+        let w = Math.floor((width - 6) / 3);
+        // The whole board must fit in the screen: shrink the tiles when there are many rows.
+        const cs = getComputedStyle(wrap);
+        const height = wrap.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const rows = level ? level.rows : 0;
+        if (rows && height > 0) w = Math.min(w, Math.floor((height - 12) / rows / 0.56));
         const h = Math.round(w * 0.56);
         unit = { w, h };
     }

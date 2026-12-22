@@ -70,6 +70,7 @@ html,
 body {
     height: 100%;
     margin: 0;
+    overflow: hidden;
 }
 
 body {
@@ -94,7 +95,9 @@ button {
 .game {
     display: flex;
     flex-direction: column;
-    min-height: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
     max-width: 560px;
     margin: 0 auto;
     padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 12px);
@@ -237,6 +240,8 @@ button {
 .board-wrap {
     position: relative;
     flex: 1;
+    min-height: 0;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
