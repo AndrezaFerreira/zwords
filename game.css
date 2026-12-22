@@ -912,6 +912,12 @@ button {
     height: 30px;
     border-radius: 50%;
     background: var(--accent-soft);
+    box-shadow: 0 3px 0 #b9a6ee, 0 5px 10px rgba(60, 30, 150, 0.22);
+    transition: transform 0.1s ease;
+}
+
+.sentence-mark:active {
+    transform: translateY(3px);
 }
 
 .sentence-mark[hidden] {
@@ -928,6 +934,7 @@ button {
 
 .sentence-mark[aria-pressed="true"] {
     background: var(--accent);
+    box-shadow: 0 3px 0 #4a2aa8, 0 5px 10px rgba(60, 30, 150, 0.22);
 }
 
 .sentence-mark[aria-pressed="true"] svg {
