@@ -26,7 +26,6 @@ post	postar, correio
 book	livro, reservar
 due	devido, vencido
 deal	acordo, lidar
-head	cabeça, ir para
 rather	bastante, preferir
 like	gostar de, como
 fall	cair, outono
@@ -441,7 +440,6 @@ mind	mente, importar-se
 headed	foi para, chefiou
 sided	ficou do lado de
 seasoned	temperou, experiente
-call	ligar, chamar
 called	ligou, chamou
 face	rosto, enfrentar
 aired	transmitiu, arejou
@@ -651,8 +649,6 @@ group	grupo, agrupar
 point	ponto, apontar
 water	água, regar
 side	lado, ficar do lado de
-line	linha, alinhar
-season	estação, temperar
 black	preto, enegrecer
 hand	mão, entregar
 wrong	errado, prejudicar
@@ -1552,7 +1548,6 @@ ironing	passar roupa, roupa para passar
 killing	assassinato, morte
 laid-back	tranquilo, descontraído
 landing	pouso, patamar
-later	depois, mais tarde
 latest	mais recente, último
 learning	aprendizado, conhecimento
 loathing	aversão, ódio
@@ -1712,3 +1707,17 @@ yet	ainda, já
 bad	ruim, mau
 mean	significar, querer dizer, malvado
 meant|past	significou, significado, quis dizer
+told|past	contou, contado
+stop	parar, parada
+call	ligar, chamar, ligação
+head	cabeça, ir para, chefiar
+later	depois
+job	emprego, trabalho
+though	embora, mas
+try	tentar, experimentar
+tried|past	tentou, experimentou
+line	linha, fila, alinhar
+run	correr, comandar
+ran|past	correu, comandou
+open	abrir, aberto
+season	estação, temporada, temperar
