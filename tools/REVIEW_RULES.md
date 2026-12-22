@@ -75,6 +75,7 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 - Nunca fala o que está entre parênteses.
 - Pronomes e artigos: uma forma só (a → um, my → meu, these → esses).
 - **Cards do jogo:** o card principal mostra a 1ª tradução da tela com o contexto (regra 9). Cada sentido que passa no teste da troca vira card extra (`data/game/senses.json`, com o texto igual ao da tela). Sinônimo nunca vira card. Todo ajuste da lista (tela, contexto, sentidos, palavras que saem ou mudam de lugar) vale para o jogo no mesmo trecho de 50.
+- **Todas as páginas:** cada ajuste vale para o app inteiro no mesmo trecho de 50: lista de palavras (tela, áudio, exemplos, homófonos), Falar, jogo (cards) e balão do Ouvir / Minhas palavras (dicionário: `python3 tools/sync_dict.py . ÚLTIMA` põe os sentidos revisados primeiro, na mesma ordem e com o mesmo contexto).
 
 ## 14. Um exemplo por sentido
 - Até 4 exemplos por palavra, com frase curta (4 a 10 palavras), do dia a dia, sem nomes reais, marcas, lugares, religião ou política.
