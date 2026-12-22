@@ -39,6 +39,7 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 - **Teste da troca:** dois sentidos são diferentes quando não dá para trocar um pelo outro na frase do exemplo. "A festa **foi** ótima" não vira "a festa **era** ótima", então era e foi são sentidos diferentes. "Gosto de chá, **mas**/**porém** prefiro café" funciona com os dois, então mas e porém são sinônimos.
   - O teste é feito **nas duas direções**, cada uma na frase do próprio sentido. Could: "Você **poderia**/**podia** me ajudar?" funciona, mas "Quando criança, eu **podia**/**poderia** correr rápido" não funciona, então podia é um sentido diferente.
   - Nenhum sentido sai sem passar pelo teste nas duas frases. Na dúvida, o sentido fica.
+- **Sentido de phrasal verb não conta.** Em toda revisão, conferir se algum sentido da tela, do áudio, dos cards ou dos exemplos só existe com uma partícula (team **up**, single **out**, point **out**, back **up**, hand **out**, water **down**). Esse sentido sai da palavra sozinha, em todas as páginas, e a frase verbal entra na lista de frases verbais, se ainda não estiver. Se a palavra só se usa com a partícula (singled, teamed), ela sai da lista. Preposição que só liga o verbo ao complemento (think **about**, care **about**, look **at**) não é phrasal verb e fica.
 
 ## 8. Forma das palavras
 - Pronomes e artigos na forma mais falada (it → isso, these → esses · estes).
@@ -118,7 +119,7 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - **Cópias sem compressão:** cada bloco tem uma cópia FLAC em `tts/masters/ear` e `tts/masters/ear_pt` (rascunho). `splice_pt.py`, `remove_row.py` e `reorder.py` leem dessas cópias e comprimem uma vez só. Depois de instalar o resultado de `remove_row.py` ou `reorder.py`, copiar também os `.flac` de `shift/` para `masters/`. Se o rascunho for apagado, rodar `build_clean.py` de novo (~25 min).
 - **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
 - **Grafia britânica quando a revisão chegar (regra 2):** traveled → travelled (nº ~1.097).
-- **Removidas na revisão de 22/12:** singled (só se usa em "single out", phrasal verb). leveled virou levelled (grafia britânica).
+- **Removidas na revisão de 22/12:** singled e teamed (só se usam em "single out" e "team up", phrasal verbs). leveled virou levelled (grafia britânica).
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
 - Grafia -ise: 37 palavras -ize já tinham a forma -ise na lista (optimize/optimise, baptize/baptise…). Ficaram como estão e saem quando a revisão chegar nelas (lista em tools/ise_dups.txt).
 - Remontagem de um trecho: `python3 splice_pt.py REPO PARTE A B` (na pasta tts) refaz só as palavras A a B do bloco em português e mantém o resto (segundos, em vez de ~75 min).
