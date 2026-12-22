@@ -89,4 +89,4 @@ Valem para a lista de palavras, o balão de tradução, o jogo e os decks. A rev
 - Tipo de palavra no jogo: tools/game_pos_overrides.tsv.
 
 ## Pendente para a próxima reconstrução completa
-- Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12; fica para a reconstrução completa, porque muda a ordem de todos os blocos.
+- Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12. Não fazemos reconstrução só para isso: cada palavra é movida quando a revisão de 100 em 100 chegar na posição nova dela (would-be → nº 14.001, entre mucus e mulberry).
