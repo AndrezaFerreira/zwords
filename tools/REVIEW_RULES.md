@@ -115,6 +115,7 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
   - long-time: saiu em 22/12 · volta no nº 10.000 (C1) · de longa data · antigo
   - well-being: saiu em 22/12 · volta no nº 10.000 (C1) · bem-estar
   - well-off: saiu em 22/12 · volta no nº 10.000 (C1) · rico · bem de vida
+- **Pendente: reconstrução completa do áudio** (~1h15), para tirar a voz "rouca" das recompressões (remoções e trechos de 50). Na mesma reconstrução, guardar uma cópia sem compressão de cada bloco no rascunho e passar a fazer remoções e trechos nessa cópia, comprimindo uma vez só no final.
 - **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
 - Grafia -ise: 37 palavras -ize já tinham a forma -ise na lista (optimize/optimise, baptize/baptise…). Ficaram como estão e saem quando a revisão chegar nelas (lista em tools/ise_dups.txt).
