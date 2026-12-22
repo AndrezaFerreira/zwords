@@ -10,7 +10,7 @@
     "use strict";
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 143;
+    const EAR_VERSION = 144;
     const STORE_KEY = "zwords-game-v1";
     const SOUND_KEY = "zwords-game-sound";
     const TRAY_SIZE = 5;
@@ -230,7 +230,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=28").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=29").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 

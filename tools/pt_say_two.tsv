@@ -424,7 +424,6 @@ took	pegou, levou
 taken	pegado, levado
 work	trabalho, funcionar
 worked	trabalhou, funcionou
-look	olhar, parecer
 looked	olhou, pareceu
 made-up	inventado, maquiado
 little	pequeno, pouco
@@ -879,7 +878,6 @@ shed	galpão, soltar
 wounded|past	feriu, ferido
 disciplined|past	disciplinou, disciplinado
 found	fundar
-found|past	encontrou
 rose|past	subiu
 lay|past	deitou
 drunk|past	bebido
@@ -1691,3 +1689,11 @@ take	pegar, levar, tomar
 took|past	pegou, levou, tomou
 taken|past	pegado, levado, tomado
 said|past	disse, dito
+such	tal, tão
+love	amor, amar
+look	olhar, parecer, aparência
+same	mesmo, igual
+around	em volta de, por volta de
+find	encontrar, achar
+found|past	encontrou, encontrado, achou
+help	ajudar, ajuda, socorro
