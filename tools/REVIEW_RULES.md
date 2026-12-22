@@ -37,6 +37,8 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 - Sentidos técnicos, raros e de gíria ficam de fora.
 - Sinônimos (mas · porém) ficam na tela, mas o áudio fala só o primeiro.
 - **Teste da troca:** dois sentidos são diferentes quando não dá para trocar um pelo outro na frase do exemplo. "A festa **foi** ótima" não vira "a festa **era** ótima", então era e foi são sentidos diferentes. "Gosto de chá, **mas**/**porém** prefiro café" funciona com os dois, então mas e porém são sinônimos.
+  - O teste é feito **nas duas direções**, cada uma na frase do próprio sentido. Could: "Você **poderia**/**podia** me ajudar?" funciona, mas "Quando criança, eu **podia**/**poderia** correr rápido" não funciona, então podia é um sentido diferente.
+  - Nenhum sentido sai sem passar pelo teste nas duas frases. Na dúvida, o sentido fica.
 
 ## 8. Forma das palavras
 - Pronomes e artigos na forma mais falada (it → isso, these → esses · estes).
@@ -52,7 +54,8 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 ## 10. Forma do passado
 - Simple past na 3ª pessoa do singular (ate → comeu).
 - Particípio como particípio (eaten → comido, lit → acendido).
-- Forma única quando past e particípio são iguais (looked → olhou).
+- Verbo **regular** com past e particípio iguais: forma única (looked → olhou).
+- Verbo **irregular** com past e particípio iguais: mostra os dois (made → fez · feito; said → disse · dito; found → encontrou · encontrado). Cada um tem seu exemplo. Se passar de 3 sentidos no áudio, decidir na revisão.
 
 ## 11. O passado acompanha o presente
 - Começa pela tradução do presente (live → morar, lived → morou).

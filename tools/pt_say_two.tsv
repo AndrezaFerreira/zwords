@@ -1058,10 +1058,8 @@ wet	molhado, molhar
 but	mas, exceto
 have	ter, tomar
 there	lá, há
-get	pegar, ficar
 see	ver, entender
 make	fazer, ganhar
-over	sobre, mais de
 off	desligado, de folga
 last	último, durar, passado
 place	lugar, colocar, casa
@@ -1090,7 +1088,6 @@ afraid	com medo, infelizmente
 suit	terno, combinar com, convir
 load	carga, carregar, um monte
 saw|past	viu, entendeu, serra
-made|past	fez, ganhou
 missed|past	sentiu falta, perdeu, errou
 led|past	liderou, levou a
 held|past	segurou, manteve, realizou
@@ -1100,7 +1097,6 @@ grown|past	crescido, ficado
 caught|past	pegou, entendeu
 threw|past	jogou, deu
 thrown|past	jogado, dado
-gotten|past	pegado, ficado
 supposed|past	supôs, suposto, deveria
 tv	televisão
 dryer	secadora, secador
@@ -1663,7 +1659,6 @@ entertainer	artista, animador
 headteacher	diretor, diretora
 manager	gerente, técnico
 say-so	autorização, palavra
-got|past	pegou, ficou
 on	em, ligado
 as	como, enquanto
 by	por, perto de, até
@@ -1677,3 +1672,14 @@ was	era, foi, estava
 were	era, foi, estava
 had|past	teve, tinha, tomou
 could	poderia, podia, conseguiu
+who	quem, que
+which	qual, que
+get	pegar, conseguir, ficar
+got|past	pegou, conseguiu, ficou
+gotten|past	pegado, conseguido, ficado
+would	iria, ia
+some	algum, um pouco
+only	apenas, único
+knew|past	sabia, conhecia
+made|past	fez, feito, ganhou
+over	sobre, acabado, mais de
