@@ -110,6 +110,12 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - **Remoções que esperam a posição nova:** quando uma palavra está no lugar errado, ela **sai da lista já** e fica anotada aqui. Ela volta a entrar quando a revisão chegar na posição certa. Ferramenta: `remove_row.py` (no rascunho) tira uma palavra e empurra todos os blocos uma linha, reaproveitando o áudio gravado (~5 min).
   - would-be: saiu em 22/12 · volta no nº 14.001 (entre mucus e mulberry) · aspirante · suposto · /ˈwʊd biː/
   - make-up: saiu em 22/12 · volta no nº 2.000 (nível A2) · maquiagem · /ˈmeɪk ʌp/ · a duplicata makeup (sem hífen) saiu de vez
+  - say-so: saiu em 22/12 · volta no nº 14.000 (fora do EVP, rara) · autorização · palavra (de alguém)
+  - made-up: saiu em 22/12 · volta no nº 10.000 (fora do EVP) · inventado · maquiado
+  - long-time: saiu em 22/12 · volta no nº 10.000 (C1) · de longa data · antigo
+  - well-being: saiu em 22/12 · volta no nº 10.000 (C1) · bem-estar
+  - well-off: saiu em 22/12 · volta no nº 10.000 (C1) · rico · bem de vida
+- **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
 - Grafia -ise: 37 palavras -ize já tinham a forma -ise na lista (optimize/optimise, baptize/baptise…). Ficaram como estão e saem quando a revisão chegar nelas (lista em tools/ise_dups.txt).
 - Remontagem de um trecho: `python3 splice_pt.py REPO PARTE A B` (na pasta tts) refaz só as palavras A a B do bloco em português e mantém o resto (segundos, em vez de ~75 min).
