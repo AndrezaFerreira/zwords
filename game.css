@@ -839,4 +839,31 @@ button {
     .top-back { margin-right: 2px; }
     .top .round { width: 30px; height: 30px; }
     .top .round svg { width: 16px; height: 16px; }
+    #wordsLabel { font-size: 0.74rem; }
+}
+
+/* Close button that stays at the top while the card scrolls. */
+.card-close {
+    position: sticky;
+    top: -8px;
+    float: right;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: -8px -6px 0 0;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    box-shadow: 0 2px 8px rgba(40, 20, 90, 0.15);
+}
+
+.card-close[hidden] {
+    display: none;
+}
+
+.card-close svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--accent-text);
 }
