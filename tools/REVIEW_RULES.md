@@ -36,6 +36,7 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 - Sentido do dia a dia que falta entra, com tela, áudio, balão e exemplo (but → "exceto").
 - Sentidos técnicos, raros e de gíria ficam de fora.
 - Sinônimos (mas · porém) ficam na tela, mas o áudio fala só o primeiro.
+- **Teste da troca:** dois sentidos são diferentes quando não dá para trocar um pelo outro na frase do exemplo. "A festa **foi** ótima" não vira "a festa **era** ótima", então era e foi são sentidos diferentes. "Gosto de chá, **mas**/**porém** prefiro café" funciona com os dois, então mas e porém são sinônimos.
 
 ## 8. Forma das palavras
 - Pronomes e artigos na forma mais falada (it → isso, these → esses · estes).
@@ -66,7 +67,7 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 ## 13. Áudio
 - Inglês com voz americana; português com a voz Microsoft Antonio (pt-BR-AntonioNeural), 30% mais lenta.
 - Sequência: inglês, 3 s, português, 3 s. Entre dois sentidos, 3 s.
-- Fala até 3 sentidos realmente diferentes (saw → viu, entendeu, serra). Sinônimos não.
+- Fala até 3 sentidos que passam no teste da troca (regra 7): saw → viu, entendeu, serra; was → era, foi, estava. Sinônimos não.
 - Nunca fala o que está entre parênteses.
 - Pronomes e artigos: uma forma só (a → um, my → meu, these → esses).
 
