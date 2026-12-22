@@ -18,7 +18,7 @@
     const POWERS = 3;
     const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
-    const SENSES_VERSION = 13;
+    const SENSES_VERSION = 14;
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
     const PHRASES = {
@@ -149,7 +149,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 16;
+    const POS_VERSION = 17;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
