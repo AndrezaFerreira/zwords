@@ -342,11 +342,19 @@ button {
 }
 
 /* ---------- powers ---------- */
+.bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px 0;
+}
+
 .powers {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 16px;
-    padding: 2px 0 2px;
+    padding: 4px 0 2px;
 }
 
 .power {
@@ -871,12 +879,8 @@ button {
 /* ---------- sentence of the last pair ---------- */
 .sentence {
     display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 1.6em;
-    margin: 0 0 6px;
-    padding: 0 6px;
+    min-height: 1.4em;
 }
 
 .sentence > span {
@@ -908,6 +912,12 @@ button {
     height: 30px;
     border-radius: 50%;
     background: var(--accent-soft);
+    box-shadow: 0 3px 0 #b9a6ee, 0 5px 10px rgba(60, 30, 150, 0.22);
+    transition: transform 0.1s ease;
+}
+
+.sentence-mark:active {
+    transform: translateY(3px);
 }
 
 .sentence-mark[hidden] {
@@ -924,6 +934,7 @@ button {
 
 .sentence-mark[aria-pressed="true"] {
     background: var(--accent);
+    box-shadow: 0 3px 0 #4a2aa8, 0 5px 10px rgba(60, 30, 150, 0.22);
 }
 
 .sentence-mark[aria-pressed="true"] svg {
