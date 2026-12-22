@@ -283,14 +283,15 @@
     function clearSentence() {
         sentenceWord = null;
         $("sentenceText").textContent = "";
-        $("sentenceMark").hidden = true;
+        $("sentenceMark").disabled = true;
+        paintMark();
     }
 
     async function showSentence(w) {
         const el = $("sentence");
         const text = $("sentenceText");
         sentenceWord = w;
-        $("sentenceMark").hidden = false;
+        $("sentenceMark").disabled = false;
         paintMark();
         const all = await loadExamples();
         if (sentenceWord !== w) return;
