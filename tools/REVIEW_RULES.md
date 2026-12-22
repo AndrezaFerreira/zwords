@@ -105,3 +105,6 @@ Na frase de exemplo, a tradução fica tão específica quanto o inglês: homewo
 - Quando a usuária manda prints sem instrução, troque a tradução de cada exemplo mostrado pela tradução da extensão do navegador (a caixa cinza com destaque roxo).
 - Mexa só nos exemplos que aparecem nos prints.
 - ocean é sempre "oceano"; sea é "mar".
+
+## 29. Padrão do app: voz americana, escrita britânica
+A pronúncia (voz e áudio) é americana. A escrita das palavras segue a grafia britânica: colour, favourite, theatre, programme, judgement, afterwards, parlour, archaeologist, smouldering. Palavras novas (das temporadas de Friends ou de qualquer revisão) entram na grafia britânica quando ela existir; a grafia americana que aparecer num roteiro não é palavra nova.
