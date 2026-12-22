@@ -760,7 +760,7 @@ async function loadSplitJson(
 
     const manifestResponse =
         await fetch(
-            `${manifestPath}?v=20261223-ise-parts`
+            `${manifestPath}?v=20261222-pv-parts`
         );
 
     if (
@@ -783,7 +783,7 @@ async function loadSplitJson(
 
                     const response =
                         await fetch(
-                            `${base}${part}?v=20261223-ise-parts`
+                            `${base}${part}?v=20261222-pv-parts`
                         );
 
                     if (
@@ -837,7 +837,7 @@ async function loadJson(
 
 
     const url =
-        `${path}${separator}v=20261223-ise`;
+        `${path}${separator}v=20261222-pv`;
 
 
     const response =
@@ -3736,6 +3736,16 @@ function getAudioPath(
     }
 
 
+    // Audio recorded for cards added later lives in this repo, not in the media bucket.
+    if (
+        audioFile.startsWith("local:")
+    ) {
+
+        return audioFile.slice(6);
+
+    }
+
+
     return `${MEDIA_BASE_URL}audio/${
         audioFile.replace(
             "audio_all/",
@@ -3934,6 +3944,16 @@ function getIrregularFormAudioPath(
     }
 
 
+    // Audio recorded for cards added later lives in this repo, not in the media bucket.
+    if (
+        audioFile.startsWith("local:")
+    ) {
+
+        return audioFile.slice(6);
+
+    }
+
+
     return `${MEDIA_BASE_URL}audio/${audioFile}`;
 
 }
@@ -4070,6 +4090,16 @@ function getDefinitionAudioPath(
     }
 
 
+    // Audio recorded for cards added later lives in this repo, not in the media bucket.
+    if (
+        audioFile.startsWith("local:")
+    ) {
+
+        return audioFile.slice(6);
+
+    }
+
+
     return `${MEDIA_BASE_URL}audio/${audioFile}`;
 
 }
@@ -4105,6 +4135,16 @@ function getExampleAudioPath(
     ) {
 
         return null;
+
+    }
+
+
+    // Audio recorded for cards added later lives in this repo, not in the media bucket.
+    if (
+        audioFile.startsWith("local:")
+    ) {
+
+        return audioFile.slice(6);
 
     }
 
