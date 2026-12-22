@@ -270,6 +270,18 @@
         return list.find(e => bare(e[0]) === bare(w.pt)) || (w.extra || w.study ? null : list[0]);
     }
 
+    /** The English example of the pair just made, with the word in bold. */
+    async function showSentence(w) {
+        const el = $("sentence");
+        const all = await loadExamples();
+        const e = exampleFor(all, w) || exampleFor(all, { ...w, en: `${w.en}|past` });
+        if (!e) { el.textContent = ""; return; }
+        const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+        const word = w.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        el.innerHTML = esc(e[1]).replace(new RegExp(`\\b(${word})\\b`, "i"), "<b>$1</b>");
+        el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+    }
+
     // ---------- words to study ----------
     function studyKey(w) {
         return `${w.en.toLowerCase()}|${w.pt.toLowerCase()}`;
@@ -521,6 +533,7 @@
     }
 
     async function startLevel(retry = false) {
+        $("sentence").textContent = "";
         busy = true;
         $("loading").hidden = false;
         boardEl.replaceChildren();
@@ -777,6 +790,7 @@
         if (willMatch) {
             sfx.match();
             sayEnglish(t.word);
+            showSentence(t.word);
         } else {
             sfx.tap();
         }

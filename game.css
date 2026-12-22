@@ -345,19 +345,19 @@ button {
 .powers {
     display: flex;
     justify-content: center;
-    gap: 18px;
-    padding: 4px 0 4px;
+    gap: 16px;
+    padding: 2px 0 2px;
 }
 
 .power {
     position: relative;
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 4px 0 #4a2aa8, 0 8px 16px rgba(60, 30, 150, 0.25);
+    box-shadow: 0 3px 0 #4a2aa8, 0 5px 10px rgba(60, 30, 150, 0.22);
     transition: transform 0.1s ease;
 }
 
@@ -366,8 +366,8 @@ button {
 }
 
 .power svg {
-    width: 18px;
-    height: 18px;
+    width: 15px;
+    height: 15px;
     fill: #fff;
 }
 
@@ -866,4 +866,33 @@ button {
     width: 20px;
     height: 20px;
     fill: var(--accent-text);
+}
+
+/* ---------- sentence of the last pair ---------- */
+.sentence {
+    min-height: 1.4em;
+    margin: 0 0 6px;
+    padding: 0 6px;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--text-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sentence b {
+    color: var(--accent);
+    font-weight: 800;
+}
+
+.sentence.show {
+    animation: sentence-in 0.35s ease;
+}
+
+@keyframes sentence-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
 }
