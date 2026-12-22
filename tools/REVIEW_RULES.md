@@ -49,6 +49,7 @@ Valem para a lista de palavras, o balão de tradução, o jogo e os decks. A rev
 
 22. **Um exemplo para cada sentido** (até 4), com frase curta (4 a 10 palavras), do dia a dia, sem nomes reais, marcas, lugares, religião ou política.
     - A frase usa a palavra exatamente como na lista (lost, não lose).
+    - Palavra ou sentido sem exemplo: escrevemos o exemplo na revisão de 100 daquele trecho e trazemos no chat junto com as outras propostas.
 23. **Tradução específica:** homework → "lição de casa", não "lição".
 24. **Tradução coerente com o sentido:**
     - usa a palavra do sentido mostrado ("She did the dishes" seria "lavou a louça", então para "fez" use "She did her homework");
