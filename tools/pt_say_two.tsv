@@ -1089,7 +1089,6 @@ cheap	barato, pão-duro
 afraid	com medo, infelizmente
 suit	terno, combinar com, convir
 load	carga, carregar, um monte
-had|past	teve, tomou
 saw|past	viu, entendeu, serra
 made|past	fez, ganhou
 missed|past	sentiu falta, perdeu, errou
@@ -1673,6 +1672,8 @@ that	que, aquele
 will	vai, vontade, testamento
 just	só, justo, acabar de
 about	sobre, cerca de, prestes a
-was	era, estava
-were	era, estava
 liked|past	gostou de
+was	era, foi, estava
+were	era, foi, estava
+had|past	teve, tinha, tomou
+could	poderia, podia, conseguiu
