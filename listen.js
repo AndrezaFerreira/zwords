@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "248";
+    const APP_VERSION = "249";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "86";
+    const DICT_VERSION = "87";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1163,7 +1163,7 @@
     const EN_PAST_PT = {
         booed: ["vaiou", "vaiado"],
         untied: ["desamarrou", "desamarrado"],
-        polished: ["poliu", "polido"], recreated: ["recriou"], finalized: ["finalizou"],
+        polished: ["poliu", "polido"], recreated: ["recriou"], finalised: ["finalizou"],
         rejoined: ["voltou para"], unplugged: ["tirou da tomada"],
         seen: ["visto", "entendido"],
         thrown: ["jogado", "lançado", "dado (festa)"],
@@ -1392,7 +1392,7 @@
         cruised: ["navegou", "cruzou"], snapped: ["quebrou", "estalou", "fotografou"],
         patched: ["consertou", "remendou"], preserved: ["preservou", "conservou"],
         traced: ["rastreou", "traçou", "decalcou"], rivaled: ["competiu", "rivalizou"], leased: ["alugou", "arrendou"],
-        apologized: ["pediu desculpas", "desculpou-se"], yielded: ["cedeu", "rendeu"],
+        apologised: ["pediu desculpas", "desculpou-se"], yielded: ["cedeu", "rendeu"],
         tortured: ["atormentou", "torturou", "supliciou"], abstracted: ["resumiu", "abstraiu"],
         leaned: ["inclinou", "apoiou-se"], leant: ["inclinou", "apoiou-se"],
         breached: ["rompeu", "violou", "infringiu"], smashed: ["quebrou", "esmagou", "destruiu"],
@@ -1494,7 +1494,7 @@
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=23").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=24").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     /** "soa como two (dois) · too (também)" */
@@ -1505,7 +1505,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=59").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=60").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6415,7 +6415,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 137;
+        const EAR_VERSION = 138;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6622,12 +6622,10 @@
             // "read" / "found" right after their base: this line is the past form.
             if (String(pt).startsWith("passado de ")) {
                 en.querySelectorAll(".w").forEach(w => { w.dataset.past = "1"; });
-                // "passado de size · dimensionar" → "passado de size · dimensionou"
+                // The line already says what the audio says ("passado de go · foi"); participles get their own label.
                 const [head, verbs] = String(pt).split(/ · (.*)/s);
                 if (verbs) loadPastTable().then(table => {
-                    const pp = table[word]?.[1] === "pp";
-                    const done = EN_PAST_PT[word] || [...new Set(verbs.split(" · ").map(v => conjugatePast(v, pp) || v))];
-                    paintPt(ptEl, `${pp ? "particípio" : "passado"} de ${head.slice(11)} · ${done.join(" · ")}`);
+                    if (table[word]?.[1] === "pp") paintPt(ptEl, `particípio de ${head.slice(11)} · ${verbs}`);
                 });
             }
             // "men" right after "man": the plural line shows plural translations.

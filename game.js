@@ -10,7 +10,7 @@
     "use strict";
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 137;
+    const EAR_VERSION = 138;
     const STORE_KEY = "zwords-game-v1";
     const SOUND_KEY = "zwords-game-sound";
     const TRAY_SIZE = 5;
@@ -122,7 +122,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 12;
+    const POS_VERSION = 13;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
@@ -230,7 +230,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=23").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=24").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 

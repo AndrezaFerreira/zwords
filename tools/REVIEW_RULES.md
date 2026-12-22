@@ -1,84 +1,97 @@
 # Regras de revisão do ZWords
 
-Valem para a lista de palavras, o balão de tradução, o jogo e os decks. A revisão vai de 100 em 100 palavras, conferindo todas as regras. Toda proposta é trazida no chat antes de ser aplicada.
+Valem para a lista de palavras, o balão de tradução, o jogo e os decks. A revisão vai de 100 em 100 palavras, conferindo as regras nesta ordem.
 
-## A. Padrão do app
+## 1. A palavra deve estar na lista?
+**Sai ou não entra:**
+- nomes de pessoas, marcas, siglas, abreviações e prefixos (john, iPhone, USB, ad, anti, carbs, fyi);
+- nacionalidades, línguas, lugares, datas, planetas e interjeições (brazilian, english, paris, 1990, mars, wow);
+- sons (hmm, ugh) e palavras estrangeiras (voilà, amigo);
+- palavras sobre pessoas: família e tipos de pessoa (grandma, teenager, lover);
+- erros de leitura, erros de digitação e passados de palavras já removidas (tho, teh, googled);
+- sentido da tradução que é nome: o sentido sai e a palavra fica (eve: "véspera · Eva" → "véspera").
 
-1. **Voz americana, escrita britânica.** O áudio é americano. A grafia é britânica: colour, favourite, theatre, programme, aeroplane, cancelled, pyjamas, smouldering. Terminações em -ize ficam (grafia de Oxford).
-2. **Áudio em português:** voz Microsoft Antonio (pt-BR-AntonioNeural), 30% mais lenta.
-3. **Sequência do áudio:** inglês, 3 s, português, 3 s.
+**Ficam:** meses, dias da semana, palavras de religião, frutas e profissões (teacher, waitress).
 
-## B. Tradução na tela e no áudio
+## 2. Grafia britânica
+- Só a grafia britânica é aceita: colour, aeroplane, cancelled, pyjamas, yoghurt, e **-ise** (organise, realise), como no Reino Unido e na Austrália.
+- Palavra nova: primeiro converter para a forma britânica, depois conferir se essa forma já existe. Nunca duplicar (airplane → aeroplane, que já existe → não entra).
 
-4. **Primeira tradução certa e a mais usada no Brasil.** Corrigir sentido trocado, falso cognato, grafia de Portugal ou antiga, e frase longa no lugar de uma palavra.
-5. **Dois sentidos bem diferentes:** o áudio fala os dois, com 3 s entre eles (can → poder, lata).
-6. **Sentido do dia a dia que falta entra.** Exemplo: but → "exceto" ("Everyone came but me"). Ficam de fora sentidos técnicos, raros e de gíria. O sentido novo entra na tela, no áudio, no balão e ganha exemplo.
-7. **Pronomes** na forma mais falada (it → isso, me → mim).
-8. **Plurais** traduzidos no plural.
-9. **Verbos com "se"** usam hífen: tornar-se, importar-se. No passado também: tornou-se.
+## 3. Posição na lista
+- Ordem por frequência: as mais usadas primeiro.
+- Palavras com hífen vão pela frequência da palavra inteira ou pelo nível do English Vocabulary Profile: A1 → nº 1.000, A2 → 2.000, B1 → 4.000, B2 → 7.000, C1 → 10.000, C2 → 14.000 (would-be → nº 14.001).
 
-## C. Contexto entre parênteses
+## 4. Pronúncia
+- Aparece ao lado da palavra, na lista e no jogo ("the /ðiː/").
+- Duas pronúncias: cada sentido vem depois da sua (bow: arco (bəʊ) · reverência (baʊ)). O áudio fala inglês 1, português 1, inglês 2, português 2. O jogo toca só a pronúncia do sentido da peça.
+- Um sentido só: o áudio usa a pronúncia desse sentido (export "exportar" = ɪkˈspɔːt).
 
-10. **Mesma tradução para palavras diferentes** ganha contexto: role → "papel (função)", paper → "papel (folha)".
-11. **Sentido que, sozinho, pode ser entendido de outro jeito** também ganha contexto, inclusive o 1º: sobre (assunto), embora (ir embora), chega (basta), troco (dinheiro), programa (TV).
-    - Palavras de ligação e muito gerais (ser, só, bem, certo, mesmo…) ficam sem contexto.
-    - O áudio nunca fala o que está entre parênteses.
-    - No jogo, a peça mostra o contexto quando cabe (até 22 letras). Parênteses de pronúncia ("usar (juːz)") nunca aparecem na peça.
+## 5. Homófonos
+Palavras de mesmo som mostram "soa como two (dois) · too (também)". Só pares que soam igual no inglês americano.
 
-## D. Passados
+## 6. Primeira tradução
+A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → poderia), falso cognato (actually → na verdade), grafia de Portugal ou antiga (facto → fato) e frase longa ou palavra pouco usada (say-so → autorização).
 
-12. **Simple past na 3ª pessoa do singular** (ate → comeu, were → foi/estava).
-13. **Particípio como particípio** (eaten → comido, seen → visto, lit → acendido).
-14. **Forma única** quando past e particípio são iguais (looked → olhou).
-15. **Passado com outro sentido** fala os dois (drunk → bebeu, bêbado).
-16. **Mesma palavra do presente:** o passado começa pela tradução do presente (live → morar, lived → morou).
-    - Se o presente fala dois verbos, o passado também (play → jogar, tocar; played → jogou, tocou).
-    - Se a base é substantivo, a base passa a falar o verbo também (water → água, regar; watered → regou).
-17. **Tela igual ao áudio:** a linha do passado mostra os mesmos sentidos que o áudio fala, na mesma ordem. Conferir com pastcheck.js em cada revisão.
-18. **Todo verbo irregular tem seus passados** logo depois dele (lead → led). Passados raros ficam de fora.
+## 7. Sentidos
+- Sentido do dia a dia que falta entra, com tela, áudio, balão e exemplo (but → "exceto").
+- Sentidos técnicos, raros e de gíria ficam de fora.
+- Sinônimos (mas · porém) ficam na tela, mas o áudio fala só o primeiro.
 
-## E. Pronúncia
+## 8. Forma das palavras
+- Pronomes e artigos na forma mais falada (it → isso, these → esses · estes).
+- Plurais no plural (men → homens).
+- Verbos com "se" levam hífen, também no passado (tornar-se, tornou-se).
 
-19. **Pronúncia ao lado da palavra** ("the /ðiː/"), na lista e no jogo.
-20. **Duas pronúncias (heterônimos):** cada sentido vem depois da sua pronúncia: inglês 1, português 1, inglês 2, português 2 (bow: bəʊ arco · baʊ reverência).
-    - No jogo, toca só a pronúncia do sentido da peça.
-    - Quando só um sentido é falado, o áudio usa a pronúncia desse sentido (export "exportar" = ɪkˈspɔːt).
-21. **Homófonos:** palavras de mesmo som mostram "soa como two (dois) · too (também)". Só pares que soam igual no inglês americano.
+## 9. Contexto entre parênteses
+- Quando a mesma tradução serve a palavras diferentes: role → "papel (função)", paper → "papel (folha)".
+- Quando o sentido, sozinho, é ambíguo: embora (ir embora), troco (dinheiro).
+- Palavras de ligação e muito gerais (ser, só, bem, mesmo) ficam sem contexto.
+- No jogo, o contexto sempre aparece na peça.
 
-## F. Exemplos
+## 10. Forma do passado
+- Simple past na 3ª pessoa do singular (ate → comeu).
+- Particípio como particípio (eaten → comido, lit → acendido).
+- Forma única quando past e particípio são iguais (looked → olhou).
 
-22. **Um exemplo para cada sentido** (até 4), com frase curta (4 a 10 palavras), do dia a dia, sem nomes reais, marcas, lugares, religião ou política.
-    - A frase usa a palavra exatamente como na lista (lost, não lose).
-    - Palavra ou sentido sem exemplo: escrevemos o exemplo na revisão de 100 daquele trecho e trazemos no chat junto com as outras propostas.
-23. **Tradução específica:** homework → "lição de casa", não "lição".
-24. **Tradução coerente com o sentido:**
-    - usa a palavra do sentido mostrado ("She did the dishes" seria "lavou a louça", então para "fez" use "She did her homework");
-    - nenhuma outra palavra da frase dá a mesma tradução ("fair and just");
-    - watch (filme, TV, jogo) é "assistir"; ocean é "oceano"; sea é "mar".
-25. **Prints sem instrução:** trocar a tradução dos exemplos mostrados pela da extensão do navegador. Mexer só nesses.
+## 11. O passado acompanha o presente
+- Começa pela tradução do presente (live → morar, lived → morou).
+- Se o presente fala dois verbos, o passado também (played → jogou, tocou).
+- Se a base é substantivo, a base também fala o verbo (water → água, regar).
+- Passado com outro sentido fala os dois (drunk → bebido, bêbado).
 
-## G. O que sai da lista
+## 12. Passados completos e tela igual ao áudio
+- Todo verbo irregular tem seus passados logo depois dele, com as 3 formas quando são diferentes (go → went → gone; strive → strove → striven). Só saem passados regulares raros (jobbed).
+- A linha do passado mostra exatamente o que o áudio fala, conjugado e na mesma ordem: "passado de go · foi", "passado de have · teve · tomou (refeição)". Conferir com pastcheck.js.
 
-26. Nomes de pessoas, marcas, siglas, abreviações e prefixos.
-27. Nacionalidades, povos, línguas, lugares, datas, planetas e interjeições. Meses e dias da semana ficam.
-28. Palavras com erro de leitura e passados de palavras já removidas.
-29. Nome de pessoa, lugar ou marca na tradução também sai ("véspera · Eva" → "véspera").
-    - Exceções: palavras de religião e frutas ficam.
+## 13. Áudio
+- Inglês com voz americana; português com a voz Microsoft Antonio (pt-BR-AntonioNeural), 30% mais lenta.
+- Sequência: inglês, 3 s, português, 3 s. Entre dois sentidos, 3 s.
+- Fala até 3 sentidos realmente diferentes (saw → viu, entendeu, serra). Sinônimos não.
+- Nunca fala o que está entre parênteses.
+- Pronomes e artigos: uma forma só (a → um, my → meu, these → esses).
 
-## H. Palavras novas (Friends e outras fontes)
+## 14. Um exemplo por sentido
+- Até 4 exemplos por palavra, com frase curta (4 a 10 palavras), do dia a dia, sem nomes reais, marcas, lugares, religião ou política.
+- A frase usa a palavra exatamente como na lista (lost, não lose).
+- Sentido sem exemplo: escrever na revisão de 100 e trazer no chat.
 
-30. **Conferir se já existe**, em qualquer grafia, antes de incluir. Nunca duplicar.
-31. **Entra na grafia britânica.** A grafia americana de uma palavra que já está na lista não é palavra nova.
-32. **Fica de fora:** grupo de pessoas, abreviações de palavras que já existem, sons, erros do roteiro e palavras estrangeiras.
-33. **Entra pela frequência**, com pronúncia, áudio, balão, exemplo, "soa como" e tipo de palavra no jogo.
-34. **The Big Bang Theory:** as palavras aprovadas de cada temporada vão para tools/pending_tbbt.tsv e entram todas de uma vez, com uma única remontagem, depois da última temporada.
+## 15. Tradução do exemplo
+- Específica: homework → "lição de casa", não "lição".
+- Usa a palavra do sentido mostrado ("She did her homework" → "fez"), e nenhuma outra palavra da frase dá a mesma tradução.
+- watch (filme, TV, jogo) é "assistir"; ocean é "oceano"; sea é "mar".
+- Print sem instrução: trocar a tradução dos exemplos mostrados pela da extensão do navegador, só nesses.
 
-## I. Controle
-
-35. **Sempre trazer as propostas no chat** antes de aplicar.
-36. **Depois de cada remoção**, conferir a palavra que entra no fim do trecho revisado.
+## 16. Palavra nova entra completa
+Passa por todas as regras acima: pronúncia, áudio em inglês e português, balão, exemplo para cada sentido, "soa como" e tipo de palavra no jogo.
 
 ---
+
+## Anotações de trabalho
+- Propostas sempre no chat antes de aplicar; respostas em português.
+- Séries: as palavras aprovadas de cada temporada vão para uma lista de espera (ex.: tools/pending_tbbt.tsv) e entram todas de uma vez, depois da última temporada.
+- Palavra fora do lugar: anotar e mover só quando a revisão chegar na posição nova dela.
+- Remontagem mínima: mudança só de tela não refaz áudio; mudança de áudio refaz só o bloco daquele trecho.
+- Depois de remover palavras, conferir a palavra que entra no fim do trecho revisado.
 
 ### Notas técnicas
 - Pronúncia na lista: depois de remontar os blocos, rodar `python3 tools/add_ear_ipa.py . ear` e `python3 tools/add_ear_ipa.py . ear_pt`.
@@ -88,5 +101,7 @@ Valem para a lista de palavras, o balão de tradução, o jogo e os decks. A rev
 - Passados com sentido que não é verbo: `EN_PAST_PT` no listen.js.
 - Tipo de palavra no jogo: tools/game_pos_overrides.tsv.
 
-## Pendente para a próxima reconstrução completa
-- Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12; fica para a reconstrução completa, porque muda a ordem de todos os blocos.
+### Palavras para mover
+- Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12. Não fazemos reconstrução só para isso: cada palavra é movida quando a revisão de 100 em 100 chegar na posição nova dela (would-be → nº 14.001, entre mucus e mulberry).
+- Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
+- Grafia -ise: 37 palavras -ize já tinham a forma -ise na lista (optimize/optimise, baptize/baptise…). Ficaram como estão e saem quando a revisão chegar nelas (lista em tools/ise_dups.txt).
