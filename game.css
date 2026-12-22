@@ -342,11 +342,19 @@ button {
 }
 
 /* ---------- powers ---------- */
-.powers {
+.bottom {
     display: flex;
-    justify-content: center;
-    gap: 16px;
-    padding: 2px 0 2px;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 2px 0;
+}
+
+.powers {
+    flex: none;
+    display: flex;
+    gap: 12px;
+    padding: 4px 4px 0;
 }
 
 .power {
@@ -870,19 +878,17 @@ button {
 
 /* ---------- sentence of the last pair ---------- */
 .sentence {
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 1.6em;
-    margin: 0 0 6px;
-    padding: 0 6px;
+    gap: 6px;
 }
 
 .sentence > span {
     min-width: 0;
-    text-align: center;
-    font-size: 0.95rem;
+    text-align: left;
+    font-size: 0.9rem;
     line-height: 1.4;
     color: var(--text-2);
     display: -webkit-box;
@@ -904,8 +910,8 @@ button {
     flex: none;
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: var(--accent-soft);
 }
