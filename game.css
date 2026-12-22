@@ -829,8 +829,14 @@ button {
     text-overflow: ellipsis;
 }
 
+/* Header buttons stay small so "N palavras aprendidas" fits next to them. */
+.top { gap: 6px; }
+.top .round { width: 34px; height: 34px; }
+.top .round svg { width: 18px; height: 18px; }
+.top-back { width: 38px; height: 38px; margin-right: 4px; }
 @media (max-width: 380px) {
-    .top { gap: 8px; }
-    .round, .top-back { width: 36px; height: 36px; }
-    .round svg { width: 19px; height: 19px; }
+    .top { gap: 4px; }
+    .top-back { margin-right: 2px; }
+    .top .round { width: 30px; height: 30px; }
+    .top .round svg { width: 16px; height: 16px; }
 }
