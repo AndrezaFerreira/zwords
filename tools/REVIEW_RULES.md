@@ -56,6 +56,7 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 - Particípio como particípio (eaten → comido, lit → acendido).
 - Verbo **regular** com past e particípio iguais: forma única (looked → olhou).
 - Verbo **irregular** com past e particípio iguais: mostra os dois (made → fez · feito; said → disse · dito; found → encontrou · encontrado). Cada um tem seu exemplo. Se passar de 3 sentidos no áudio, decidir na revisão.
+- Quando as regras 10 e 11 se juntam e passam de 3 formas, o passado mostra e fala todas (kept → manteve · mantido · guardou · continuou).
 
 ## 11. O passado acompanha o presente
 - Começa pela tradução do presente (live → morar, lived → morou).
@@ -107,7 +108,7 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 
 ### Palavras para mover
 - Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12. Não fazemos reconstrução só para isso: cada palavra é movida quando a revisão de 100 em 100 chegar na posição nova dela (would-be → nº 14.001, entre mucus e mulberry).
-- **Remoções que esperam a posição nova:** quando uma palavra está no lugar errado, ela **sai da lista já** e fica anotada aqui. Ela volta a entrar quando a revisão chegar na posição certa. Ferramenta: `remove_row.py` (no rascunho) tira uma palavra e empurra todos os blocos uma linha, reaproveitando o áudio gravado (~5 min).
+- **Remoções que esperam a posição nova:** quando uma palavra está no lugar errado, ela **sai da lista já** e fica anotada aqui. Ela volta a entrar quando a revisão chegar na posição certa. Ferramenta: `remove_row.py REPO palavra1 palavra2 …` (no rascunho) tira todas as palavras do trecho numa passada só, reaproveitando o áudio gravado (~5 min, não importa quantas palavras).
   - would-be: saiu em 22/12 · volta no nº 14.001 (entre mucus e mulberry) · aspirante · suposto · /ˈwʊd biː/
   - make-up: saiu em 22/12 · volta no nº 2.000 (nível A2) · maquiagem · /ˈmeɪk ʌp/ · a duplicata makeup (sem hífen) saiu de vez
   - say-so: saiu em 22/12 · volta no nº 14.000 (fora do EVP, rara) · autorização · palavra (de alguém)
@@ -115,6 +116,9 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
   - long-time: saiu em 22/12 · volta no nº 10.000 (C1) · de longa data · antigo
   - well-being: saiu em 22/12 · volta no nº 10.000 (C1) · bem-estar
   - well-off: saiu em 22/12 · volta no nº 10.000 (C1) · rico · bem de vida
+  - part-time: saiu em 22/12 · volta no nº 4.000 (B1) · de meio período
+  - day-to-day: saiu em 22/12 · volta no nº 10.000 (C1) · do dia a dia · cotidiano
+- **Pendente: reconstrução completa do áudio** (~1h15), para tirar a voz "rouca" das recompressões (remoções e trechos de 50). Na mesma reconstrução, guardar uma cópia sem compressão de cada bloco no rascunho e passar a fazer remoções e trechos nessa cópia, comprimindo uma vez só no final.
 - **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
 - Grafia -ise: 37 palavras -ize já tinham a forma -ise na lista (optimize/optimise, baptize/baptise…). Ficaram como estão e saem quando a revisão chegar nelas (lista em tools/ise_dups.txt).
