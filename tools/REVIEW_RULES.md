@@ -54,7 +54,8 @@ A 1ª tradução é a mais usada no Brasil. Corrigir sentido trocado (could → 
 ## 10. Forma do passado
 - Simple past na 3ª pessoa do singular (ate → comeu).
 - Particípio como particípio (eaten → comido, lit → acendido).
-- Forma única quando past e particípio são iguais (looked → olhou).
+- Verbo **regular** com past e particípio iguais: forma única (looked → olhou).
+- Verbo **irregular** com past e particípio iguais: mostra os dois (made → fez · feito; said → disse · dito; found → encontrou · encontrado). Cada um tem seu exemplo. Se passar de 3 sentidos no áudio, decidir na revisão.
 
 ## 11. O passado acompanha o presente
 - Começa pela tradução do presente (live → morar, lived → morou).
