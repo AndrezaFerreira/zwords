@@ -13,14 +13,11 @@ course	curso, claro
 kind	tipo, gentil
 court	tribunal, quadra
 close	fechar, perto
-watch	assistir, relógio
 light	luz, leve, acender
 short	curto, baixo
 general	geral, general
 law	lei, direito
 book	livro, reservar
-due	devido, vencido
-deal	acordo, lidar
 rather	bastante, preferir
 like	gostar de, como
 fall	cair, outono
@@ -439,7 +436,6 @@ face	rosto, enfrentar
 aired	transmitiu, arejou
 move	mover, mudar-se
 moved	moveu, mudou-se
-leave	sair, deixar
 pay	pagar, salário
 late	atrasado, tarde
 third	terceiro, terço
@@ -644,7 +640,6 @@ side	lado, ficar do lado de
 black	preto, enegrecer
 hand	mão, entregar
 wrong	errado, prejudicar
-question	pergunta, questionar
 age	idade, envelhecer
 reason	razão, raciocinar
 market	mercado, comercializar
@@ -913,7 +908,6 @@ least	pelo menos, mínimo
 talk	conversar, palestra
 research	pesquisa, pesquisar
 cause	causa, causar
-report	relatório, relatar
 ask	perguntar, pedir
 asked|past	perguntou, pediu
 aged|past	envelheceu, idoso
@@ -1727,3 +1721,11 @@ hit	bater, acertar, sucesso
 class	aula, turma, classe
 team	time
 away	longe, fora
+due	devido, vencido, previsto
+question	pergunta, questão, questionar
+leave	sair, deixar, licença
+watch	assistir, relógio, observar
+watched|past	assistiu, observou
+either	qualquer um, também não
+deal	acordo, negócio, lidar
+report	relatório, reportagem, relatar
