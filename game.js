@@ -10,7 +10,7 @@
     "use strict";
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 141;
+    const EAR_VERSION = 142;
     const STORE_KEY = "zwords-game-v1";
     const SOUND_KEY = "zwords-game-sound";
     const TRAY_SIZE = 5;
