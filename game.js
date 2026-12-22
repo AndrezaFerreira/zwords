@@ -15,7 +15,7 @@
     const SOUND_KEY = "zwords-game-sound";
     const TRAY_SIZE = 5;
     const POWERS = 3;
-    const MAX_PT = 22;
+    const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
     const SENSES_VERSION = 7;
     const SENSE_GAP = 4; // levels between one meaning and the next
@@ -79,9 +79,8 @@
     function firstSense(display) {
         const head = String(display || "").split(" · ")[0];
         // Context in parentheses stays when it fits ("ligar (telefonar)"); pronunciation never does ("usar (juːz)").
-        const noIpa = head.replace(/\s*\([^)]*[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ][^)]*\)/g, "").replace(/\s+/g, " ").trim();
-        if (noIpa.length <= MAX_PT) return noIpa;
-        return head.replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+        // Context in parentheses always stays; pronunciation notes never do.
+        return head.replace(/\s*\([^)]*[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ][^)]*\)/g, "").replace(/\s+/g, " ").trim();
     }
 
     function playable(row) {
@@ -556,12 +555,9 @@
         return !board.some(o => o !== t && covers(o, t));
     }
 
+    // Every tile uses the same small size, so no word looks more important than another.
     function fontSize(text, w) {
-        const len = text.length;
-        const byWidth = (w * 1.75) / Math.max(len, 4);
-        const longest = Math.max(...text.split(/\s+/).map(s => s.length));
-        const byWord = (w * 1.6) / Math.max(longest, 4);
-        return Math.max(10, Math.min(17, byWidth * (len > 12 ? 1.35 : 1), byWord));
+        return Math.max(9, Math.min(11, Math.round(w * 0.105)));
     }
 
     function tileEl(t, w, h) {
@@ -622,7 +618,7 @@
                 const el = tileEl(t, 10, 10);
                 el.style.width = "";
                 el.style.height = "";
-                el.style.fontSize = `${Math.min(13, fontSize(t.text, 58))}px`;
+                el.style.fontSize = "8px";
                 el.tabIndex = -1;
                 slot.append(el);
             }
@@ -1110,6 +1106,23 @@
     }
 
     $("learnedBtn").addEventListener("click", openLearned);
+    $("resetBtn").addEventListener("click", () => {
+        const back = overlayArgs;
+        const close = () => (back ? showOverlay(...back) : hideOverlay());
+        showOverlay("⚠️", "Resetar o jogo?",
+            "Isso apaga tudo: a fase atual, as palavras aprendidas e a lista para estudar. Não tem como desfazer.",
+            [], [
+                ["Cancelar", close, true],
+                ["Sim, resetar tudo", () => {
+                    saved = { cursor: 0, level: 1, learned: 0, queue: [], study: [] };
+                    saveState();
+                    renderStudyCount();
+                    hideOverlay();
+                    startLevel();
+                    toast("Jogo resetado");
+                }]
+            ]);
+    });
     $("studyBtn").addEventListener("click", openStudy);
     renderStudyCount();
 

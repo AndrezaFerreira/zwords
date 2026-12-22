@@ -273,8 +273,9 @@ button {
     font-weight: 700;
     line-height: 1.08;
     text-align: center;
-    overflow-wrap: anywhere;
-    hyphens: auto;
+    overflow-wrap: break-word;
+    hyphens: manual;
+    padding-top: 12px;
     transition: transform 0.12s ease, filter 0.2s ease, opacity 0.25s ease;
 }
 
@@ -826,4 +827,10 @@ button {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+@media (max-width: 380px) {
+    .top { gap: 8px; }
+    .round, .top-back { width: 36px; height: 36px; }
+    .round svg { width: 19px; height: 19px; }
 }
