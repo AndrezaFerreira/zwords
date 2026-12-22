@@ -117,6 +117,9 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - **Português no fim do bloco 17:** com a reordenação, o português vai até o nº 8.417 (antes ia até 8.500). As 83 que faltam entram na reconstrução completa.
 - **Pendente: reconstrução completa do áudio** (~1h15), para tirar a voz "rouca" das recompressões (remoções e trechos de 50). Na mesma reconstrução, guardar uma cópia sem compressão de cada bloco no rascunho e passar a fazer remoções e trechos nessa cópia, comprimindo uma vez só no final.
 - **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
+- **Grafia britânica quando a revisão chegar (regra 2):** traveled → travelled (nº ~1.097).
+- **Removidas na revisão de 22/12:** singled (só se usa em "single out", phrasal verb). leveled virou levelled (grafia britânica).
+- Português no fim do bloco 17 agora vai até o nº 8.416 (uma palavra a menos).
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
 - Grafia -ise: 37 palavras -ize já tinham a forma -ise na lista (optimize/optimise, baptize/baptise…). Ficaram como estão e saem quando a revisão chegar nelas (lista em tools/ise_dups.txt).
 - Remontagem de um trecho: `python3 splice_pt.py REPO PARTE A B` (na pasta tts) refaz só as palavras A a B do bloco em português e mantém o resto (segundos, em vez de ~75 min).
