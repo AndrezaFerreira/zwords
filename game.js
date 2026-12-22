@@ -402,18 +402,11 @@
      * whose base holds about 60% of the tiles.
      */
     function makeLayout(n) {
-        let best = null;
-        for (const cols of [3, 4]) {
-            for (let rows = 2; rows <= 10; rows++) {
-                const base = cols * rows;
-                const cap = base + (cols - 1) * (rows - 1) + Math.max(0, (cols - 2) * (rows - 2));
-                if (base > n || cap < n) continue;
-                const score = Math.abs(base / n - 0.6) + (cols === 4 && n < 20 ? 0.2 : 0);
-                if (!best || score < best.score) best = { cols, rows, score };
-            }
-        }
-        if (!best) best = { cols: 4, rows: Math.ceil(n / 4) };
-        const { cols, rows } = best;
+        // Always 3 columns, so tiles keep the same (readable) size in every phase.
+        const cols = 3;
+        let rows = 2;
+        while (rows < 12 && cols * rows + (cols - 1) * (rows - 1) + (cols - 2) * (rows - 2) < n) rows++;
+        while (rows > 2 && cols * rows > n) rows--;
         const grid0 = [];
         for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) grid0.push({ x, y, z: 0 });
         const grid1 = [];
@@ -541,9 +534,8 @@
 
     function measure() {
         const width = Math.min(boardEl.parentElement.clientWidth, 528);
-        const cols = level ? level.cols : 4;
-        const w = Math.floor((width - 6) / cols);
-        const h = Math.round(w * (cols === 3 ? 0.6 : 0.72));
+        const w = Math.floor((width - 6) / 3);
+        const h = Math.round(w * 0.56);
         unit = { w, h };
     }
 
@@ -557,7 +549,7 @@
 
     // Every tile uses the same small size, so no word looks more important than another.
     function fontSize(text, w) {
-        return Math.max(9, Math.min(11, Math.round(w * 0.105)));
+        return Math.max(11, Math.min(14, Math.round(w * 0.11)));
     }
 
     function tileEl(t, w, h) {

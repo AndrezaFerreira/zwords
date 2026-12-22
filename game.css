@@ -345,16 +345,16 @@ button {
 .powers {
     display: flex;
     justify-content: center;
-    gap: 22px;
-    padding: 6px 0 4px;
+    gap: 18px;
+    padding: 4px 0 4px;
 }
 
 .power {
     position: relative;
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 4px 0 #4a2aa8, 0 8px 16px rgba(60, 30, 150, 0.25);
@@ -366,8 +366,8 @@ button {
 }
 
 .power svg {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
     fill: #fff;
 }
 
