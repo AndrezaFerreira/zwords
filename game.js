@@ -78,6 +78,9 @@
     /** First Portuguese sense of a screen line, without notes in parentheses. */
     function firstSense(display) {
         const head = String(display || "").split(" · ")[0];
+        // Context in parentheses stays when it fits ("ligar (telefonar)"); pronunciation never does ("usar (juːz)").
+        const noIpa = head.replace(/\s*\([^)]*[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ][^)]*\)/g, "").replace(/\s+/g, " ").trim();
+        if (noIpa.length <= MAX_PT) return noIpa;
         return head.replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
     }
 
