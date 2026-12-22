@@ -119,6 +119,7 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - **Cópias sem compressão:** cada bloco tem uma cópia FLAC em `tts/masters/ear` e `tts/masters/ear_pt` (rascunho). `splice_pt.py`, `remove_row.py` e `reorder.py` leem dessas cópias e comprimem uma vez só. Depois de instalar o resultado de `remove_row.py` ou `reorder.py`, copiar também os `.flac` de `shift/` para `masters/`. Se o rascunho for apagado, rodar `build_clean.py` de novo (~25 min).
 - **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
 - **Grafia britânica quando a revisão chegar (regra 2):** traveled → travelled (nº ~1.097).
+- **Frases verbais para a lista (aguardando imagem e áudio):** team up, back up, single out, water down, hand out, black out, care for, run away, go away, walk away, get away.
 - **Removidas na revisão de 22/12:** singled e teamed (só se usam em "single out" e "team up", phrasal verbs). leveled virou levelled (grafia britânica).
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
 - Grafia -ise: 37 palavras -ize já tinham a forma -ise na lista (optimize/optimise, baptize/baptise…). Ficaram como estão e saem quando a revisão chegar nelas (lista em tools/ise_dups.txt).
