@@ -87,3 +87,6 @@ Valem para a lista de palavras, o balão de tradução, o jogo e os decks. A rev
 - Exemplos: data/listen/examples.json ({"chave": [["sentido", "frase", "tradução"], …]}).
 - Passados com sentido que não é verbo: `EN_PAST_PT` no listen.js.
 - Tipo de palavra no jogo: tools/game_pos_overrides.tsv.
+
+## Pendente para a próxima reconstrução completa
+- Ordem: 97 palavras com hífen entraram cedo demais (o medidor de frequência soma as partes: would-be foi para o nº 57). Mover pelo nível do English Vocabulary Profile (A1 → ~1.000, A2 → ~2.000, B1 → ~4.000, B2 → ~7.000, C1 → ~10.000, C2 → ~14.000) e as 10 da Big Bang Theory pela frequência da palavra inteira. Aprovado em 22/12; fica para a reconstrução completa, porque muda a ordem de todos os blocos.
