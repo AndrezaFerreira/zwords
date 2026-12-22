@@ -18091,6 +18091,21 @@
   },
   {
     "type": "phrase",
+    "word": "turn back",
+    "pronunciation": "",
+    "part_of_speech": "phrasal verb",
+    "definition": "To return the way you came, instead of continuing.",
+    "example": "We turned back because of the rain.",
+    "image": "",
+    "image_url": "",
+    "sense_id": "f212c874-9e86-43a0-95bd-1a63fa1de249",
+    "definition_number": 1,
+    "definition_total": 1,
+    "definition_pt": "Voltar pelo mesmo caminho, em vez de continuar.",
+    "example_pt": "Nós voltamos por causa da chuva."
+  },
+  {
+    "type": "phrase",
     "word": "turn down",
     "pronunciation": "",
     "part_of_speech": "phrasal verb",
