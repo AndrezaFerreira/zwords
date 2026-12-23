@@ -53,7 +53,6 @@ current	atual, corrente
 type	tipo, digitar
 turn	virar, vez
 drunk	bêbado
-rock	pedra, rock, balançar
 cell	célula, cela
 bar	bar, barra
 hall	salão, corredor
@@ -78,8 +77,6 @@ fair	justo, feira
 content	conteúdo, satisfeito
 minute	minuto, minúsculo
 fit	caber, em forma
-cross	atravessar, cruz
-track	faixa, rastrear
 trip	viagem, tropeçar
 gas	gás, gasolina
 western	ocidental, faroeste
@@ -442,9 +439,7 @@ cup	xícara, copa
 based	baseou, baseado
 figured	descobriu, imaginou
 expected	esperou, esperado
-weighted	pesou, ponderado
 joined	entrou em, juntou-se
-charge	cobrar, carregar
 cold	frio, resfriado
 funny	engraçado, estranho
 ass	bunda, idiota
@@ -640,8 +635,6 @@ voice	voz, expressar
 risk	risco, arriscar
 box	caixa, encaixotar
 effect	efeito, efetuar
-double	duplo, dobrar
-station	estação, posicionar
 text	texto, mandar mensagem
 campaign	campanha, fazer campanha
 sort	tipo, classificar
@@ -916,7 +909,6 @@ access	acesso, acessar
 base	base, basear
 respect	respeito, respeitar
 respected|past	respeitou, respeitado
-weight	peso, pesar
 pressure	pressão, pressionar
 credit	crédito, creditar
 focus	foco, focar
@@ -1177,11 +1169,9 @@ broadly	de modo geral, amplamente
 carefully	com cuidado, atentamente
 carelessly	sem cuidado, descuidadamente
 casually	casualmente, informalmente
-certainly	com certeza, certamente
 clearly	claramente, com clareza
 closely	de perto, atentamente
 comfortably	confortavelmente, com folga
-completely	completamente, totalmente
 confidently	com confiança, com segurança
 consequently	consequentemente, por isso
 consistently	consistentemente, sempre
@@ -1296,7 +1286,6 @@ properly	direito, corretamente
 proudly	com orgulho, orgulhosamente
 publicly	publicamente, em público
 purely	puramente, apenas
-quickly	rapidamente, rápido
 quietly	em silêncio, baixinho
 radically	radicalmente, completamente
 randomly	aleatoriamente, ao acaso
@@ -1798,3 +1787,26 @@ walked|past	andou, levou para passear
 passed|past	passou, aprovou
 built|past	construiu, montou
 practice	prática, treino
+rock	pedra, balançar
+charge	cobrar, carregar, acusação
+network	rede, emissora
+track	faixa, trilha, rastrear
+weight	peso
+addition	adição, acréscimo
+beat	bater, vencer, batida
+beaten|past	batido, vencido
+brown	marrom, castanho
+double	duplo, dobro, dobrar
+station	estação, emissora, posicionar
+cross	atravessar, cruz, cruzar
+crossed|past	atravessou, cruzou
+certainly	com certeza
+completely	completamente
+quickly	rapidamente
+individual	individual, indivíduo
+join	entrar em, juntar-se, unir
+joined|past	entrou em, juntou-se, uniu
+particular	específico, particular
+conference	conferência, congresso
+female	feminino, fêmea, mulher
+iced|past	gelou, gelado
