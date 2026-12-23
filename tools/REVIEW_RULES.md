@@ -127,3 +127,4 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 
 - **PDF vocabulary_pt_colorido (23/12):** 1.901 palavras que faltavam foram aprovadas. making (nº 249), trying (nº 298) e thinking (nº 506) já entraram; as outras 1.898 estão em tools/pending_pdf.tsv, na posição de frequência, e entram quando a revisão chegar nelas (tradução nossa, grafia britânica, sem duplicar).
 - **Palavra nova no meio da lista:** acrescentar em data/game/added.json (próximo número) e subir ADDED_VERSION em game.js. Quem já passou daquela posição recebe a palavra na fila das próximas fases.
+- Saíram da lista na revisão com agentes: ad banded barred centred gifted gunned jacked spirited stocked structured 
