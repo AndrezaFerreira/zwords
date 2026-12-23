@@ -137,11 +137,9 @@ engaged	engajou, noivo
 committed	cometeu, comprometido
 deserted	abandonou, deserto
 hooked	fisgou, viciado
-sheet	folha, lençol
 deck	convés, baralho, enfeitar
 pen	caneta, curral, escrever
 tube	tubo, metrô
-log	tora, registro
 desert	deserto, abandonar
 remote	remoto, controle remoto
 cricket	grilo, críquete
@@ -502,7 +500,6 @@ repented	arrependeu-se
 settled	resolveu, instalou-se
 stripped	tirou a roupa
 fancy	chique, gostar de
-regard	considerar, respeito
 shaken	sacudido, abalado
 trapped	prendeu, preso
 instant	instante, instantâneo
@@ -658,13 +655,8 @@ trash	lixo, destruir
 comfort	conforto, consolar
 dust	poeira, tirar o pó
 root	raiz, enraizar
-string	barbante, enfiar
-pan	frigideira, criticar
-shell	concha, descascar
 angle	ângulo, inclinar
 pace	ritmo, andar de um lado para o outro
-hook	gancho, fisgar
-coat	casaco, revestir
 ease	facilidade, aliviar
 flood	enchente, inundar
 rally	comício, reunir
@@ -690,7 +682,6 @@ burden	carga, sobrecarregar
 charter	carta, fretar
 rip	rasgar
 tend	costumar, cuidar de
-engage	engajar, envolver
 please	por favor, agradar
 hang	pendurar, enforcar
 fitted	cabido, ajustado
@@ -981,7 +972,6 @@ passageway	corredor, passagem
 smouldering	ardente, fumegante
 unwitting	sem saber, involuntário
 painting	pintura, quadro
-fitness	condicionamento físico, forma
 expiration	validade, vencimento
 mockup	maquete, protótipo
 untie	desamarrar, desatar
@@ -1123,7 +1113,6 @@ lightly	levemente, de leve
 luckily	por sorte, felizmente
 mainly	principalmente, na maioria
 medically	do ponto de vista médico, medicamente
-merely	apenas, só
 moderately	moderadamente, razoavelmente
 modestly	modestamente, de forma simples
 mostly	principalmente, na maioria
@@ -1135,7 +1124,6 @@ nicely	bem, com educação
 noticeably	visivelmente, notavelmente
 objectively	objetivamente, de forma imparcial
 obviously	obviamente, claramente
-occasionally	de vez em quando, ocasionalmente
 oddly	estranhamente, curiosamente
 openly	abertamente, publicamente
 partially	parcialmente, em parte
@@ -1171,7 +1159,6 @@ reluctantly	de má vontade, relutantemente
 repeatedly	repetidamente, várias vezes
 respectfully	respeitosamente, com respeito
 rightly	com razão, corretamente
-roughly	mais ou menos, aproximadamente
 rudely	com grosseria, grosseiramente
 sadly	infelizmente, tristemente
 safely	em segurança, com segurança
@@ -2096,3 +2083,45 @@ nurse	enfermeira, cuidar
 annoying	irritante
 pot	panela, pote, vaso
 recall	lembrar
+sheet	folha, lençol, planilha
+smooth	liso, suave
+string	barbante, corda, enfiar
+associate	associar, sócio
+bench	banco, bancada
+broadcast	transmitir, transmissão
+fitness	condicionamento físico
+occasionally	de vez em quando
+narrow	estreito, estreitar
+pan	frigideira, panela, criticar
+shell	concha, casca, descascar
+amendment	emenda, alteração
+experiment	experimento, experimentar
+possession	posse, pertence
+spin	girar, giro
+collect	coletar, colecionar
+collected|past	coletou, colecionou
+honour	honra, honrar
+hook	gancho, anzol, fisgar
+introduce	apresentar, introduzir
+introduced|past	apresentou, introduziu
+log	tora, registro, registrar
+monitor	monitor, monitorar
+merely	apenas
+regret	arrependimento, arrepender-se, lamentar
+regretted|past	arrependeu-se, lamentou
+reverse	inverter, contrário, marcha à ré
+settle	resolver, acertar, instalar-se
+settled|past	resolveu, acertou, instalou-se
+sin	pecado, pecar
+coat	casaco, camada, revestir
+consent	consentimento, consentir
+divorce	divórcio, divorciar-se
+divorced|past	divorciou-se, divorciado
+engage	envolver, atrair
+roughly	mais ou menos, bruscamente
+regard	considerar, consideração
+strip	tira, tirar a roupa
+breast	seio, peito
+discount	desconto, descontar
+discounted|past	descontou, com desconto
+exit	saída, sair
