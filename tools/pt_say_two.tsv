@@ -40,10 +40,8 @@ park	parque, estacionar
 round	redondo, rodada, arredondar
 fine	bem, multa
 share	compartilhar, ação
-interest	interesse, juros
 policy	política, apólice
 bank	banco, margem, depositar
-bill	conta, projeto de lei
 press	apertar, imprensa
 union	união, sindicato
 board	quadro, conselho, embarcar
@@ -275,7 +273,6 @@ outlet	tomada, saída
 mob	multidão, máfia
 lobby	saguão, lobby
 anchor	âncora, apresentador
-ground	chão, aterrar
 bored	entediou, entediado
 delighted	encantou, encantado
 impressed	impressionou, impressionado
@@ -447,7 +444,6 @@ interested	interessou-se, interessado
 grounded	aterrou, de castigo
 stuffed	encheu, recheado
 provided	forneceu, desde que
-guess	adivinhar, achar
 blue	azul, triste
 lost	perdeu, perdido
 enjoyed	curtiu
@@ -643,7 +639,6 @@ market	mercado, comercializar
 experience	experiência, vivenciar
 word	palavra, redigir
 design	design, projetar
-average	média, calcular a média
 evidence	prova, evidenciar
 rate	taxa, avaliar
 stuff	coisas, encher
@@ -924,7 +919,6 @@ film	filme, filmar
 sense	sentido, sentir
 star	estrela, estrelar
 result	resultado, resultar
-answer	resposta, responder
 value	valor, valorizar
 model	modelo, modelar
 review	revisão, revisar
@@ -1390,7 +1384,6 @@ understandably	compreensivelmente, com razão
 unquestionably	inquestionavelmente, sem dúvida
 unreasonably	de forma irracional, excessivamente
 unwillingly	sem vontade, a contragosto
-usually	geralmente, normalmente
 utterly	completamente, totalmente
 vitally	extremamente, vitalmente
 warmly	calorosamente, bem agasalhado
@@ -1749,3 +1742,20 @@ test	teste, prova, testar
 view	vista, opinião, ver
 sorry	desculpa, sinto muito, como?
 wish	desejar, desejo
+answer	resposta, responder, atender
+answered|past	respondeu, atendeu
+learned|past	aprendeu, descobriu
+learnt|past	aprendeu, descobriu
+gold	ouro, dourado
+guess	adivinhar, achar, palpite
+interest	interesse, juros, interessar
+learn	aprender, descobrir
+average	média, comum, calcular a média
+certain	certo, determinado
+hot	quente, gostoso, apimentado
+usually	geralmente
+performance	desempenho, apresentação
+themselves	eles mesmos, se
+worth	vale, valer a pena
+bill	conta, projeto de lei, nota
+ground	chão, terreno, aterrar
