@@ -101,11 +101,9 @@ mad	bravo, louco
 packed	fez as malas, lotado
 advanced	avançou, avançado
 detailed	detalhou, detalhado
-ticket	ingresso, multa
 branch	galho, filial, ramificar
 yard	quintal, jarda
 switch	trocar, interruptor
-stream	riacho, transmitir
 novel	romance, novo
 sentence	frase, pena, sentenciar
 plot	enredo, terreno, conspirar
@@ -471,12 +469,9 @@ fight	luta, lutar
 determined	determinou, determinado
 fail	falhar, reprovar
 failed	falhou, reprovou
-secure	seguro, garantir
 display	mostrar, tela
-bright	brilhante, inteligente
 reserved	reservou, reservado
 framed	emoldurou, incriminou
-cry	chorar, gritar
 guest	convidado, hóspede
 delivery	entrega, parto
 afforded	teve condições, proporcionou
@@ -1080,7 +1075,6 @@ fitting	prova, adequado
 recap	resumo, resumir
 sleepless	sem dormir, insone
 underscore	ressaltar, sublinhado
-warning	aviso, alerta
 ours	nosso, nossa
 those	aqueles, aquelas
 abruptly	de repente, bruscamente
@@ -1091,7 +1085,6 @@ alternatively	como alternativa, ou então
 amazingly	incrivelmente, surpreendentemente
 annually	anualmente, por ano
 appropriately	adequadamente, apropriadamente
-approximately	aproximadamente, cerca de
 badly	mal, gravemente
 basically	basicamente, no fundo
 beautifully	lindamente, muito bem
@@ -1207,7 +1200,6 @@ preferably	de preferência, preferencialmente
 presently	atualmente, daqui a pouco
 privately	em particular, de forma privada
 promptly	imediatamente, pontualmente
-properly	direito, corretamente
 proudly	com orgulho, orgulhosamente
 publicly	publicamente, em público
 purely	puramente, apenas
@@ -1241,7 +1233,6 @@ silently	em silêncio, silenciosamente
 similarly	da mesma forma, de forma parecida
 simultaneously	ao mesmo tempo, simultaneamente
 sincerely	sinceramente, atenciosamente
-slowly	devagar, lentamente
 smoothly	bem, sem problemas
 softly	baixinho, suavemente
 solely	somente, exclusivamente
@@ -1333,7 +1324,6 @@ anybody	alguém, qualquer um
 astonishment	espanto, surpresa
 backward	para trás, atrasado
 banking	setor bancário, serviços bancários
-friendly	simpático, amigável
 wavelength	sintonia, comprimento de onda
 bombing	bombardeio, atentado
 camping	camping, acampamento
@@ -1344,7 +1334,6 @@ cheerfulness	alegria, bom humor
 coaching	treinamento, aulas de reforço
 coldness	frieza, frio
 concerning	sobre, a respeito de
-considering	considerando, levando em conta
 contents	conteúdo, índice
 cooking	culinária, cozinhar
 coolness	frescor, calma
@@ -1370,13 +1359,11 @@ fighting	briga, combate
 fishing	pesca, pescaria
 following	seguinte, após
 fumes	fumaça, gases
-funding	financiamento, verba
 furthest	mais distante, mais longe
 gambling	jogos de azar, apostas
 nerves	nervosismo, nervos
 underway	em andamento, em curso
 glasses	óculos, copos
-goods	produtos, mercadorias
 grounds	terreno, motivos
 guts	coragem, tripas
 half-price	metade do preço, meia-entrada
@@ -1458,7 +1445,6 @@ timing	momento certo, sincronia
 toughness	dureza, resistência
 training	treinamento, treino
 trekking	trilha, caminhada
-troops	tropas, soldados
 turning	rua, saída
 uncommon	incomum, raro
 undertaking	empreendimento, tarefa
@@ -1944,3 +1930,47 @@ maintained|past	manteve, sustentou
 measure	medir, medida
 numerous	numeroso, inúmeros
 split	dividir, separar-se, rachar
+approximately	aproximadamente
+properly	direito
+friendly	simpático
+considering	considerando
+troops	tropas
+escape	escapar, fuga
+fault	culpa, defeito
+fill	encher, preencher
+filled|past	encheu, preencheu
+secure	seguro, garantir, proteger
+secured|past	garantiu, protegeu
+temperature	temperatura, febre
+besides	além de, além disso
+blame	culpar, culpa
+chicken	frango, galinha
+slowly	devagar
+funding	financiamento
+cream	creme, nata
+minor	menor, menor de idade
+opposite	oposto, em frente
+stream	riacho, fluxo, transmitir
+alcohol	álcool, bebida alcoólica
+assembly	assembleia, montagem
+bright	brilhante, claro, inteligente
+draft	rascunho, convocação
+medium	médio, meio
+ticket	ingresso, passagem, multa
+upset	chateado, chatear, virar
+wing	asa, ala
+cycle	ciclo, pedalar
+goods	produtos
+facility	instalação, facilidade
+reserve	reservar, reserva
+aside	de lado, à parte
+bell	sino, campainha
+careful	cuidadoso, cuidado
+cry	chorar, gritar, grito
+warning	aviso
+instance	exemplo, caso
+motion	movimento, moção
+nick	apelido, arranhão, roubar
+reasonable	razoável, sensato
+register	registrar, registro, matricular
+registered|past	registrou, matriculou
