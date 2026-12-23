@@ -20,7 +20,6 @@ law	lei, direito
 book	livro, reservar
 rather	bastante, preferir
 like	gostar de, como
-fall	cair, outono
 fast	rápido, jejum
 match	partida, fósforo, combinar
 key	chave, tecla
@@ -51,8 +50,6 @@ paper	papel, jornal
 break	quebrar, pausa
 present	presente, apresentar
 cool	legal, fresco, esfriar
-stand	ficar de pé, aguentar
-save	salvar, economizar
 character	personagem, caráter
 goal	objetivo, gol
 sign	sinal, assinar
@@ -644,7 +641,6 @@ rate	taxa, avaliar
 stuff	coisas, encher
 tax	imposto, taxar
 amount	quantidade, totalizar
-picture	foto, imaginar
 size	tamanho, dimensionar
 step	passo, pisar
 forward	para frente, encaminhar
@@ -1759,3 +1755,12 @@ themselves	eles mesmos, se
 worth	vale, valer a pena
 bill	conta, projeto de lei, nota
 ground	chão, terreno, aterrar
+official	oficial, autoridade
+save	salvar, economizar, guardar
+saved|past	salvou, economizou, guardou
+stand	ficar de pé, aguentar, barraca
+whatever	qualquer coisa, tanto faz
+drive	dirigir, levar, passeio de carro
+drove|past	dirigiu, levou
+fall	cair, queda, outono
+picture	foto, quadro, imaginar
