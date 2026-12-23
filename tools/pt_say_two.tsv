@@ -162,7 +162,6 @@ cape	capa, cabo
 bass	baixo, robalo
 palm	palma, palmeira
 pole	poste, polo
-punch	soco, ponche
 tap	torneira, bater de leve
 cock	galo, pênis
 pound	libra, bater
@@ -499,12 +498,10 @@ resort	resort, recurso, recorrer
 repented	arrependeu-se
 settled	resolveu, instalou-se
 stripped	tirou a roupa
-fancy	chique, gostar de
 shaken	sacudido, abalado
 trapped	prendeu, preso
 instant	instante, instantâneo
 mouse	rato, mouse
-grave	túmulo, grave
 tissue	tecido, lenço de papel
 stemmed	resultou de, conteve
 relaxed	relaxou, relaxado
@@ -659,12 +656,8 @@ angle	ângulo, inclinar
 pace	ritmo, andar de um lado para o outro
 ease	facilidade, aliviar
 flood	enchente, inundar
-rally	comício, reunir
-tail	rabo, seguir
 trap	armadilha, prender
 bang	estrondo, bater
-chip	chip, lascar
-favour	gentileza, favorecer
 ruin	ruína, arruinar
 shield	escudo, proteger
 stem	caule, resultar de
@@ -1086,7 +1079,6 @@ gently	delicadamente, com cuidado
 genuinely	sinceramente, realmente
 globally	mundialmente, globalmente
 gradually	gradualmente, aos poucos
-greatly	muito, bastante
 happily	alegremente, felizes
 harshly	duramente, com severidade
 heavily	muito, pesadamente
@@ -1285,7 +1277,6 @@ directions	direções, instruções
 down-to-earth	pé no chão, realista
 duty-free	livre de impostos, free shop
 enjoyment	prazer, diversão
-expenses	despesas, gastos
 face-to-face	pessoalmente, cara a cara
 farming	agricultura, criação
 faultless	impecável, perfeito
@@ -2125,3 +2116,44 @@ breast	seio, peito
 discount	desconto, descontar
 discounted|past	descontou, com desconto
 exit	saída, sair
+fancy	chique, estar a fim de, gostar de
+input	entrada, contribuição
+knock	bater, batida
+poll	pesquisa, votação
+stretch	esticar, alongar, trecho
+stretched|past	esticou, alongou
+extend	estender, prorrogar, ampliar
+extended|past	estendeu, prorrogou
+progressive	progressista, progressivo
+rally	comício, manifestação, reunir
+sum	soma, quantia, somar
+swing	balançar, balanço, gingado
+tail	rabo, coroa, seguir
+alert	alerta, alertar
+commit	cometer, comprometer-se
+compensation	indenização, compensação, remuneração
+crossing	travessia, faixa de pedestres, cruzamento
+elementary	elementar, primário
+greatly	muito
+expenses	despesas
+reward	recompensa, recompensar
+shake	sacudir, tremer, apertar
+shook|past	sacudiu, tremeu, apertou
+shore	costa, margem, praia
+apparent	aparente, evidente
+blast	explosão, rajada
+cure	cura, curar
+faculty	corpo docente, faculdade
+jacket	jaqueta, paletó
+ongoing	em andamento, contínuo
+operator	operador, telefonista
+punch	soco, socar, ponche
+trailer	trailer, reboque
+underground	subterrâneo, metrô
+bite	morder, mordida
+chip	chip, batata frita, lascar
+dare	ousar, desafio
+disorder	desordem, distúrbio
+engagement	compromisso, noivado
+favour	favor, favorecer
+grave	túmulo
