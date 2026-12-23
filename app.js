@@ -760,7 +760,7 @@ async function loadSplitJson(
 
     const manifestResponse =
         await fetch(
-            `${manifestPath}?v=20261222-pv2-parts`
+            `${manifestPath}?v=20261223-pv3-parts`
         );
 
     if (
@@ -783,7 +783,7 @@ async function loadSplitJson(
 
                     const response =
                         await fetch(
-                            `${base}${part}?v=20261222-pv2-parts`
+                            `${base}${part}?v=20261223-pv3-parts`
                         );
 
                     if (
@@ -837,7 +837,7 @@ async function loadJson(
 
 
     const url =
-        `${path}${separator}v=20261222-pv2`;
+        `${path}${separator}v=20261223-pv3`;
 
 
     const response =
