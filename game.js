@@ -308,7 +308,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=47").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=48").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
