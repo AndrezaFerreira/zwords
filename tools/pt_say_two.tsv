@@ -45,12 +45,10 @@ union	união, sindicato
 board	quadro, conselho, embarcar
 minister	ministro, pastor
 issue	problema, edição, emitir
-paper	papel, jornal
 break	quebrar, pausa
 present	presente, apresentar
 cool	legal, fresco, esfriar
 goal	objetivo, gol
-sign	sinal, assinar
 current	atual, corrente
 type	tipo, digitar
 turn	virar, vez
@@ -76,7 +74,6 @@ trial	julgamento, teste
 flight	voo, fuga
 drug	droga, remédio
 mass	massa, missa
-straight	reto, hétero
 fair	justo, feira
 content	conteúdo, satisfeito
 minute	minuto, minúsculo
@@ -444,7 +441,6 @@ enjoyed	curtiu
 cup	xícara, copa
 based	baseou, baseado
 figured	descobriu, imaginou
-pass	passar, aprovar
 expected	esperou, esperado
 weighted	pesou, ponderado
 joined	entrou em, juntou-se
@@ -916,10 +912,8 @@ vote	voto, votar
 complete	completo, completar
 code	código, codificar
 race	corrida, raça, correr
-practice	prática, praticar
 access	acesso, acessar
 base	base, basear
-mark	marca, marcar
 respect	respeito, respeitar
 respected|past	respeitou, respeitado
 weight	peso, pesar
@@ -1015,8 +1009,6 @@ period	período, ponto final, menstruação
 couple	casal, alguns, acoplar
 hold	segurar, manter, realizar
 trade	comércio, negociar, trocar
-walk	andar, levar para passear
-figure	figura, descobrir, imaginar
 note	nota, bilhete, observar
 drop	deixar cair, gota, deixar
 heavy	pesado, forte
@@ -1779,3 +1771,30 @@ currently	atualmente
 hair	cabelo, pelo
 legal	jurídico, legal
 pick	escolher, colher
+picked|past	escolheu, colheu
+sign	sinal, placa, assinar
+staff	equipe, funcionários
+walk	andar, caminhada, levar para passear
+figure	figura, número, imaginar
+figured|past	imaginou
+loss	perda, derrota
+paper	papel, jornal, trabalho
+whose	de quem, cujo
+towards	em direção a, em relação a
+mark	marca, nota, marcar
+missing	desaparecido, faltando
+offer	oferecer, oferta
+pass	passar, passe, aprovar
+sleep	dormir, sono
+build	construir, montar
+dark	escuro, sombrio
+district	distrito, bairro
+piece	pedaço, peça
+straight	reto, direto, hétero
+visit	visitar, visita
+wall	parede, muro
+officer	policial, oficial
+walked|past	andou, levou para passear
+passed|past	passou, aprovou
+built|past	construiu, montou
+practice	prática, treino
