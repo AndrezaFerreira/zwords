@@ -83,25 +83,20 @@ shot	atirou, tiro
 bore	chato, furar
 fixed	consertou, fixo
 gifted	presenteou, talentoso
-jack	macaco, valete, levantar
-ring	anel, tocar
 file	arquivo, lixa
 roll	rolar, pãozinho
 iron	ferro, passar roupa
 net	rede, líquido, pescar
 stick	vara, grudar
-handle	lidar com, maçaneta
 chair	cadeira, presidir
 plane	avião, plano
 web	internet, teia
 arm	braço, armar
 joint	conjunto, articulação
-cast	elenco, gesso
 quarter	quarto, trimestre
 flat	plano, apartamento
 grade	nota, série, classificar
 duty	dever, imposto
-count	contar, conde
 journal	diário, revista científica
 wind	vento, dar corda
 fly	voar, mosca
@@ -649,17 +644,11 @@ heat	calor, aquecer
 screen	tela, filtrar
 slow	lento, desacelerar
 demand	demanda, exigir
-mouth	boca, articular
 surface	superfície, emergir
-fashion	moda, moldar
-feature	característica, destacar
 fund	fundo, financiar
 profile	perfil, traçar o perfil
 seat	assento, sentar
-target	alvo, visar
-prime	principal, preparar
 stone	pedra, apedrejar
-bag	bolsa, ensacar
 trouble	problema, incomodar
 corner	esquina, encurralar
 farm	fazenda, cultivar
@@ -764,7 +753,6 @@ rip	rasgar
 tend	costumar, cuidar de
 engage	engajar, envolver
 please	por favor, agradar
-score	placar, marcar
 hang	pendurar, enforcar
 fitted	cabido, ajustado
 upgraded	melhorou, atualizou
@@ -805,7 +793,6 @@ shed	galpão, soltar
 wounded|past	feriu, ferido
 disciplined|past	disciplinou, disciplinado
 found	fundar
-rose|past	subiu
 lay|past	deitou
 drunk|past	bebido
 armed|past	armou
@@ -924,9 +911,7 @@ camp	acampamento, acampar
 correct	correto, corrigir
 function	função, funcionar
 influence	influência, influenciar
-draw	desenhar, empatar
 drawn|past	desenhado, empatado
-copy	cópia, copiar
 balance	equilíbrio, saldo, equilibrar
 map	mapa, mapear
 request	pedido, pedir
@@ -1133,7 +1118,6 @@ actually	na verdade, realmente
 alternatively	como alternativa, ou então
 amazingly	incrivelmente, surpreendentemente
 annually	anualmente, por ano
-apparently	aparentemente, pelo jeito
 appropriately	adequadamente, apropriadamente
 approximately	aproximadamente, cerca de
 badly	mal, gravemente
@@ -1251,7 +1235,6 @@ precisely	exatamente, precisamente
 predominantly	predominantemente, principalmente
 preferably	de preferência, preferencialmente
 presently	atualmente, daqui a pouco
-previously	anteriormente, antes
 privately	em particular, de forma privada
 promptly	imediatamente, pontualmente
 properly	direito, corretamente
@@ -1313,7 +1296,6 @@ theoretically	teoricamente, em teoria
 thoroughly	minuciosamente, completamente
 thoughtfully	pensativamente, atenciosamente
 tightly	com força, bem apertado
-totally	totalmente, completamente
 tremendously	enormemente, muitíssimo
 typically	normalmente, tipicamente
 ultimately	no fim, em última análise
@@ -1442,7 +1424,6 @@ high-profile	de destaque, famoso
 high-tech	de alta tecnologia, moderno
 hi-tech	de alta tecnologia, moderno
 homelessness	situação de rua, falta de moradia
-housing	moradia, habitação
 hunting	caça, procura
 inconceivable	inconcebível, inimaginável
 inexpensive	barato, econômico
@@ -1855,3 +1836,57 @@ bottom	fundo, parte de baixo, bunda
 engine	motor, máquina
 everybody	todo mundo
 partner	parceiro, sócio, associar-se
+worry	preocupar-se, preocupação
+count	contar, contagem, conde
+previously	anteriormente
+totally	totalmente
+fourth	quarto, quarta parte
+fresh	fresco, novo
+mouth	boca, foz, articular
+realise	perceber, realizar
+realised|past	percebeu, realizou
+score	placar, pontuação, marcar
+smart	inteligente, elegante
+click	clicar, clique
+estate	propriedade, herança
+fashion	moda, maneira, moldar
+feature	característica, recurso, destacar
+jack	macaco, valete
+mid	meio, meados de
+push	empurrar, apertar, pressionar
+pushed|past	empurrou, apertou, pressionou
+target	alvo, meta, visar
+agent	agente, representante
+draw	desenhar, puxar, empate
+drew|past	desenhou, puxou, empatou
+enter	entrar, inserir
+entered|past	entrou, inseriu
+foundation	fundação, base
+gain	ganhar, ganho
+memory	memória, lembrança
+prime	principal, primo, preparar
+ring	anel, tocar, ringue
+rise	subir, aumento, levantar-se
+rose|past	subiu, levantou-se
+silver	prata, prateado
+spread	espalhar, passar
+supply	fornecer, oferta, suprimento
+waste	desperdiçar, desperdício, lixo
+apparently	aparentemente
+wild	selvagem, louco
+bag	bolsa, saco, ensacar
+bet	apostar, aposta
+cast	elenco, lançar, gesso
+handle	lidar com, maçaneta, cabo
+prevent	evitar, impedir
+prevented|past	evitou, impediu
+apart	separado, à parte, distante
+eastern	oriental, do leste
+herself	ela mesma, se
+shut	fechar, fechado
+wood	madeira, lenha, bosque
+background	fundo, formação, histórico
+birth	nascimento, parto
+housing	moradia
+copy	cópia, copiar, exemplar
+garden	jardim, horta
