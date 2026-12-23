@@ -147,7 +147,6 @@ remote	remoto, controle remoto
 cricket	grilo, críquete
 honey	mel, querido
 fighter	lutador, avião de caça
-comic	cômico, quadrinhos
 transmission	transmissão, câmbio
 premium	prêmio, de primeira
 tear	rasgar, lágrima
@@ -195,8 +194,6 @@ counsel	advogado, conselho
 abstract	abstrato, resumo
 snap	quebrar, foto
 spray	spray, borrifar
-plain	simples, planície
-rear	traseiro, criar
 dove	mergulhou, pomba
 accomplished	realizou, talentoso
 scared	assustou, assustado
@@ -501,7 +498,6 @@ custom	costume, personalizado
 suck	chupar, ser uma droga
 thread	linha, tópico, enfiar
 delayed	atrasou, atrasado
-decline	declínio, recusar
 remarried	casou-se novamente
 resort	resort, recurso, recorrer
 repented	arrependeu-se
@@ -657,11 +653,8 @@ mirror	espelho, refletir
 cloud	nuvem, nublar
 shock	choque, chocar
 transition	transição, fazer a transição
-rank	posto, classificar
-tag	etiqueta, marcar
 wage	salário, travar
 clock	relógio, cronometrar
-wire	fio, conectar
 anger	raiva, irritar
 trash	lixo, destruir
 comfort	conforto, consolar
@@ -1091,7 +1084,6 @@ dramatically	drasticamente, dramaticamente
 eagerly	ansiosamente, com entusiasmo
 effectively	de forma eficaz, na prática
 equally	igualmente, por igual
-essentially	basicamente, essencialmente
 evidently	evidentemente, pelo visto
 excitedly	animadamente, com empolgação
 fairly	bastante, de forma justa
@@ -1141,7 +1133,6 @@ namely	ou seja, a saber
 naturally	naturalmente, claro
 neatly	com capricho, de forma organizada
 nervously	nervosamente, com nervosismo
-newly	recém, recentemente
 nicely	bem, com educação
 noticeably	visivelmente, notavelmente
 objectively	objetivamente, de forma imparcial
@@ -1175,7 +1166,6 @@ purely	puramente, apenas
 quietly	em silêncio, baixinho
 radically	radicalmente, completamente
 randomly	aleatoriamente, ao acaso
-rarely	raramente, quase nunca
 reasonably	razoavelmente, com bom senso
 recently	recentemente, ultimamente
 relentlessly	sem parar, incansavelmente
@@ -1236,13 +1226,11 @@ wrongly	erradamente, injustamente
 burning	em chamas, urgente
 alarming	alarmante, preocupante
 amusing	divertido, engraçado
-annoying	irritante, chato
 appalling	terrível, horrível
 astonishing	surpreendente, impressionante
 working	de trabalho, que trabalha
 bad-tempered	mal-humorado, de mau humor
 boiling	fervendo, muito quente
-boring	chato, entediante
 broadminded	de mente aberta, tolerante
 charming	charmoso, encantador
 conceited	convencido, metido
@@ -2067,3 +2055,46 @@ trail	trilha, rastro, seguir
 assault	agressão, ataque, agredir
 bath	banho, banheira
 chase	perseguir, perseguição
+guarantee	garantia, garantir
+mini	mini, minissaia
+mood	humor, clima
+rank	posto, classificação, classificar
+replacement	substituição, substituto
+tag	etiqueta, marcar, pega-pega
+commissioner	comissário, delegado
+desk	mesa, balcão
+ear	orelha, ouvido
+gym	academia, ginásio
+helpful	útil, prestativo
+boring	chato
+output	produção, saída
+plain	simples, liso, planície
+rear	traseiro, parte de trás, criar
+welfare	bem-estar, assistência social
+wire	fio, arame, conectar
+assist	ajudar, assistência
+capture	capturar, captura
+comic	cômico, quadrinhos, humorista
+designer	designer, estilista
+diamond	diamante, losango
+establishment	estabelecimento, criação
+kit	kit, uniforme
+essentially	basicamente
+newly	recém
+rarely	raramente
+stomach	estômago, barriga
+sucked|past	chupou, foi uma droga
+crack	rachadura, rachar, estalo
+rail	trilho, corrimão, grade
+repair	consertar, conserto
+bid	lance, dar lance
+decent	decente, razoável
+decline	declínio, recusar, diminuir
+declined|past	recusou, diminuiu
+delay	atraso, atrasar, adiar
+hire	contratar, alugar
+hired|past	contratou, alugou
+nurse	enfermeira, cuidar
+annoying	irritante
+pot	panela, pote, vaso
+recall	lembrar
