@@ -119,15 +119,12 @@ celebrated	comemorou, famoso
 plate	prato, placa, banhar
 chest	peito, baú
 cap	boné, tampa, limitar
-tie	gravata, empate, amarrar
-lift	levantar, elevador
 cabinet	armário, gabinete
 speaker	palestrante, alto-falante
 server	servidor, garçom
 stable	estável, estábulo
 temple	templo, têmpora
 tip	gorjeta, dica, dar gorjeta
-quote	citar, orçamento
 relative	parente, relativo
 penalty	pena, pênalti
 legend	lenda, legenda
@@ -480,12 +477,10 @@ objected	opôs-se
 navy	marinha, azul-marinho
 turkey	peru
 prepared	preparou, preparado
-quit	largar, desistir
 quitted	largado, desistido
 dumb	burro, mudo
 shame	vergonha, pena, envergonhar
 steamed	cozinhou no vapor
-lock	fechadura, trancar
 principal	principal, diretor
 license	licença, carteira
 suspect	suspeitar, suspeito
@@ -651,17 +646,13 @@ flag	bandeira, sinalizar
 bottle	garrafa, engarrafar
 index	índice, indexar
 sight	visão, avistar
-peak	pico, atingir o pico
 sample	amostra, provar
 brief	breve, instruir
 paint	tinta, pintar
 steam	vapor, cozinhar no vapor
 witness	testemunha, presenciar
-aim	objetivo, mirar
 nose	nariz, cheirar
 engineer	engenheiro, projetar
-shower	chuveiro, tomar banho
-wheel	roda, empurrar
 colour	cor, colorir
 tone	tom, tonificar
 finger	dedo, tocar
@@ -913,7 +904,6 @@ crown	coroa, coroar
 circle	círculo, circular
 reform	reforma, reformar
 blind	cego, persiana, cegar
-wet	molhado, molhar
 but	mas, exceto
 have	ter, tomar
 there	lá, há
@@ -1096,7 +1086,6 @@ comfortably	confortavelmente, com folga
 confidently	com confiança, com segurança
 consequently	consequentemente, por isso
 consistently	consistentemente, sempre
-constantly	constantemente, o tempo todo
 continually	continuamente, o tempo todo
 continuously	continuamente, sem parar
 critically	criticamente, gravemente
@@ -1129,7 +1118,6 @@ globally	mundialmente, globalmente
 gradually	gradualmente, aos poucos
 greatly	muito, bastante
 happily	alegremente, felizes
-hardly	quase não, mal
 harshly	duramente, com severidade
 heavily	muito, pesadamente
 honestly	sinceramente, honestamente
@@ -1145,7 +1133,6 @@ indefinitely	indefinidamente, por tempo indeterminado
 independently	de forma independente, sozinho
 individually	individualmente, separadamente
 informally	informalmente, de modo informal
-initially	inicialmente, no começo
 instantly	na hora, instantaneamente
 intensely	intensamente, extremamente
 invariably	sempre, invariavelmente
@@ -1201,7 +1188,6 @@ randomly	aleatoriamente, ao acaso
 rarely	raramente, quase nunca
 reasonably	razoavelmente, com bom senso
 recently	recentemente, ultimamente
-regularly	regularmente, com frequência
 relentlessly	sem parar, incansavelmente
 reluctantly	de má vontade, relutantemente
 repeatedly	repetidamente, várias vezes
@@ -1305,7 +1291,6 @@ well-educated	culto, instruído
 wretched	péssimo, miserável
 advert	anúncio, propaganda
 odds	chances, probabilidades
-ages	um tempão, séculos
 allocation	distribuição, cota
 means	meio, recursos
 astonishment	espanto, surpresa
@@ -2002,3 +1987,49 @@ roof	telhado, teto
 calm	calmo, calma, acalmar
 significantly	significativamente
 advertising	publicidade
+manage	gerenciar, conseguir
+print	imprimir, estampa
+quit	largar, desistir, sair
+wet	molhado, úmido, molhar
+worldwide	mundial, no mundo todo
+bike	bicicleta, moto
+broad	amplo, largo
+burn	queimar, queimadura
+loud	alto, barulhento
+constantly	constantemente
+hardly	quase não
+ages	um tempão
+marine	marinho, fuzileiro naval
+peak	pico, auge, atingir o pico
+portion	porção, parte
+raw	cru, bruto
+respond	responder, reagir
+responded|past	respondeu, reagiu
+ultimate	final, máximo
+battery	bateria, pilha
+breath	fôlego, respiração, hálito
+debut	estreia, estrear
+grab	agarrar, pegar
+grabbed|past	agarrou, pegou
+regularly	regularmente
+introduction	introdução, apresentação
+aim	objetivo, mirar, visar
+aimed|past	mirou, visou
+defeat	derrota, derrotar
+lock	fechadura, trancar, cadeado
+quote	citar, citação, orçamento
+tie	gravata, amarrar, empate
+convention	convenção, congresso
+document	documento, documentar
+gang	gangue, turma
+graduate	formado, formar-se
+lift	levantar, elevador, carona
+operate	operar, funcionar
+operated|past	operou, funcionou
+reply	responder, resposta
+shower	chuveiro, banho, tomar banho
+wheel	roda, volante, empurrar
+appointment	consulta, compromisso, nomeação
+hunt	caçar, caça, procurar
+junior	júnior, mais novo
+initially	inicialmente
