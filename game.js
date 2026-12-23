@@ -19,6 +19,7 @@
     const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
     const SENSES_VERSION = 23;
+    const ADDED_VERSION = 1; // data/game/added.json: bump when words are added to the list
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
     const PHRASES = {
@@ -230,6 +231,50 @@
         return { row: data.words[g - (p - 1) * idx.per], part: p };
     }
 
+    /** Where a word is in the list now (the list can grow): the saved position if it still holds the word, else a search. */
+    async function findWord(en, hint) {
+        const idx = await loadIndex();
+        if (Number.isInteger(hint) && await wordAt(hint) === en) return hint;
+        const s = senses && senses[en];
+        if (s && await wordAt(s[0]) === en) return s[0];
+        const here = Number.isInteger(hint) ? Math.floor(hint / idx.per) + 1 : 1;
+        const order = [here, here + 1, here - 1];
+        for (let p = 1; p <= idx.parts; p++) if (!order.includes(p)) order.push(p);
+        for (const p of order) {
+            if (p < 1 || p > idx.parts) continue;
+            const i = (await loadPart(p)).words.findIndex(r => r[0] === en);
+            if (i >= 0) return (p - 1) * idx.per + i;
+        }
+        return -1;
+    }
+
+    /**
+     * Words added to the list after the player had already passed their place
+     * go into the queue, so nobody misses a new word.
+     */
+    async function ensureAdded() {
+        let added;
+        try {
+            added = await fetch(`data/game/added.json?v=${ADDED_VERSION}`).then(r => r.json());
+        } catch (error) {
+            return;
+        }
+        const items = (added && added.items) || [];
+        const last = Number.isInteger(saved.added) ? saved.added : 0;
+        let k = 0;
+        for (const [en, id] of items) {
+            if (id <= last) continue;
+            const g = await findWord(en);
+            if (g >= 0 && g < saved.cursor && !saved.queue.some(q => q.key === `${en}|new`)) {
+                const { row } = await rowAt(g);
+                const pt = row && playable(row);
+                if (pt) saved.queue.push({ key: `${en}|new`, en, pt, orig: pt, g, due: saved.level + Math.floor(k++ / 2) });
+            }
+        }
+        if (items.length) saved.added = Math.max(last, ...items.map(i => i[1]));
+        saveState();
+    }
+
     /** Meanings due by this level, at most a third of the pairs, never two of the same word. */
     async function dueSenses(count, seenEn, seenPt) {
         const out = [];
@@ -239,8 +284,14 @@
             const enKey = q.en.toLowerCase();
             const ptKey = q.pt.toLowerCase();
             if (seenEn.has(enKey) || seenPt.has(ptKey)) continue;
-            const { row, part } = await rowAt(q.g);
-            if (!row || row[0] !== q.en) continue;
+            let { row, part } = await rowAt(q.g);
+            if (!row || row[0] !== q.en) {
+                // The list grew since this was scheduled: find the word where it is now.
+                const g = await findWord(q.en, q.g);
+                if (g < 0) continue;
+                q.g = g;
+                ({ row, part } = await rowAt(g));
+            }
             seenEn.add(enKey);
             seenPt.add(ptKey);
             // Meanings can be corrected after they were scheduled: use the current text.
@@ -585,6 +636,7 @@
             await loadPos();
             await syncCursor();
             await ensureQueue();
+            await ensureAdded();
             const n = pairsFor(saved.level);
             const seenEn = new Set();
             const seenPt = new Set();
@@ -1042,6 +1094,8 @@
         const done = new Set(words.filter(w => w.extra).map(w => w.extra));
         saved.queue = (saved.queue || []).filter(q => !done.has(q.key));
         fresh.forEach(w => scheduleSenses(w.en, saved.level));
+        // A new word played from the queue also brings its other meanings later.
+        words.filter(w => w.extra && w.extra.endsWith("|new")).forEach(w => scheduleSenses(w.en, saved.level));
         saved.cursor = level.next;
         saved.cursorWord = null;
         wordAt(saved.cursor).then(w => { if (w) { saved.cursorWord = w; saveState(); } });

@@ -1,0 +1,17 @@
+{
+ "note": "Words added to the list after release, in order. Players who already passed their place get them in the queue. Add new ones at the end with the next id and bump ADDED_VERSION in game.js.",
+ "items": [
+  [
+   "making",
+   1
+  ],
+  [
+   "trying",
+   2
+  ],
+  [
+   "thinking",
+   3
+  ]
+ ]
+}
