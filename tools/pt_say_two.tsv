@@ -105,17 +105,13 @@ detailed	detalhou, detalhado
 ticket	ingresso, multa
 branch	galho, filial, ramificar
 yard	quintal, jarda
-pool	piscina, sinuca
 switch	trocar, interruptor
 stream	riacho, transmitir
 novel	romance, novo
 sentence	frase, pena, sentenciar
 plot	enredo, terreno, conspirar
 bond	vínculo, título, unir-se
-grant	conceder, bolsa
 shift	turno, mudar
-strike	greve, bater
-pack	pacote, matilha, fazer as malas
 cook	cozinhar, cozinheiro
 wave	onda, acenar
 row	fila, remar
@@ -648,15 +644,10 @@ taste	gosto, provar
 fuel	combustível, abastecer
 shape	forma, moldar
 rain	chuva, chover
-warm	quente, aquecer
-border	fronteira, fazer fronteira
 crowd	multidão, lotar
 email	e-mail, mandar e-mail
-joke	piada, brincar
-mistake	erro, confundir
 route	rota, encaminhar
 storm	tempestade, invadir
-chain	corrente, acorrentar
 fake	falso, fingir
 task	tarefa, encarregar
 phase	fase, escalonar
@@ -912,15 +903,12 @@ reference	referência, referenciar
 evil	mal, malvado
 promise	promessa, prometer
 purchase	compra, comprar
-command	comando, comandar
 limit	limite, limitar
 exercise	exercício, exercitar-se
 flow	fluxo, fluir
 loan	empréstimo, emprestar
 appeal	apelo, apelar
-schedule	agenda, agendar
 smoke	fumaça, fumar
-concern	preocupação, preocupar
 finance	finanças, financiar
 debate	debate, debater
 smile	sorriso, sorrir
@@ -1201,7 +1189,6 @@ obviously	obviamente, claramente
 occasionally	de vez em quando, ocasionalmente
 oddly	estranhamente, curiosamente
 openly	abertamente, publicamente
-originally	originalmente, no início
 partially	parcialmente, em parte
 particularly	principalmente, especialmente
 partly	em parte, parcialmente
@@ -1269,7 +1256,6 @@ strongly	fortemente, muito
 subconsciously	inconscientemente, no subconsciente
 subsequently	depois, posteriormente
 substantially	consideravelmente, bastante
-suddenly	de repente, repentinamente
 sufficiently	suficientemente, o bastante
 suitably	adequadamente, de forma apropriada
 surely	com certeza, certamente
@@ -1315,7 +1301,6 @@ disturbing	perturbador, preocupante
 encouraging	animador, encorajador
 exhausting	exaustivo, cansativo
 freezing	muito frio, gelado
-good-looking	bonito, atraente
 gripping	envolvente, emocionante
 hard-working	trabalhador, esforçado
 intriguing	intrigante, curioso
@@ -1379,11 +1364,9 @@ devastation	devastação, destruição
 directions	direções, instruções
 down-to-earth	pé no chão, realista
 duty-free	livre de impostos, free shop
-ending	final, fim
 enjoyment	prazer, diversão
 expenses	despesas, gastos
 face-to-face	pessoalmente, cara a cara
-facilities	instalações, estrutura
 farming	agricultura, criação
 faultless	impecável, perfeito
 fighting	briga, combate
@@ -1440,7 +1423,6 @@ redevelop	revitalizar, reformar
 redevelopment	revitalização, reforma
 refreshments	lanches, bebidas
 regain	recuperar, reconquistar
-regarding	sobre, a respeito de
 remains	restos, ruínas
 renovation	reforma, renovação
 rip-off	roubo, imitação
@@ -1495,7 +1477,6 @@ unwise	imprudente, insensato
 up-to-date	atualizado, moderno
 weekly	semanal, semanalmente
 well-built	forte, bem construído
-well-known	conhecido, famoso
 well-off	rico, bem de vida
 working-class	de classe trabalhadora, operário
 would-be	aspirante, suposto
@@ -1912,3 +1893,57 @@ proper	adequado, correto
 quarter	quarto, trimestre, bairro
 joint	conjunto, articulação, baseado
 mix	misturar, mistura
+warm	quente, caloroso, aquecer
+border	fronteira, borda, fazer fronteira
+command	comando, ordem, comandar
+crew	tripulação, equipe
+labour	trabalho, mão de obra, trabalhista
+profit	lucro, lucrar
+proof	prova, comprovante
+suited|past	combinou, conveio
+appearance	aparência, aparição
+attorney	advogado, procurador
+originally	originalmente
+suddenly	de repente
+domestic	doméstico, nacional
+jump	pular, salto
+launch	lançar, lançamento
+native	nativo, natural
+ending	final
+express	expressar, expresso
+girlfriend	namorada, amiga
+joke	piada, brincadeira, brincar
+appealed|past	apelou, atraiu
+entry	entrada, registro, inscrição
+regarding	sobre
+golden	dourado, de ouro
+well-known	conhecido
+good-looking	bonito
+grant	conceder, bolsa, subsídio
+mistake	erro, engano, confundir
+pool	piscina, sinuca, reunir
+schedule	agenda, horário, agendar
+squad	esquadrão, elenco, equipe
+teach	ensinar, dar aula
+taught|past	ensinou, deu aula
+comfortable	confortável, à vontade
+concern	preocupação, preocupar, dizer respeito a
+emotional	emocional, emotivo
+facilities	instalações
+laugh	rir, risada
+leg	perna, etapa
+lunch	almoço, almoçar
+pack	pacote, fazer as malas, matilha
+perform	realizar, apresentar-se, atuar
+performed|past	realizou, apresentou-se, atuou
+snow	neve, nevar
+strike	greve, bater, atacar
+struck|past	bateu, atacou
+advance	avançar, avanço, adiantamento
+chain	corrente, rede, acorrentar
+confidence	confiança, autoconfiança
+maintain	manter, sustentar
+maintained|past	manteve, sustentou
+measure	medir, medida
+numerous	numeroso, inúmeros
+split	dividir, separar-se, rachar
