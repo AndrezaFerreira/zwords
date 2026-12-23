@@ -129,3 +129,4 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - **Palavra nova no meio da lista:** acrescentar em data/game/added.json (próximo número) e subir ADDED_VERSION em game.js. Quem já passou daquela posição recebe a palavra na fila das próximas fases.
 - Saíram da lista na revisão com agentes: ad banded barred centred gifted gunned jacked spirited stocked structured 
 - license (americana) saiu porque licence já está na lista; licensed saiu junto, porque a base licence não tem verbo na tela.
+- Saíram da lista na revisão com agentes: adventured concreted flowered geared license licensed loosed math outputted petted piloted quitted telephoned wetted 
