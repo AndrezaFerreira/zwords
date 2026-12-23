@@ -53,7 +53,6 @@ current	atual, corrente
 type	tipo, digitar
 turn	virar, vez
 drunk	bêbado
-cell	célula, cela
 bar	bar, barra
 hall	salão, corredor
 floor	chão, andar
@@ -451,14 +450,11 @@ pro	profissional, a favor
 grand	grande, mil
 touched	tocou, comovido
 sweet	doce, fofo
-pop	pop, estourar
 shop	loja, fazer compras
 worried	preocupou-se, preocupado
 fat	gordo, gordura
-ride	andar, carona
 appear	aparecer, parecer
 square	quadrado, praça, elevar ao quadrado
-application	aplicação, inscrição
 rose	rosa
 remained	continuou, ficou
 seated	sentou, sentado
@@ -652,9 +648,7 @@ weather	tempo, resistir
 heat	calor, aquecer
 screen	tela, filtrar
 slow	lento, desacelerar
-traffic	trânsito, traficar
 demand	demanda, exigir
-partner	parceiro, associar-se
 mouth	boca, articular
 surface	superfície, emergir
 fashion	moda, moldar
@@ -915,9 +909,7 @@ groan	gemer
 block	bloco, quarteirão, bloquear
 challenge	desafio, desafiar
 comment	comentário, comentar
-condition	condição, condicionar
 attempt	tentativa, tentar
-exchange	troca, trocar
 distance	distância, distanciar
 interview	entrevista, entrevistar
 murder	assassinato, assassinar
@@ -1009,8 +1001,6 @@ missed|past	sentiu falta, perdeu, errou
 led|past	liderou, levou a
 held|past	segurou, manteve, realizou
 dropped|past	deixou cair, deixou
-grew|past	cresceu, ficou
-grown|past	crescido, ficado
 caught|past	pegou, entendeu
 threw|past	jogou, deu
 thrown|past	jogado, dado
@@ -1049,7 +1039,6 @@ dues	mensalidade
 cleaner	produto de limpeza, lavanderia
 craving	desejo, vontade
 disagreement	desentendimento
-finding	descoberta, conclusão
 announcement	anúncio, comunicado
 checkout	caixa, check-out
 videotape	fita de vídeo, gravar em vídeo
@@ -1177,14 +1166,12 @@ deliberately	de propósito, deliberadamente
 desperately	desesperadamente, muito
 differently	de outro jeito, diferente
 widely	amplamente, muito
-directly	diretamente, direto
 dramatically	drasticamente, dramaticamente
 eagerly	ansiosamente, com entusiasmo
 effectively	de forma eficaz, na prática
 entirely	totalmente, inteiramente
 equally	igualmente, por igual
 essentially	basicamente, essencialmente
-eventually	finalmente, no final
 evidently	evidentemente, pelo visto
 excitedly	animadamente, com empolgação
 fairly	bastante, de forma justa
@@ -1195,7 +1182,6 @@ formally	formalmente, oficialmente
 formerly	antigamente, anteriormente
 frankly	francamente, com franqueza
 frequently	frequentemente, com frequência
-fully	totalmente, completamente
 generally	geralmente, em geral
 gently	delicadamente, com cuidado
 genuinely	sinceramente, realmente
@@ -1206,7 +1192,6 @@ happily	alegremente, felizes
 hardly	quase não, mal
 harshly	duramente, com severidade
 heavily	muito, pesadamente
-highly	muito, altamente
 honestly	sinceramente, honestamente
 hopefully	tomara que, com sorte
 hopelessly	completamente, perdidamente
@@ -1330,7 +1315,6 @@ thoughtfully	pensativamente, atenciosamente
 tightly	com força, bem apertado
 totally	totalmente, completamente
 tremendously	enormemente, muitíssimo
-truly	realmente, de verdade
 typically	normalmente, tipicamente
 ultimately	no fim, em última análise
 unanimously	por unanimidade, unanimemente
@@ -1432,7 +1416,6 @@ down-to-earth	pé no chão, realista
 duty-free	livre de impostos, free shop
 ending	final, fim
 enjoyment	prazer, diversão
-everybody	todo mundo, todos
 expenses	despesas, gastos
 face-to-face	pessoalmente, cara a cara
 facilities	instalações, estrutura
@@ -1836,3 +1819,39 @@ senior	sênior, idoso, veterano
 addressed|past	tratou de
 competition	competição, concorrência
 easily	facilmente
+thus	assim, portanto
+touch	tocar, toque
+directly	diretamente
+doctor	médico, doutor
+drink	beber, bebida
+grew|past	cresceu, cultivou, ficou
+grown|past	crescido, cultivado, ficado
+notice	perceber, aviso
+overall	geral, no geral
+fully	totalmente
+highly	muito
+effective	eficaz, efetivo
+male	masculino, macho, homem
+eventually	finalmente
+otherwise	senão, de outra forma
+primary	primário, principal
+agency	agência, órgão
+cell	célula, cela, celular
+truly	realmente
+environment	ambiente, meio ambiente
+pop	estourar
+status	situação
+application	aplicação, inscrição, aplicativo
+condition	condição, estado, condicionar
+evening	noite, fim de tarde
+queen	rainha, dama
+exchange	troca, trocar, câmbio
+powerful	poderoso, potente
+finding	descoberta
+ride	andar, passeio, carona
+speech	discurso, fala
+traffic	trânsito, tráfego, traficar
+bottom	fundo, parte de baixo, bunda
+engine	motor, máquina
+everybody	todo mundo
+partner	parceiro, sócio, associar-se
