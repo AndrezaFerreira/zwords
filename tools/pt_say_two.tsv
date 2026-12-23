@@ -61,14 +61,11 @@ store	loja, guardar
 spot	lugar, mancha, avistar
 coach	técnico, ônibus, treinar
 train	trem, treinar
-fan	fã, ventilador
 spring	primavera, mola, saltar
 mobile	celular, móvel
 letter	carta, letra
 degree	grau, diploma
-statement	declaração, extrato
 capital	capital, maiúscula
-stock	estoque, ações
 trial	julgamento, teste
 flight	voo, fuga
 drug	droga, remédio
@@ -76,7 +73,6 @@ mass	massa, missa
 fair	justo, feira
 content	conteúdo, satisfeito
 minute	minuto, minúsculo
-fit	caber, em forma
 trip	viagem, tropeçar
 gas	gás, gasolina
 western	ocidental, faroeste
@@ -637,20 +633,14 @@ box	caixa, encaixotar
 effect	efeito, efetuar
 text	texto, mandar mensagem
 campaign	campanha, fazer campanha
-sort	tipo, classificar
 speed	velocidade, acelerar
 contact	contato, entrar em contato
-link	link, conectar
-tour	turnê, fazer turnê
-gun	arma, atirar em
 author	autor, escrever
 fear	medo, temer
 judge	juiz, julgar
 battle	batalha, lutar
 rule	regra, governar
-master	mestre, dominar
 ship	navio, enviar
-band	banda, unir
 cash	dinheiro, descontar
 commission	comissão, encomendar
 direct	direto, dirigir
@@ -1183,7 +1173,6 @@ curiously	com curiosidade, curiosamente
 daily	diariamente, diário
 decisively	decisivamente, com firmeza
 deeply	profundamente, muito
-definitely	com certeza, definitivamente
 deliberately	de propósito, deliberadamente
 desperately	desesperadamente, muito
 differently	de outro jeito, diferente
@@ -1191,7 +1180,6 @@ widely	amplamente, muito
 directly	diretamente, direto
 dramatically	drasticamente, dramaticamente
 eagerly	ansiosamente, com entusiasmo
-easily	facilmente, com facilidade
 effectively	de forma eficaz, na prática
 entirely	totalmente, inteiramente
 equally	igualmente, por igual
@@ -1224,7 +1212,6 @@ hopefully	tomara que, com sorte
 hopelessly	completamente, perdidamente
 hourly	de hora em hora, por hora
 ideally	o ideal seria, idealmente
-immediately	imediatamente, logo
 immensely	imensamente, muito
 impatiently	impacientemente, com impaciência
 importantly	principalmente, o mais importante
@@ -1308,7 +1295,6 @@ secondly	em segundo lugar, segundo
 secretly	em segredo, secretamente
 sensibly	com bom senso, sensatamente
 separately	separadamente, separado
-seriously	sério, seriamente
 severely	gravemente, severamente
 sharply	bruscamente, rispidamente
 shortly	logo, em breve
@@ -1382,7 +1368,6 @@ existing	existente, atual
 freezing	muito frio, gelado
 good-looking	bonito, atraente
 gripping	envolvente, emocionante
-growing	crescente, em crescimento
 hard-working	trabalhador, esforçado
 intriguing	intrigante, curioso
 leading	principal, líder
@@ -1484,7 +1469,6 @@ ironing	passar roupa, roupa para passar
 killing	assassinato, morte
 laid-back	tranquilo, descontraído
 landing	pouso, patamar
-latest	mais recente, último
 learning	aprendizado, conhecimento
 loathing	aversão, ódio
 longing	saudade, desejo
@@ -1810,3 +1794,45 @@ particular	específico, particular
 conference	conferência, congresso
 female	feminino, fêmea, mulher
 iced|past	gelou, gelado
+section	seção, parte
+sort	tipo, classificar, ordenar
+sorted|past	classificou, ordenou
+travel	viajar, viagem
+immediately	imediatamente
+link	link, ligação, ligar
+sale	venda, liquidação
+throughout	durante todo, por todo
+tour	turnê, passeio, fazer turnê
+agree	concordar, combinar
+agreed|past	concordou, combinou
+definitely	com certeza
+scene	cena, cenário
+statement	declaração, depoimento, extrato
+collection	coleção, coleta
+gun	arma
+search	procurar, busca, pesquisar
+searched|past	procurou, pesquisou
+claim	afirmar, reivindicar
+claimed|past	afirmou, reivindicou
+fit	caber, servir, em forma
+fitted|past	coube, serviu, ajustado
+plus	mais, além disso
+regular	regular, normal
+seriously	sério, seriamente, a sério
+growing	crescente
+hurt	machucar, doer, ferido
+administration	administração, governo
+dance	dançar, dança
+master	mestre, dominar, mestrado
+none	nenhum, ninguém
+stock	estoque, ações, caldo
+band	banda, faixa
+latest	mais recente
+fan	fã, ventilador, leque
+multiple	múltiplo, vários
+operation	operação, cirurgia
+secret	segredo, secreto
+senior	sênior, idoso, veterano
+addressed|past	tratou de
+competition	competição, concorrência
+easily	facilmente
