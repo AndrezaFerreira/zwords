@@ -102,13 +102,11 @@ packed	fez as malas, lotado
 advanced	avançou, avançado
 detailed	detalhou, detalhado
 branch	galho, filial, ramificar
-yard	quintal, jarda
 switch	trocar, interruptor
 novel	romance, novo
 sentence	frase, pena, sentenciar
 plot	enredo, terreno, conspirar
 bond	vínculo, título, unir-se
-shift	turno, mudar
 cook	cozinhar, cozinheiro
 wave	onda, acenar
 row	fila, remar
@@ -652,9 +650,6 @@ prize	prêmio, valorizar
 flag	bandeira, sinalizar
 bottle	garrafa, engarrafar
 index	índice, indexar
-counter	balcão, contrariar
-pattern	padrão, estampar
-calm	calmo, acalmar
 sight	visão, avistar
 peak	pico, atingir o pico
 sample	amostra, provar
@@ -914,10 +909,8 @@ kiss	beijo, beijar
 frame	moldura, emoldurar, incriminar
 afford	ter condições, proporcionar
 detail	detalhe, detalhar
-mess	bagunça, bagunçar
 crown	coroa, coroar
 circle	círculo, circular
-crash	batida, bater
 reform	reforma, reformar
 blind	cego, persiana, cegar
 wet	molhado, molhar
@@ -1129,7 +1122,6 @@ firmly	com firmeza, firmemente
 formally	formalmente, oficialmente
 formerly	antigamente, anteriormente
 frankly	francamente, com franqueza
-frequently	frequentemente, com frequência
 generally	geralmente, em geral
 gently	delicadamente, com cuidado
 genuinely	sinceramente, realmente
@@ -1228,7 +1220,6 @@ separately	separadamente, separado
 severely	gravemente, severamente
 sharply	bruscamente, rispidamente
 shortly	logo, em breve
-significantly	significativamente, bastante
 silently	em silêncio, silenciosamente
 similarly	da mesma forma, de forma parecida
 simultaneously	ao mesmo tempo, simultaneamente
@@ -1247,7 +1238,6 @@ subsequently	depois, posteriormente
 substantially	consideravelmente, bastante
 sufficiently	suficientemente, o bastante
 suitably	adequadamente, de forma apropriada
-surely	com certeza, certamente
 suspiciously	de forma suspeita, com desconfiança
 terribly	terrivelmente, muito mal
 thankfully	felizmente, ainda bem
@@ -1257,7 +1247,6 @@ thoughtfully	pensativamente, atenciosamente
 tightly	com força, bem apertado
 tremendously	enormemente, muitíssimo
 typically	normalmente, tipicamente
-ultimately	no fim, em última análise
 unanimously	por unanimidade, unanimemente
 understandably	compreensivelmente, com razão
 unquestionably	inquestionavelmente, sem dúvida
@@ -1315,12 +1304,10 @@ understanding	compreensão, compreensivo
 well-educated	culto, instruído
 wretched	péssimo, miserável
 advert	anúncio, propaganda
-advertising	publicidade, propaganda
 odds	chances, probabilidades
 ages	um tempão, séculos
 allocation	distribuição, cota
 means	meio, recursos
-anybody	alguém, qualquer um
 astonishment	espanto, surpresa
 backward	para trás, atrasado
 banking	setor bancário, serviços bancários
@@ -1387,7 +1374,6 @@ learning	aprendizado, conhecimento
 loathing	aversão, ódio
 longing	saudade, desejo
 long-time	de longa data, antigo
-manufacturing	fabricação, indústria
 misinterpretation	interpretação errada, mal-entendido
 monthly	mensal, mensalmente
 networking	networking, rede de contatos
@@ -1974,3 +1960,45 @@ nick	apelido, arranhão, roubar
 reasonable	razoável, sensato
 register	registrar, registro, matricular
 registered|past	registrou, matriculou
+rent	aluguel, alugar
+replace	substituir, trocar
+replaced|past	substituiu, trocou
+bunch	monte, cacho, buquê
+chat	conversar, bate-papo
+chemical	químico, produto químico
+fruit	fruta, fruto
+lane	pista, viela
+mess	bagunça
+ultimately	no fim
+parent	pai ou mãe, pais
+representative	representante, deputado
+scheme	esquema, plano, golpe
+shift	turno, mudança, mudar
+storage	armazenamento, depósito
+tight	apertado, firme
+yard	quintal, jarda, pátio
+combat	combate, combater
+counter	balcão, contador, contrariar
+frequently	frequentemente
+anybody	alguém, qualquer um, ninguém
+manufacturing	fabricação
+pattern	padrão, estampa, estampar
+premier	primeiro-ministro, principal
+promote	promover, divulgar
+promoted|past	promoveu, divulgou
+severe	grave, severo
+arrest	prender, prisão
+attend	frequentar, comparecer
+attended|past	frequentou, compareceu
+ban	proibir, proibição
+brilliant	brilhante, genial
+concert	show, concerto
+crash	batida, bater, travar
+crashed|past	bateu, travou
+deputy	vice, delegado
+surely	com certeza
+relief	alívio, ajuda
+roof	telhado, teto
+calm	calmo, calma, acalmar
+significantly	significativamente
+advertising	publicidade
