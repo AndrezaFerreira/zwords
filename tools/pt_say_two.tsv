@@ -112,7 +112,6 @@ wave	onda, acenar
 row	fila, remar
 blow	soprar, golpe
 burnt	queimou, queimado
-bound	destinado, saltar
 managed	gerenciou, conseguiu
 tied	amarrou, empatou
 celebrated	comemorou, famoso
@@ -126,7 +125,6 @@ stable	estável, estábulo
 temple	templo, têmpora
 tip	gorjeta, dica, dar gorjeta
 relative	parente, relativo
-penalty	pena, pênalti
 legend	lenda, legenda
 pitch	arremesso, tom, lançar
 label	etiqueta, gravadora, rotular
@@ -490,12 +488,9 @@ chambered	carregou
 established	estabeleceu, estabelecido
 rushed	apressou-se, apressado
 guitar	violão, guitarra
-sharp	afiado, em ponto
 thin	magro, fino
 proposal	proposta, pedido de casamento
-gear	equipamento, marcha
 chart	gráfico, parada
-extension	extensão, ramal
 mount	montar, monte
 shocked	chocou, chocado
 guaranteed	garantiu, garantido
@@ -658,15 +653,10 @@ tone	tom, tonificar
 finger	dedo, tocar
 rush	pressa, apressar-se
 trick	truque, enganar
-gate	portão, barrar
-harm	dano, prejudicar
 mirror	espelho, refletir
 cloud	nuvem, nublar
-package	pacote, embalar
 shock	choque, chocar
 transition	transição, fazer a transição
-flash	flash, piscar
-trail	trilha, seguir
 rank	posto, classificar
 tag	etiqueta, marcar
 wage	salário, travar
@@ -1205,7 +1195,6 @@ sensibly	com bom senso, sensatamente
 separately	separadamente, separado
 severely	gravemente, severamente
 sharply	bruscamente, rispidamente
-shortly	logo, em breve
 silently	em silêncio, silenciosamente
 similarly	da mesma forma, de forma parecida
 simultaneously	ao mesmo tempo, simultaneamente
@@ -1328,7 +1317,6 @@ face-to-face	pessoalmente, cara a cara
 farming	agricultura, criação
 faultless	impecável, perfeito
 fighting	briga, combate
-fishing	pesca, pescaria
 following	seguinte, após
 fumes	fumaça, gases
 furthest	mais distante, mais longe
@@ -2033,3 +2021,49 @@ appointment	consulta, compromisso, nomeação
 hunt	caçar, caça, procurar
 junior	júnior, mais novo
 initially	inicialmente
+rough	áspero, difícil, aproximado
+smell	cheiro, cheirar
+earn	ganhar, merecer
+earned|past	ganhou, mereceu
+pants	calça, cueca
+partnership	parceria, sociedade
+rape	estupro, estuprar
+regardless	independentemente, mesmo assim
+rescue	resgatar, resgate
+sharp	afiado, nítido, em ponto
+extent	extensão, medida
+format	formato, formatar
+gate	portão, portão de embarque, barrar
+harm	dano, prejudicar, machucar
+harmed|past	prejudicou, machucou
+shortly	logo
+fishing	pesca
+household	família, doméstico
+lesson	lição, aula
+argue	discutir, argumentar
+argued|past	discutiu, argumentou
+atmosphere	atmosfera, clima
+bound	destinado, obrigado, saltar
+contrast	contraste, contrastar
+establish	estabelecer, fundar
+established|past	estabeleceu, estabelecido, fundou
+extension	extensão, ramal, prorrogação
+gear	equipamento, marcha, engrenagem
+loose	solto, frouxo, largo
+moral	moral, lição de moral
+offensive	ofensivo, ofensiva
+package	pacote, encomenda, embalar
+silence	silêncio, silenciar
+thick	grosso, denso
+wash	lavar, lavagem
+castle	castelo, torre
+charity	caridade, instituição beneficente
+curious	curioso, estranho
+flash	clarão, piscar
+penalty	pena, multa, pênalti
+protest	protesto, protestar
+silent	silencioso, calado, mudo
+trail	trilha, rastro, seguir
+assault	agressão, ataque, agredir
+bath	banho, banheira
+chase	perseguir, perseguição
