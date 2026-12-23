@@ -120,7 +120,7 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - **Sair quando a revisão chegar (regra 1):** youse (nº ~26.960, gíria de dialeto, "vocês") e jai (nº ~11.240, traduzida como "jai").
 - **Grafia britânica quando a revisão chegar (regra 2):** traveled → travelled (nº ~1.097).
 - **Frases verbais (23/12):** team up, back up, single out, water down, hand out, black out, care for, run away, go away, walk away, get away, turn back e clear up estão em `tools/pending_phrasal.tsv`, com definição e exemplo, para o futuro jogo de phrasal verbs. Os cards que tinham entrado na página de frases verbais foram retirados.
-- **Removidas na revisão de 22/12:** singled e teamed (só se usam em "single out" e "team up", phrasal verbs); fronted (passado raro; o verbo front saiu da tela). leveled virou levelled (grafia britânica).
+- **Removidas na revisão de 22/12:** singled e teamed (só se usam em "single out" e "team up", phrasal verbs); fronted (passado raro; o verbo front saiu da tela); accounted (só se usa em "account for", phrasal verb). totaled virou totalled. leveled virou levelled (grafia britânica).
 - Tela do passado: depois de mudar o áudio de um passado (pt_say_two.tsv, `palavra|past`), rodar `node tools/past_display.js .` para a linha do passado acompanhar o áudio.
 - Grafia -ise: 37 palavras -ize já tinham a forma -ise na lista (optimize/optimise, baptize/baptise…). Ficaram como estão e saem quando a revisão chegar nelas (lista em tools/ise_dups.txt).
 - Remontagem de um trecho: `python3 splice_pt.py REPO PARTE A B` (na pasta tts) refaz só as palavras A a B do bloco em português e mantém o resto (segundos, em vez de ~75 min).
