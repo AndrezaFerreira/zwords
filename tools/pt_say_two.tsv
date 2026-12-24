@@ -394,7 +394,6 @@ square	quadrado, praça, elevar ao quadrado
 rose	rosa
 remained	continuou, ficou
 seated	sentou, sentado
-apply	aplicar, candidatar-se
 applied	aplicou, candidatou-se
 bridged	uniu
 troubled	incomodou, perturbado
@@ -747,8 +746,6 @@ lie	mentira, mentir, deitar
 brand	marca, marcar
 scale	escala, balança, escalar
 benefit	benefício, beneficiar
-budget	orçamento, orçar
-remain	continuar, ficar
 institute	instituto, instituir
 camp	acampamento, acampar
 correct	correto, corrigir
@@ -1565,15 +1562,9 @@ target	alvo, meta, visar
 agent	agente, representante
 draw	desenhar, puxar, empate
 drew|past	desenhou, puxou, empatou
-enter	entrar, inserir
-entered|past	entrou, inseriu
 foundation	fundação, base
 gain	ganhar, ganho
 memory	memória, lembrança
-prime	principal, primo, preparar
-ring	anel, tocar, ringue
-rise	subir, aumento, levantar-se
-rose|past	subiu, levantou-se
 silver	prata, prateado
 spread	espalhar, passar
 supply	fornecer, oferta, suprimento
@@ -2377,3 +2368,18 @@ wind	vento, dar corda, enrolar
 wound|past	deu corda, enrolou
 count	contar, valer, contagem
 counted|past	contou, valeu
+remain	continuar, restar
+remained|past	continuou, restou
+separated|past	separou, separado
+budget	orçamento, orçar, econômico
+apply	aplicar, candidatar-se, valer
+applied|past	aplicou, candidatou-se, valeu
+enter	entrar, inserir, inscrever-se
+entered|past	entrou, inseriu, inscreveu-se
+prime	principal, primo, nobre
+ring	anel, tocar, ligar
+rang|past	tocou, ligou
+rung|past	tocado, ligado
+rise	subir, aumento, nascer
+risen|past	subido, nascido
+rose|past	subiu, nasceu, levantou-se
