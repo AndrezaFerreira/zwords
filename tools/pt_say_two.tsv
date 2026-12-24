@@ -27,7 +27,6 @@ land	terra, pousar
 stage	palco, fase, encenar
 park	parque, estacionar
 round	redondo, rodada, arredondar
-share	compartilhar, ação
 policy	política, apólice
 bank	banco, margem, depositar
 press	apertar, imprensa
@@ -529,7 +528,6 @@ reason	razão, raciocinar
 market	mercado, comercializar
 experience	experiência, vivenciar
 word	palavra, redigir
-design	design, projetar
 evidence	prova, evidenciar
 rate	taxa, avaliar
 stuff	coisas, encher
@@ -732,11 +730,8 @@ meet	conhecer, encontrar
 fire	fogo, demitir, atirar
 dated|past	namorou, antiquado
 cost	custo, custar
-term	termo, prazo
-position	posição, posicionar
 total	total, totalizar
 film	filme, filmar
-sense	sentido, sentir
 star	estrela, estrelar
 result	resultado, resultar
 value	valor, valorizar
@@ -1007,7 +1002,6 @@ equally	igualmente, por igual
 evidently	evidentemente, pelo visto
 excitedly	animadamente, com empolgação
 fairly	bastante, de forma justa
-finally	finalmente, por fim
 finely	bem picado, finamente
 firmly	com firmeza, firmemente
 formally	formalmente, oficialmente
@@ -1405,7 +1399,6 @@ self	eu
 cut	cortar, corte
 field	campo, área
 rest	descanso, resto, descansar
-site	site, local
 club	clube, boate
 likely	provável, provavelmente
 inside	dentro, interior
@@ -1413,7 +1406,6 @@ return	voltar, devolver, retorno
 test	teste, prova, testar
 view	vista, opinião, ver
 sorry	desculpa, sinto muito, como?
-wish	desejar, desejo
 answer	resposta, responder, atender
 answered|past	respondeu, atendeu
 learned|past	aprendeu, descobriu
@@ -2326,3 +2318,18 @@ fought|past	lutou, brigou
 fine	bem, multa, fino
 hear	ouvir, ficar sabendo
 heard|past	ouviu, ficou sabendo
+term	termo, prazo, período
+site	local
+position	posição, cargo, posicionar
+military	militar, forças armadas
+share	compartilhar, dividir, ação
+shared|past	compartilhou, dividiu
+dead	morto, descarregado
+online	na internet
+sense	sentido, senso, sentir
+member	membro, sócio
+finally	finalmente
+wish	desejar, desejo, queria
+wished|past	desejou, queria
+design	projeto, projetar
+interested|past	interessou, interessado
