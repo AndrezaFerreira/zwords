@@ -2362,3 +2362,27 @@ button {
     flex: 1 1 auto;
     padding: 2px;
 }
+
+/* Is the tapped word in the ZWords vocabulary? */
+.bubble-vocab {
+    display: block;
+    width: fit-content;
+    margin: 0 0 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+.bubble-vocab.in { background: rgba(47, 158, 93, 0.16); color: #2f9e5d; }
+.bubble-vocab.out { background: rgba(140, 140, 150, 0.2); color: inherit; opacity: 0.85; }
+.bubble-vocab[hidden] { display: none; }
+.vocab-pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    vertical-align: middle;
+    background: rgba(140, 140, 150, 0.2);
+}

@@ -1501,6 +1501,47 @@
         if (!examples) examples = fetch("data/listen/examples.json?v=221").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
+    // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
+    let vocab = null;
+    function loadVocab() {
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=1").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        return vocab;
+    }
+    /** true / false, or null while the list cannot be read (offline on first use). */
+    async function inVocab(...words) {
+        const set = await loadVocab();
+        if (!set) return null;
+        return words.filter(Boolean).some(w => set.has(String(w).toLowerCase()));
+    }
+
+    // Words tapped that are NOT in the vocabulary, kept for creating cards later.
+    const OUT_KEY = "zwords-fora-vocabulario";
+    const OutOfVocab = {
+        all() {
+            try { return JSON.parse(localStorage.getItem(OUT_KEY) || "{}"); } catch (e) { return {}; }
+        },
+        add(word, sentence, translation) {
+            const w = String(word || "").toLowerCase();
+            if (!w) return;
+            const list = this.all();
+            const now = new Date().toISOString();
+            const item = list[w] || { word: w, count: 0, first: now, sentences: [] };
+            item.count += 1;
+            item.last = now;
+            if (sentence && !item.sentences.some(x => x.en === sentence) && item.sentences.length < 3) {
+                item.sentences.push({ en: sentence, pt: translation || "" });
+            }
+            list[w] = item;
+            try { localStorage.setItem(OUT_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
+        },
+        /** Still outside the vocabulary (words added to it later drop out of the list). */
+        async current() {
+            const set = await loadVocab();
+            const items = Object.values(this.all());
+            return set ? items.filter(i => !set.has(i.word)) : items;
+        }
+    };
+
     /** "soa como two (dois) · too (também)" */
     function soundsLike(list) {
         return list?.length ? `soa como ${list.map(([w, pt]) => `${w} (${pt})`).join(" · ")}` : "";
@@ -2761,6 +2802,11 @@
         }
 
         if (!target.isPhrase) {
+            const tappedWord = String(span.textContent || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "").toLowerCase();
+            inVocab(tappedWord, target.form, target.key).then(inside => {
+                Bubble.vocab(bubble, inside);
+                if (inside === false) OutOfVocab.add(target.key || tappedWord, fullSentence, fullTranslation);
+            });
             const said = String(span.textContent || "").replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "").toLowerCase();
             loadHomophones().then(table => Bubble.sound(bubble, soundsLike(table[span.dataset.past ? `${said}|past` : span.dataset.plural ? `${said}|plural` : said])));
         }
@@ -2840,7 +2886,7 @@
             const el = document.createElement("div");
             el.className = "bubble";
             el.setAttribute("role", "status");
-            el.innerHTML = `<span class="bubble-label" hidden></span><span class="bubble-text loading">…</span>`;
+            el.innerHTML = `<span class="bubble-label" hidden></span><span class="bubble-vocab" hidden></span><span class="bubble-text loading">…</span>`;
             const pinned = pinnedTab();
             if (pinned) {
                 el.classList.add("pinned");
@@ -2940,7 +2986,18 @@
             place(current);
         }
 
-        return { show, label, fill, fillWords, extra, waiting, hide, sound };
+        /** Small seal: is the word in the ZWords vocabulary? */
+        function vocab(el, inside) {
+            if (current?.el !== el || inside === null || inside === undefined) return;
+            const node = el.querySelector(".bubble-vocab");
+            node.textContent = inside ? "no vocabulário" : "fora do vocabulário";
+            node.classList.toggle("in", inside);
+            node.classList.toggle("out", !inside);
+            node.hidden = false;
+            place(current);
+        }
+
+        return { show, label, fill, fillWords, extra, waiting, hide, sound, vocab };
     })();
 
     function setMode(next) {
@@ -4360,6 +4417,11 @@
             : all;
 
         els.libraryEmpty.hidden = all.length > 0;
+        const vocabSet = await loadVocab();
+        const outside = record => Boolean(vocabSet && !record.phrase && !vocabSet.has(String(record.key).toLowerCase()));
+        OutOfVocab.current().then(list => {
+            $("outOfVocab").textContent = list.length ? `Fora do vocabulário (${list.length})` : "Fora do vocabulário";
+        });
         const profiles = new Map(await Promise.all(filtered.map(async r => [r.key, await wordProfile(r)])));
         completeMissingTranslations(filtered, profiles);
         els.wordList.innerHTML = filtered.map(record => {
@@ -4368,7 +4430,7 @@
             <li>
                 <button type="button" class="word-item" data-key="${escapeHtml(record.key)}">
                     <span class="word-main">
-                        <span class="word-head">${escapeHtml(record.headword)}${profile.pos ? ` <span class="word-pos">${escapeHtml(posLabel(profile.pos))}</span>` : ""}${profile.level ? ` <span class="level-pill level-${profile.level}">${escapeHtml(levelLabel(profile.level))}</span>` : ""}${ZWordsLink.statusOfKey(record.key) ? ` <span class="zw-pill zw-${ZWordsLink.statusOfKey(record.key)}">${ZWordsLink.statusOfKey(record.key) === "known" ? "conhecida" : "aprendendo"}</span>` : ""}</span>
+                        <span class="word-head">${escapeHtml(record.headword)}${profile.pos ? ` <span class="word-pos">${escapeHtml(posLabel(profile.pos))}</span>` : ""}${profile.level ? ` <span class="level-pill level-${profile.level}">${escapeHtml(levelLabel(profile.level))}</span>` : ""}${ZWordsLink.statusOfKey(record.key) ? ` <span class="zw-pill zw-${ZWordsLink.statusOfKey(record.key)}">${ZWordsLink.statusOfKey(record.key) === "known" ? "conhecida" : "aprendendo"}</span>` : ""}${outside(record) ? ` <span class="vocab-pill">fora do vocabulário</span>` : ""}</span>
                         <span class="word-gloss">${escapeHtml(profile.summary || "…")}</span>
                     </span>
                     ${record.contexts.length > 1 ? `<span class="word-count">${record.contexts.length}</span>` : ""}
@@ -4539,6 +4601,37 @@
         link.download = `zwords-palavras-${new Date().toISOString().slice(0, 10)}.json`;
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+    });
+
+    // The words tapped that are not in the vocabulary: shared or copied as plain text,
+    // one per line with the sentence it came from, to create their cards later.
+    $("outOfVocab").addEventListener("click", async () => {
+        const list = (await OutOfVocab.current()).sort((a, b) => a.word.localeCompare(b.word));
+        if (!list.length) {
+            alert("Nenhuma palavra fora do vocabulário ainda. Quando você tocar numa palavra que não está no vocabulário, ela entra nesta lista.");
+            return;
+        }
+        const text = list.map(i => {
+            const s = i.sentences[0];
+            return s ? `${i.word} — ${s.en}${s.pt ? ` (${s.pt})` : ""}` : i.word;
+        }).join("\n");
+        const title = `ZWords: ${list.length} palavras fora do vocabulário`;
+        try {
+            if (navigator.share) { await navigator.share({ title, text: `${title}\n\n${text}` }); return; }
+        } catch (error) {
+            if (error?.name === "AbortError") return;
+        }
+        try {
+            await navigator.clipboard.writeText(`${title}\n\n${text}`);
+            alert(`${list.length} palavras copiadas. Cole na conversa para criarmos os cards.`);
+        } catch (error) {
+            const blob = new Blob([`${title}\n\n${text}\n`], { type: "text/plain" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `zwords-fora-do-vocabulario-${new Date().toISOString().slice(0, 10)}.txt`;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+        }
     });
 
     $("importLibrary").addEventListener("change", async event => {
