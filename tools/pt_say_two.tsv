@@ -150,9 +150,6 @@ gutted	eviscerou, arrasado
 tired	cansou, cansado
 retired	aposentou-se, aposentado
 satisfied	satisfez, satisfeito
-nut	porca, noz
-tablet	tablet, comprimido
-bolt	parafuso, raio
 trunk	tronco, porta-malas
 tire	cansar, pneu
 pad	almofada, bloco
@@ -893,7 +890,6 @@ fairly	bastante, de forma justa
 finely	bem picado, finamente
 firmly	com firmeza, firmemente
 formally	formalmente, oficialmente
-frankly	francamente, com franqueza
 generally	geralmente, em geral
 genuinely	sinceramente, realmente
 globally	mundialmente, globalmente
@@ -1013,7 +1009,6 @@ demanding	exigente, puxado
 distressing	angustiante, perturbador
 disturbing	perturbador, preocupante
 exhausting	exaustivo, cansativo
-freezing	muito frio, gelado
 gripping	envolvente, emocionante
 hard-working	trabalhador, esforçado
 intriguing	intrigante, curioso
@@ -1105,7 +1100,6 @@ postal	postal, dos correios
 premises	instalações, local
 prosecution	acusação, processo
 readjust	reajustar, readaptar-se
-recreation	lazer, recreação
 recruitment	recrutamento, contratação
 redevelop	revitalizar, reformar
 redevelopment	revitalização, reforma
@@ -2753,3 +2747,40 @@ foul	sujo, desagradável, falta
 hack	hackear, cortar, truque
 hacked|past	hackeou, cortou
 lamp	luminária
+frankly	francamente
+freezing	muito frio
+slim	magro, mínimo
+spam	lixo eletrônico
+stack	pilha, empilhar
+static	estático, chiado
+tablet	comprimido
+tent	barraca
+withdraw	retirar, sacar, recuar
+withdrew|past	retirou, sacou, recuou
+withdrawn|past	retirado, sacado, reservado
+withdrawal	retirada, saque, abstinência
+audit	auditoria, auditar
+backwards	para trás, de costas, ao contrário
+bolt	parafuso, raio, fugir
+bolted|past	fugiu, trancou
+bust	quebrar, flagrar, falido
+busted|past	quebrou, flagrou, pego
+collar	colarinho, coleira
+echo	eco, ecoar
+nut	noz, porca
+line-up	escalação, fila, atrações
+recreation	lazer
+pipeline	oleoduto, gasoduto, em andamento
+placement	colocação, estágio
+shallow	raso, superficial
+sketch	esboço, esboçar, esquete
+spite	rancor, apesar de
+sponsor	patrocinador, patrocinar, padrinho
+cannabis	maconha
+cloth	pano, tecido
+container	recipiente
+differ	ser diferente, discordar
+differed|past	diferiu, discordou
+eager	ansioso, ávido
+elect	eleger, escolher
+elected|past	elegeu, escolheu
