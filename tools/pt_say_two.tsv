@@ -171,8 +171,6 @@ restricted	restringiu, restrito
 neglected	negligenciou, abandonado
 forged	forjou, falsificado
 flushed	deu descarga, corado
-hatch	escotilha, chocar
-lace	renda, cadarço
 pupil	aluno, pupila
 bash	festa, golpe
 exhaust	escapamento, esgotar
@@ -185,7 +183,6 @@ pitcher	jarra, arremessador
 stall	barraca, enguiçar
 faint	fraco, desmaiar
 mold	molde, mofo
-token	ficha, sinal
 royalty	realeza, direitos autorais
 psychic	vidente, psíquico
 deliberate	deliberado, deliberar
@@ -850,7 +847,6 @@ fairly	bastante, de forma justa
 finely	bem picado, finamente
 generally	geralmente, em geral
 genuinely	sinceramente, realmente
-globally	mundialmente, globalmente
 harshly	duramente, com severidade
 heavily	muito, pesadamente
 honestly	sinceramente, honestamente
@@ -1068,7 +1064,6 @@ surfing	surfe, navegação
 sweets	doces, balas
 teaching	ensino, ensinamento
 telly	TV, televisão
-basics	o básico, noções básicas
 till	até, caixa
 times	vezes, tempos
 timing	momento certo, sincronia
@@ -3161,3 +3156,36 @@ outright	total, completamente, abertamente
 oversight	supervisão, descuido
 reset|past	redefiniu, redefinido, reiniciou
 sage	sábio, sálvia
+shave	barbear, raspar
+shaved|past	barbeou, raspou
+startup	empresa iniciante
+straightforward	simples, direto
+superstar	superestrela
+thoughtful	atencioso, pensativo
+vicious	cruel, violento
+zoom	dar zoom, passar voando
+zoomed|past	deu zoom, passou voando
+decree	decreto, decretar
+despair	desespero, desesperar-se
+despaired|past	desesperou-se
+drift	ficar à deriva, vagar
+drifted|past	ficou à deriva, vagou
+dye	tinta, tingir
+hatch	escotilha, chocar, bolar
+hatched|past	chocou, bolou
+lace	renda, cadarço, amarrar
+maiden	donzela, inaugural, de solteira
+nap	cochilar, cochilo
+nickel	níquel, moeda de cinco centavos
+pardon	desculpar, perdão, perdoar
+pardoned|past	desculpou, perdoou
+quiz	teste, questionar
+remedy	remédio, corrigir
+replay	repetição, repetir
+scented|past	perfumado
+slate	ardósia, programar
+globally	mundialmente
+basics	o básico
+surge	aumento repentino, surto, disparar
+surged|past	disparou
+token	ficha, sinal, simbólico
