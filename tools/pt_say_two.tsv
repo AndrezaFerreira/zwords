@@ -159,7 +159,6 @@ bat	morcego, taco, bater
 cape	capa, cabo
 bass	baixo, robalo
 palm	palma, palmeira
-pole	poste, polo
 tap	torneira, bater de leve
 cock	galo, pênis
 pound	libra, bater
@@ -168,7 +167,6 @@ vessel	embarcação, vaso
 weed	erva daninha, maconha
 stroke	derrame, golpe
 clip	clipe, cortar
-pussy	gatinho, vagina
 relate	relacionar, contar
 blessed	abençoou, abençoado
 sink	afundar, pia
@@ -658,14 +656,10 @@ shield	escudo, proteger
 stem	caule, resultar de
 mature	maduro, amadurecer
 pin	alfinete, prender
-pit	poço, opor
-tune	melodia, afinar
 panic	pânico, entrar em pânico
-powder	pó, pulverizar
 shelter	abrigo, proteger
 trigger	gatilho, desencadear
 copyright	direitos autorais, registrar direitos autorais
-warrant	mandado, garantir
 burden	carga, sobrecarregar
 charter	carta, fretar
 rip	rasgar
@@ -701,7 +695,6 @@ worn	gasto
 worn|past	usado
 varied|past	variou, variado
 related|past	relacionou, relacionado
-venture	arriscar, empreendimento
 brush	escova, escovar
 discipline	disciplina, disciplinar
 photograph	foto, fotografar
@@ -1065,7 +1058,6 @@ finally	finalmente, por fim
 finely	bem picado, finamente
 firmly	com firmeza, firmemente
 formally	formalmente, oficialmente
-formerly	antigamente, anteriormente
 frankly	francamente, com franqueza
 generally	geralmente, em geral
 gently	delicadamente, com cuidado
@@ -1088,7 +1080,6 @@ indefinitely	indefinidamente, por tempo indeterminado
 independently	de forma independente, sozinho
 individually	individualmente, separadamente
 informally	informalmente, de modo informal
-instantly	na hora, instantaneamente
 intensely	intensamente, extremamente
 invariably	sempre, invariavelmente
 jealously	com ciúme, com inveja
@@ -1167,7 +1158,6 @@ strangely	estranhamente, curiosamente
 strictly	estritamente, rigorosamente
 strongly	fortemente, muito
 subconsciously	inconscientemente, no subconsciente
-subsequently	depois, posteriormente
 substantially	consideravelmente, bastante
 sufficiently	suficientemente, o bastante
 suitably	adequadamente, de forma apropriada
@@ -1204,7 +1194,6 @@ charming	charmoso, encantador
 conceited	convencido, metido
 dazzling	deslumbrante, ofuscante
 demanding	exigente, puxado
-disgusting	nojento, repugnante
 distressing	angustiante, perturbador
 disturbing	perturbador, preocupante
 encouraging	animador, encorajador
@@ -2190,3 +2179,27 @@ auction	leilão, leiloar
 copper	cobre, de cobre
 dispute	disputa, contestar
 disputed|past	contestou
+passage	passagem, trecho
+pit	poço, caroço, opor
+tune	melodia, afinar, sintonizar
+encounter	encontrar, encontro
+terror	terror, terrorismo
+venture	arriscar, empreendimento, avançar
+ventured|past	arriscou, avançou
+virtually	praticamente, virtualmente
+powder	pó, pó de arroz, pulverizar
+powdered|past	pulverizou, em pó
+dirt	sujeira, terra
+gather	reunir, colher
+gathered|past	reuniu, colheu
+lazy	preguiçoso, negligente
+pat	tapinha, dar tapinhas
+formerly	antigamente
+pussy	gatinho
+warrant	mandado, garantir, justificar
+warranted|past	garantiu, justificou
+essay	redação, ensaio
+instantly	na hora
+subsequently	depois
+disgusting	nojento
+pole	poste, vara, polo
