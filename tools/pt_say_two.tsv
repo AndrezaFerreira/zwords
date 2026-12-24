@@ -144,7 +144,6 @@ crop	colheita, cortar
 yield	ceder, render
 peer	colega, espiar
 abstract	abstrato, resumo
-spray	spray, borrifar
 dove	mergulhou, pomba
 accomplished	realizou, talentoso
 scared	assustou, assustado
@@ -584,7 +583,6 @@ crush	esmagar, paixão
 patch	remendo, consertar
 coin	moeda, cunhar
 ram	carneiro, bater
-collapse	colapso, desabar
 biased|past	influenciou, tendencioso
 chilled|past	esfriou, gelado
 substitute	substituto, substituir
@@ -621,15 +619,12 @@ hood	capuz, capô
 holder	suporte, titular
 villa	casa de campo
 privileged|past	privilegiado
-patent	patente, patentear
-traced|past	rastreou
 adopted|past	adotou, adotado
 overnight	durante a noite, da noite para o dia
 hammer	martelo, martelar
 exhibit	exibir, exposição
 lease	aluguel, alugar
 leased|past	alugou
-proceed	prosseguir
 indigenous	indígena
 reflection	reflexo, reflexão
 barrel	barril, cano
@@ -982,7 +977,6 @@ reluctantly	de má vontade, relutantemente
 respectfully	respeitosamente, com respeito
 rightly	com razão, corretamente
 rudely	com grosseria, grosseiramente
-sadly	infelizmente, tristemente
 satisfactorily	satisfatoriamente, bem
 scarcely	mal, quase não
 secondly	em segundo lugar, segundo
@@ -1133,7 +1127,6 @@ outgoings	despesas, gastos
 out-of-date	desatualizado, vencido
 postal	postal, dos correios
 premises	instalações, local
-proceedings	processo, procedimentos
 prosecution	acusação, processo
 readjust	reajustar, readaptar-se
 recreation	lazer, recreação
@@ -1958,7 +1951,6 @@ bacteria	bactérias
 confusion	confusão, desordem
 nerve	nervo, coragem
 partially	parcialmente
-qualify	qualificar, classificar-se
 qualified|past	qualificou, qualificado, classificou-se
 raid	invasão, invadir, batida
 trace	rastrear, vestígio, traçar
@@ -1967,14 +1959,11 @@ acknowledged|past	reconheceu, admitiu
 advisory	consultivo, aviso
 bare	nu, descalço, mínimo
 bias	preconceito, influenciar, inclinação
-chill	frio, esfriar, sentir frio
-clue	pista, dica
 costume	fantasia, traje
 grain	grão, cereal
 rival	rival, competir
 significance	significado, importância
 suite	suíte, conjunto
-attendance	presença, assistência
 simultaneously	ao mesmo tempo
 underlying	de fundo
 piss	mijar, urina
@@ -2581,3 +2570,25 @@ commentary	comentário, narração
 corn	milho, calo
 dealer	comerciante, traficante
 distant	distante
+qualify	qualificar, classificar-se, ter direito
+sandy	arenoso, cheio de areia
+traced|past	rastreou, traçou
+basement	porão, subsolo
+carpet	tapete, carpete
+chill	frio, esfriar, calafrio
+clue	pista, dica, ideia
+collapse	colapso, desabar, desmaiar
+collapsed|past	desabou, desmaiou
+examine	examinar, analisar
+examined|past	examinou, analisou
+grid	grade, rede
+patent	patente, patentear
+sadly	infelizmente, tristemente
+proceedings	processo, sessão
+proceed	prosseguir, dirigir-se
+rifle	fuzil
+soap	sabão, sabonete
+spray	borrifar
+verse	verso, estrofe
+vintage	antigo
+attendance	presença, público
