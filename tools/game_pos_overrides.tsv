@@ -6,8 +6,8 @@ second	segundo (ordem)	a
 case	caso	s
 enough	suficiente (quantidade)	a
 white	branco	a
-least	pelo menos	d
-mind	mente	s
+least	pelo menos (no mínimo)	d
+mind	mente (pensamento)	s
 pretty	bonita	a
 bit	pouco	o
 past	passado	s
@@ -25,7 +25,7 @@ even	par (número)	s
 left	sobrando (restante)	a
 live	ao vivo	a
 once	assim que (quando)	o
-course	claro	o
+course	claro (com certeza)	o
 past	depois de (horas)	o
 light	leve (peso)	a
 current	corrente (fluxo)	s
@@ -467,7 +467,7 @@ absolutely	absolutamente	d
 accidentally	sem querer	d
 accurately	com precisão	d
 actively	ativamente	d
-actually	na verdade	d
+actually	na verdade (corrigindo)	d
 additionally	além disso	d
 adequately	adequadamente	d
 aggressively	agressivamente	d
@@ -787,7 +787,7 @@ amusing	divertido	a
 annoying	irritante	a
 appalling	terrível	a
 astonishing	surpreendente	a
-working	de trabalho	a
+working	de trabalho (condições)	a
 bad-tempered	mal-humorado	a
 willing	disposto	a
 boiling	fervendo	a
@@ -962,7 +962,7 @@ faultless	impecável	a
 fighting	briga	s
 first-floor	do primeiro andar	a
 fishing	pesca	s
-following	seguinte	a
+following	seguinte (próximo)	a
 onwards	em diante	d
 full-time	em tempo integral	a
 fumes	fumaça	s
