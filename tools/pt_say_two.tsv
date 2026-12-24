@@ -73,7 +73,6 @@ plane	avião, plano
 web	internet, teia
 arm	braço, armar
 grade	nota, série, classificar
-duty	dever, imposto
 fly	voar, mosca
 bear	urso, suportar
 firm	firme, empresa
@@ -407,7 +406,6 @@ develop	desenvolver, revelar
 stressed	estressou, estressado
 mixed	misturou, misto
 medicine	remédio, medicina
-vice	vice, vício
 mooned	devaneou
 appealed	apelou
 crowded	lotou, lotado
@@ -1616,8 +1614,6 @@ mail	correio, correspondência, enviar
 massive	enorme, maciço
 entirely	totalmente
 pair	par, casal, emparelhar
-proper	adequado, correto
-quarter	quarto, trimestre, bairro
 joint	conjunto, articulação, baseado
 mix	misturar, mistura
 warm	quente, caloroso, aquecer
@@ -2395,3 +2391,9 @@ edged|past	avançou devagar
 iron	ferro, ferro de passar, passar roupa
 armed|past	armou, armado
 core	núcleo, miolo, essencial
+proper	adequado, correto, de verdade
+quarter	quarto, quinze, trimestre
+anywhere	em qualquer lugar, em algum lugar, em lugar nenhum
+passing	passagem, falecimento
+duty	dever, imposto, plantão
+vice	vício
