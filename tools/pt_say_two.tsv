@@ -123,7 +123,6 @@ premium	prêmio, de primeira
 tear	rasgar, lágrima
 spell	soletrar, feitiço
 refuse	recusar, lixo
-foster	promover, adotivo
 odd	estranho, ímpar
 sake	por causa de, saquê
 screwed	parafusou, ferrou-se
@@ -575,7 +574,6 @@ root	raiz, enraizar
 angle	ângulo, inclinar
 pace	ritmo, andar de um lado para o outro
 ease	facilidade, aliviar
-flood	enchente, inundar
 trap	armadilha, prender
 bang	estrondo, bater
 ruin	ruína, arruinar
@@ -1888,13 +1886,11 @@ poll	pesquisa, votação
 stretch	esticar, alongar, trecho
 stretched|past	esticou, alongou
 extend	estender, prorrogar, ampliar
-extended|past	estendeu, prorrogou
 progressive	progressista, progressivo
 rally	comício, manifestação, reunir
 sum	soma, quantia, somar
 swing	balançar, balanço, gingado
 tail	rabo, coroa, seguir
-alert	alerta, alertar
 commit	cometer, comprometer-se
 compensation	indenização, compensação, remuneração
 crossing	travessia, faixa de pedestres, cruzamento
@@ -2490,3 +2486,13 @@ input	entrada, contribuição, inserir
 ought	deveria
 removal	remoção, mudança
 rep	representante, repetição
+extended|past	estendeu, prorrogou, ampliou
+flood	enchente, inundar, enxurrada
+swung|past	balançou, balançado
+lover	amante, apaixonado
+alert	alerta, atento, alertar
+column	coluna
+committed|past	cometeu, comprometeu-se, comprometido
+composition	composição, redação
+foster	promover, adotivo, acolher
+fostered|past	promoveu, acolheu
