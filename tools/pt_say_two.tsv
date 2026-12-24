@@ -151,12 +151,9 @@ tired	cansou, cansado
 retired	aposentou-se, aposentado
 satisfied	satisfez, satisfeito
 buck	dólar, cervo
-drone	drone, zangão
 sore	dolorido, ferida
 gig	show, bico
 harbour	porto, abrigar
-crude	bruto, cru
-outlet	tomada, saída
 mob	multidão, máfia
 bored	entediou, entediado
 delighted	encantou, encantado
@@ -828,7 +825,6 @@ hearing	audição, audiência
 rotation	rotação, rodízio
 termination	rescisão, término
 worthless	sem valor, inútil
-kindness	gentileza, bondade
 piercing	piercing, penetrante
 sellout	vendido, ingressos esgotados
 unnamed	sem nome, anônimo
@@ -882,7 +878,6 @@ evidently	evidentemente, pelo visto
 excitedly	animadamente, com empolgação
 fairly	bastante, de forma justa
 finely	bem picado, finamente
-firmly	com firmeza, firmemente
 generally	geralmente, em geral
 genuinely	sinceramente, realmente
 globally	mundialmente, globalmente
@@ -1026,7 +1021,6 @@ backward	para trás, atrasado
 banking	setor bancário, serviços bancários
 wavelength	sintonia, comprimento de onda
 bombing	bombardeio, atentado
-camping	camping, acampamento
 carelessness	descuido, desatenção
 centigrade	Celsius, centígrado
 changeable	instável, variável
@@ -1088,7 +1082,6 @@ out-of-date	desatualizado, vencido
 postal	postal, dos correios
 prosecution	acusação, processo
 readjust	reajustar, readaptar-se
-recruitment	recrutamento, contratação
 redevelop	revitalizar, reformar
 redevelopment	revitalização, reforma
 refreshments	lanches, bebidas
@@ -2839,3 +2832,38 @@ arrange	organizar, arrumar, combinar
 arranged|past	organizou, arrumou, combinou
 behave	agir, comportar-se
 behaved|past	agiu, comportou-se
+borrow	pegar emprestado
+borrowed|past	pegou emprestado
+clerk	balconista, escriturário
+cottage	casa de campo
+crude	grosseiro, tosco, bruto
+dash	correr, pitada, travessão
+dashed|past	correu
+disposal	descarte, disposição
+donation	doação
+drone	zangão
+escort	escolta, escoltar
+interim	interino, provisório
+jerk	idiota, puxão, puxar
+kindness	gentileza
+firmly	com firmeza
+camping	acampamento
+recruitment	recrutamento
+minus	menos, sinal de menos, ponto negativo
+outlet	saída, tomada, loja de fábrica
+pause	pausa, pausar
+pledge	prometer, promessa
+slice	fatia, fatiar
+asylum	asilo, hospício
+cluster	grupo, agrupar-se
+clustered|past	agrupou-se
+consistency	consistência
+denial	negação, recusa
+dock	doca, atracar
+freight	frete, carga
+instrumental	fundamental
+insult	insulto, ofender
+insulted|past	ofendeu, ofendido
+neat	arrumado, legal
+outbreak	surto, início
+probe	sonda, investigação, investigar
