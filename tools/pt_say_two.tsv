@@ -150,8 +150,6 @@ gutted	eviscerou, arrasado
 tired	cansou, cansado
 retired	aposentou-se, aposentado
 satisfied	satisfez, satisfeito
-tire	cansar, pneu
-pad	almofada, bloco
 buck	dólar, cervo
 drone	drone, zangão
 sore	dolorido, ferida
@@ -873,7 +871,6 @@ curiously	com curiosidade, curiosamente
 daily	diariamente, diário
 decisively	decisivamente, com firmeza
 deeply	profundamente, muito
-deliberately	de propósito, deliberadamente
 desperately	desesperadamente, muito
 differently	de outro jeito, diferente
 widely	amplamente, muito
@@ -886,7 +883,6 @@ excitedly	animadamente, com empolgação
 fairly	bastante, de forma justa
 finely	bem picado, finamente
 firmly	com firmeza, firmemente
-formally	formalmente, oficialmente
 generally	geralmente, em geral
 genuinely	sinceramente, realmente
 globally	mundialmente, globalmente
@@ -915,7 +911,6 @@ medically	do ponto de vista médico, medicamente
 moderately	moderadamente, razoavelmente
 modestly	modestamente, de forma simples
 mostly	principalmente, na maioria
-namely	ou seja, a saber
 naturally	naturalmente, claro
 neatly	com capricho, de forma organizada
 nervously	nervosamente, com nervosismo
@@ -938,7 +933,6 @@ practically	praticamente, na prática
 predominantly	predominantemente, principalmente
 preferably	de preferência, preferencialmente
 presently	atualmente, daqui a pouco
-privately	em particular, de forma privada
 promptly	imediatamente, pontualmente
 proudly	com orgulho, orgulhosamente
 quietly	em silêncio, baixinho
@@ -954,7 +948,6 @@ rudely	com grosseria, grosseiramente
 satisfactorily	satisfatoriamente, bem
 scarcely	mal, quase não
 secondly	em segundo lugar, segundo
-secretly	em segredo, secretamente
 sensibly	com bom senso, sensatamente
 sharply	bruscamente, rispidamente
 silently	em silêncio, silenciosamente
@@ -985,7 +978,6 @@ understandably	compreensivelmente, com razão
 unquestionably	inquestionavelmente, sem dúvida
 unreasonably	de forma irracional, excessivamente
 unwillingly	sem vontade, a contragosto
-utterly	completamente, totalmente
 vitally	extremamente, vitalmente
 warmly	calorosamente, bem agasalhado
 wildly	loucamente, descontroladamente
@@ -1094,7 +1086,6 @@ whatsoever	nenhum, absolutamente
 outgoings	despesas, gastos
 out-of-date	desatualizado, vencido
 postal	postal, dos correios
-premises	instalações, local
 prosecution	acusação, processo
 readjust	reajustar, readaptar-se
 recruitment	recrutamento, contratação
@@ -2811,3 +2802,40 @@ gut	intestino, intuição, destruir
 gutted|past	destruiu, arrasado
 heck	droga, diabos
 keeper	guardião, goleiro
+mega	enorme
+deliberately	de propósito
+namely	ou seja
+utterly	completamente
+premises	instalações
+resignation	demissão, resignação
+slam	bater, fechar com força, criticar
+slammed|past	bateu, fechou com força, criticou
+starter	entrada, partida
+subscribe	assinar, inscrever-se
+subscribed|past	assinou, inscreveu-se
+tire	cansar
+voltage	voltagem
+delicate	delicado, fino, sutil
+loser	perdedor, fracassado
+massage	massagem, massagear
+notably	especialmente, de forma notável
+pad	almofada, bloco, acolchoar
+padded|past	acolchoou, acolchoado
+sail	vela, velejar, navegar
+sailed|past	velejou, navegou
+sheer	puro, íngreme, transparente
+stark	gritante, duro, austero
+formally	formalmente, oficialmente
+privately	em particular, em segredo
+secretly	em segredo
+sympathy	compaixão, solidariedade, condolências
+tan	bronzeado, bege, bronzear-se
+tanned|past	bronzeou-se, bronzeado
+whip	chicote, bater, chicotear
+whipped|past	bateu, chicoteou
+wipe	limpar, lenço umedecido
+acute	agudo, aguçado
+arrange	organizar, arrumar, combinar
+arranged|past	organizou, arrumou, combinou
+behave	agir, comportar-se
+behaved|past	agiu, comportou-se
