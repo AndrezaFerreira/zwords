@@ -129,11 +129,8 @@ bat	morcego, taco, bater
 cape	capa, cabo
 bass	baixo, robalo
 palm	palma, palmeira
-tap	torneira, bater de leve
 cock	galo, pênis
 vessel	embarcação, vaso
-weed	erva daninha, maconha
-stroke	derrame, golpe
 clip	clipe, cortar
 relate	relacionar, contar
 blessed	abençoou, abençoado
@@ -453,9 +450,7 @@ default	padrão, inadimplência
 fool	bobo, enganar
 carrier	transportadora, operadora
 succeed	conseguir, suceder
-bloody	sangrento, maldito
 awkward	desajeitado, constrangedor
-overcome	superar
 overcame	superou
 hilarious	hilário
 submit	enviar, submeter-se
@@ -464,7 +459,6 @@ tuned	afinou, sintonizou
 corps	corpo
 pumped	bombeou, empolgado
 pitted	opôs, sem caroço
-spare	de reserva, poupar
 bold	ousado, negrito
 guardian	guardião, responsável
 played	jogou, tocou
@@ -1930,7 +1924,6 @@ relied|past	dependeu, confiou
 sacrifice	sacrifício, sacrificar
 sole	único, sola, linguado
 worship	adorar, adoração
-butt	bunda, bituca, coronha
 con	golpe, contra, enganar
 filter	filtro, filtrar
 gulf	golfo, abismo
@@ -1942,8 +1935,6 @@ pump	bomba, bombear
 slip	escorregar, deslizar, ficha
 slipped|past	escorregou, deslizou
 stranger	estranho, mais estranho
-tapped|past	bateu de leve
-volunteer	voluntário, voluntariar-se
 auction	leilão, leiloar
 copper	cobre, de cobre
 dispute	disputa, contestar
@@ -2515,3 +2506,21 @@ disabled	com deficiência, desativado
 execution	execução
 worthy	digno, merecedor
 overseas	no exterior, do exterior
+ton	tonelada, monte
+alarm	alarme, despertador, alarmar
+bloody	sangrento, maldito, muito
+butt	bunda, bituca
+intent	intenção, determinado
+peaceful	pacífico, tranquilo
+spare	de reserva, livre, poupar
+tap	torneira, bater de leve, tocar
+tapped|past	bateu de leve, tocou
+volunteer	voluntário, voluntariar-se, oferecer-se
+volunteered|past	voluntariou-se, ofereceu-se
+earnings	ganhos, lucros
+overcome	superar, superado, dominado
+quest	busca, missão
+stroke	derrame, golpe, acariciar
+stunning	deslumbrante, impressionante
+utility	utilidade, serviços
+weed	erva daninha, maconha, capinar
