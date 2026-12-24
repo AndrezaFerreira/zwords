@@ -136,10 +136,8 @@ duck	pato, abaixar-se
 nail	unha, prego, pregar
 bug	inseto, defeito, incomodar
 horn	chifre, buzina
-beam	raio, viga
 lap	colo, volta
 jam	geleia, engarrafamento, emperrar
-stake	estaca, aposta
 crop	colheita, cortar
 yield	ceder, render
 peer	colega, espiar
@@ -1976,15 +1974,12 @@ tier	nível, camada
 admission	admissão, entrada, confissão
 compromise	meio-termo, comprometer, chegar a um meio-termo
 compromised|past	comprometeu, chegou a um meio-termo
-par	par, média
 tackle	enfrentar, derrubar
 tackled|past	enfrentou, derrubou
 timeline	cronograma, linha do tempo
 torture	tortura, torturar, atormentar
 tortured|past	torturou, atormentou
-accent	sotaque, ênfase
 awake	acordado, acordar
-blank	em branco
 conviction	convicção, condenação
 corrupt	corrupto, corromper
 curve	curva, curvar
@@ -2608,3 +2603,13 @@ scratch	arranhar, coçar, arranhão
 scratched|past	arranhou, coçou, raspou
 shade	sombra, tom
 vocal	vocal, franco
+par	nível, média
+stake	estaca, aposta, participação
+strain	pressão, forçar, coar
+strained|past	forçou, coou
+accent	sotaque, acento, ênfase
+beam	raio, viga, sorrir
+blank	em branco, lacuna
+corrupted|past	corrompeu, corrompido
+inventory	inventário, estoque
+mason	pedreiro, maçom
