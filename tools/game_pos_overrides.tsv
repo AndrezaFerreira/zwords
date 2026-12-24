@@ -1,7 +1,7 @@
 # word	sense	code (v verbo, s substantivo, a adjetivo, d advérbio, o outras)
-most	a maioria	o
-being	sendo	v
-same	mesmo	a
+most	a maioria (maior parte)	o
+being	sendo (verbo ser)	v
+same	mesmo (o próprio)	a
 second	segundo	a
 case	caso	s
 enough	suficiente	a
@@ -229,7 +229,7 @@ unassigned	não atribuído	a
 teardrop	gota (formato de lágrima)	s
 rating	avaliação	s
 elevation	altitude	s
-pathway	caminho	s
+pathway	caminho (rota)	s
 humanities	ciências humanas	s
 marking	marca (sinal)	s
 gathering	reunião (encontro)	s

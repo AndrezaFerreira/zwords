@@ -1,6 +1,5 @@
 well	bem, poço
 may	poder, maio
-still	ainda, parado
 even	até, par
 while	enquanto, um tempo
 lot	muito, lote
@@ -345,7 +344,6 @@ known	sabido, conhecido
 should	deveria
 took	pegou, levou
 taken	pegado, levado
-work	trabalho, funcionar
 worked	trabalhou, funcionou
 looked	olhou, pareceu
 made-up	inventado, maquiado
@@ -353,7 +351,6 @@ little	pequeno, pouco
 too	também, demais
 since	desde, já que
 own	próprio, possuir
-used	usou, costumava
 topped	superou
 pleased	agradou, satisfeito
 free	livre, grátis, libertar
@@ -531,11 +528,7 @@ yielded	cedeu, rendeu
 leaned	inclinou, apoiou-se
 leant	inclinou, apoiou-se
 left|past	saiu, deixou
-down	para baixo, derrubar
 man	homem, tripular
-long	longo, ansiar
-part	parte, separar
-state	estado, declarar
 school	escola, ensinar
 end	fim, terminar
 second	segundo, apoiar
@@ -731,7 +724,6 @@ indigenous	indígena
 reflection	reflexo, reflexão
 barrel	barril, cano
 gentle	gentil, suave
-might|past	poderia, força
 support	apoio, apoiar
 company	empresa, companhia
 control	controle, controlar
@@ -992,7 +984,6 @@ fitting	prova, adequado
 recap	resumo, resumir
 sleepless	sem dormir, insone
 underscore	ressaltar, sublinhado
-those	aqueles, aquelas
 abruptly	de repente, bruscamente
 absolutely	absolutamente, com certeza
 actually	na verdade, realmente
@@ -1363,13 +1354,11 @@ being	sendo, ser
 off	desligado, fora, de folga
 take	pegar, levar, tomar
 took|past	pegou, levou, tomou
-taken|past	pegado, levado, tomado
 said|past	disse, dito
 such	tal, tão
 love	amor, amar
 look	olhar, parecer, aparência
 same	mesmo, igual
-around	em volta de, por volta de
 find	encontrar, achar
 found|past	encontrou, encontrado, achou
 help	ajudar, ajuda, socorro
@@ -2292,3 +2281,19 @@ good	bom, bem
 make	fazer, ganhar, deixar
 made|past	fez, feito, ganhou, deixou
 back	de volta, costas, trás
+might|past	poderia
+those	aqueles
+work	trabalho, trabalhar, funcionar
+still	ainda, parado, mesmo assim
+taken|past	pegado, levado, ocupado
+down	para baixo, derrubar, desanimado
+great	ótimo, grande
+home	casa, lar
+long	longo, comprido, muito tempo
+used	usou, costumava, acostumado
+part	parte, peça, separar
+state	estado, declarar
+around	em volta de, por volta de, por aí
+old	velho, antigo
+under	embaixo de, menos de
+game	jogo, partida
