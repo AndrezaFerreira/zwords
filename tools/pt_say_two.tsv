@@ -1450,13 +1450,10 @@ staff	equipe, funcionários
 walk	andar, caminhada, levar para passear
 figure	figura, número, imaginar
 figured|past	imaginou
-loss	perda, derrota
 paper	papel, jornal, trabalho
 whose	de quem, cujo
-towards	em direção a, em relação a
 mark	marca, nota, marcar
 missing	desaparecido, faltando
-offer	oferecer, oferta
 pass	passar, passe, aprovar
 sleep	dormir, sono
 build	construir, montar
@@ -1469,7 +1466,6 @@ wall	parede, muro
 officer	policial, oficial
 walked|past	andou, levou para passear
 passed|past	passou, aprovou
-built|past	construiu, montou
 practice	prática, treino
 rock	pedra, balançar
 charge	cobrar, carregar, acusação
@@ -2349,3 +2345,11 @@ coded|past	codificou, programou
 foreign	estrangeiro, externo
 legal	jurídico
 super	muito
+loss	perda, derrota, prejuízo
+practise	praticar, ensaiar
+practised|past	praticou, ensaiou
+towards	em direção a, em relação a, perto de
+deep	profundo, grave
+offer	oferecer, oferta, promoção
+built|past	construiu, construído, montou
+shall	deverá, vamos

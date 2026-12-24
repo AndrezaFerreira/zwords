@@ -35,8 +35,8 @@ round	rodada (etapa)	s
 fast	jejum (sem comer)	s
 forward	atacante (futebol)	s
 character	caráter (personalidade)	s
-paper	jornal	s
-straight	hétero	a
+paper	jornal (notícias)	s
+straight	hétero (orientação)	a
 cold	resfriado	s
 funny	estranho (esquisito)	a
 content	satisfeito	a
@@ -518,7 +518,7 @@ cruelly	cruelmente	d
 culturally	culturalmente	d
 curiously	com curiosidade	d
 currently	atualmente	d
-daily	diariamente	d
+daily	diariamente (todo dia)	d
 dangerously	perigosamente	d
 decisively	decisivamente	d
 deeply	profundamente	d
@@ -1003,7 +1003,7 @@ installation	instalação	s
 integration	integração	s
 intransitive	intransitivo	a
 investigation	investigação	s
-writing	escrita	s
+writing	escrita (ato de escrever)	s
 ironing	passar roupa	s
 irregular	irregular	a
 irrespective	independentemente	d
