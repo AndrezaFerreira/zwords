@@ -185,9 +185,6 @@ accused	acusou, acusado
 attached	anexou, apegado
 dice	cortar em cubos
 pinch	beliscar, pitada
-liner	transatlântico, delineador
-mortar	argamassa, morteiro
-brook	riacho, tolerar
 compass	bússola, compasso
 hedge	cerca viva, proteger-se
 joker	coringa, piadista
@@ -200,7 +197,6 @@ realisation	percepção, realização
 calf	panturrilha, bezerro
 litter	lixo, ninhada
 mug	caneca, assaltar
-deed	ato, escritura
 deprived	privou, carente
 stranded	encalhou, ilhado
 confused	confundiu, confuso
@@ -518,7 +514,6 @@ upgraded	melhorou, atualizou
 tended	costumava, cuidou de
 fancied	gostou de
 addressed	endereçou, abordou
-bound|past	amarrou
 crush	esmagar, paixão
 patch	remendo, consertar
 coin	moeda, cunhar
@@ -839,7 +834,6 @@ heavily	muito, pesadamente
 honestly	sinceramente, honestamente
 hopelessly	completamente, perdidamente
 hourly	de hora em hora, por hora
-ideally	o ideal seria, idealmente
 immensely	imensamente, muito
 impatiently	impacientemente, com impaciência
 incidentally	aliás, por falar nisso
@@ -3287,3 +3281,27 @@ twitch	tique, contração, tremer
 armoured|past	blindado
 attach	anexar, prender
 attached|past	anexou, prendeu, apegado
+bind	amarrar, ligar
+bound|past	amarrou, destinado, obrigado
+bum	vagabundo, bumbum, filar
+bummed|past	filou, chateado
+butcher	açougueiro, abater, massacrar
+butchered|past	abateu, massacrou
+cue	deixa, sinal, taco
+deed	ação, feito, escritura
+forthcoming	próximo, disponível, aberto
+gore	sangue, violência explícita
+gown	vestido, beca, camisola
+greedy	ganancioso, guloso
+halo	auréola
+infamous	notório
+lifelong	de toda a vida
+liner	forro, transatlântico, delineador
+mortar	argamassa, morteiro, pilão
+unreasonable	absurdo, irracional
+ideally	o ideal seria
+vivid	vívido, vivo
+anticipation	expectativa, antecipação
+beacon	farol, sinalizador
+brook	riacho
+ceramic	cerâmico, cerâmica
