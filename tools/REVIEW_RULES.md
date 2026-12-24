@@ -147,6 +147,6 @@ Para cada palavra, antes das outras regras:
 - Bloco do jogo: "sentido principal (contexto)". Quando a palavra tem dois ou mais blocos, todos os sentidos da tela levam contexto entre parênteses. O áudio não fala o contexto.
 - No jogo, quando os blocos dão match, o app fala o inglês e, em seguida, o português daquele bloco.
 - Particípios com forma britânica e americana (got / gotten, proved / proven): os dois ficam na lista, com a mesma tradução.
-- **Áudio de todas as palavras:** toda palavra e todo bloco do jogo precisa ter áudio em inglês e em português. Se uma palavra que já existe ou que for criada não tiver áudio, gerar o áudio (inglês: `gen_all.py`; português do jogo: `game_pt.py`, que gera o que faltar).
+- **Áudio de todas as palavras:** toda palavra e todo bloco do jogo precisa ter áudio em inglês e em português. Se uma palavra que já existe ou que for criada não tiver áudio, gerar o áudio (inglês: `gen_all.py`; português do jogo: `game_pt.py`, que gera o que faltar). Gerar aos poucos: a cada rodada de 100 palavras, gera-se o áudio que faltar até a última palavra revisada.
 - **Jogadores que já passaram da palavra:** palavras novas entram pela fila (data/game/added.json) e sentidos novos também (data/game/new_senses.json, gerado a cada rodada por `new_senses.py`). Ninguém perde palavra nem sentido novo.
 
