@@ -190,7 +190,6 @@ joker	coringa, piadista
 patron	patrono, cliente
 shrink	encolher, psiquiatra
 realisation	percepção, realização
-litter	lixo, ninhada
 mug	caneca, assaltar
 deprived	privou, carente
 stranded	encalhou, ilhado
@@ -201,7 +200,6 @@ pooped	fez cocô, exausto
 recorder	gravador, flauta doce
 pod	cápsula, vagem
 shady	suspeito, sombreado
-slick	escorregadio, astuto
 scrub	esfregar, arbusto
 strand	fio, encalhar
 mole	toupeira, pinta
@@ -862,10 +860,8 @@ politely	educadamente, com educação
 positively	positivamente, realmente
 powerfully	com força, poderosamente
 practically	praticamente, na prática
-preferably	de preferência, preferencialmente
 presently	atualmente, daqui a pouco
 promptly	imediatamente, pontualmente
-proudly	com orgulho, orgulhosamente
 quietly	em silêncio, baixinho
 radically	radicalmente, completamente
 reasonably	razoavelmente, com bom senso
@@ -904,7 +900,6 @@ unreasonably	de forma irracional, excessivamente
 unwillingly	sem vontade, a contragosto
 vitally	extremamente, vitalmente
 warmly	calorosamente, bem agasalhado
-wildly	loucamente, descontroladamente
 wisely	sabiamente, com sabedoria
 wrongly	erradamente, injustamente
 burning	em chamas, urgente
@@ -3371,3 +3366,23 @@ friction	atrito
 funk	desânimo
 hopeless	sem esperança, péssimo
 induction	indução, integração
+litter	lixo, ninhada, sujar
+lump	caroço, pedaço
+municipality	município, prefeitura
+salute	bater continência, saudar
+saluted|past	bateu continência, saudou
+scum	escória, espuma
+preferably	de preferência
+proudly	com orgulho
+wildly	loucamente, descontroladamente, extremamente
+slack	frouxo, relaxar
+slick	escorregadio, astuto, bem-feito
+sticker	adesivo, figurinha
+upward	para cima, ascendente
+crisp	crocante, nítido, batata chips
+crust	crosta, casca
+deploy	implantar, mobilizar
+deployed|past	implantou, mobilizou
+dietary	alimentar
+fracture	fratura, fraturar
+gaze	olhar fixo, fitar
