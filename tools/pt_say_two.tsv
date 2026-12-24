@@ -184,7 +184,6 @@ yield	ceder, render
 peer	colega, espiar
 counsel	advogado, conselho
 abstract	abstrato, resumo
-snap	quebrar, foto
 spray	spray, borrifar
 dove	mergulhou, pomba
 accomplished	realizou, talentoso
@@ -1012,7 +1011,6 @@ ours	nosso, nossa
 those	aqueles, aquelas
 abruptly	de repente, bruscamente
 absolutely	absolutamente, com certeza
-accidentally	sem querer, acidentalmente
 actually	na verdade, realmente
 alternatively	como alternativa, ou então
 amazingly	incrivelmente, surpreendentemente
@@ -1023,7 +1021,6 @@ basically	basicamente, no fundo
 beautifully	lindamente, muito bem
 boldly	com ousadia, corajosamente
 bravely	corajosamente, com coragem
-briefly	brevemente, rapidamente
 brightly	forte, alegremente
 brilliantly	brilhantemente, muito bem
 broadly	de modo geral, amplamente
@@ -1063,7 +1060,6 @@ generally	geralmente, em geral
 gently	delicadamente, com cuidado
 genuinely	sinceramente, realmente
 globally	mundialmente, globalmente
-gradually	gradualmente, aos poucos
 happily	alegremente, felizes
 harshly	duramente, com severidade
 heavily	muito, pesadamente
@@ -1115,7 +1111,6 @@ positively	positivamente, realmente
 possibly	possivelmente, talvez
 powerfully	com força, poderosamente
 practically	praticamente, na prática
-precisely	exatamente, precisamente
 predominantly	predominantemente, principalmente
 preferably	de preferência, preferencialmente
 presently	atualmente, daqui a pouco
@@ -1130,12 +1125,10 @@ reasonably	razoavelmente, com bom senso
 recently	recentemente, ultimamente
 relentlessly	sem parar, incansavelmente
 reluctantly	de má vontade, relutantemente
-repeatedly	repetidamente, várias vezes
 respectfully	respeitosamente, com respeito
 rightly	com razão, corretamente
 rudely	com grosseria, grosseiramente
 sadly	infelizmente, tristemente
-safely	em segurança, com segurança
 satisfactorily	satisfatoriamente, bem
 scarcely	mal, quase não
 secondly	em segundo lugar, segundo
@@ -1150,7 +1143,6 @@ simultaneously	ao mesmo tempo, simultaneamente
 sincerely	sinceramente, atenciosamente
 smoothly	bem, sem problemas
 softly	baixinho, suavemente
-solely	somente, exclusivamente
 sparsely	pouco, escassamente
 specifically	especificamente, especialmente
 steadily	constantemente, aos poucos
@@ -1217,7 +1209,6 @@ so-called	suposto, o chamado
 soothing	calmante, relaxante
 sparkling	com gás, brilhante
 starving	morrendo de fome, faminto
-striking	marcante, impressionante
 terrifying	aterrorizante, assustador
 underlying	de fundo, por trás
 understanding	compreensão, compreensivo
@@ -1256,7 +1247,6 @@ directions	direções, instruções
 down-to-earth	pé no chão, realista
 duty-free	livre de impostos, free shop
 enjoyment	prazer, diversão
-face-to-face	pessoalmente, cara a cara
 farming	agricultura, criação
 faultless	impecável, perfeito
 fighting	briga, combate
@@ -1270,7 +1260,6 @@ glasses	óculos, copos
 grounds	terreno, motivos
 guts	coragem, tripas
 half-price	metade do preço, meia-entrada
-hand-held	portátil, de mão
 heading	título, cabeçalho
 heavenly	divino, celestial
 high-profile	de destaque, famoso
@@ -1293,7 +1282,6 @@ long-time	de longa data, antigo
 misinterpretation	interpretação errada, mal-entendido
 monthly	mensal, mensalmente
 networking	networking, rede de contatos
-next-door	vizinho, ao lado
 nomination	indicação, nomeação
 whatsoever	nenhum, absolutamente
 outgoings	despesas, gastos
@@ -1325,7 +1313,6 @@ self-confident	autoconfiante, seguro de si
 self-conscious	inseguro, constrangido
 self-reliance	autossuficiência, independência
 self-respect	amor-próprio, dignidade
-self-service	autoatendimento, self-service
 shooting	tiroteio, filmagem
 shorts	shorts, bermuda
 smoking	fumar, tabagismo
@@ -2203,3 +2190,22 @@ instantly	na hora
 subsequently	depois
 disgusting	nojento
 pole	poste, vara, polo
+bin	lixeira, caixa
+climb	subir, escalar, escalada
+climbed|past	subiu, escalou
+cruise	cruzeiro, navegar
+accidentally	sem querer
+briefly	brevemente
+safely	em segurança
+gradually	gradualmente
+repeatedly	repetidamente
+next-door	vizinho
+hand-held	portátil
+self-service	autoatendimento
+face-to-face	pessoalmente
+snap	quebrar, foto, tirar uma foto
+precisely	exatamente
+solely	somente
+striking	marcante
+transit	trânsito, transporte
+bacteria	bactérias
