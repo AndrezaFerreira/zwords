@@ -179,7 +179,6 @@ lap	colo, volta
 jam	geleia, engarrafamento, emperrar
 stake	estaca, aposta
 crop	colheita, cortar
-lean	inclinar, magro
 yield	ceder, render
 peer	colega, espiar
 abstract	abstrato, resumo
@@ -1001,7 +1000,6 @@ fitting	prova, adequado
 recap	resumo, resumir
 sleepless	sem dormir, insone
 underscore	ressaltar, sublinhado
-ours	nosso, nossa
 those	aqueles, aquelas
 abruptly	de repente, bruscamente
 absolutely	absolutamente, com certeza
@@ -1139,7 +1137,6 @@ sparsely	pouco, escassamente
 specifically	especificamente, especialmente
 steadily	constantemente, aos poucos
 strangely	estranhamente, curiosamente
-strictly	estritamente, rigorosamente
 strongly	fortemente, muito
 subconsciously	inconscientemente, no subconsciente
 substantially	consideravelmente, bastante
@@ -1180,7 +1177,6 @@ dazzling	deslumbrante, ofuscante
 demanding	exigente, puxado
 distressing	angustiante, perturbador
 disturbing	perturbador, preocupante
-encouraging	animador, encorajador
 exhausting	exaustivo, cansativo
 freezing	muito frio, gelado
 gripping	envolvente, emocionante
@@ -1232,7 +1228,6 @@ cycling	ciclismo, andar de bicicleta
 cynical	cético, descrente
 dancing	dança, dançar
 day-to-day	do dia a dia, cotidiano
-deadly	mortal, fatal
 devastation	devastação, destruição
 directions	direções, instruções
 down-to-earth	pé no chão, realista
@@ -2228,3 +2223,43 @@ counsel	advogado, conselho, aconselhar
 gentleman	cavalheiro, senhor
 parade	desfile, desfilar
 premiere	estreia, estrear
+ours	nosso
+strictly	estritamente
+deadly	mortal
+rocky	rochoso, acidentado
+tier	nível, camada
+admission	admissão, entrada, confissão
+compromise	meio-termo, comprometer, chegar a um meio-termo
+compromised|past	comprometeu, chegou a um meio-termo
+par	par, média
+tackle	enfrentar, derrubar
+tackled|past	enfrentou, derrubou
+timeline	cronograma, linha do tempo
+torture	tortura, torturar, atormentar
+tortured|past	torturou, atormentou
+accent	sotaque, ênfase
+awake	acordado, acordar
+blank	em branco
+conviction	convicção, condenação
+corrupt	corrupto, corromper
+curve	curva, curvar
+curved|past	curvou, curvo
+harsh	duro, áspero
+hurry	apressar, apressar-se, pressa
+hurried|past	apressou, apressou-se
+lean	inclinar, apoiar-se, magro
+lecture	palestra, aula, sermão
+pepper	pimenta, pimentão
+encouraging	animador
+provision	provisão, disposição
+rod	vara, haste
+sweat	suor, suar
+tattoo	tatuagem, tatuar
+alike	parecido, igualmente
+arrow	flecha, seta
+bend	dobrar, curva
+bent|past	dobrou, dobrado
+boundary	fronteira, limite
+breach	violação, brecha, romper
+cage	gaiola, enjaular
+controller	controlador, controle
