@@ -37,7 +37,7 @@ forward	atacante (futebol)	s
 character	caráter (personalidade)	s
 paper	jornal (notícias)	s
 straight	hétero (orientação)	a
-cold	resfriado	s
+cold	resfriado (doença)	s
 funny	estranho (esquisito)	a
 content	satisfeito	a
 pro	a favor	d
@@ -463,7 +463,7 @@ those	aqueles	o
 your	seu	o
 yours	seu	o
 abruptly	de repente	d
-absolutely	absolutamente	d
+absolutely	absolutamente (totalmente)	d
 accidentally	sem querer	d
 accurately	com precisão	d
 actively	ativamente	d
@@ -687,7 +687,7 @@ randomly	aleatoriamente	d
 rapidly	rapidamente	d
 rarely	raramente	d
 reasonably	razoavelmente	d
-recently	recentemente	d
+recently	recentemente (há pouco)	d
 regularly	regularmente	d
 relentlessly	sem parar	d
 reluctantly	de má vontade	d
@@ -827,14 +827,14 @@ hard-working	trabalhador	a
 humiliating	humilhante	a
 intriguing	intrigante	a
 irritating	irritante	a
-leading	principal	a
+leading	principal (mais importante)	a
 left-wing	de esquerda	a
 living	vivo (com vida)	a
 long-lasting	duradouro	a
 long-running	de longa duração	a
 middle-aged	de meia-idade	a
 misleading	enganoso	a
-moving	comovente	a
+moving	comovente (emocionante)	a
 narrow-minded	cabeça fechada	a
 never-ending	sem fim	a
 non-smoking	para não fumantes	a

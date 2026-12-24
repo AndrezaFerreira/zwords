@@ -533,7 +533,6 @@ voice	voz, expressar
 risk	risco, arriscar
 box	caixa, encaixotar
 effect	efeito, efetuar
-text	texto, mandar mensagem
 campaign	campanha, fazer campanha
 speed	velocidade, acelerar
 contact	contato, entrar em contato
@@ -1486,7 +1485,6 @@ quickly	rapidamente
 individual	individual, indivíduo
 join	entrar em, juntar-se, unir
 joined|past	entrou em, juntou-se, uniu
-particular	específico, particular
 conference	conferência, congresso
 female	feminino, fêmea, mulher
 iced|past	gelou, gelado
@@ -2353,3 +2351,11 @@ deep	profundo, grave
 offer	oferecer, oferta, promoção
 built|past	construiu, construído, montou
 shall	deverá, vamos
+via	passando por, por meio de
+ahead	à frente, com antecedência
+allowed|past	permitiu, permitido
+expect	esperar, imaginar
+expected|past	esperava, esperado
+text	texto, mensagem, mandar mensagem
+message	mensagem, mandar mensagem
+particular	específico
