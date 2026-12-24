@@ -17,7 +17,6 @@ general	geral, general
 law	lei, direito
 book	livro, reservar
 rather	bastante, preferir
-like	gostar de, como
 fast	rápido, jejum
 match	partida, fósforo, combinar
 ball	bola, baile
@@ -532,7 +531,6 @@ yielded	cedeu, rendeu
 leaned	inclinou, apoiou-se
 leant	inclinou, apoiou-se
 left|past	saiu, deixou
-up	para cima, aumentar
 down	para baixo, derrubar
 man	homem, tripular
 long	longo, ansiar
@@ -848,7 +846,6 @@ blind	cego, persiana, cegar
 but	mas, exceto
 have	ter, tomar
 there	lá, há
-make	fazer, ganhar
 last	último, durar, passado
 place	lugar, colocar, casa
 play	jogar, tocar, peça
@@ -1341,13 +1338,10 @@ entertainer	artista, animador
 headteacher	diretor, diretora
 manager	gerente, técnico
 say-so	autorização, palavra
-as	como, enquanto
 by	por, perto de, até
 so	então, tão
 will	vai, vontade, testamento
-just	só, justo, acabar de
 about	sobre, cerca de, prestes a
-liked|past	gostou de
 was	era, foi, estava
 were	era, foi, estava
 had|past	teve, tinha, tomou
@@ -1355,13 +1349,10 @@ could	poderia, podia, conseguiu
 who	quem, que
 which	qual, que
 get	pegar, conseguir, ficar
-got|past	pegou, conseguiu, ficou
-gotten|past	pegado, conseguido, ficado
 would	iria, ia
 some	algum, um pouco
 only	apenas, único
 knew|past	sabia, conhecia
-made|past	fez, feito, ganhou
 over	sobre, acabado, mais de
 wanted|past	queria, quis
 way	caminho, jeito
@@ -2279,10 +2270,25 @@ at	em, às
 from	de, desde, a partir de
 can	poder, conseguir, lata
 her	ela, dela
-time	tempo, vez, hora
 see	ver, entender, sair com
 think	pensar, achar
 thought|past	pensou, achou, pensamento
 any	qualquer, algum, nenhum
 then	então, depois, na época
-back	de volta, costas, apoiar
+to	para, a
+in	em, dentro de
+for	para, por
+as	como, enquanto, tão
+just	só, acabar de, exatamente
+like	gostar de, como, curtir
+liked|past	gostou de, curtiu
+up	para cima, aumentar, acordado
+out	fora, para fora, apagado
+done|past	feito, pronto
+time	tempo, hora, cronometrar
+got|past	pegou, conseguiu, chegou, ficou
+gotten|past	pegado, conseguido, chegado, ficado
+good	bom, bem
+make	fazer, ganhar, deixar
+made|past	fez, feito, ganhou, deixou
+back	de volta, costas, trás
