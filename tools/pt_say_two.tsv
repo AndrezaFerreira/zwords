@@ -131,7 +131,6 @@ bass	baixo, robalo
 palm	palma, palmeira
 tap	torneira, bater de leve
 cock	galo, pênis
-alien	alienígena, estrangeiro
 vessel	embarcação, vaso
 weed	erva daninha, maconha
 stroke	derrame, golpe
@@ -449,7 +448,6 @@ tissue	tecido, lenço de papel
 stemmed	resultou de, conteve
 relaxed	relaxou, relaxado
 alarmed	alarmou, alarmado
-disabled	com deficiência
 craft	artesanato, embarcação, fabricar
 default	padrão, inadimplência
 fool	bobo, enganar
@@ -575,7 +573,6 @@ ease	facilidade, aliviar
 trap	armadilha, prender
 bang	estrondo, bater
 shield	escudo, proteger
-stem	caule, resultar de
 mature	maduro, amadurecer
 pin	alfinete, prender
 panic	pânico, entrar em pânico
@@ -882,7 +879,6 @@ rotation	rotação, rodízio
 termination	rescisão, término
 worthless	sem valor, inútil
 kindness	gentileza, bondade
-worthy	digno, merecedor
 piercing	piercing, penetrante
 sellout	vendido, ingressos esgotados
 unnamed	sem nome, anônimo
@@ -1917,7 +1913,6 @@ announcement	anúncio
 toilet	privada, banheiro
 triple	triplo, triplicar
 affair	caso, assunto
-bow	arco, reverência, curvar-se
 equity	patrimônio, equidade
 fortune	fortuna, sorte
 hardware	hardware, ferragens
@@ -2508,3 +2503,15 @@ ruin	ruína, arruinar, estragar
 ruined|past	arruinou, estragou
 steady	firme, constante, estável
 fighter	lutador, avião de caça
+bow	arco, laço, curvar-se
+calendar	calendário, agenda
+enable	habilitar, permitir
+enabled|past	habilitou, permitiu
+invite	convidar, convite
+stem	caule
+alien	alienígena, estrangeiro, estranho
+certificate	certificado, certidão
+disabled	com deficiência, desativado
+execution	execução
+worthy	digno, merecedor
+overseas	no exterior, do exterior
