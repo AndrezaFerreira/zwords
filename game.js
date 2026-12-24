@@ -10,7 +10,7 @@
     "use strict";
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 192;
+    const EAR_VERSION = 193;
     const STORE_KEY = "zwords-game-v1";
     const RESET_ID = "2026-12-22";
     const SOUND_KEY = "zwords-game-sound";
@@ -18,7 +18,8 @@
     const POWERS = 3;
     const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
-    const SENSES_VERSION = 58;
+    const SENSES_VERSION = 59;
+    const PT_VOICE_VERSION = 2; // data/game/pt: Portuguese voice of each card, said after the English one on a match
     const ADDED_VERSION = 6; // data/game/added.json: bump when words are added to the list
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
@@ -150,7 +151,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 61;
+    const POS_VERSION = 62;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
@@ -308,7 +309,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=76").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=77").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
@@ -486,6 +487,9 @@
         // An expression (of course) has no recording of its own: say nothing rather than half of it.
         if (!soundOn || !word || word.label) return;
         voices.forEach(a => a.pause());
+        ptToken++;
+        clearTimeout(ptTimer);
+        ptVoices.forEach(a => a.pause());
         clearTimeout(voiceTimer);
         if (word.het) {
             // The word list says both pronunciations in a row: play only this meaning's one.
@@ -528,6 +532,59 @@
             a.play().catch(() => {});
             if (a.readyState === 0 && a.networkState !== 2) a.load();
         }
+    }
+
+    // ---------- the Portuguese voice of a card (data/game/pt), said right after the English ----------
+    let ptIndex = null;
+    const ptVoices = new Map();
+    let ptTimer = 0;
+    let ptToken = 0;
+    fetch(`data/game/pt/index.json?v=${PT_VOICE_VERSION}`).then(r => r.json()).then(d => { ptIndex = d; }).catch(() => { ptIndex = {}; });
+
+    function ptKey(word) {
+        return String(word.pt || "").replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function ptVoiceFor(block) {
+        if (!ptVoices.has(block)) {
+            const a = new Audio();
+            a.preload = "auto";
+            a.src = `data/game/pt/${String(block).padStart(3, "0")}.m4a?v=${PT_VOICE_VERSION}`;
+            ptVoices.set(block, a);
+        }
+        return ptVoices.get(block);
+    }
+
+    // English first, then the Portuguese of this card. The Portuguese block is started
+    // silently inside the tap, because iPhone only lets sound start from a tap.
+    function sayPair(word) {
+        sayEnglish(word);
+        if (!soundOn || !word || !ptIndex) return;
+        const hit = ptIndex[ptKey(word)];
+        if (!hit) return;
+        const [block, start, end] = hit;
+        const a = ptVoiceFor(block);
+        const token = ++ptToken;
+        clearTimeout(ptTimer);
+        if (a.paused && a.readyState < 1) {
+            a.muted = true;
+            a.play().then(() => { if (token === ptToken) a.pause(); }).catch(() => {});
+        }
+        const enMs = Number.isFinite(word.start) && !word.het ? word.end - word.start : 900;
+        ptTimer = setTimeout(() => {
+            if (token !== ptToken) return;
+            const go = () => {
+                if (token !== ptToken) return;
+                a.pause();
+                a.muted = false;
+                a.currentTime = start / 1000;
+                a.ontimeupdate = () => { if (token === ptToken && a.currentTime >= end / 1000 + 0.05) a.pause(); };
+                a.play().catch(() => {});
+                setTimeout(() => { if (token === ptToken) a.pause(); }, end - start + 400);
+            };
+            if (a.readyState >= 1) go();
+            else a.addEventListener("loadedmetadata", go, { once: true });
+        }, Math.max(500, enMs + 450));
     }
 
     // ---------- level state ----------
@@ -885,7 +942,7 @@
         const willMatch = partnerAt >= 0;
         if (willMatch) {
             sfx.match();
-            sayEnglish(t.word);
+            sayPair(t.word);
             showSentence(t.word);
         } else {
             sfx.tap();
@@ -1304,7 +1361,7 @@
         try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (error) { /* ignore */ }
         paintSound();
         if (soundOn) sfx.tap();
-        else voices.forEach(a => a.pause());
+        else { voices.forEach(a => a.pause()); ptVoices.forEach(a => a.pause()); }
     });
     paintSound();
 

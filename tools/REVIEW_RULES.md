@@ -131,3 +131,19 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - license (americana) saiu porque licence já está na lista; licensed saiu junto, porque a base licence não tem verbo na tela.
 - Saíram da lista na revisão com agentes: adventured concreted flowered geared license licensed loosed math outputted petted piloted quitted telephoned wetted 
 - Saíram da lista na revisão com agentes: blasted broadcasted disordered gloried grassed looped mortgaged occasioned petitioned polled quested railroad revenged segmented toyed twinned 
+
+## Análise de sentidos (vale desde a palavra 1)
+Para cada palavra, antes das outras regras:
+1. Identificar a palavra em inglês.
+2. Listar todas as classes gramaticais possíveis (substantivo, verbo, adjetivo, advérbio, preposição, conjunção…).
+3. Listar todos os sentidos de cada classe, sem descartar nenhum sentido relevante.
+4. Analisar a frase completa de cada exemplo.
+5. Identificar a classe gramatical no contexto.
+6. Identificar o sentido contextual.
+7. Fazer o semantic matching: "Verbo (contexto): declarar (informar)".
+8. Validar: substituir na frase em português e conferir se o sentido e a intenção se mantêm ("Please state your name." = "Por favor, informe seu nome."). Se não, corrigir a frase.
+- Sentido novo do dia a dia que falha no teste da troca vira tudo: tela, áudio, card, exemplo.
+- A mesma palavra em português com dois sentidos diferentes conta como dois sentidos: estado (condição) · estado (unidade política).
+- Bloco do jogo: "sentido principal (contexto)". Quando a palavra tem dois ou mais blocos, todos os sentidos da tela levam contexto entre parênteses. O áudio não fala o contexto.
+- No jogo, quando os blocos dão match, o app fala o inglês e, em seguida, o português daquele bloco.
+
