@@ -53,7 +53,6 @@ letter	carta, letra
 degree	grau, diploma
 capital	capital, maiúscula
 trial	julgamento, teste
-flight	voo, fuga
 mass	massa, missa
 fair	justo, feira
 content	conteúdo, satisfeito
@@ -77,7 +76,6 @@ web	internet, teia
 arm	braço, armar
 grade	nota, série, classificar
 duty	dever, imposto
-wind	vento, dar corda
 fly	voar, mosca
 bear	urso, suportar
 firm	firme, empresa
@@ -546,8 +544,6 @@ fish	peixe, pescar
 foot	pé, pagar
 weather	tempo, resistir
 heat	calor, aquecer
-screen	tela, filtrar
-slow	lento, desacelerar
 demand	demanda, exigir
 surface	superfície, emergir
 fund	fundo, financiar
@@ -745,7 +741,6 @@ groan	gemer
 block	bloco, quarteirão, bloquear
 comment	comentário, comentar
 attempt	tentativa, tentar
-distance	distância, distanciar
 interview	entrevista, entrevistar
 murder	assassinato, assassinar
 lie	mentira, mentir, deitar
@@ -1549,7 +1544,6 @@ engine	motor, máquina
 everybody	todo mundo
 partner	parceiro, sócio, associar-se
 worry	preocupar-se, preocupação
-count	contar, contagem, conde
 previously	anteriormente
 totally	totalmente
 fourth	quarto, quarta parte
@@ -2372,3 +2366,14 @@ catch	pegar, entender, flagrar
 caught|past	pegou, entendeu, flagrou
 drug	droga, remédio, dopar
 drugged|past	dopou
+flight	voo, fuga, lance
+heated|past	aqueceu, acalorado
+distance	distância, distanciar-se
+distanced|past	distanciou-se
+screen	tela, filtrar, exibir
+screened|past	filtrou, exibiu
+slow	lento, devagar, desacelerar
+wind	vento, dar corda, enrolar
+wound|past	deu corda, enrolou
+count	contar, valer, contagem
+counted|past	contou, valeu
