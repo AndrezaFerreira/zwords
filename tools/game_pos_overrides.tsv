@@ -48,8 +48,8 @@ hall	corredor	s
 host	apresentador (programa)	s
 dear	caro (preço)	a
 joint	baseado (maconha)	s
-opposite	em frente	d
-novel	novo	a
+opposite	em frente (do outro lado)	d
+novel	novo (original)	a
 load	um monte	o
 counter	contador	s
 marine	fuzileiro naval	s
@@ -482,7 +482,7 @@ approximately	aproximadamente	d
 artificially	artificialmente	d
 automatically	automaticamente	d
 badly	mal	d
-basically	basicamente	d
+basically	basicamente (resumindo)	d
 beautifully	lindamente	d
 boldly	com ousadia	d
 bravely	corajosamente	d
@@ -653,7 +653,7 @@ partly	em parte	d
 passionately	apaixonadamente	d
 patiently	pacientemente	d
 peacefully	tranquilamente	d
-perfectly	perfeitamente	d
+perfectly	perfeitamente (sem falhas)	d
 permanently	permanentemente	d
 personally	pessoalmente	d
 physically	fisicamente	d
@@ -752,7 +752,7 @@ totally	totalmente	d
 traditionally	tradicionalmente	d
 tremendously	enormemente	d
 truly	realmente	d
-typically	normalmente	d
+typically	normalmente (de costume)	d
 ultimately	no fim	d
 unanimously	por unanimidade	d
 unavoidably	inevitavelmente	d
@@ -1126,7 +1126,7 @@ suffering	sofrimento	s
 surfing	surfe	s
 sweets	doces	s
 swimming	natação	s
-talks	negociações	s
+talks	negociações (acordos)	s
 teaching	ensino (educação)	s
 telly	TV	s
 basics	o básico	s
@@ -1140,7 +1140,7 @@ transformation	transformação	s
 trekking	trilha	s
 troops	tropas	s
 trousers	calças	s
-T-shirt	camiseta	s
+T-shirt	camiseta (de malha)	s
 turning	rua (transversal)	s
 uncommon	incomum	a
 undertaking	empreendimento	s
