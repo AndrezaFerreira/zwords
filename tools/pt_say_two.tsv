@@ -155,12 +155,10 @@ mob	multidão, máfia
 bored	entediou, entediado
 delighted	encantou, encantado
 impressed	impressionou, impressionado
-gum	chiclete, gengiva
 descent	descida, ascendência
 hail	granizo, saudar
 sack	saco, demitir
 crane	guindaste, grou
-tense	tenso, tempo verbal
 aerial	aéreo, antena
 blunt	franco, cego
 distinguished	distinguiu, ilustre
@@ -548,7 +546,6 @@ upgraded	melhorou, atualizou
 tended	costumava, cuidou de
 fancied	gostou de
 addressed	endereçou, abordou
-ground|past	moeu
 bound|past	amarrou
 crush	esmagar, paixão
 patch	remendo, consertar
@@ -733,7 +730,6 @@ inadequate	inadequado, insuficiente
 believable	convincente, crível
 toothless	banguela, sem dentes
 unconcerned	despreocupado, indiferente
-vibe	vibe, clima
 inquiry	investigação, consulta
 showing	sessão, exibição
 lower	abaixar, mais baixo
@@ -853,7 +849,6 @@ clearly	claramente, com clareza
 closely	de perto, atentamente
 comfortably	confortavelmente, com folga
 confidently	com confiança, com segurança
-consequently	consequentemente, por isso
 continually	continuamente, o tempo todo
 critically	criticamente, gravemente
 curiously	com curiosidade, curiosamente
@@ -999,7 +994,6 @@ so-called	suposto, o chamado
 soothing	calmante, relaxante
 sparkling	com gás, brilhante
 starving	morrendo de fome, faminto
-terrifying	aterrorizante, assustador
 understanding	compreensão, compreensivo
 well-educated	culto, instruído
 wretched	péssimo, miserável
@@ -1063,11 +1057,9 @@ longing	saudade, desejo
 long-time	de longa data, antigo
 misinterpretation	interpretação errada, mal-entendido
 monthly	mensal, mensalmente
-networking	networking, rede de contatos
 nomination	indicação, nomeação
 outgoings	despesas, gastos
 out-of-date	desatualizado, vencido
-postal	postal, dos correios
 prosecution	acusação, processo
 readjust	reajustar, readaptar-se
 redevelop	revitalizar, reformar
@@ -2948,3 +2940,32 @@ hike	caminhada, fazer trilha, aumento
 hiked|past	fez trilha
 hollow	oco, vazio
 lame	manco, fraco, sem graça
+plea	apelo, alegação
+purse	bolsa, carteira
+terrifying	aterrorizante
+reservation	reserva, ressalva
+secular	laico
+sigh	suspirar, suspiro
+tense	tenso, tempo verbal, tensionar
+cement	cimento, cimentar, consolidar
+cemented|past	cimentou, consolidou
+dull	chato, opaco, cego
+fare	tarifa, sair-se
+float	flutuar, boiar
+floated|past	flutuou, boiou
+grind	moer, ranger
+ground|past	moeu, moído, rangeu
+gum	chiclete, gengiva
+junction	cruzamento, junção
+leap	pular, salto
+leapt|past	pulou, pulado
+located|past	localizou, localizado
+opposed|past	opôs-se, contra
+overtime	hora extra, prorrogação
+prep	preparação, preparar
+rebellion	rebelião, rebeldia
+scam	golpe, enganar
+vibe	clima
+consequently	consequentemente
+networking	rede de contatos
+postal	dos correios
