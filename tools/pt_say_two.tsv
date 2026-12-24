@@ -145,14 +145,8 @@ abstract	abstrato, resumo
 dove	mergulhou, pomba
 accomplished	realizou, talentoso
 scared	assustou, assustado
-tender	macio, oferta
-breed	raça, criar
-bud	broto, amigo
-console	consolar, console
 chick	pintinho, garota
-meter	medidor, metro
 foul	sujo, falta
-lodge	alojar, chalé
 hack	hackear, cortar
 gutted	eviscerou, arrasado
 tired	cansou, cansado
@@ -903,7 +897,6 @@ firmly	com firmeza, firmemente
 formally	formalmente, oficialmente
 frankly	francamente, com franqueza
 generally	geralmente, em geral
-gently	delicadamente, com cuidado
 genuinely	sinceramente, realmente
 globally	mundialmente, globalmente
 harshly	duramente, com severidade
@@ -914,7 +907,6 @@ hourly	de hora em hora, por hora
 ideally	o ideal seria, idealmente
 immensely	imensamente, muito
 impatiently	impacientemente, com impaciência
-importantly	principalmente, o mais importante
 incidentally	aliás, por falar nisso
 indefinitely	indefinidamente, por tempo indeterminado
 independently	de forma independente, sozinho
@@ -947,7 +939,6 @@ passionately	apaixonadamente, com paixão
 patiently	pacientemente, com paciência
 peacefully	tranquilamente, pacificamente
 perfectly	perfeitamente, totalmente
-permanently	permanentemente, para sempre
 pleasantly	agradavelmente, gentilmente
 politely	educadamente, com educação
 positively	positivamente, realmente
@@ -974,7 +965,6 @@ scarcely	mal, quase não
 secondly	em segundo lugar, segundo
 secretly	em segredo, secretamente
 sensibly	com bom senso, sensatamente
-separately	separadamente, separado
 sharply	bruscamente, rispidamente
 silently	em silêncio, silenciosamente
 similarly	da mesma forma, de forma parecida
@@ -1036,7 +1026,6 @@ narrow-minded	cabeça fechada, preconceituoso
 never-ending	sem fim, interminável
 off-putting	desagradável, desanimador
 old-fashioned	antiquado, fora de moda
-overwhelming	esmagador, avassalador
 self-assured	seguro de si, confiante
 short-sighted	míope, imediatista
 skilled	habilidoso, qualificado
@@ -1084,7 +1073,6 @@ fighting	briga, combate
 following	seguinte, após
 fumes	fumaça, gases
 furthest	mais distante, mais longe
-gambling	jogos de azar, apostas
 nerves	nervosismo, nervos
 underway	em andamento, em curso
 glasses	óculos, copos
@@ -2655,3 +2643,45 @@ drilled|past	furou
 forecast	previsão, prever
 hug	abraçar, abraço
 intended|past	pretendeu, destinado
+leak	vazar, vazamento
+lighter	isqueiro, mais leve, mais claro
+meter	medidor
+importantly	principalmente
+receiver	receptor, destinatário
+roster	escala, lista, elenco
+skull	crânio, caveira
+slot	fenda, espaço, encaixar
+smash	quebrar, esmagar
+smashed|past	quebrou, esmagou
+surrender	rendição, render-se
+suspicious	suspeito, desconfiado
+tender	macio, carinhoso, dolorido
+vacuum	vácuo, aspirador, aspirar
+basin	bacia, pia
+breed	raça, criar, reproduzir-se
+bred|past	criou, criado, reproduziu-se
+bud	broto, botão
+cartoon	desenho animado, cartum
+console	consolar
+contractor	empreiteiro, prestador de serviço
+dump	despejar, lixão, terminar com
+dumped|past	despejou, terminou com
+fold	dobrar, dobra, cruzar
+folded|past	dobrou, cruzou
+freak	aberração, esquisito, fanático
+glorious	glorioso, maravilhoso
+layout	disposição
+lodge	alojar, chalé, registrar
+lodged|past	alojou, registrou
+merit	mérito, merecer
+micro	pequeno
+pale	pálido, claro
+gently	delicadamente
+permanently	permanentemente
+separately	separadamente
+overwhelming	esmagador
+gambling	jogos de azar
+poison	veneno, tóxico, envenenar
+provincial	provincial, provinciano
+rebel	rebelde, rebelar-se
+toll	pedágio, número de vítimas
