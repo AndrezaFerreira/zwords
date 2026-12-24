@@ -146,4 +146,4 @@ Para cada palavra, antes das outras regras:
 - A mesma palavra em português com dois sentidos diferentes conta como dois sentidos: estado (condição) · estado (unidade política).
 - Bloco do jogo: "sentido principal (contexto)". Quando a palavra tem dois ou mais blocos, todos os sentidos da tela levam contexto entre parênteses. O áudio não fala o contexto.
 - No jogo, quando os blocos dão match, o app fala o inglês e, em seguida, o português daquele bloco.
-
+- Particípios com forma britânica e americana (got / gotten, proved / proven): os dois ficam na lista, com a mesma tradução.
