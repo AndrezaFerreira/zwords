@@ -31,3 +31,5 @@ figure out	To find the answer to something or understand it.	Descobrir a respost
 # line: 'alinhar' só existe como 'line up' (phrasal verb): sai da palavra e 'line up' (alinhar, enfileirar) vai para tools/pending_phrasal.tsv. Entra o verbo sozinho 'forrar'.
 # amount: O verbo amount só existe em 'amount to' (totalizar), como account for: sai da palavra e 'amount to' vai para tools/pending_phrasal.tsv.
 # stem: stem from (resultar de) vai para tools/pending_phrasal.tsv, como account for
+# flick: 'folhear' só existe com partícula: flick through (folhear) vai para tools/pending_phrasal.tsv.
+# flicked: 'folheou' é 'flicked through' (phrasal), já enviado com flick through.
