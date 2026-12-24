@@ -130,3 +130,4 @@ Passa por todas as regras acima: pronúncia, áudio em inglês e português, bal
 - Saíram da lista na revisão com agentes: ad banded barred centred gifted gunned jacked spirited stocked structured 
 - license (americana) saiu porque licence já está na lista; licensed saiu junto, porque a base licence não tem verbo na tela.
 - Saíram da lista na revisão com agentes: adventured concreted flowered geared license licensed loosed math outputted petted piloted quitted telephoned wetted 
+- Saíram da lista na revisão com agentes: blasted broadcasted disordered gloried grassed looped mortgaged occasioned petitioned polled quested railroad revenged segmented toyed twinned 
