@@ -29,3 +29,4 @@ figure out	To find the answer to something or understand it.	Descobrir a respost
 # mess: mess up (bagunçar) vai para tools/pending_phrasal.tsv
 # attend: attend to (atender, cuidar de) vai para tools/pending_phrasal.tsv
 # line: 'alinhar' só existe como 'line up' (phrasal verb): sai da palavra e 'line up' (alinhar, enfileirar) vai para tools/pending_phrasal.tsv. Entra o verbo sozinho 'forrar'.
+# amount: O verbo amount só existe em 'amount to' (totalizar), como account for: sai da palavra e 'amount to' vai para tools/pending_phrasal.tsv.
