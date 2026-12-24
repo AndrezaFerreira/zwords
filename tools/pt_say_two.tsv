@@ -11,7 +11,6 @@ light	luz, leve, acender
 short	curto, baixo
 law	lei, direito
 book	livro, reservar
-fast	rápido, jejum
 match	partida, fósforo, combinar
 ball	bola, baile
 card	cartão, carta
@@ -528,12 +527,7 @@ reason	razão, raciocinar
 market	mercado, comercializar
 experience	experiência, vivenciar
 word	palavra, redigir
-evidence	prova, evidenciar
-rate	taxa, avaliar
-stuff	coisas, encher
 tax	imposto, taxar
-amount	quantidade, totalizar
-size	tamanho, dimensionar
 title	título, intitular
 attack	ataque, atacar
 voice	voz, expressar
@@ -735,7 +729,6 @@ film	filme, filmar
 star	estrela, estrelar
 result	resultado, resultar
 value	valor, valorizar
-model	modelo, modelar
 sound	som, soar, parecer
 style	estilo, estilizar
 vote	voto, votar
@@ -1421,7 +1414,6 @@ performance	desempenho, apresentação
 themselves	eles mesmos, se
 worth	vale, valer a pena
 bill	conta, projeto de lei, nota
-ground	chão, terreno, aterrar
 official	oficial, autoridade
 save	salvar, economizar, guardar
 saved|past	salvou, economizou, guardou
@@ -2333,3 +2325,16 @@ wished|past	desejou, queria
 design	projeto, projetar
 interested|past	interessou, interessado
 tv	televisão
+ground	chão, terreno, deixar de castigo
+grounded|past	deixou de castigo, de castigo
+source	fonte, origem
+evidence	prova
+follow	seguir, entender
+rate	taxa, índice, avaliar
+stuff	coisas, encher, rechear
+amount	quantidade, quantia
+driven|past	dirigido, levado
+fast	rápido, depressa, jejum
+management	gestão, gerência
+model	modelo, modelar
+size	tamanho
