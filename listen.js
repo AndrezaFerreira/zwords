@@ -3407,6 +3407,37 @@
         let working = false;                       // still transcribing
         let diag = {};                             // what the MP3 reader saw (shown when nothing works)
 
+        // Where each file stopped (like YouTube): the same file picked again goes on from there.
+        // A file is known by its name and size; a finished file starts over next time.
+        const positionKey = f => `zwl_file_pos_${f.name}|${f.size}`;
+        function savedPosition(f) {
+            try {
+                const value = JSON.parse(localStorage.getItem(positionKey(f)) || "null");
+                return value && Number.isFinite(value.t) ? value.t : 0;
+            } catch (error) {
+                return 0;
+            }
+        }
+        let lastSaved = 0;
+        function savePosition(force = false) {
+            if (!file || !audio.duration || audio.seeking) return;
+            if (!force && Date.now() - lastSaved < 2000) return;
+            lastSaved = Date.now();
+            const t = audio.currentTime;
+            const d = audio.duration;
+            try {
+                if (Number.isFinite(d) && t > d - 5) localStorage.removeItem(positionKey(file));
+                else if (t > 3) localStorage.setItem(positionKey(file), JSON.stringify({ t, at: Date.now() }));
+            } catch (error) { /* ignore */ }
+        }
+        const clock = t => {
+            const s = Math.floor(t);
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const ss = String(s % 60).padStart(2, "0");
+            return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+        };
+
         const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         const isMp3 = f => /mpeg|mp3/i.test(f.type) || /\.mp3$/i.test(f.name);
 
@@ -4224,7 +4255,8 @@
             kindOf = "";
             mp4 = null;
             url = URL.createObjectURL(file);
-            audio.src = url;
+            const resumeAt = savedPosition(file);
+            audio.src = resumeAt > 0 ? `${url}#t=${resumeAt.toFixed(1)}` : url;
             audio.hidden = false;
             const title = file.name.replace(/\.[^.]+$/, "");
             if ("mediaSession" in navigator) {
@@ -4233,7 +4265,16 @@
             startFileListening();
             Radio.asr.load().catch(() => {});
             audio.play().catch(() => showNotice("Toque ▶ no player para começar."));
-            const begin = () => transcribeFrom(0);
+            const begin = () => {
+                if (resumeAt > 0 && (!Number.isFinite(audio.duration) || resumeAt < audio.duration - 5)) {
+                    if (Math.abs(audio.currentTime - resumeAt) > 1) audio.currentTime = resumeAt;
+                    transcribeFrom(Math.max(0, resumeAt - 0.5));
+                    showNotice(`Continuando de onde parou (${clock(resumeAt)}).`);
+                    setTimeout(() => { if (/^Continuando de onde parou/.test(els.notice.textContent)) showNotice(""); }, 4000);
+                } else {
+                    transcribeFrom(0);
+                }
+            };
             if (audio.readyState >= 1) begin(); else audio.addEventListener("loadedmetadata", begin, { once: true });
         });
 
@@ -4261,7 +4302,10 @@
             }
         });
 
-        audio.addEventListener("timeupdate", () => { if (file) reveal(); });
+        audio.addEventListener("timeupdate", () => { if (file) { reveal(); savePosition(); } });
+        audio.addEventListener("pause", () => savePosition(true));
+        addEventListener("pagehide", () => savePosition(true));
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") savePosition(true); });
         audio.addEventListener("playing", () => {
             if (/no player para começar/.test(els.notice.textContent)) showNotice("");
         });
@@ -4278,6 +4322,7 @@
         });
         audio.addEventListener("ended", () => {
             if (!file) return;
+            try { localStorage.removeItem(positionKey(file)); } catch (error) { /* ignore */ }
             reveal();
             setInterim("");
         });
@@ -4286,6 +4331,7 @@
             run++;
             setInterim("");
             if (!file) return;
+            savePosition(true);
             audio.pause();
             audio.removeAttribute("src");
             audio.load();
