@@ -96,7 +96,6 @@ plate	prato, placa, banhar
 chest	peito, baú
 cap	boné, tampa, limitar
 cabinet	armário, gabinete
-speaker	palestrante, alto-falante
 server	servidor, garçom
 stable	estável, estábulo
 temple	templo, têmpora
@@ -564,7 +563,6 @@ brief	breve, instruir
 paint	tinta, pintar
 steam	vapor, cozinhar no vapor
 witness	testemunha, presenciar
-nose	nariz, cheirar
 engineer	engenheiro, projetar
 colour	cor, colorir
 tone	tom, tonificar
@@ -2436,3 +2434,14 @@ burned|past	queimou, ardeu
 burnt|past	queimou, queimado, ardeu
 ages	um tempão, idades
 enforcement	aplicação, fiscalização
+nose	nariz, faro
+suspected|past	suspeitou, suspeito
+sworn|past	jurado, xingado
+contained|past	continha, conteve
+walker	caminhante, andador
+coloured|past	coloriu, colorido
+hunted|past	caçou, procurou
+speaker	palestrante, alto-falante, falante
+toned|past	tonificou, definido
+auto	automático, carro
+consistent	consistente, coerente
