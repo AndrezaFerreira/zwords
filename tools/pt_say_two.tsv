@@ -54,7 +54,6 @@ degree	grau, diploma
 capital	capital, maiúscula
 trial	julgamento, teste
 flight	voo, fuga
-drug	droga, remédio
 mass	massa, missa
 fair	justo, feira
 content	conteúdo, satisfeito
@@ -659,7 +658,6 @@ wounded|past	feriu, ferido
 disciplined|past	disciplinou, disciplinado
 found	fundar
 lay|past	deitou
-drunk|past	bebido
 armed|past	armou
 bit|past	mordeu
 bore|past	suportou
@@ -745,7 +743,6 @@ plant	planta, fábrica, plantar
 award	prêmio, premiar
 groan	gemer
 block	bloco, quarteirão, bloquear
-challenge	desafio, desafiar
 comment	comentário, comentar
 attempt	tentativa, tentar
 distance	distância, distanciar
@@ -815,7 +812,6 @@ drop	deixar cair, gota, deixar
 heavy	pesado, forte
 grow	crescer, cultivar, ficar
 sick	doente, enjoado, farto
-catch	pegar, entender
 glass	copo, vidro, óculos
 throw	jogar, dar
 busy	ocupado, movimentado
@@ -828,7 +824,6 @@ missed|past	sentiu falta, perdeu, errou
 led|past	liderou, levou a
 held|past	segurou, manteve, realizou
 dropped|past	deixou cair, deixou
-caught|past	pegou, entendeu
 threw|past	jogou, deu
 thrown|past	jogado, dado
 supposed|past	supôs, suposto, deveria
@@ -1198,7 +1193,6 @@ inexpensive	barato, econômico
 uncertain	incerto, em dúvida
 writing	escrita, letra
 ironing	passar roupa, roupa para passar
-killing	assassinato, morte
 laid-back	tranquilo, descontraído
 landing	pouso, patamar
 learning	aprendizado, conhecimento
@@ -1533,7 +1527,6 @@ highly	muito
 effective	eficaz, efetivo
 male	masculino, macho, homem
 eventually	finalmente
-otherwise	senão, de outra forma
 primary	primário, principal
 agency	agência, órgão
 cell	célula, cela, celular
@@ -2370,3 +2363,12 @@ skin	pele, casca, esfolar
 sweet	doce, fofo
 thus	assim
 touch	tocar, toque, contato
+drunk|past	bebido, bêbado
+killing	assassinato, matança
+challenge	desafio, desafiar, contestar
+challenged|past	desafiou, contestou
+otherwise	senão, de outra forma, fora isso
+catch	pegar, entender, flagrar
+caught|past	pegou, entendeu, flagrou
+drug	droga, remédio, dopar
+drugged|past	dopou
