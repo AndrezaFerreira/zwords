@@ -10,7 +10,7 @@
     "use strict";
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 195;
+    const EAR_VERSION = 196;
     const STORE_KEY = "zwords-game-v1";
     const RESET_ID = "2026-12-22";
     const SOUND_KEY = "zwords-game-sound";
@@ -18,8 +18,9 @@
     const POWERS = 3;
     const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
-    const SENSES_VERSION = 61;
-    const PT_VOICE_VERSION = 4; // data/game/pt: Portuguese voice of each card, said after the English one on a match
+    const SENSES_VERSION = 62;
+    const NEW_SENSES_VERSION = 2; // data/game/new_senses.json: bump when meanings are added to words
+    const PT_VOICE_VERSION = 5; // data/game/pt: Portuguese voice of each card, said after the English one on a match
     const ADDED_VERSION = 6; // data/game/added.json: bump when words are added to the list
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
@@ -151,7 +152,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 64;
+    const POS_VERSION = 65;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
@@ -276,6 +277,38 @@
         saveState();
     }
 
+    /**
+     * Meanings added to a word after the player had already passed it
+     * go into the queue too, so nobody misses a new meaning.
+     */
+    async function ensureNewSenses() {
+        let list;
+        try {
+            list = await fetch(`data/game/new_senses.json?v=${NEW_SENSES_VERSION}`).then(r => r.json());
+        } catch (error) {
+            return;
+        }
+        const items = (list && list.items) || [];
+        const last = Number.isInteger(saved.newSenses) ? saved.newSenses : 0;
+        const bare = t => String(t).replace(/\s*\([^)]*\)/g, "").trim().toLowerCase();
+        let j = 0;
+        for (const [en, label, id] of items) {
+            if (id <= last) continue;
+            const s = senses && senses[en];
+            if (!s) continue;
+            const k = s[1].findIndex(pt => bare(pt) === bare(label));
+            if (k < 0) continue;
+            const key = `${en}|${k}`;
+            if (saved.queue.some(q => q.key === key)) continue;
+            const g = await findWord(en, s[0]);
+            if (g < 0 || g >= saved.cursor) continue; // not reached yet: it comes with the word
+            const pt = s[1][k];
+            saved.queue.push({ key, en, pt: senseText(pt), orig: pt, g, due: saved.level + Math.floor(j++ / 2) });
+        }
+        if (items.length) saved.newSenses = Math.max(last, ...items.map(i => i[2]));
+        saveState();
+    }
+
     /** Meanings due by this level, at most a third of the pairs, never two of the same word. */
     async function dueSenses(count, seenEn, seenPt) {
         const out = [];
@@ -309,7 +342,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=79").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=80").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
@@ -694,6 +727,7 @@
             await syncCursor();
             await ensureQueue();
             await ensureAdded();
+            await ensureNewSenses();
             const n = pairsFor(saved.level);
             const seenEn = new Set();
             const seenPt = new Set();
