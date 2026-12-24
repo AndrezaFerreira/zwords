@@ -131,7 +131,6 @@ bass	baixo, robalo
 palm	palma, palmeira
 cock	galo, pênis
 vessel	embarcação, vaso
-clip	clipe, cortar
 relate	relacionar, contar
 blessed	abençoou, abençoado
 sink	afundar, pia
@@ -570,8 +569,6 @@ shield	escudo, proteger
 mature	maduro, amadurecer
 pin	alfinete, prender
 panic	pânico, entrar em pânico
-shelter	abrigo, proteger
-trigger	gatilho, desencadear
 copyright	direitos autorais, registrar direitos autorais
 burden	carga, sobrecarregar
 charter	carta, fretar
@@ -596,12 +593,8 @@ biased|past	influenciou, tendencioso
 chilled|past	esfriou, gelado
 substitute	substituto, substituir
 treasure	tesouro, valorizar
-deposit	depósito, depositar
 spy	espião, espionar
-screw	parafuso, parafusar
 forgive	perdoar
-pursue	perseguir, buscar
-pursued|past	perseguiu, buscou
 worn	gasto
 worn|past	usado
 varied|past	variou, variado
@@ -1943,15 +1936,7 @@ passage	passagem, trecho
 pit	poço, caroço, opor
 tune	melodia, afinar, sintonizar
 encounter	encontrar, encontro
-terror	terror, terrorismo
-venture	arriscar, empreendimento, avançar
-ventured|past	arriscou, avançou
-virtually	praticamente, virtualmente
-powder	pó, pó de arroz, pulverizar
-powdered|past	pulverizou, em pó
 dirt	sujeira, terra
-gather	reunir, colher
-gathered|past	reuniu, colheu
 lazy	preguiçoso, negligente
 pat	tapinha, dar tapinhas
 formerly	antigamente
@@ -2524,3 +2509,35 @@ stroke	derrame, golpe, acariciar
 stunning	deslumbrante, impressionante
 utility	utilidade, serviços
 weed	erva daninha, maconha, capinar
+clip	clipe, cortar, prender
+clipped|past	cortou, prendeu
+controversy	polêmica
+convinced|past	convenceu, convencido
+anytime	a qualquer hora, disponha
+filling	recheio, obturação, que sustenta
+exam	exame, prova
+examination	prova, exame
+mainstream	convencional, popular
+mutual	mútuo, em comum
+pursue	perseguir, buscar, seguir
+pursued|past	perseguiu, buscou, seguiu
+terror	terror, terrorismo
+venture	empreendimento, arriscar, aventurar-se
+ventured|past	arriscou, aventurou-se
+virtually	praticamente, virtualmente
+arrangement	acordo, disposição, arranjo
+garage	garagem, oficina
+pipe	tubo, cachimbo
+powder	pó, pó de arroz, polvilhar
+powdered|past	polvilhou, em pó
+screw	parafuso, parafusar, ferrar
+screwed|past	parafusou, ferrou, ferrado
+shelter	abrigo, proteger
+sheltered|past	protegeu, protegido
+tribute	homenagem
+trigger	gatilho, desencadear, disparar
+triggered|past	desencadeou, disparou
+copyrighted|past	registrou direitos autorais, protegido por direitos autorais
+deposit	depósito, depositar, sinal
+gather	reunir, colher, entender
+gathered|past	reuniu, colheu, entendeu
