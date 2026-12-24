@@ -2363,20 +2363,13 @@ button {
     padding: 2px;
 }
 
-/* Is the tapped word in the ZWords vocabulary? */
-.bubble-vocab {
-    display: block;
-    width: fit-content;
-    margin: 0 0 4px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
+/* First line of the balloon: green = in the ZWords vocabulary, red = not in it. */
+.bubble-label.vocab-in { color: #34c759; opacity: 1; }
+.bubble-label.vocab-out { color: #ff5a52; opacity: 1; }
+@media (prefers-color-scheme: dark) {
+    .bubble-label.vocab-in { color: #1e8e3e; }
+    .bubble-label.vocab-out { color: #d70015; }
 }
-.bubble-vocab.in { background: rgba(47, 158, 93, 0.16); color: #2f9e5d; }
-.bubble-vocab.out { background: rgba(140, 140, 150, 0.2); color: inherit; opacity: 0.85; }
-.bubble-vocab[hidden] { display: none; }
 .vocab-pill {
     display: inline-block;
     padding: 1px 6px;
