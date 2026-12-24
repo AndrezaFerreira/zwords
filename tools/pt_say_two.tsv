@@ -151,10 +151,8 @@ bud	broto, amigo
 console	consolar, console
 chick	pintinho, garota
 meter	medidor, metro
-drill	furadeira, treinamento
 foul	sujo, falta
 lodge	alojar, chalé
-stamp	selo, carimbar
 hack	hackear, cortar
 gutted	eviscerou, arrasado
 tired	cansou, cansado
@@ -977,7 +975,6 @@ secondly	em segundo lugar, segundo
 secretly	em segredo, secretamente
 sensibly	com bom senso, sensatamente
 separately	separadamente, separado
-severely	gravemente, severamente
 sharply	bruscamente, rispidamente
 silently	em silêncio, silenciosamente
 similarly	da mesma forma, de forma parecida
@@ -2010,7 +2007,6 @@ unfortunate	infeliz, azarado
 alternate	alternado, alternar
 grip	aperto, agarrar
 urge	impulso, insistir
-breakdown	colapso, avaria, detalhamento
 purely	puramente
 pose	posar, representar
 posed|past	posou, representou
@@ -2638,3 +2634,24 @@ froze|past	congelou, travou
 frozen|past	congelado, travado
 mild	suave, leve, ameno
 happily	alegremente, felizes, com prazer
+stamp	selo, carimbo, carimbar
+allied|past	aliou-se, aliado
+array	conjunto, variedade
+booth	cabine, estande
+breakdown	colapso, pane, detalhamento
+facial	facial, limpeza de pele
+import	importar, importação
+imported|past	importou, importado
+severely	gravemente
+pine	pinheiro, pinho
+pour	despejar, servir, chover forte
+poured|past	despejou, serviu, choveu forte
+advise	aconselhar, avisar
+advised|past	aconselhou, avisou
+cult	culto, seita
+diary	diário, agenda
+drill	furadeira, furar, treinamento
+drilled|past	furou
+forecast	previsão, prever
+hug	abraçar, abraço
+intended|past	pretendeu, destinado
