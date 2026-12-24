@@ -151,9 +151,6 @@ tired	cansou, cansado
 retired	aposentou-se, aposentado
 satisfied	satisfez, satisfeito
 buck	dólar, cervo
-sore	dolorido, ferida
-gig	show, bico
-harbour	porto, abrigar
 mob	multidão, máfia
 bored	entediou, entediado
 delighted	encantou, encantado
@@ -1063,7 +1060,6 @@ homelessness	situação de rua, falta de moradia
 hunting	caça, procura
 inconceivable	inconcebível, inimaginável
 inexpensive	barato, econômico
-uncertain	incerto, em dúvida
 writing	escrita, letra
 ironing	passar roupa, roupa para passar
 laid-back	tranquilo, descontraído
@@ -1076,7 +1072,6 @@ misinterpretation	interpretação errada, mal-entendido
 monthly	mensal, mensalmente
 networking	networking, rede de contatos
 nomination	indicação, nomeação
-whatsoever	nenhum, absolutamente
 outgoings	despesas, gastos
 out-of-date	desatualizado, vencido
 postal	postal, dos correios
@@ -1092,7 +1087,6 @@ rip-off	roubo, imitação
 rudeness	grosseria, falta de educação
 ruling	decisão, governante
 running	corrida, funcionamento
-sailing	vela, navegação
 saving	economia, poupança
 schooling	escolaridade, ensino
 self-assurance	autoconfiança, segurança
@@ -2867,3 +2861,32 @@ insulted|past	ofendeu, ofendido
 neat	arrumado, legal
 outbreak	surto, início
 probe	sonda, investigação, investigar
+uncertain	incerto, em dúvida
+whatsoever	nenhum, absolutamente
+sailing	vela, navegação
+propose	sugerir, pedir em casamento
+proposed|past	sugeriu, pediu em casamento
+remix	remix, remixar
+sneak	esgueirar-se, levar escondido
+sneaked|past	esgueirou-se, levou escondido
+snuck|past	esgueirou-se, levou escondido
+sore	dolorido, ferida
+spark	faísca, provocar
+steep	íngreme, salgado, deixar em infusão
+steeped|past	deixou em infusão, repleto
+straw	palha, canudo
+adapt	adaptar, adaptar-se
+adapted|past	adaptou, adaptou-se
+archive	arquivo, arquivar
+bean	feijão, grão
+bump	batida, galo, esbarrar
+cart	carrinho, carroça
+cord	cordão, fio
+gig	show, bico
+harbour	porto, abrigar
+hazard	risco, arriscar
+intake	ingestão, admissão
+kitty	gatinho, caixinha
+mistaken	errado, enganado
+pity	piedade, pena, ter pena de
+porter	porteiro, carregador
