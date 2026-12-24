@@ -82,16 +82,12 @@ mad	bravo, louco
 packed	fez as malas, lotado
 advanced	avançou, avançado
 detailed	detalhou, detalhado
-branch	galho, filial, ramificar
-switch	trocar, interruptor
 novel	romance, novo
 sentence	frase, pena, sentenciar
 plot	enredo, terreno, conspirar
 bond	vínculo, título, unir-se
 cook	cozinhar, cozinheiro
 wave	onda, acenar
-row	fila, remar
-blow	soprar, golpe
 burnt	queimou, queimado
 managed	gerenciou, conseguiu
 tied	amarrou, empatou
@@ -769,7 +765,6 @@ desire	desejo, desejar
 bomb	bomba, bombardear
 salt	sal, salgar
 kiss	beijo, beijar
-frame	moldura, emoldurar, incriminar
 afford	ter condições, proporcionar
 detail	detalhe, detalhar
 crown	coroa, coroar
@@ -1692,13 +1687,11 @@ goods	produtos
 facility	instalação, facilidade
 reserve	reservar, reserva
 aside	de lado, à parte
-bell	sino, campainha
 careful	cuidadoso, cuidado
 cry	chorar, gritar, grito
 warning	aviso
 instance	exemplo, caso
 motion	movimento, moção
-nick	apelido, arranhão, roubar
 reasonable	razoável, sensato
 register	registrar, registro, matricular
 registered|past	registrou, matriculou
@@ -2419,3 +2412,15 @@ draft	rascunho, convocação, redigir
 talks	negociações, conversas, palestras
 familiar	familiar, familiarizado
 medium	médio, meio, ao ponto
+solo	sozinho
+educational	educacional, educativo
+row	fila, remar, seguidos
+switch	trocar, interruptor, mudar
+switched|past	trocou, mudou
+bell	sino, campainha, sinal
+blow	soprar, golpe, assoar
+blew|past	soprou, assoou
+shipping	envio, frete
+nick	apelido, corte, roubar
+branch	galho, filial, ramo
+frame	moldura, armação, emoldurar
