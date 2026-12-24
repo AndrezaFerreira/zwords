@@ -67,9 +67,7 @@ wound	enrolou, ferida
 shot	atirou, tiro
 bore	chato, furar
 fixed	consertou, fixo
-iron	ferro, passar roupa
 net	rede, líquido, pescar
-stick	vara, grudar
 chair	cadeira, presidir
 plane	avião, plano
 web	internet, teia
@@ -652,7 +650,6 @@ wounded|past	feriu, ferido
 disciplined|past	disciplinou, disciplinado
 found	fundar
 lay|past	deitou
-armed|past	armou
 bit|past	mordeu
 bore|past	suportou
 crew|past	cantou
@@ -1604,7 +1601,6 @@ raise	levantar, aumento, criar
 roll	rolar, rolo, pãozinho
 treat	tratar, guloseima, agrado
 youth	juventude, jovem
-edge	borda, vantagem, beirar
 lovely	lindo
 mention	mencionar, menção
 port	porto, porta
@@ -2388,3 +2384,14 @@ possibly	possivelmente
 host	anfitrião, apresentador, hospedar
 software	programa
 balanced|past	equilibrou, equilibrado
+stick	vara, grudar, colar
+stuck|past	grudou, colou, preso
+wake	acordar, velório
+developed|past	desenvolveu, revelou, desenvolvido
+appreciate	agradecer, valorizar, apreciar
+appreciated|past	agradeceu, valorizou, apreciou
+edge	borda, vantagem, avançar devagar
+edged|past	avançou devagar
+iron	ferro, ferro de passar, passar roupa
+armed|past	armou, armado
+core	núcleo, miolo, essencial
