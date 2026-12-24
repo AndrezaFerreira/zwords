@@ -7,12 +7,10 @@ case	caso, estojo
 party	festa, partido
 country	país, interior
 court	tribunal, quadra
-close	fechar, perto
 light	luz, leve, acender
 short	curto, baixo
 law	lei, direito
 book	livro, reservar
-rather	bastante, preferir
 fast	rápido, jejum
 match	partida, fósforo, combinar
 ball	bola, baile
@@ -44,7 +42,6 @@ cool	legal, fresco, esfriar
 goal	objetivo, gol
 current	atual, corrente
 type	tipo, digitar
-turn	virar, vez
 drunk	bêbado
 bar	bar, barra
 hall	salão, corredor
@@ -146,7 +143,6 @@ refuse	recusar, lixo
 foster	promover, adotivo
 odd	estranho, ímpar
 sake	por causa de, saquê
-bit	um pouco
 screwed	parafusou, ferrou-se
 bat	morcego, taco, bater
 cape	capa, cabo
@@ -363,7 +359,6 @@ sided	ficou do lado de
 seasoned	temperou, experiente
 called	ligou, chamou
 aired	transmitiu, arejou
-move	mover, mudar-se
 moved	moveu, mudou-se
 pay	pagar, salário
 late	atrasado, tarde
@@ -533,7 +528,6 @@ water	água, regar
 side	lado, ficar do lado de
 hand	mão, entregar
 wrong	errado, prejudicar
-age	idade, envelhecer
 reason	razão, raciocinar
 market	mercado, comercializar
 experience	experiência, vivenciar
@@ -1157,7 +1151,6 @@ gripping	envolvente, emocionante
 hard-working	trabalhador, esforçado
 intriguing	intrigante, curioso
 leading	principal, líder
-living	vivo, de vida
 moving	comovente, em movimento
 narrow-minded	cabeça fechada, preconceituoso
 never-ending	sem fim, interminável
@@ -1265,7 +1258,6 @@ ruling	decisão, governante
 running	corrida, funcionamento
 sailing	vela, navegação
 saving	economia, poupança
-saying	ditado, provérbio
 schooling	escolaridade, ensino
 self-assurance	autoconfiança, segurança
 self-awareness	autoconhecimento, autoconsciência
@@ -1384,9 +1376,7 @@ half	metade, meio
 single	único, solteiro
 true	verdadeiro, verdade
 room	quarto, sala, espaço
-anyone	alguém, qualquer um
 else	mais, outro
-matter	importar, assunto, matéria
 pretty	bonita, bem
 air	ar, transmitir, arejar
 hit	bater, acertar, sucesso
@@ -1398,7 +1388,6 @@ question	pergunta, questão, questionar
 leave	sair, deixar, licença
 watch	assistir, relógio, observar
 watched|past	assistiu, observou
-either	qualquer um, também não
 deal	acordo, negócio, lidar
 report	relatório, reportagem, relatar
 form	forma, formulário, formar
@@ -2313,3 +2302,21 @@ news	notícias, novidade
 post	postar, publicação, correio
 talk	conversar, palestra, conversa
 paid|past	pagou, pago
+history	história, histórico
+saying	ditado
+anyone	alguém, qualquer um, ninguém
+matter	importar, assunto, problema
+bit	um pouco, pedaço
+nice	legal, bom, simpático
+close	fechar, perto, próximo
+closed|past	fechou, fechado
+move	mover, mudar-se, comover
+moved|past	moveu, mudou-se, comoveu
+either	qualquer um, também não, ou
+stay	ficar, estadia
+age	idade, era, envelhecer
+rather	bastante, preferir, em vez de
+red	vermelho, ruivo, tinto
+turn	virar, vez, ficar
+turned|past	virou, ficou
+living	vivo, de vida, sustento
