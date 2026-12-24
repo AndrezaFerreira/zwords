@@ -40,10 +40,10 @@ straight	hétero (orientação)	a
 cold	resfriado (doença)	s
 funny	estranho (esquisito)	a
 content	satisfeito	a
-pro	a favor	d
-master	mestrado	s
-fan	ventilador	s
-sweet	fofo	a
+pro	a favor (apoio)	d
+master	mestrado (curso)	s
+fan	ventilador (aparelho)	s
+sweet	doce (bala)	a
 hall	corredor	s
 host	apresentador	s
 dear	caro	a
@@ -496,7 +496,7 @@ carelessly	sem cuidado	d
 casually	casualmente	d
 certainly	com certeza	d
 cheerfully	alegremente	d
-clearly	claramente	d
+clearly	claramente (obviamente)	d
 closely	de perto	d
 comfortably	confortavelmente	d
 commonly	comumente	d
@@ -532,7 +532,7 @@ directly	diretamente	d
 dishonestly	desonestamente	d
 dramatically	drasticamente	d
 eagerly	ansiosamente	d
-easily	facilmente	d
+easily	facilmente (sem esforço)	d
 ecologically	ecologicamente	d
 effectively	de forma eficaz	d
 efficiently	de forma eficiente	d
@@ -959,7 +959,7 @@ face-to-face	pessoalmente	d
 facilities	instalações	s
 farming	agricultura	s
 faultless	impecável	a
-fighting	briga	s
+fighting	briga (entre pessoas)	s
 first-floor	do primeiro andar	a
 fishing	pesca	s
 following	seguinte (próximo)	a
@@ -1016,7 +1016,7 @@ landing	pouso	s
 last-minute	de última hora	a
 later	depois	d
 latest	mais recente	a
-learning	aprendizado	s
+learning	aprendizado (ato de aprender)	s
 left-hand	esquerdo	a
 liberation	libertação	s
 lighting	iluminação	s
