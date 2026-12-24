@@ -27,7 +27,6 @@ land	terra, pousar
 stage	palco, fase, encenar
 park	parque, estacionar
 round	redondo, rodada, arredondar
-fine	bem, multa
 share	compartilhar, ação
 policy	política, apólice
 bank	banco, margem, depositar
@@ -366,7 +365,6 @@ third	terceiro, terço
 fired	demitiu, atirou
 experienced	vivenciou, experiente
 check	verificar, conta
-clear	claro, limpar
 broke	quebrou, falido
 interested	interessou-se, interessado
 grounded	aterrou, de castigo
@@ -428,7 +426,6 @@ scheduled	agendou
 concerned	preocupou, preocupado
 holiday	feriado, férias
 argument	discussão, argumento
-fight	luta, lutar
 determined	determinou, determinado
 fail	falhar, reprovar
 failed	falhou, reprovou
@@ -732,7 +729,6 @@ force	força, forçar
 price	preço, precificar
 space	espaço, espaçar
 meet	conhecer, encontrar
-met|past	conheceu, encontrou
 fire	fogo, demitir, atirar
 dated|past	namorou, antiquado
 cost	custo, custar
@@ -919,7 +915,6 @@ untie	desamarrar, desatar
 untied|past	desamarrou, desamarrado
 decoration	decoração, enfeite
 unsafe	inseguro, perigoso
-education	educação, ensino
 payout	pagamento, prêmio
 recapture	recapturar, reviver
 unfreeze	descongelar, desbloquear
@@ -1399,7 +1394,6 @@ acted|past	agiu, atuou
 child	criança, filho
 children|plural	crianças, filhos
 fun	diversão, divertido
-major	principal, grande, major
 building	prédio, construção
 front	frente
 thinking	pensamento, opinião
@@ -2320,3 +2314,15 @@ red	vermelho, ruivo, tinto
 turn	virar, vez, ficar
 turned|past	virou, ficou
 living	vivo, de vida, sustento
+major	principal, grande
+behind	atrás de, atrasado
+education	educação
+quite	bastante, totalmente
+brought|past	trouxe, trazido
+met|past	conheceu, conhecido, encontrou
+clear	claro, limpo, limpar
+fight	luta, briga, lutar
+fought|past	lutou, brigou
+fine	bem, multa, fino
+hear	ouvir, ficar sabendo
+heard|past	ouviu, ficou sabendo
