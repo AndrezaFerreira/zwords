@@ -533,7 +533,6 @@ school	escola, ensinar
 end	fim, terminar
 second	segundo, apoiar
 group	grupo, agrupar
-point	ponto, apontar
 water	água, regar
 side	lado, ficar do lado de
 black	preto, enegrecer
@@ -724,7 +723,6 @@ indigenous	indígena
 reflection	reflexo, reflexão
 barrel	barril, cano
 gentle	gentil, suave
-support	apoio, apoiar
 company	empresa, companhia
 control	controle, controlar
 hope	esperança, esperar
@@ -1362,28 +1360,21 @@ same	mesmo, igual
 find	encontrar, achar
 found|past	encontrou, encontrado, achou
 help	ajudar, ajuda, socorro
-felt|past	sentiu, sentido
 sure	claro, certo
 ever	alguma vez, sempre
 keep	manter, guardar, continuar
 kept|past	manteve, mantido, guardou, continuou
 left	esquerda, sobrando
-named|past	nomeou, chamou
-name	nome, chamar
 set	conjunto, definir, colocar
 top	topo, melhor, superar
-start	começar, início
 change	mudar, mudança, troco
 enough	suficiente, chega
-full	cheio, completo
 including	incluindo
 live	morar, viver, ao vivo
 read|past	leu, lido
-yet	ainda, já
 bad	ruim, mau
 mean	significar, querer dizer, malvado
 meant|past	significou, significado, quis dizer
-told|past	contou, contado
 stop	parar, parada
 call	ligar, chamar, ligação
 head	cabeça, ir para, chefiar
@@ -2297,3 +2288,24 @@ around	em volta de, por volta de, por aí
 old	velho, antigo
 under	embaixo de, menos de
 game	jogo, partida
+next	próximo, seguinte, em seguida
+feel	sentir, achar
+felt|past	sentiu, sentido, achou
+number	número, numerar
+name	nome, chamar, nomear
+named|past	chamou, nomeou
+played|past	jogou, brincou, tocou
+few	poucos, alguns
+making	produção, fabricação
+real	real, verdadeiro
+business	negócio, empresa
+start	começar, início, ligar
+started|past	começou, ligou
+anything	qualquer coisa, algo, nada
+full	cheio, completo, satisfeito
+point	ponto, apontar, sentido
+yet	ainda, já, mas
+support	apoio, apoiar, torcer
+supported|past	apoiou, torceu
+tell	contar, dizer, mandar
+told|past	contou, disse, mandou
