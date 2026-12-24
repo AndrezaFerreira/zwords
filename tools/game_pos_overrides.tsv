@@ -34,7 +34,7 @@ average	comum (normal)	a
 round	rodada (etapa)	s
 fast	jejum (sem comer)	s
 forward	atacante (futebol)	s
-character	caráter	s
+character	caráter (personalidade)	s
 paper	jornal	s
 straight	hétero	a
 cold	resfriado	s
@@ -125,7 +125,7 @@ clockwise	sentido horário	d
 lunchroom	refeitório	s
 tights	meia-calça	s
 vial	frasco (pequeno)	s
-encode	codificar	v
+encode	codificar (cifrar)	v
 tamper	adulterar	v
 coitus	coito	s
 toaster	torradeira	s
