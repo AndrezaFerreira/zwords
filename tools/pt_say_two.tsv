@@ -421,7 +421,6 @@ delivery	entrega, parto
 afforded	teve condições, proporcionou
 assume	supor, assumir
 assumed	supôs, assumiu
-object	objeto, opor-se
 objected	opôs-se
 navy	marinha, azul-marinho
 turkey	peru
@@ -559,7 +558,6 @@ jail	cadeia, prender
 empty	vazio, esvaziar
 prize	prêmio, valorizar
 flag	bandeira, sinalizar
-bottle	garrafa, engarrafar
 index	índice, indexar
 sight	visão, avistar
 sample	amostra, provar
@@ -970,7 +968,6 @@ happily	alegremente, felizes
 harshly	duramente, com severidade
 heavily	muito, pesadamente
 honestly	sinceramente, honestamente
-hopefully	tomara que, com sorte
 hopelessly	completamente, perdidamente
 hourly	de hora em hora, por hora
 ideally	o ideal seria, idealmente
@@ -1713,7 +1710,6 @@ storage	armazenamento, depósito
 tight	apertado, firme
 yard	quintal, jarda, pátio
 combat	combate, combater
-counter	balcão, contador, contrariar
 frequently	frequentemente
 anybody	alguém, qualquer um, ninguém
 manufacturing	fabricação
@@ -2424,3 +2420,15 @@ shipping	envio, frete
 nick	apelido, corte, roubar
 branch	galho, filial, ramo
 frame	moldura, armação, emoldurar
+bottle	garrafa, mamadeira, engarrafar
+bottled|past	engarrafou, engarrafado
+diet	dieta, alimentação
+button	botão, abotoar
+counter	balcão, contador, rebater
+countered|past	rebateu
+excuse	desculpa, desculpar, dispensar
+excused|past	desculpou, dispensou
+hopefully	tomara que
+latter	último, este último
+object	objeto, objetivo, opor-se
+patterned|past	estampou, estampado
