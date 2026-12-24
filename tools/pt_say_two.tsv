@@ -132,7 +132,6 @@ bass	baixo, robalo
 palm	palma, palmeira
 tap	torneira, bater de leve
 cock	galo, pênis
-pound	libra, bater
 alien	alienígena, estrangeiro
 vessel	embarcação, vaso
 weed	erva daninha, maconha
@@ -576,7 +575,6 @@ pace	ritmo, andar de um lado para o outro
 ease	facilidade, aliviar
 trap	armadilha, prender
 bang	estrondo, bater
-ruin	ruína, arruinar
 shield	escudo, proteger
 stem	caule, resultar de
 mature	maduro, amadurecer
@@ -1108,7 +1106,6 @@ changeable	instável, variável
 cheerfulness	alegria, bom humor
 coaching	treinamento, aulas de reforço
 coldness	frieza, frio
-concerning	sobre, a respeito de
 contents	conteúdo, índice
 coolness	frescor, calma
 counselling	aconselhamento, terapia
@@ -1911,17 +1908,13 @@ operator	operador, telefonista
 punch	soco, socar, ponche
 trailer	trailer, reboque
 underground	subterrâneo, metrô
-bite	morder, mordida
 chip	chip, batata frita, lascar
-dare	ousar, desafio
 disorder	desordem, distúrbio
-engagement	compromisso, noivado
 favour	favor, favorecer
 grave	túmulo
 mouse	rato
 praise	elogio, elogiar
 announcement	anúncio
-steady	firme, uniforme, acalmar
 toilet	privada, banheiro
 triple	triplo, triplicar
 affair	caso, assunto
@@ -2496,3 +2489,22 @@ committed|past	cometeu, comprometeu-se, comprometido
 composition	composição, redação
 foster	promover, adotivo, acolher
 fostered|past	promoveu, acolheu
+pound	libra, bater, socar
+pounded|past	bateu, socou
+registration	inscrição, registro, matrícula
+romance	romance, caso amoroso
+bite	morder, mordida, picada
+dare	ousar, desafiar, desafio
+dared|past	ousou, desafiou
+dynamic	dinâmico, dinâmica
+engagement	compromisso, noivado, engajamento
+explore	explorar, investigar
+explored|past	explorou, investigou
+mask	máscara, disfarçar
+masked|past	disfarçou, mascarado
+concerning	sobre, preocupante
+relation	relação, parente
+rocket	foguete, rúcula, disparar
+ruin	ruína, arruinar, estragar
+ruined|past	arruinou, estragou
+steady	firme, constante, estável
