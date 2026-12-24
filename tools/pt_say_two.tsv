@@ -182,7 +182,6 @@ crop	colheita, cortar
 lean	inclinar, magro
 yield	ceder, render
 peer	colega, espiar
-counsel	advogado, conselho
 abstract	abstrato, resumo
 spray	spray, borrifar
 dove	mergulhou, pomba
@@ -677,8 +676,6 @@ patch	remendo, consertar
 boot	bota, chutar
 coin	moeda, cunhar
 ram	carneiro, bater
-bias	preconceito, influenciar
-chill	frio, esfriar
 collapse	colapso, desabar
 biased|past	influenciou, tendencioso
 chilled|past	esfriou, gelado
@@ -718,7 +715,6 @@ clove|past	rachou
 bespoke	sob medida
 bespoke|past	indicou
 qualified	qualificado
-qualified|past	qualificou, qualificado
 lit	acendeu, acendido
 mistaken|past	confundido, enganado
 highlight	destaque, destacar
@@ -727,9 +723,7 @@ holder	suporte, titular
 backup	backup, reserva
 villa	casa de campo
 privileged|past	privilegiado
-raid	invasão, invadir
 patent	patente, patentear
-trace	rastrear, vestígio
 traced|past	rastreou
 adopted|past	adotou, adotado
 bulk	maior parte, a granel
@@ -1098,7 +1092,6 @@ objectively	objetivamente, de forma imparcial
 obviously	obviamente, claramente
 oddly	estranhamente, curiosamente
 openly	abertamente, publicamente
-partially	parcialmente, em parte
 particularly	principalmente, especialmente
 passionately	apaixonadamente, com paixão
 patiently	pacientemente, com paciência
@@ -1139,7 +1132,6 @@ severely	gravemente, severamente
 sharply	bruscamente, rispidamente
 silently	em silêncio, silenciosamente
 similarly	da mesma forma, de forma parecida
-simultaneously	ao mesmo tempo, simultaneamente
 sincerely	sinceramente, atenciosamente
 smoothly	bem, sem problemas
 softly	baixinho, suavemente
@@ -1210,7 +1202,6 @@ soothing	calmante, relaxante
 sparkling	com gás, brilhante
 starving	morrendo de fome, faminto
 terrifying	aterrorizante, assustador
-underlying	de fundo, por trás
 understanding	compreensão, compreensivo
 well-educated	culto, instruído
 wretched	péssimo, miserável
@@ -2209,3 +2200,31 @@ solely	somente
 striking	marcante
 transit	trânsito, transporte
 bacteria	bactérias
+confusion	confusão, desordem
+nerve	nervo, coragem
+partially	parcialmente
+qualify	qualificar, classificar-se
+qualified|past	qualificou, qualificado, classificou-se
+raid	invasão, invadir, batida
+trace	rastrear, vestígio, traçar
+acknowledge	reconhecer, admitir
+acknowledged|past	reconheceu, admitiu
+advisory	consultivo, aviso
+bare	nu, descalço, mínimo
+bias	preconceito, influenciar, inclinação
+chill	frio, esfriar, sentir frio
+clue	pista, dica
+costume	fantasia, traje
+grain	grão, cereal
+rival	rival, competir
+significance	significado, importância
+suite	suíte, conjunto
+attendance	presença, assistência
+simultaneously	ao mesmo tempo
+underlying	de fundo
+piss	mijar, urina
+resolve	resolver, resolução
+counsel	advogado, conselho, aconselhar
+gentleman	cavalheiro, senhor
+parade	desfile, desfilar
+premiere	estreia, estrear
