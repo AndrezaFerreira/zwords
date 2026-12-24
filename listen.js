@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "377";
+    const APP_VERSION = "378";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "210";
+    const DICT_VERSION = "211";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=117").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=118").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,13 +1492,13 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=139").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=140").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=149").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=150").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     /** "soa como two (dois) · too (também)" */
@@ -1509,7 +1509,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=163").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=164").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6419,7 +6419,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 265;
+        const EAR_VERSION = 266;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
