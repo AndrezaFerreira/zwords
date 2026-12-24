@@ -548,7 +548,6 @@ surface	superfície, emergir
 fund	fundo, financiar
 profile	perfil, traçar o perfil
 seat	assento, sentar
-stone	pedra, apedrejar
 trouble	problema, incomodar
 farm	fazenda, cultivar
 guard	guarda, proteger
@@ -759,7 +758,6 @@ aid	ajuda, ajudar
 guide	guia, guiar
 surprise	surpresa, surpreender
 dry	seco, secar
-host	anfitrião, sediar, hospedar
 reference	referência, referenciar
 evil	mal, malvado
 promise	promessa, prometer
@@ -1028,7 +1026,6 @@ permanently	permanentemente, para sempre
 pleasantly	agradavelmente, gentilmente
 politely	educadamente, com educação
 positively	positivamente, realmente
-possibly	possivelmente, talvez
 powerfully	com força, poderosamente
 practically	praticamente, na prática
 predominantly	predominantemente, principalmente
@@ -2383,3 +2380,11 @@ rung|past	tocado, ligado
 rise	subir, aumento, nascer
 risen|past	subido, nascido
 rose|past	subiu, nasceu, levantou-se
+stone	pedra, apedrejar, caroço
+strength	força, ponto forte
+flying	voo, voador
+required|past	exigiu, obrigatório
+possibly	possivelmente
+host	anfitrião, apresentador, hospedar
+software	programa
+balanced|past	equilibrou, equilibrado

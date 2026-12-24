@@ -45,8 +45,8 @@ master	mestrado (curso)	s
 fan	ventilador (aparelho)	s
 sweet	doce (bala)	a
 hall	corredor	s
-host	apresentador	s
-dear	caro	a
+host	apresentador (programa)	s
+dear	caro (preço)	a
 joint	baseado	s
 opposite	em frente	d
 novel	novo	a
@@ -1100,7 +1100,7 @@ self-respect	amor-próprio	s
 self-service	autoatendimento	s
 self-sufficient	autossuficiente	a
 semi-final	semifinal	s
-shooting	tiroteio	s
+shooting	tiroteio (com armas)	s
 shopping	compras	s
 shorts	shorts	s
 short-term	de curto prazo	a
@@ -1131,7 +1131,7 @@ teaching	ensino	s
 telly	TV	s
 basics	o básico	s
 theirs	deles	o
-till	até	o
+till	até (tempo)	o
 times	vezes (frequência)	s
 timing	momento certo	s
 toughness	dureza	s
