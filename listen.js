@@ -2886,7 +2886,7 @@
             const el = document.createElement("div");
             el.className = "bubble";
             el.setAttribute("role", "status");
-            el.innerHTML = `<span class="bubble-label" hidden></span><span class="bubble-vocab" hidden></span><span class="bubble-text loading">…</span>`;
+            el.innerHTML = `<span class="bubble-label" hidden></span><span class="bubble-text loading">…</span>`;
             const pinned = pinnedTab();
             if (pinned) {
                 el.classList.add("pinned");
@@ -2986,15 +2986,12 @@
             place(current);
         }
 
-        /** Small seal: is the word in the ZWords vocabulary? */
+        /** The first line turns green (in the ZWords vocabulary) or red (not in it). */
         function vocab(el, inside) {
             if (current?.el !== el || inside === null || inside === undefined) return;
-            const node = el.querySelector(".bubble-vocab");
-            node.textContent = inside ? "no vocabulário" : "fora do vocabulário";
-            node.classList.toggle("in", inside);
-            node.classList.toggle("out", !inside);
-            node.hidden = false;
-            place(current);
+            const node = el.querySelector(".bubble-label");
+            node.classList.toggle("vocab-in", inside);
+            node.classList.toggle("vocab-out", !inside);
         }
 
         return { show, label, fill, fillWords, extra, waiting, hide, sound, vocab };
