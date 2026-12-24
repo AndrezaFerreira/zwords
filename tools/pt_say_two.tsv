@@ -538,7 +538,6 @@ speed	velocidade, acelerar
 contact	contato, entrar em contato
 author	autor, escrever
 fear	medo, temer
-judge	juiz, julgar
 battle	batalha, lutar
 rule	regra, governar
 ship	navio, enviar
@@ -1493,7 +1492,6 @@ sort	tipo, classificar, ordenar
 sorted|past	classificou, ordenou
 travel	viajar, viagem
 immediately	imediatamente
-link	link, ligação, ligar
 sale	venda, liquidação
 throughout	durante todo, por todo
 tour	turnê, passeio, fazer turnê
@@ -1510,11 +1508,9 @@ claim	afirmar, reivindicar
 claimed|past	afirmou, reivindicou
 fit	caber, servir, em forma
 fitted|past	coube, serviu, ajustado
-plus	mais, além disso
 regular	regular, normal
 seriously	sério, seriamente, a sério
 growing	crescente
-hurt	machucar, doer, ferido
 administration	administração, governo
 dance	dançar, dança
 master	mestre, dominar, mestrado
@@ -2359,3 +2355,13 @@ expected|past	esperava, esperado
 text	texto, mensagem, mandar mensagem
 message	mensagem, mandar mensagem
 particular	específico
+link	ligação, ligar
+positive	positivo, certo
+extra	adicional, a mais
+sold|past	vendeu, vendido
+income	renda, receita
+judge	juiz, julgar, jurado
+lady	senhora, moça
+plus	mais, além disso, vantagem
+sports	esportes, esportivo
+hurt	machucar, doer, magoar
