@@ -6,13 +6,10 @@ lot	muito, lote
 case	caso, estojo
 party	festa, partido
 country	país, interior
-course	curso, claro
-kind	tipo, gentil
 court	tribunal, quadra
 close	fechar, perto
 light	luz, leve, acender
 short	curto, baixo
-general	geral, general
 law	lei, direito
 book	livro, reservar
 rather	bastante, preferir
@@ -365,7 +362,6 @@ headed	foi para, chefiou
 sided	ficou do lado de
 seasoned	temperou, experiente
 called	ligou, chamou
-face	rosto, enfrentar
 aired	transmitiu, arejou
 move	mover, mudar-se
 moved	moveu, mudou-se
@@ -535,7 +531,6 @@ second	segundo, apoiar
 group	grupo, agrupar
 water	água, regar
 side	lado, ficar do lado de
-black	preto, enegrecer
 hand	mão, entregar
 wrong	errado, prejudicar
 age	idade, envelhecer
@@ -730,7 +725,6 @@ level	nível, nivelar
 order	pedido, ordem, pedir
 ordered|past	pediu, ordenou
 least	pelo menos, mínimo
-talk	conversar, palestra
 research	pesquisa, pesquisar
 cause	causa, causar
 ask	perguntar, pedir
@@ -1383,13 +1377,9 @@ job	emprego, trabalho
 though	embora, mas
 try	tentar, experimentar
 tried|past	tentou, experimentou
-line	linha, fila, alinhar
-run	correr, comandar
-ran|past	correu, comandou
 open	abrir, aberto
 season	estação, temporada, temperar
 story	história
-post	postar, post, correio
 half	metade, meio
 single	único, solteiro
 true	verdadeiro, verdade
@@ -2309,3 +2299,17 @@ support	apoio, apoiar, torcer
 supported|past	apoiou, torceu
 tell	contar, dizer, mandar
 told|past	contou, disse, mandou
+far	longe, muito
+line	linha, fila, forrar
+lined|past	forrou, pautado
+run	correr, comandar, funcionar
+ran|past	correu, comandou, funcionou
+general	geral
+black	preto
+face	rosto, cara, enfrentar
+kind	tipo, gentil, meio
+course	curso, claro, prato
+news	notícias, novidade
+post	postar, publicação, correio
+talk	conversar, palestra, conversa
+paid|past	pagou, pago
