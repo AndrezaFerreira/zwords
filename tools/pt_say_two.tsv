@@ -171,8 +171,6 @@ restricted	restringiu, restrito
 neglected	negligenciou, abandonado
 forged	forjou, falsificado
 flushed	deu descarga, corado
-pitcher	jarra, arremessador
-stall	barraca, enguiçar
 faint	fraco, desmaiar
 mold	molde, mofo
 royalty	realeza, direitos autorais
@@ -774,7 +772,6 @@ hairless	sem pelos, careca
 enhancement	melhoria, aprimoramento
 fluctuation	oscilação, flutuação
 tamper	adulterar, mexer em
-encouragement	incentivo, encorajamento
 unwillingness	relutância, má vontade
 enlightenment	iluminação, esclarecimento
 detachment	desapego, distanciamento
@@ -941,7 +938,6 @@ distressing	angustiante, perturbador
 disturbing	perturbador, preocupante
 exhausting	exaustivo, cansativo
 gripping	envolvente, emocionante
-hard-working	trabalhador, esforçado
 intriguing	intrigante, curioso
 leading	principal, líder
 moving	comovente, em movimento
@@ -955,7 +951,6 @@ skilled	habilidoso, qualificado
 so-called	suposto, o chamado
 soothing	calmante, relaxante
 sparkling	com gás, brilhante
-starving	morrendo de fome, faminto
 understanding	compreensão, compreensivo
 well-educated	culto, instruído
 wretched	péssimo, miserável
@@ -1001,7 +996,6 @@ half-price	metade do preço, meia-entrada
 heading	título, cabeçalho
 heavenly	divino, celestial
 high-profile	de destaque, famoso
-high-tech	de alta tecnologia, moderno
 hi-tech	de alta tecnologia, moderno
 homelessness	situação de rua, falta de moradia
 hunting	caça, procura
@@ -1036,7 +1030,6 @@ saving	economia, poupança
 schooling	escolaridade, ensino
 self-assurance	autoconfiança, segurança
 self-awareness	autoconhecimento, autoconsciência
-self-confident	autoconfiante, seguro de si
 self-conscious	inseguro, constrangido
 self-reliance	autossuficiência, independência
 self-respect	amor-próprio, dignidade
@@ -1074,7 +1067,6 @@ well-built	forte, bem construído
 well-off	rico, bem de vida
 working-class	de classe trabalhadora, operário
 would-be	aspirante, suposto
-X-ray	raio X, radiografia
 faithfully	fielmente, lealmente
 bestseller	best-seller, sucesso de vendas
 stopover	escala, parada
@@ -3228,3 +3220,25 @@ curb	conter, freio
 gamble	apostar, aposta
 horny	excitado, tarado
 neglect	negligenciar, negligência
+pitcher	jarra, arremessador
+prejudice	preconceito, prejudicar
+prejudiced|past	prejudicou, preconceituoso
+probation	liberdade condicional, período de experiência
+encouragement	incentivo
+starving	morrendo de fome
+stall	barraca, enguiçar, enrolar
+stalled|past	enguiçou, enrolou
+strap	correia, alça, amarrar
+surroundings	arredores, ambiente
+vendor	vendedor, fornecedor
+compensate	compensar, indenizar
+compensated|past	compensou, indenizou
+exempt	isento, isentar
+forge	forjar, falsificar
+forged|past	forjou, falsificou, falsificado
+self-confident	autoconfiante
+X-ray	raio X
+high-tech	de alta tecnologia
+grown-up	adulto, maduro
+hard-working	trabalhador
+notch	entalhe, nível
