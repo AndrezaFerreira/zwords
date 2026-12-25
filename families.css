@@ -70,7 +70,6 @@ html, body {
 .top-title .count {
     align-self: flex-start; font: inherit; font-size: 0.8rem; color: var(--text-2);
     background: none; border: 0; padding: 2px 0; cursor: pointer;
-    text-decoration: underline dotted; text-underline-offset: 3px;
 }
 .round {
     width: 40px; height: 40px; border-radius: 50%;
