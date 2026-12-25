@@ -25548,5 +25548,3000 @@
 "pref": []
 },
 "notes": "head changed to base word spirit (in list, not used elsewhere); spiritual moved to adj"
+},
+{
+"id": 800,
+"head": "string",
+"pt": "barbante (cordão)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"strung|past",
+"enfiou · enfiado"
+]
+],
+"subst": [],
+"adj": [
+[
+"stringy",
+"fibroso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed stringer (rare in this sense); added stringy (in vocab) so the family keeps 3 words"
+},
+{
+"id": 801,
+"head": "associate",
+"pt": "associar (relacionar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"associated|past",
+"associou · associado"
+],
+[
+"associating|ing",
+"associando"
+]
+],
+"subst": [
+[
+"association",
+"associação"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed associationism and associative (rare/technical); filled -ing pt"
+},
+{
+"id": 802,
+"head": "bother",
+"pt": "incomodar (perturbar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"bothered|past",
+"incomodou · incomodado"
+],
+[
+"bothering|ing",
+"incomodando"
+]
+],
+"subst": [],
+"adj": [
+[
+"bothersome",
+"incômodo"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed botheration (rare); filled -ing pt; added participle; added bothersome (in vocab)"
+},
+{
+"id": 803,
+"head": "compete",
+"pt": "competir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"competed|past",
+"competiu"
+],
+[
+"competing|ing",
+"competindo"
+]
+],
+"subst": [
+[
+"competition",
+"competição (disputa)"
+],
+[
+"competitor",
+"concorrente"
+]
+],
+"adj": [
+[
+"competitive",
+"competitivo"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed noncompete (legal jargon); added competitor, competitive (in vocab); filled -ing pt"
+},
+{
+"id": 804,
+"head": "discover",
+"pt": "descobrir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"discovered|past",
+"descobriu · descoberto"
+],
+[
+"discovering|ing",
+"descobrindo"
+]
+],
+"subst": [
+[
+"discovery",
+"descoberta"
+]
+],
+"adj": [
+[
+"undiscovered",
+"não descoberto"
+]
+],
+"adv": [],
+"pref": [
+[
+"rediscover",
+"redescobrir"
+]
+]
+},
+"notes": "added undiscovered (in vocab); filled -ing pt"
+},
+{
+"id": 805,
+"head": "idiot",
+"pt": "idiota",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"idiocy",
+"idiotice"
+]
+],
+"adj": [
+[
+"idiotic",
+"idiota (estúpido)"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed idiotically (rare); added idiocy (in vocab)"
+},
+{
+"id": 806,
+"head": "intense",
+"pt": "intenso",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"intensify",
+"intensificar"
+]
+],
+"subst": [
+[
+"intensity",
+"intensidade"
+]
+],
+"adj": [
+[
+"intensive",
+"intensivo"
+]
+],
+"adv": [
+[
+"intensely",
+"intensamente"
+]
+],
+"pref": []
+},
+"notes": "removed intensifier (rare/grammar term); added intensive (in vocab); intensify pt -> intensificar"
+},
+{
+"id": 807,
+"head": "liquid",
+"pt": "líquido (fluido)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"liquidise",
+"liquidificar"
+]
+],
+"subst": [
+[
+"liquidity",
+"liquidez"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged; liquidise is a transparent member (British spelling); liquidate used elsewhere"
+},
+{
+"id": 808,
+"head": "mortgage",
+"pt": "hipoteca",
+"pos": "s",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed mortgagee, mortgagor (legal, rare); fewer than 3 words -> drop"
+},
+{
+"id": 809,
+"head": "narrow",
+"pt": "estreito (pouco largo)",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"narrowed|past",
+"estreitou"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [
+[
+"narrowly",
+"por pouco"
+]
+],
+"pref": []
+},
+"notes": "pos s -> a (adjective head)"
+},
+{
+"id": 810,
+"head": "reflect",
+"pt": "refletir (espelhar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"reflected|past",
+"refletiu · refletido"
+],
+[
+"reflecting|ing",
+"refletindo"
+]
+],
+"subst": [
+[
+"reflection",
+"reflexo (imagem)"
+],
+[
+"reflector",
+"refletor"
+]
+],
+"adj": [
+[
+"reflective",
+"reflexivo (pensativo)"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added reflection (in vocab); filled -ing pt"
+},
+{
+"id": 811,
+"head": "refuse",
+"pt": "recusar (rɪˈfjuːz)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"refused|past",
+"recusou"
+],
+[
+"refusing|ing",
+"recusando"
+]
+],
+"subst": [
+[
+"refusal",
+"recusa"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "filled -ing pt"
+},
+{
+"id": 812,
+"head": "visible",
+"pt": "visível",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"visibility",
+"visibilidade"
+]
+],
+"adj": [
+[
+"invisible",
+"invisível"
+]
+],
+"adv": [
+[
+"visibly",
+"visivelmente"
+]
+],
+"pref": [
+[
+"invisibility",
+"invisibilidade"
+]
+]
+},
+"notes": "invisibility (prefixed noun) moved subst -> pref"
+},
+{
+"id": 813,
+"head": "angle",
+"pt": "ângulo (posição; ponto de vista)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"angled|past",
+"inclinou · inclinado"
+]
+],
+"subst": [],
+"adj": [
+[
+"angular",
+"angular"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed angler (from angle 'to fish', different meaning); added angular (in vocab)"
+},
+{
+"id": 814,
+"head": "arrive",
+"pt": "chegar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"arrived|past",
+"chegou"
+],
+[
+"arriving|ing",
+"chegando"
+]
+],
+"subst": [
+[
+"arrival",
+"chegada"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "filled -ing pt"
+},
+{
+"id": 815,
+"head": "belong",
+"pt": "pertencer",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"belonged|past",
+"pertenceu"
+],
+[
+"belonging|ing",
+"pertencendo"
+]
+],
+"subst": [
+[
+"belongings",
+"pertences"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added belongings (in vocab); filled -ing pt"
+},
+{
+"id": 816,
+"head": "connect",
+"pt": "conectar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"connected|past",
+"conectou · conectado"
+],
+[
+"connecting|ing",
+"conectando"
+]
+],
+"subst": [
+[
+"connection",
+"conexão (internet)"
+],
+[
+"connectivity",
+"conectividade"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"disconnect",
+"desconectar"
+],
+[
+"reconnect",
+"reconectar"
+],
+[
+"disconnection",
+"desconexão"
+]
+]
+},
+"notes": "removed connective (rare grammar term); added disconnect, reconnect (in vocab); filled -ing pt"
+},
+{
+"id": 817,
+"head": "experiment",
+"pt": "experimento (teste)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"experimented|past",
+"experimentou"
+]
+],
+"subst": [
+[
+"experimentation",
+"experimentação"
+]
+],
+"adj": [
+[
+"experimental",
+"experimental"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 818,
+"head": "pace",
+"pt": "ritmo (velocidade)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"paced|past",
+"andou de um lado para o outro"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"outpace",
+"superar"
+]
+]
+},
+"notes": "unchanged"
+},
+{
+"id": 819,
+"head": "rapid",
+"pt": "rápido",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"rapidity",
+"rapidez"
+]
+],
+"adj": [],
+"adv": [
+[
+"rapidly",
+"rapidamente"
+]
+],
+"pref": []
+},
+"notes": "pos d -> a (adjective head)"
+},
+{
+"id": 820,
+"head": "spin",
+"pt": "girar (rodar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"spun|past",
+"girou · girado"
+],
+[
+"spinning|ing",
+"girando"
+]
+],
+"subst": [
+[
+"spinner",
+"roleta (de jogo)"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "filled -ing pt"
+},
+{
+"id": 821,
+"head": "valid",
+"pt": "válido",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"validity",
+"validade"
+]
+],
+"adj": [
+[
+"invalid",
+"inválido"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged (validate/validation used elsewhere)"
+},
+{
+"id": 822,
+"head": "vital",
+"pt": "vital",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"vitality",
+"vitalidade"
+]
+],
+"adj": [],
+"adv": [
+[
+"vitally",
+"extremamente"
+]
+],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 823,
+"head": "collect",
+"pt": "coletar (juntar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"collected|past",
+"coletou · colecionou"
+],
+[
+"collecting|ing",
+"coletando"
+]
+],
+"subst": [
+[
+"collection",
+"coleção (objetos)"
+],
+[
+"collector",
+"colecionador (selos, arte)"
+],
+[
+"collectible",
+"item de colecionador"
+]
+],
+"adj": [
+[
+"collective",
+"coletivo"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added collective (in vocab); filled -ing pt"
+},
+{
+"id": 824,
+"head": "honour",
+"pt": "honra · honrar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"honoured|past",
+"honrou · homenageou"
+]
+],
+"subst": [],
+"adj": [
+[
+"honourable",
+"honrado"
+],
+[
+"honorary",
+"honorário"
+]
+],
+"adv": [],
+"pref": [
+[
+"dishonour",
+"desonra"
+]
+]
+},
+"notes": "added honorary and dishonour (both in vocab)"
+},
+{
+"id": 825,
+"head": "hook",
+"pt": "gancho (suporte)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"hooked|past",
+"fisgou · viciado"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"unhook",
+"desenganchar"
+]
+]
+},
+"notes": "removed hooker (meaning unrelated for learners, offensive)"
+},
+{
+"id": 826,
+"head": "introduce",
+"pt": "apresentar (pessoa)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"introduced|past",
+"apresentou · introduziu"
+],
+[
+"introducing|ing",
+"apresentando"
+]
+],
+"subst": [
+[
+"introduction",
+"introdução · apresentação"
+]
+],
+"adj": [
+[
+"introductory",
+"introdutório"
+]
+],
+"adv": [],
+"pref": [
+[
+"reintroduce",
+"reintroduzir"
+]
+]
+},
+"notes": "added introduction, introductory (in list); filled -ing"
+},
+{
+"id": 827,
+"head": "regret",
+"pt": "arrependimento (remorso)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"regretted|past",
+"arrependeu-se · lamentou"
+]
+],
+"subst": [],
+"adj": [
+[
+"regrettable",
+"lamentável"
+],
+[
+"regretful",
+"arrependido"
+]
+],
+"adv": [
+[
+"regrettably",
+"lamentavelmente"
+]
+],
+"pref": []
+},
+"notes": "added regrettably"
+},
+{
+"id": 828,
+"head": "reverse",
+"pt": "inverter (trocar a ordem)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"reversed|past",
+"inverteu"
+],
+[
+"reversing|ing",
+"invertendo"
+]
+],
+"subst": [
+[
+"reversal",
+"reversão (inversão)"
+]
+],
+"adj": [
+[
+"irreversible",
+"irreversível"
+],
+[
+"reversible",
+"reversível"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed reversibility (rare); filled -ing"
+},
+{
+"id": 829,
+"head": "seed",
+"pt": "semente",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"seedling",
+"muda (planta)"
+]
+],
+"adj": [
+[
+"seedless",
+"sem semente"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "pos d->s; removed seedy, seediness (sordid meaning, not recognisable as from seed); added seedling, seedless"
+},
+{
+"id": 830,
+"head": "settle",
+"pt": "resolver (conflito)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"settled|past",
+"resolveu · acertou"
+],
+[
+"settling|ing",
+"resolvendo"
+]
+],
+"subst": [
+[
+"settlement",
+"acordo (disputa)"
+],
+[
+"settler",
+"colono"
+]
+],
+"adj": [
+[
+"unsettled",
+"instável"
+]
+],
+"adv": [],
+"pref": [
+[
+"resettle",
+"reassentar"
+]
+]
+},
+"notes": "removed settlor (rare legal); added unsettled (in list); filled -ing"
+},
+{
+"id": 831,
+"head": "sin",
+"pt": "pecado (erro moral)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"sinned|past",
+"pecou"
+]
+],
+"subst": [
+[
+"sinner",
+"pecador"
+]
+],
+"adj": [
+[
+"sinful",
+"pecaminoso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added sinful (in list)"
+},
+{
+"id": 832,
+"head": "spell",
+"pt": "soletrar (letra por letra)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"spelled|past",
+"soletrou"
+],
+[
+"spelt|past",
+"soletrou"
+]
+],
+"subst": [
+[
+"spelling",
+"ortografia (escrita correta)"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"misspell",
+"escrever errado"
+],
+[
+"misspelling",
+"erro ortográfico"
+]
+]
+},
+"notes": "unchanged except order of pref"
+},
+{
+"id": 833,
+"head": "ward",
+"pt": "ala (hospital)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"warden",
+"diretor (prisão)"
+],
+[
+"warder",
+"carcereiro"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed outward (-ward suffix, not from ward) and wardship (rare); added warden (in list)"
+},
+{
+"id": 834,
+"head": "coat",
+"pt": "casaco (roupa)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"coated|past",
+"revestiu · revestido"
+]
+],
+"subst": [
+[
+"coating",
+"revestimento (camada)"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"overcoat",
+"sobretudo"
+]
+]
+},
+"notes": "removed undercoat (rare); added coating"
+},
+{
+"id": 835,
+"head": "divorce",
+"pt": "divórcio (separação)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"divorced|past",
+"divorciou-se · divorciado"
+]
+],
+"subst": [
+[
+"divorcee",
+"divorciado"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 836,
+"head": "engage",
+"pt": "envolver (engajar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"engaged|past",
+"envolveu · noivo"
+],
+[
+"engaging|ing",
+"envolvendo"
+]
+],
+"subst": [
+[
+"engagement",
+"compromisso (agenda)"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"disengage",
+"desligar-se (soltar)"
+]
+]
+},
+"notes": "added disengage (in list); filled -ing"
+},
+{
+"id": 837,
+"head": "glory",
+"pt": "glória",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"glorify",
+"glorificar"
+]
+],
+"subst": [],
+"adj": [
+[
+"glorious",
+"glorioso (de glória)"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed inglorious (rare); added glorify (in vocab)"
+},
+{
+"id": 838,
+"head": "strip",
+"pt": "tira (faixa)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"stripped|past",
+"tirou a roupa"
+]
+],
+"subst": [
+[
+"stripper",
+"dançarina de striptease (show)"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed outstrip (meaning not recognisable from strip)"
+},
+{
+"id": 839,
+"head": "tube",
+"pt": "tubo (cilindro)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"tubing",
+"tubulação"
+]
+],
+"adj": [
+[
+"tubular",
+"tubular"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed tubal (rare, medical); added tubular (in list)"
+},
+{
+"id": 840,
+"head": "discount",
+"pt": "desconto (preço)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"discounted|past",
+"descontou · descartou"
+]
+],
+"subst": [
+[
+"discounter",
+"loja de descontos"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 841,
+"head": "exception",
+"pt": "exceção",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [
+[
+"exceptional",
+"excepcional"
+]
+],
+"adv": [
+[
+"exceptionally",
+"excepcionalmente"
+]
+],
+"pref": []
+},
+"notes": "unchanged; 'except' (preposition, in list, unused) is the true base but has no fitting group/pos, so head kept"
+},
+{
+"id": 842,
+"head": "expand",
+"pt": "expandir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"expanded|past",
+"expandiu"
+],
+[
+"expanding|ing",
+"expandindo"
+]
+],
+"subst": [
+[
+"expansion",
+"expansão"
+]
+],
+"adj": [
+[
+"expansive",
+"expansivo"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added expansion, expansive (in list); filled -ing"
+},
+{
+"id": 843,
+"head": "fancy",
+"pt": "chique (elegante)",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"fancied|past",
+"gostou de"
+]
+],
+"subst": [],
+"adj": [
+[
+"fanciful",
+"fantasioso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "pos s->a (head pt is adjective)"
+},
+{
+"id": 844,
+"head": "indicate",
+"pt": "indicar (apontar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"indicated|past",
+"indicou · deu seta"
+],
+[
+"indicating|ing",
+"indicando"
+]
+],
+"subst": [
+[
+"indication",
+"indicação"
+],
+[
+"indicator",
+"indicador (sinal, índice)"
+]
+],
+"adj": [
+[
+"indicative",
+"indicativo"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "filled -ing"
+},
+{
+"id": 845,
+"head": "knock",
+"pt": "bater (na porta)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"knocked|past",
+"bateu"
+],
+[
+"knocking|ing",
+"batendo"
+]
+],
+"subst": [
+[
+"knockout",
+"nocaute"
+],
+[
+"knocker",
+"aldrava"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added knockout (in list); filled -ing"
+},
+{
+"id": 846,
+"head": "luxury",
+"pt": "luxo",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [
+[
+"luxurious",
+"luxuoso"
+]
+],
+"adv": [
+[
+"luxuriously",
+"luxuosamente"
+]
+],
+"pref": []
+},
+"notes": "removed luxuriance, luxuriant (rare, meaning 'lush' not luxury); added luxuriously"
+},
+{
+"id": 847,
+"head": "rob",
+"pt": "assaltar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"robbed|past",
+"assaltou"
+],
+[
+"robbing|ing",
+"assaltando"
+]
+],
+"subst": [
+[
+"robbery",
+"roubo"
+],
+[
+"robber",
+"ladrão"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "filled -ing"
+},
+{
+"id": 848,
+"head": "sequence",
+"pt": "sequência",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"sequencing",
+"sequenciamento"
+],
+[
+"sequencer",
+"sequenciador"
+]
+],
+"adj": [
+[
+"sequential",
+"sequencial"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added sequential (in list)"
+},
+{
+"id": 849,
+"head": "stretch",
+"pt": "esticar (puxar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"stretched|past",
+"esticou · alongou"
+],
+[
+"stretching|ing",
+"esticando"
+]
+],
+"subst": [
+[
+"stretcher",
+"maca"
+]
+],
+"adj": [
+[
+"stretchy",
+"elástico"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "filled -ing"
+},
+{
+"id": 850,
+"head": "tear",
+"pt": "rasgar · lágrima",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"tore|past",
+"rasgou"
+],
+[
+"torn|past",
+"rasgado"
+],
+[
+"tearing|ing",
+"rasgando"
+]
+],
+"subst": [],
+"adj": [
+[
+"tearful",
+"choroso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "head pt shows both senses so tearful (lágrima) fits; added pt for tearing"
+},
+{
+"id": 851,
+"head": "virgin",
+"pt": "virgem",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"virginity",
+"virgindade"
+]
+],
+"adj": [
+[
+"virginal",
+"virginal"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "kept virginal (true member) so the family has 3 words; pt virginal"
+},
+{
+"id": 852,
+"head": "contribute",
+"pt": "contribuir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"contributed|past",
+"contribuiu · contribuído"
+],
+[
+"contributing|ing",
+"contribuindo"
+]
+],
+"subst": [
+[
+"contribution",
+"contribuição"
+],
+[
+"contributor",
+"contribuidor"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed contributory (rare); added participle; filled -ing pt"
+},
+{
+"id": 853,
+"head": "deny",
+"pt": "negar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"denied|past",
+"negou · negado"
+],
+[
+"denying|ing",
+"negando"
+]
+],
+"subst": [
+[
+"denial",
+"negação"
+]
+],
+"adj": [
+[
+"undeniable",
+"inegável"
+]
+],
+"adv": [
+[
+"undeniably",
+"inegavelmente"
+]
+],
+"pref": []
+},
+"notes": "removed deniable (rare); added undeniable, undeniably (both in vocab)"
+},
+{
+"id": 854,
+"head": "ease",
+"pt": "facilidade · aliviar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"eased|past",
+"aliviou · aliviado"
+],
+[
+"easing|ing",
+"aliviando"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"unease",
+"inquietação"
+]
+]
+},
+"notes": "removed easement and easeful (rare); added easing and unease (prefixed noun -> pref); easy/uneasy used elsewhere"
+},
+{
+"id": 855,
+"head": "extend",
+"pt": "estender · prorrogar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"extended|past",
+"estendeu · estendido"
+],
+[
+"extending|ing",
+"estendendo"
+]
+],
+"subst": [
+[
+"extent",
+"extensão (grau)"
+],
+[
+"extension",
+"extensão · prorrogação"
+]
+],
+"adj": [
+[
+"extensive",
+"extenso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added extent, extension, extensive (all in vocab)"
+},
+{
+"id": 856,
+"head": "fame",
+"pt": "fama",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [
+[
+"famous",
+"famoso"
+],
+[
+"infamous",
+"infame"
+]
+],
+"adv": [
+[
+"famously",
+"notoriamente"
+]
+],
+"pref": []
+},
+"notes": "added famously"
+},
+{
+"id": 857,
+"head": "sum",
+"pt": "soma · somar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"summed|past",
+"somou"
+],
+[
+"summarise",
+"resumir"
+]
+],
+"subst": [
+[
+"summary",
+"resumo"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed summation (rare/technical); added summary and summarise (in vocab)"
+},
+{
+"id": 858,
+"head": "swing",
+"pt": "balançar (oscilar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"swung|past",
+"balançou · balançado"
+],
+[
+"swinging|ing",
+"balançando"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed swinger (odd meaning, not useful); added pt for swinging"
+},
+{
+"id": 859,
+"head": "tail",
+"pt": "rabo (animal)",
+"pos": "s",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed entail (false relative); fewer than 3 words left, so dropped"
+},
+{
+"id": 860,
+"head": "alert",
+"pt": "alerta · alertar",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"alerted|past",
+"alertou · alertado"
+]
+],
+"subst": [
+[
+"alertness",
+"vigilância"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed alertly (rare); added alertness (not in vocab)"
+},
+{
+"id": 861,
+"head": "commit",
+"pt": "cometer · comprometer-se",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"committed|past",
+"cometeu · comprometido"
+],
+[
+"committing|ing",
+"cometendo"
+]
+],
+"subst": [
+[
+"committee",
+"comitê"
+],
+[
+"commitment",
+"compromisso"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed committal (rare); added pt for committing"
+},
+{
+"id": 862,
+"head": "ethnic",
+"pt": "étnico",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"ethnicity",
+"etnia"
+]
+],
+"adj": [],
+"adv": [
+[
+"ethnically",
+"etnicamente"
+]
+],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 863,
+"head": "foster",
+"pt": "promover · acolher",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"fostered|past",
+"promoveu · acolheu"
+],
+[
+"fostering|ing",
+"promovendo"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added pt for fostering"
+},
+{
+"id": 864,
+"head": "pretend",
+"pt": "fingir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"pretended|past",
+"fingiu"
+],
+[
+"pretending|ing",
+"fingindo"
+]
+],
+"subst": [
+[
+"pretence",
+"fingimento"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added pretence (in vocab, British spelling); added pt for pretending"
+},
+{
+"id": 865,
+"head": "shake",
+"pt": "sacudir (agitar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"shook|past",
+"sacudiu · tremeu"
+],
+[
+"shaken|past",
+"sacudido · abalado"
+],
+[
+"shaking|ing",
+"sacudindo · tremendo"
+]
+],
+"subst": [
+[
+"shaker",
+"coqueteleira (bebidas)"
+]
+],
+"adj": [
+[
+"shaky",
+"trêmulo"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added pt for shaking"
+},
+{
+"id": 866,
+"head": "trap",
+"pt": "armadilha · prender",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"trapped|past",
+"prendeu · preso"
+]
+],
+"subst": [
+[
+"trapper",
+"caçador de peles"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed entrap (rare)"
+},
+{
+"id": 867,
+"head": "courage",
+"pt": "coragem",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"encouragement",
+"incentivo"
+]
+],
+"adj": [
+[
+"courageous",
+"corajoso"
+],
+[
+"encouraging",
+"animador"
+]
+],
+"adv": [],
+"pref": [
+[
+"encourage",
+"incentivar"
+],
+[
+"discourage",
+"desencorajar"
+]
+]
+},
+"notes": "added encouraging (in vocab)"
+},
+{
+"id": 868,
+"head": "desperate",
+"pt": "desesperado",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"desperation",
+"desespero"
+]
+],
+"adj": [],
+"adv": [
+[
+"desperately",
+"desesperadamente"
+]
+],
+"pref": []
+},
+"notes": "shortened the desperately pt"
+},
+{
+"id": 869,
+"head": "invest",
+"pt": "investir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"invested|past",
+"investiu · investido"
+],
+[
+"investing|ing",
+"investindo"
+]
+],
+"subst": [
+[
+"investment",
+"investimento"
+],
+[
+"investor",
+"investidor"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added pt for investing"
+},
+{
+"id": 870,
+"head": "pound",
+"pt": "libra · bater",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"pounded|past",
+"bateu · socou"
+],
+[
+"pounding|ing",
+"batendo"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed poundage (rare); added pounding (common, e.g. pounding heart)"
+},
+{
+"id": 871,
+"head": "sufficient",
+"pt": "suficiente",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [
+[
+"insufficient",
+"insuficiente"
+],
+[
+"self-sufficient",
+"autossuficiente"
+]
+],
+"adv": [
+[
+"sufficiently",
+"suficientemente"
+]
+],
+"pref": []
+},
+"notes": "removed sufficiency (rare); added self-sufficient (in vocab)"
+},
+{
+"id": 872,
+"head": "bite",
+"pt": "morder · mordida",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"bit|past",
+"mordeu"
+],
+[
+"bitten|past",
+"mordido"
+],
+[
+"biting|ing",
+"mordendo"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "reordered the past forms; added pt for biting"
+},
+{
+"id": 873,
+"head": "dare",
+"pt": "ousar · desafio",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"dared|past",
+"ousou · desafiou"
+]
+],
+"subst": [],
+"adj": [
+[
+"daring",
+"ousado"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "daring is used mainly as an adjective, moved from daring|ing to adj (not in vocab)"
+},
+{
+"id": 874,
+"head": "define",
+"pt": "definir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"defined|past",
+"definiu · definido"
+],
+[
+"defining|ing",
+"definindo"
+]
+],
+"subst": [
+[
+"definition",
+"definição"
+]
+],
+"adj": [
+[
+"undefined",
+"indefinido"
+],
+[
+"definitive",
+"definitivo"
+]
+],
+"adv": [],
+"pref": [
+[
+"redefine",
+"redefinir"
+]
+]
+},
+"notes": "replaced redefinition (rare) with redefine; added undefined and definitive; definite/definitely used elsewhere"
+},
+{
+"id": 875,
+"head": "explore",
+"pt": "explorar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"explored|past",
+"explorou · explorado"
+],
+[
+"exploring|ing",
+"explorando"
+]
+],
+"subst": [
+[
+"exploration",
+"exploração"
+],
+[
+"explorer",
+"explorador"
+]
+],
+"adj": [
+[
+"unexplored",
+"inexplorado"
+],
+[
+"exploratory",
+"exploratório"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added unexplored, exploratory (in vocab); filled exploring; participle added"
+},
+{
+"id": 876,
+"head": "favour",
+"pt": "favor · favorecer",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"favoured|past",
+"favoreceu · favorecido"
+]
+],
+"subst": [],
+"adj": [
+[
+"favourite",
+"favorito"
+],
+[
+"favourable",
+"favorável"
+],
+[
+"unfavourable",
+"desfavorável"
+]
+],
+"adv": [
+[
+"favourably",
+"favoravelmente"
+]
+],
+"pref": []
+},
+"notes": "added favourite"
+},
+{
+"id": 877,
+"head": "investigate",
+"pt": "investigar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"investigated|past",
+"investigou · investigado"
+],
+[
+"investigating|ing",
+"investigando"
+]
+],
+"subst": [
+[
+"investigation",
+"investigação"
+],
+[
+"investigator",
+"investigador"
+]
+],
+"adj": [
+[
+"investigative",
+"investigativo"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "filled investigating"
+},
+{
+"id": 878,
+"head": "ruin",
+"pt": "ruína · arruinar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"ruined|past",
+"arruinou · arruinado"
+]
+],
+"subst": [],
+"adj": [
+[
+"ruinous",
+"ruinoso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": ""
+},
+{
+"id": 879,
+"head": "slave",
+"pt": "escravo",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"slavery",
+"escravidão"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"enslave",
+"escravizar"
+]
+]
+},
+"notes": "removed slavish (rare)"
+},
+{
+"id": 880,
+"head": "symbol",
+"pt": "símbolo",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"symbolise",
+"simbolizar"
+]
+],
+"subst": [
+[
+"symbolism",
+"simbolismo"
+]
+],
+"adj": [
+[
+"symbolic",
+"simbólico"
+]
+],
+"adv": [
+[
+"symbolically",
+"simbolicamente"
+]
+],
+"pref": []
+},
+"notes": "added symbolism"
+},
+{
+"id": 881,
+"head": "bat",
+"pt": "morcego · taco",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"batted|past",
+"rebateu"
+]
+],
+"subst": [
+[
+"batsman",
+"batedor (críquete)"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed batter (main everyday sense massa, a false relative); added batsman (in vocab)"
+},
+{
+"id": 882,
+"head": "cape",
+"pt": "capa (roupa)",
+"pos": "s",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "capable, incapable, capability are not from cape; nothing left"
+},
+{
+"id": 883,
+"head": "craft",
+"pt": "artesanato · ofício",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"crafted|past",
+"fabricou · fabricado"
+]
+],
+"subst": [
+[
+"craftsman",
+"artesão"
+],
+[
+"craftsmanship",
+"habilidade artesanal"
+]
+],
+"adj": [
+[
+"crafty",
+"astuto"
+],
+[
+"handcrafted",
+"feito à mão"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed craftiness, craftily (rare); added craftsman, craftsmanship, handcrafted (in vocab)"
+},
+{
+"id": 884,
+"head": "devil",
+"pt": "diabo",
+"pos": "s",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed devilled, devilment (rare); fewer than 3 words left"
+},
+{
+"id": 885,
+"head": "edit",
+"pt": "editar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"edited|past",
+"editou · editado"
+],
+[
+"editing|ing",
+"editando"
+]
+],
+"subst": [
+[
+"editor",
+"editor"
+],
+[
+"edition",
+"edição"
+]
+],
+"adj": [
+[
+"editorial",
+"editorial"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed editorship (rare); added edition and editorial (in vocab)"
+},
+{
+"id": 886,
+"head": "invite",
+"pt": "convidar · convite",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"invited|past",
+"convidou · convidado"
+],
+[
+"inviting|ing",
+"convidando"
+]
+],
+"subst": [
+[
+"invitation",
+"convite"
+]
+],
+"adj": [
+[
+"uninvited",
+"não convidado"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added uninvited (in vocab); filled gerund"
+},
+{
+"id": 887,
+"head": "seal",
+"pt": "selo (lacre) · selar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"sealed|past",
+"selou · selado"
+]
+],
+"subst": [
+[
+"sealant",
+"selante"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "replaced rare sealer with sealant; participle added"
+},
+{
+"id": 888,
+"head": "slide",
+"pt": "deslizar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"slid|past",
+"deslizou"
+],
+[
+"sliding|ing",
+"deslizando"
+]
+],
+"subst": [
+[
+"slider",
+"controle deslizante"
+],
+[
+"landslide",
+"deslizamento de terra"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added landslide (in vocab); filled gerund"
+},
+{
+"id": 889,
+"head": "distinct",
+"pt": "distinto (diferente)",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"distinction",
+"distinção"
+]
+],
+"adj": [
+[
+"distinctive",
+"característico"
+],
+[
+"indistinct",
+"indistinto"
+]
+],
+"adv": [
+[
+"distinctly",
+"claramente"
+]
+],
+"pref": []
+},
+"notes": "added distinctive, distinctly"
+},
+{
+"id": 890,
+"head": "drag",
+"pt": "arrastar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"dragged|past",
+"arrastou · arrastado"
+],
+[
+"dragging|ing",
+"arrastando"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": ""
+},
+{
+"id": 891,
+"head": "estimate",
+"pt": "estimar · estimativa",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"estimated|past",
+"estimou · estimado"
+],
+[
+"estimating|ing",
+"estimando"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"underestimate",
+"subestimar"
+],
+[
+"overestimate",
+"superestimar"
+]
+]
+},
+"notes": "removed estimator (rare); removed phonetics from head pt"
+},
+{
+"id": 892,
+"head": "polish",
+"pt": "polir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"polished|past",
+"poliu · polido"
+],
+[
+"polishing|ing",
+"polindo"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed polisher (rare); participle polido; filled gerund"
+},
+{
+"id": 893,
+"head": "recover",
+"pt": "recuperar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"recovered|past",
+"recuperou · recuperado"
+],
+[
+"recovering|ing",
+"recuperando"
+]
+],
+"subst": [
+[
+"recovery",
+"recuperação"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": ""
+},
+{
+"id": 894,
+"head": "relax",
+"pt": "relaxar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"relaxed|past",
+"relaxou · relaxado"
+]
+],
+"subst": [
+[
+"relaxation",
+"relaxamento"
+]
+],
+"adj": [
+[
+"relaxing",
+"relaxante"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed relaxant (rare); added relaxing"
+},
+{
+"id": 895,
+"head": "rely",
+"pt": "depender · confiar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"relied|past",
+"dependeu · confiou"
+],
+[
+"relying|ing",
+"dependendo"
+]
+],
+"subst": [
+[
+"reliability",
+"confiabilidade"
+],
+[
+"reliance",
+"dependência"
+]
+],
+"adj": [
+[
+"reliable",
+"confiável"
+],
+[
+"unreliable",
+"pouco confiável"
+],
+[
+"reliant",
+"dependente"
+]
+],
+"adv": [
+[
+"reliably",
+"de forma confiável"
+]
+],
+"pref": []
+},
+"notes": "added reliably; shortened unreliable"
+},
+{
+"id": 896,
+"head": "worship",
+"pt": "adorar (cultuar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"worshipped|past",
+"adorou · adorado"
+],
+[
+"worshipping|ing",
+"adorando"
+]
+],
+"subst": [
+[
+"worshipper",
+"adorador"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed worshipful (rare)"
+},
+{
+"id": 897,
+"head": "alarm",
+"pt": "alarme · alarmar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"alarmed|past",
+"alarmou · alarmado"
+]
+],
+"subst": [
+[
+"alarmist",
+"alarmista"
+]
+],
+"adj": [
+[
+"alarming",
+"alarmante"
+]
+],
+"adv": [
+[
+"alarmingly",
+"de forma alarmante"
+]
+],
+"pref": []
+},
+"notes": "added alarmingly (common adverb, not in vocab); head pt covers noun and verb"
+},
+{
+"id": 898,
+"head": "butt",
+"pt": "bunda",
+"pos": "s",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "butter, buttery are not from butt; nothing left"
+},
+{
+"id": 899,
+"head": "dual",
+"pt": "duplo",
+"pos": "a",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed nondual (rare); fewer than 3 words left"
 }
 ]
