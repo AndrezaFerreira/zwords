@@ -3241,34 +3241,34 @@ nafta	NAFTA
 ombudsman	ouvidor · ombudsman
 pancreas	pâncreas
 pasha	paxá
-postmaster	chefe dos correios · administrador de e-mail
+postmaster	chefe dos correios
 primate	primata
 ratification	ratificação
-reclamation	recuperação · reivindicação
+reclamation	recuperação
 sedentary	sedentário
-showroom	showroom · salão de exposição
+showroom	salão de exposição · showroom
 sightseeing	turismo · passeio turístico
 situational	situacional
 starlight	luz das estrelas
 steadfast	firme · constante
 stylistic	estilístico
-trampoline	trampolim · cama elástica
+trampoline	cama elástica · trampolim
 unplanned	não planejado · imprevisto
 unsuspecting	desprevenido · incauto
 vacate	desocupar · deixar vago
 wetland	pântano · área alagada
-whitehead	cravo · espinha branca
+whitehead	espinha branca · cravo branco
 yemeni	iemenita
-allotment	cota · lote
+allotment	cota (parcela) · horta comunitária (lote de terra)
 antisocial	antissocial
 astral	astral
-astray	desencaminhado · perdido
-blunder	gafe · erro grave
+astray	desencaminhado (mau caminho) · perdido (extraviado)
+blunder	gafe (deslize social) · erro grave (engano)
 brownish	amarronzado
 cfo	diretor financeiro
-chaser	perseguidor · bebida de acompanhamento
+chaser	perseguidor (quem persegue) · bebida de acompanhamento (depois de uma dose)
 chipotle	chipotle
-concierge	concierge · porteiro
+concierge	porteiro (prédio) · concierge (hotel)
 dazed	atordoado
 denominator	denominador
 doppler	Doppler
@@ -3280,13 +3280,13 @@ flotation	flutuação
 hawkeye	olho de falcão · vista aguçada
 hypnotic	hipnótico
 inaction	inação · inércia
-inept	inepto · incompetente
+inept	incompetente · inepto
 institutionalised	institucionalizado
 juror	jurado
-kinship	parentesco · afinidade
+kinship	parentesco (família) · afinidade (sentimento)
 lactose	lactose
 lenient	indulgente · brando
-lockout	locaute · bloqueio
+lockout	locaute (greve patronal) · bloqueio (de acesso)
 lube	lubrificante
 mediate	mediar
 modal	modal
@@ -22194,7 +22194,7 @@ resentment	ressentimento
 desperation	desespero
 madness	loucura
 vulnerability	vulnerabilidade
-closeness	proximidade · intimidade
+closeness	proximidade (distância) · intimidade (afeto)
 sweetness	doçura
 goodness	bondade (qualidade) · nossa (my goodness)
 insecure	inseguro
@@ -22568,7 +22568,7 @@ conveyor	esteira (transportadora)
 housewarming	festa de casa nova
 insanity	loucura
 encouragement	incentivo · encorajamento
-fondness	carinho (afeição)
+fondness	carinho (afeição) · gosto (preferência)
 eagerness	entusiasmo (vontade)
 unwillingness	relutância · má vontade
 playfulness	jeito brincalhão
@@ -22888,7 +22888,7 @@ antifungal	antifúngico
 unshaven	com a barba por fazer
 broaden	ampliar
 reconstruct	reconstruir (construção) · reconstituir (fatos)
-diss	esnobar (gíria)
+diss	falar mal de
 I	eu
 a	um (artigo) · uma (artigo) · por (cada)
 an	um (artigo) · uma (artigo) · por (cada)
@@ -23099,7 +23099,7 @@ poorly	mal
 positively	positivamente (de forma positiva) · realmente (enfático)
 possibly	possivelmente · talvez
 potentially	potencialmente
-powerfully	com força · poderosamente
+powerfully	com força (intensidade) · poderosamente (impacto)
 practically	praticamente (quase) · na prática (de fato)
 precisely	exatamente · precisamente
 predominantly	predominantemente · principalmente
