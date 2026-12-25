@@ -34,6 +34,7 @@ advancing
 advising
 advocating
 affecting
+affirmation
 ageing
 alarmingly
 alertness
@@ -114,6 +115,7 @@ brewing
 briefing
 bringing
 browsing
+bruising
 brutally
 burning
 bursting
@@ -214,9 +216,11 @@ coordinating
 coordination
 coping
 correctness
+correlation
 cosiness
 counting
 covering
+cramming
 crawling
 creating
 creeping
@@ -253,11 +257,14 @@ departing
 depending
 depicting
 deploying
+deportation
 descending
 describing
 deserving
 destroying
 detecting
+deteriorating
+deterioration
 determining
 diagnosing
 dialling
@@ -272,6 +279,7 @@ dipping
 disabling
 disadvantaged
 disappearing
+disapproving
 discerning
 disclosing
 discovering
@@ -344,6 +352,7 @@ enriching
 enrichment
 ensuring
 entering
+enticing
 entitled
 entrenched
 environmentalist
@@ -355,6 +364,7 @@ escaping
 establishing
 estimating
 evolving
+exaggerating
 examining
 exceeded
 exceeding
@@ -402,6 +412,7 @@ floating
 flourishing
 folding
 fondly
+foraging
 forbidding
 forcefully
 forgetting
@@ -426,11 +437,14 @@ governing
 grabbing
 gracefully
 granting
+grappling
 grasping
+grating
 grieving
 grinding
 guessing
 hacking
+haemorrhaged
 halting
 hanging
 happening
@@ -444,6 +458,7 @@ helper
 helping
 hesitantly
 hiding
+hijacker
 hiking
 hiring
 hit
@@ -453,6 +468,7 @@ hoarding
 holding
 hopping
 hovering
+howling
 hugging
 humanely
 humming
@@ -465,6 +481,7 @@ illuminating
 illustrating
 imagining
 imitating
+impeachment
 implementing
 implying
 importing
@@ -472,6 +489,7 @@ imposing
 impressing
 impressively
 improving
+incitement
 inconsistency
 incorporating
 incorporation
@@ -554,6 +572,7 @@ looting
 losing
 loving
 lowering
+lurking
 luxuriously
 lying
 lynching
@@ -584,7 +603,9 @@ mooring
 motivating
 mounting
 mourning
+mowing
 mugging
+nagging
 napping
 nationally
 navigating
@@ -620,6 +641,7 @@ painfully
 participating
 passively
 patronising
+paving
 paying
 pecking
 performing
@@ -732,6 +754,7 @@ resend
 residing
 resigning
 resisting
+resolutely
 resolving
 responding
 responsibly
@@ -741,12 +764,14 @@ restricting
 resulting
 resuming
 retaining
+retaliation
 retiring
 retreating
 retrieving
 retrospectively
 returning
 revealing
+revelled
 reversing
 revising
 reviving
@@ -816,7 +841,9 @@ singled
 sinking
 sipping
 sitting
+skateboarder
 skater
+skimming
 skipping
 slacker
 slapping
@@ -826,8 +853,10 @@ sleeping
 sliding
 slipping
 smashing
+smuggling
 snapping
 sneaking
+sneezing
 sniffing
 snooping
 sobbing
@@ -935,6 +964,7 @@ transmitter
 transmitting
 travelling
 treating
+trespassing
 trimmer
 trimming
 triumphantly
@@ -960,6 +990,7 @@ undisputed
 unease
 unequal
 unexplained
+unfurnished
 unimpressed
 uninhibited
 uninsured
@@ -1010,6 +1041,7 @@ whining
 whispering
 whiteness
 widening
+wielding
 winning
 wiping
 wiring
