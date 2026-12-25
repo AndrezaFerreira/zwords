@@ -6852,5 +6852,3295 @@
 "pref": []
 },
 "notes": "filled holding pt (household/withhold/uphold used elsewhere)"
+},
+{
+"id": 200,
+"head": "industry",
+"pt": "indústria",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"industrialise",
+"industrializar"
+]
+],
+"subst": [
+[
+"industrialisation",
+"industrialização"
+]
+],
+"adj": [
+[
+"industrial",
+"industrial"
+],
+[
+"industrious",
+"aplicado"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 201,
+"head": "private",
+"pt": "privado",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"privatise",
+"privatizar"
+]
+],
+"subst": [
+[
+"privacy",
+"privacidade"
+],
+[
+"privatisation",
+"privatização"
+]
+],
+"adj": [],
+"adv": [
+[
+"privately",
+"em particular"
+]
+],
+"pref": []
+},
+"notes": "removed privatize (US duplicate) and privation (rare, different meaning); added privacy"
+},
+{
+"id": 202,
+"head": "return",
+"pt": "voltar · devolver",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"returned|past",
+"voltou · devolveu"
+],
+[
+"returning|ing",
+"voltando"
+]
+],
+"subst": [],
+"adj": [
+[
+"returnable",
+"retornável"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed returner (rare); kept returnable; filled returning pt"
+},
+{
+"id": 203,
+"head": "sense",
+"pt": "sentido · sentir",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"sensed|past",
+"sentiu"
+]
+],
+"subst": [
+[
+"sensor",
+"sensor"
+],
+[
+"sensation",
+"sensação"
+],
+[
+"sensibility",
+"sensibilidade"
+]
+],
+"adj": [
+[
+"sensible",
+"sensato"
+],
+[
+"sensational",
+"sensacional"
+],
+[
+"senseless",
+"sem sentido"
+]
+],
+"adv": [
+[
+"sensibly",
+"com bom senso"
+]
+],
+"pref": [
+[
+"nonsense",
+"bobagem"
+]
+]
+},
+"notes": "removed insensibility, insensible, insensibly (rare); sensitive family is elsewhere"
+},
+{
+"id": 204,
+"head": "star",
+"pt": "estrela",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"starring|ing",
+"estrelando"
+],
+[
+"starred|past",
+"estrelou"
+]
+],
+"subst": [
+[
+"starship",
+"nave estelar"
+],
+[
+"stardom",
+"estrelato"
+]
+],
+"adj": [
+[
+"starry",
+"estrelado"
+]
+],
+"adv": [],
+"pref": [
+[
+"superstar",
+"superestrela"
+]
+]
+},
+"notes": "removed starlet (rare); added starring, superstar"
+},
+{
+"id": 205,
+"head": "test",
+"pt": "teste · testar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"tested|past",
+"testou"
+]
+],
+"subst": [
+[
+"testing",
+"testes"
+]
+],
+"adj": [
+[
+"testable",
+"testável"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 206,
+"head": "view",
+"pt": "vista · opinião",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"viewed|past",
+"viu"
+]
+],
+"subst": [
+[
+"viewer",
+"espectador"
+],
+[
+"viewpoint",
+"ponto de vista"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"review",
+"revisão · revisar"
+],
+[
+"overview",
+"visão geral"
+],
+[
+"preview",
+"prévia"
+]
+]
+},
+"notes": "removed viewership (rare); added review, preview, viewpoint"
+},
+{
+"id": 207,
+"head": "break",
+"pt": "quebrar · pausa",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"broke|past",
+"quebrou"
+],
+[
+"broken|past",
+"quebrado"
+],
+[
+"breaking|ing",
+"quebrando"
+]
+],
+"subst": [
+[
+"breakdown",
+"pane (colapso)"
+],
+[
+"breaker",
+"disjuntor"
+],
+[
+"breakage",
+"quebra"
+]
+],
+"adj": [
+[
+"unbreakable",
+"inquebrável"
+],
+[
+"breakable",
+"frágil"
+]
+],
+"adv": [],
+"pref": [
+[
+"outbreak",
+"surto (doença)"
+]
+]
+},
+"notes": "broke pt = past only; filled breaking; added breakdown, unbreakable"
+},
+{
+"id": 208,
+"head": "event",
+"pt": "evento",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [
+[
+"eventful",
+"movimentado"
+],
+[
+"uneventful",
+"tranquilo"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged (eventually not added: meaning not recognisable from event, false friend of eventualmente)"
+},
+{
+"id": 209,
+"head": "present",
+"pt": "presente · apresentar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"presented|past",
+"apresentou"
+]
+],
+"subst": [
+[
+"presence",
+"presença"
+],
+[
+"presentation",
+"apresentação"
+],
+[
+"presenter",
+"apresentador"
+]
+],
+"adj": [
+[
+"presentable",
+"apresentável"
+]
+],
+"adv": [
+[
+"presently",
+"atualmente"
+]
+],
+"pref": []
+},
+"notes": "removed representation (belongs to represent family elsewhere)"
+},
+{
+"id": 210,
+"head": "result",
+"pt": "resultado · resultar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"resulted|past",
+"resultou"
+],
+[
+"resulting|ing",
+"resultando"
+]
+],
+"subst": [],
+"adj": [
+[
+"resultant",
+"resultante"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added resulting (common)"
+},
+{
+"id": 211,
+"head": "wish",
+"pt": "desejar · desejo",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"wished|past",
+"desejou"
+],
+[
+"wishing|ing",
+"desejando"
+]
+],
+"subst": [],
+"adj": [
+[
+"wishful",
+"ilusório (desejoso)"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "filled wishing pt"
+},
+{
+"id": 212,
+"head": "design",
+"pt": "projeto · projetar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"designed|past",
+"projetou"
+]
+],
+"subst": [
+[
+"designer",
+"designer"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"redesign",
+"redesenhar"
+]
+]
+},
+"notes": "added redesign"
+},
+{
+"id": 213,
+"head": "guess",
+"pt": "adivinhar · palpite",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"guessed|past",
+"adivinhou"
+],
+[
+"guessing|ing",
+"adivinhando"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "filled guessing pt"
+},
+{
+"id": 214,
+"head": "interest",
+"pt": "interesse · interessar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"interested|past",
+"interessou · interessado"
+]
+],
+"subst": [],
+"adj": [
+[
+"interesting",
+"interessante"
+],
+[
+"uninteresting",
+"desinteressante"
+],
+[
+"uninterested",
+"desinteressado"
+]
+],
+"adv": [
+[
+"interestingly",
+"curiosamente"
+]
+],
+"pref": []
+},
+"notes": "removed noninterest (rare); added uninterested"
+},
+{
+"id": 215,
+"head": "king",
+"pt": "rei",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"kingdom",
+"reino"
+],
+[
+"kingship",
+"realeza"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed kingly (rare)"
+},
+{
+"id": 216,
+"head": "learn",
+"pt": "aprender",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"learned|past",
+"aprendeu · aprendido"
+],
+[
+"learnt|past",
+"aprendeu · aprendido"
+]
+],
+"subst": [
+[
+"learning",
+"aprendizado"
+],
+[
+"learner",
+"aprendiz"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed unlearn (rare); added learning, learner"
+},
+{
+"id": 217,
+"head": "bank",
+"pt": "banco (dinheiro)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"banked|past",
+"depositou"
+]
+],
+"subst": [
+[
+"banking",
+"setor bancário"
+],
+[
+"bankruptcy",
+"falência"
+],
+[
+"banker",
+"banqueiro"
+]
+],
+"adj": [
+[
+"bankrupt",
+"falido"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed bankable and nonbank (rare); added bankrupt, bankruptcy"
+},
+{
+"id": 218,
+"head": "certain",
+"pt": "certo (sem dúvida)",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"certainty",
+"certeza"
+],
+[
+"uncertainty",
+"incerteza"
+]
+],
+"adj": [
+[
+"uncertain",
+"incerto"
+]
+],
+"adv": [
+[
+"certainly",
+"com certeza"
+]
+],
+"pref": []
+},
+"notes": "moved uncertainty to subst (noun); removed uncertainly (rare)"
+},
+{
+"id": 219,
+"head": "hot",
+"pt": "quente",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"hotness",
+"calor (ardência)"
+]
+],
+"adj": [],
+"adv": [
+[
+"hotly",
+"acaloradamente"
+]
+],
+"pref": []
+},
+"notes": "unchanged except shorter hotness pt"
+},
+{
+"id": 220,
+"head": "origin",
+"pt": "origem",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"originality",
+"originalidade"
+]
+],
+"adj": [
+[
+"original",
+"original"
+],
+[
+"unoriginal",
+"sem originalidade"
+]
+],
+"adv": [
+[
+"originally",
+"originalmente"
+]
+],
+"pref": []
+},
+"notes": "head changed to base word origin (in vocab, unused); original moved to adj"
+},
+{
+"id": 221,
+"head": "park",
+"pt": "parque · estacionar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"parked|past",
+"estacionou"
+]
+],
+"subst": [
+[
+"parking",
+"estacionamento"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 222,
+"head": "press",
+"pt": "apertar · imprensa",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"pressed|past",
+"apertou"
+]
+],
+"subst": [
+[
+"pressure",
+"pressão"
+]
+],
+"adj": [
+[
+"pressing",
+"urgente"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed pressurise, pressurisation (rare); shortened pressure pt"
+},
+{
+"id": 223,
+"head": "worth",
+"pt": "valor · valer a pena",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [
+[
+"worthy",
+"digno"
+],
+[
+"worthwhile",
+"que vale a pena"
+],
+[
+"worthless",
+"sem valor"
+],
+[
+"unworthy",
+"indigno"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed worthiness and worthily (rare); added worthwhile"
+},
+{
+"id": 224,
+"head": "cool",
+"pt": "legal · fresco",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"cooled|past",
+"esfriou"
+]
+],
+"subst": [
+[
+"cooler",
+"caixa térmica"
+],
+[
+"coolness",
+"frescor"
+]
+],
+"adj": [
+[
+"uncool",
+"careta"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added cooler"
+},
+{
+"id": 225,
+"head": "ground",
+"pt": "chão (superfície)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"grounded|past",
+"deixou de castigo · de castigo"
+]
+],
+"subst": [],
+"adj": [
+[
+"underground",
+"subterrâneo"
+],
+[
+"groundless",
+"sem fundamento"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed overground (rare)"
+},
+{
+"id": 226,
+"head": "provide",
+"pt": "fornecer",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"provided|past",
+"forneceu · fornecido"
+],
+[
+"providing|ing",
+"fornecendo"
+]
+],
+"subst": [
+[
+"provider",
+"provedor"
+],
+[
+"provision",
+"fornecimento"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed providence, provident (rare, distant meaning); added provision; filled providing pt"
+},
+{
+"id": 227,
+"head": "sound",
+"pt": "som (barulho)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"sounded|past",
+"soou · pareceu"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"resound",
+"ressoar"
+]
+]
+},
+"notes": "removed unsound (from the adjective sound = solid, not sound = noise)"
+},
+{
+"id": 228,
+"head": "source",
+"pt": "fonte (recurso)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"outsourcing",
+"terceirização"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"outsource",
+"terceirizar"
+]
+]
+},
+"notes": "removed resource and resourceful (not re+source; different meaning); added outsourcing"
+},
+{
+"id": 229,
+"head": "value",
+"pt": "valor (preço)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"valued|past",
+"valorizou · valorizado"
+]
+],
+"subst": [
+[
+"valuation",
+"avaliação (de valor)"
+],
+[
+"devaluation",
+"desvalorização"
+]
+],
+"adj": [
+[
+"valuable",
+"valioso"
+],
+[
+"invaluable",
+"inestimável"
+]
+],
+"adv": [],
+"pref": [
+[
+"undervalue",
+"subestimar"
+],
+[
+"devalue",
+"desvalorizar"
+],
+[
+"overvalue",
+"supervalorizar"
+]
+]
+},
+"notes": "removed valuer (rare)"
+},
+{
+"id": 230,
+"head": "follow",
+"pt": "seguir (ir atrás)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"followed|past",
+"seguiu"
+]
+],
+"subst": [
+[
+"follower",
+"seguidor"
+]
+],
+"adj": [
+[
+"following",
+"seguinte"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 231,
+"head": "office",
+"pt": "escritório",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"officer",
+"oficial (policial)"
+]
+],
+"adj": [
+[
+"official",
+"oficial"
+],
+[
+"unofficial",
+"não oficial"
+]
+],
+"adv": [
+[
+"officially",
+"oficialmente"
+]
+],
+"pref": []
+},
+"notes": "head changed to base word office; added officer, unofficial; removed officialdom (rare)"
+},
+{
+"id": 232,
+"head": "rate",
+"pt": "taxa (percentual)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"rated|past",
+"avaliou · avaliado"
+]
+],
+"subst": [
+[
+"rating",
+"avaliação (nota)"
+]
+],
+"adj": [
+[
+"overrated",
+"superestimado"
+],
+[
+"underrated",
+"subestimado"
+]
+],
+"adv": [],
+"pref": [
+[
+"underrate",
+"subestimar"
+],
+[
+"overrate",
+"superestimar"
+]
+]
+},
+"notes": "added overrated, underrated (common adjectives); rated pt gets participle"
+},
+{
+"id": 233,
+"head": "save",
+"pt": "salvar (resgatar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"saved|past",
+"salvou · economizou"
+]
+],
+"subst": [
+[
+"savings",
+"poupança"
+],
+[
+"saver",
+"poupador"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added savings"
+},
+{
+"id": 234,
+"head": "stand",
+"pt": "ficar de pé (postura)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"stood|past",
+"ficou de pé · aguentou"
+]
+],
+"subst": [
+[
+"standing",
+"posição (status)"
+]
+],
+"adj": [
+[
+"outstanding",
+"excelente"
+]
+],
+"adv": [],
+"pref": [
+[
+"withstand",
+"resistir a"
+]
+]
+},
+"notes": "removed understand, understanding, understandable, understandably, understandingly, misunderstand, misunderstanding (unrelated meaning; deserve own family under 'understand'); added outstanding, withstand"
+},
+{
+"id": 235,
+"head": "tax",
+"pt": "imposto (tributo)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"taxed|past",
+"taxou"
+]
+],
+"subst": [
+[
+"taxation",
+"tributação"
+],
+[
+"taxpayer",
+"contribuinte"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added taxpayer"
+},
+{
+"id": 236,
+"head": "drive",
+"pt": "dirigir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"drove|past",
+"dirigiu"
+],
+[
+"driven|past",
+"dirigido"
+]
+],
+"subst": [
+[
+"driver",
+"motorista"
+],
+[
+"driving",
+"direção (ao volante)"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "fixed keys drove|past, driven|past; removed overdrive (rare)"
+},
+{
+"id": 237,
+"head": "eat",
+"pt": "comer",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"ate|past",
+"comeu"
+],
+[
+"eaten|past",
+"comido"
+],
+[
+"eating|ing",
+"comendo"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"overeat",
+"comer demais"
+]
+]
+},
+"notes": "removed eatable (rare); added overeat; filled eating pt"
+},
+{
+"id": 238,
+"head": "fall",
+"pt": "cair (tombar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"fell|past",
+"caiu"
+],
+[
+"fallen|past",
+"caído"
+],
+[
+"falling|ing",
+"caindo"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"downfall",
+"queda (ruína)"
+]
+]
+},
+"notes": "removed outfall (rare); added downfall; filled falling pt"
+},
+{
+"id": 239,
+"head": "match",
+"pt": "partida (jogo)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"matched|past",
+"combinou"
+]
+],
+"subst": [],
+"adj": [
+[
+"unmatched",
+"inigualável"
+]
+],
+"adv": [],
+"pref": [
+[
+"mismatch",
+"incompatibilidade"
+]
+]
+},
+"notes": "removed matchless (rare); added unmatched"
+},
+{
+"id": 240,
+"head": "model",
+"pt": "modelo (miniatura)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"modelled|past",
+"modelou"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"remodel",
+"reformar"
+],
+[
+"supermodel",
+"supermodelo"
+]
+]
+},
+"notes": "unchanged"
+},
+{
+"id": 241,
+"head": "size",
+"pt": "tamanho",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"sized|past",
+"dimensionou"
+]
+],
+"subst": [],
+"adj": [
+[
+"sizeable",
+"considerável"
+],
+[
+"oversized",
+"grande demais"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed outsize (rare); added oversized"
+},
+{
+"id": 242,
+"head": "step",
+"pt": "passo (andar)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"stepped|past",
+"pisou"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"overstep",
+"ultrapassar"
+],
+[
+"misstep",
+"passo em falso"
+]
+]
+},
+"notes": "unchanged"
+},
+{
+"id": 243,
+"head": "trust",
+"pt": "confiar (acreditar em)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"trusted|past",
+"confiou"
+],
+[
+"trusting|ing",
+"confiando"
+]
+],
+"subst": [
+[
+"trustee",
+"curador"
+]
+],
+"adj": [
+[
+"trustworthy",
+"confiável"
+]
+],
+"adv": [],
+"pref": [
+[
+"entrust",
+"confiar (a alguém)"
+],
+[
+"mistrust",
+"desconfiar · desconfiança"
+]
+]
+},
+"notes": "removed trusteeship, trusty, mistrustful (rare); added trustworthy; fixed entrust pt (was 'contar com'); filled trusting pt"
+},
+{
+"id": 244,
+"head": "centre",
+"pt": "centro",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"centralise",
+"centralizar"
+]
+],
+"subst": [
+[
+"centralisation",
+"centralização"
+]
+],
+"adj": [
+[
+"central",
+"central"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "head changed to base word centre (central derives from it); removed centrality, centralism (rare)"
+},
+{
+"id": 245,
+"head": "forward",
+"pt": "para frente (direção)",
+"pos": "d",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed forwardness (rare); only forward, forwarded left (forwards is just a spelling variant), so dropped"
+},
+{
+"id": 246,
+"head": "trade",
+"pt": "comércio (economia)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"traded|past",
+"negociou · trocou"
+]
+],
+"subst": [
+[
+"trading",
+"comércio"
+],
+[
+"trader",
+"comerciante"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 247,
+"head": "character",
+"pt": "personagem (história)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"characterise",
+"caracterizar"
+]
+],
+"subst": [
+[
+"characteristic",
+"característica"
+],
+[
+"characterisation",
+"caracterização"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added characteristic"
+},
+{
+"id": 248,
+"head": "hate",
+"pt": "odiar (detestar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"hated|past",
+"odiou"
+],
+[
+"hating|ing",
+"odiando"
+]
+],
+"subst": [
+[
+"hatred",
+"ódio"
+]
+],
+"adj": [
+[
+"hateful",
+"odioso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added hatred; filled hating pt"
+},
+{
+"id": 249,
+"head": "low",
+"pt": "baixo",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"lower",
+"abaixar"
+],
+[
+"lowered|past",
+"abaixou"
+],
+[
+"lowering|ing",
+"abaixando"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "head changed to base word low (lower derives from it); lower moved into conj; filled lowering pt"
+},
+{
+"id": 250,
+"head": "nature",
+"pt": "natureza",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"naturalise",
+"naturalizar"
+]
+],
+"subst": [
+[
+"naturalist",
+"naturalista"
+],
+[
+"naturalisation",
+"naturalização"
+]
+],
+"adj": [
+[
+"natural",
+"natural"
+],
+[
+"unnatural",
+"artificial (não natural)"
+],
+[
+"supernatural",
+"sobrenatural"
+]
+],
+"adv": [
+[
+"naturally",
+"naturalmente"
+]
+],
+"pref": []
+},
+"notes": "head changed to base word nature (in vocab, unused); natural moved to adj; removed naturalness (rare)"
+},
+{
+"id": 251,
+"head": "send",
+"pt": "enviar · mandar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"sent|past",
+"enviou · enviado"
+],
+[
+"sending|ing",
+"enviando"
+]
+],
+"subst": [
+[
+"sender",
+"remetente"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"resend",
+"reenviar"
+]
+]
+},
+"notes": "added sender, resend (everyday); sent pt gets participle; filled sending pt"
+},
+{
+"id": 252,
+"head": "style",
+"pt": "estilo",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"styled|past",
+"arrumou · estilizado"
+]
+],
+"subst": [
+[
+"stylist",
+"estilista"
+]
+],
+"adj": [
+[
+"stylish",
+"estiloso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed stylise and stylisation (rare); added stylish (in list)"
+},
+{
+"id": 253,
+"head": "vote",
+"pt": "voto · votar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"voted|past",
+"votou · votado"
+]
+],
+"subst": [
+[
+"voter",
+"eleitor"
+],
+[
+"voting",
+"votação"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed outvote (rare); voted pt gets participle"
+},
+{
+"id": 254,
+"head": "blood",
+"pt": "sangue",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [
+[
+"bloody",
+"sangrento"
+],
+[
+"bloodless",
+"sem sangue"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed bloodily (rare)"
+},
+{
+"id": 255,
+"head": "complete",
+"pt": "completo · completar",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"completed|past",
+"completou · concluído"
+]
+],
+"subst": [
+[
+"completion",
+"conclusão"
+]
+],
+"adj": [
+[
+"incomplete",
+"incompleto"
+]
+],
+"adv": [
+[
+"completely",
+"completamente"
+]
+],
+"pref": []
+},
+"notes": "family correct; head pt gives adjective and verb"
+},
+{
+"id": 256,
+"head": "lord",
+"pt": "senhor (dono) · lorde",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"lordship",
+"senhoria"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"overlord",
+"senhor supremo"
+]
+]
+},
+"notes": "removed lordly (rare)"
+},
+{
+"id": 257,
+"head": "oil",
+"pt": "óleo · petróleo",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"oiled|past",
+"lubrificou"
+]
+],
+"subst": [],
+"adj": [
+[
+"oily",
+"oleoso"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed oiliness (rare)"
+},
+{
+"id": 258,
+"head": "serious",
+"pt": "sério",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"seriousness",
+"seriedade"
+]
+],
+"adj": [],
+"adv": [
+[
+"seriously",
+"sério (de verdade)"
+]
+],
+"pref": []
+},
+"notes": "family correct"
+},
+{
+"id": 259,
+"head": "stage",
+"pt": "palco · fase",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"staged|past",
+"encenou · encenado"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [
+[
+"backstage",
+"nos bastidores"
+]
+],
+"pref": [
+[
+"upstage",
+"roubar a cena"
+]
+]
+},
+"notes": "added backstage; head pt gives both main noun senses"
+},
+{
+"id": 260,
+"head": "title",
+"pt": "título",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"titled|past",
+"intitulou · intitulado"
+]
+],
+"subst": [],
+"adj": [
+[
+"entitled",
+"com direito (a)"
+],
+[
+"untitled",
+"sem título"
+]
+],
+"adv": [],
+"pref": [
+[
+"subtitles",
+"legendas"
+],
+[
+"entitle",
+"dar direito (a)"
+]
+]
+},
+"notes": "added entitled, untitled, subtitles (all in vocab); entitle pt to main meaning"
+},
+{
+"id": 261,
+"head": "add",
+"pt": "adicionar · somar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"added|past",
+"adicionou · adicionado"
+],
+[
+"adding|ing",
+"adicionando"
+]
+],
+"subst": [
+[
+"addition",
+"adição · acréscimo"
+]
+],
+"adj": [
+[
+"additional",
+"adicional"
+]
+],
+"adv": [
+[
+"additionally",
+"além disso"
+]
+],
+"pref": []
+},
+"notes": "removed adder (snake, false relative); added additional, additionally"
+},
+{
+"id": 262,
+"head": "born",
+"pt": "nascido",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"newborn",
+"recém-nascido"
+]
+],
+"adj": [
+[
+"unborn",
+"que ainda não nasceu"
+],
+[
+"reborn",
+"renascido"
+],
+[
+"inborn",
+"inato"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unborn moved to adj (prefixed adjective); added newborn, reborn (in list); kept inborn (true member, in draft)"
+},
+{
+"id": 263,
+"head": "enjoy",
+"pt": "curtir · aproveitar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"enjoyed|past",
+"curtiu · aproveitou"
+],
+[
+"enjoying|ing",
+"curtindo"
+]
+],
+"subst": [
+[
+"enjoyment",
+"prazer"
+]
+],
+"adj": [
+[
+"enjoyable",
+"agradável"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "family correct; added gerund pt"
+},
+{
+"id": 264,
+"head": "kill",
+"pt": "matar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"killed|past",
+"matou · morto"
+]
+],
+"subst": [
+[
+"killer",
+"assassino"
+],
+[
+"killing",
+"assassinato"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"overkill",
+"exagero"
+]
+]
+},
+"notes": "family correct; killed gets participle"
+},
+{
+"id": 265,
+"head": "poor",
+"pt": "pobre",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"poverty",
+"pobreza"
+]
+],
+"adj": [],
+"adv": [
+[
+"poorly",
+"mal"
+]
+],
+"pref": []
+},
+"notes": "removed poorness (rare); added poverty (in list, same root)"
+},
+{
+"id": 266,
+"head": "release",
+"pt": "lançar · soltar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"released|past",
+"lançou · lançado"
+],
+[
+"releasing|ing",
+"lançando"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "released gets participle; added gerund pt"
+},
+{
+"id": 267,
+"head": "code",
+"pt": "código",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"coded|past",
+"codificou · codificado"
+],
+[
+"codify",
+"codificar (leis)"
+]
+],
+"subst": [
+[
+"coding",
+"programação"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"decode",
+"decifrar"
+],
+[
+"encode",
+"codificar"
+]
+]
+},
+"notes": "removed decodable (rare); kept codify (true member); added coding"
+},
+{
+"id": 268,
+"head": "continue",
+"pt": "continuar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"continued|past",
+"continuou"
+],
+[
+"continuing|ing",
+"continuando"
+]
+],
+"subst": [
+[
+"continuity",
+"continuidade"
+],
+[
+"continuation",
+"continuação"
+]
+],
+"adj": [
+[
+"continuous",
+"contínuo"
+]
+],
+"adv": [
+[
+"continuously",
+"continuamente"
+]
+],
+"pref": [
+[
+"discontinue",
+"descontinuar"
+]
+]
+},
+"notes": "added continuous, continuously, continuity, discontinue (all in list)"
+},
+{
+"id": 269,
+"head": "cover",
+"pt": "cobrir · capa",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"covered|past",
+"cobriu · coberto"
+],
+[
+"covering|ing",
+"cobrindo"
+]
+],
+"subst": [
+[
+"coverage",
+"cobertura"
+]
+],
+"adj": [
+[
+"undercover",
+"disfarçado"
+]
+],
+"adv": [],
+"pref": [
+[
+"uncover",
+"descobrir (revelar)"
+]
+]
+},
+"notes": "removed coverlet (rare); covered gets participle; added gerund pt"
+},
+{
+"id": 270,
+"head": "hair",
+"pt": "cabelo · pelo",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"haircut",
+"corte de cabelo"
+],
+[
+"hairdresser",
+"cabeleireiro"
+]
+],
+"adj": [
+[
+"hairy",
+"peludo"
+],
+[
+"hairless",
+"sem pelos"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed hairiness (rare); added haircut, hairdresser (everyday, in list)"
+},
+{
+"id": 271,
+"head": "increase",
+"pt": "aumentar · aumento",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"increased|past",
+"aumentou"
+],
+[
+"increasing|ing",
+"aumentando"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [
+[
+"increasingly",
+"cada vez mais"
+]
+],
+"pref": []
+},
+"notes": "head pt without IPA; added increasingly (in list); added gerund pt"
+},
+{
+"id": 272,
+"head": "legal",
+"pt": "jurídico · legal (permitido)",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"legalise",
+"legalizar"
+]
+],
+"subst": [
+[
+"legality",
+"legalidade"
+],
+[
+"legalisation",
+"legalização"
+],
+[
+"illegality",
+"ilegalidade"
+]
+],
+"adj": [
+[
+"illegal",
+"ilegal"
+]
+],
+"adv": [
+[
+"legally",
+"legalmente"
+],
+[
+"illegally",
+"ilegalmente"
+]
+],
+"pref": []
+},
+"notes": "family correct"
+},
+{
+"id": 273,
+"head": "lose",
+"pt": "perder",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"lost|past",
+"perdeu · perdido"
+],
+[
+"losing|ing",
+"perdendo"
+]
+],
+"subst": [
+[
+"loss",
+"perda"
+],
+[
+"loser",
+"perdedor"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added loss (in list); added gerund pt"
+},
+{
+"id": 274,
+"head": "pick",
+"pt": "escolher · colher",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"picked|past",
+"escolheu · colheu"
+],
+[
+"picking|ing",
+"escolhendo"
+]
+],
+"subst": [],
+"adj": [
+[
+"picky",
+"exigente"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed unpick (rare); added picky (in list); added gerund pt"
+},
+{
+"id": 275,
+"head": "race",
+"pt": "corrida · raça (etnia)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"raced|past",
+"correu (apostou corrida)"
+]
+],
+"subst": [
+[
+"racing",
+"corrida (de carros)"
+],
+[
+"racism",
+"racismo"
+],
+[
+"racer",
+"piloto (corrida)"
+]
+],
+"adj": [
+[
+"racial",
+"racial"
+],
+[
+"racist",
+"racista"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed racy (unrelated meaning); added racial (in list); head pt shows both senses so racism/racist fit"
+},
+{
+"id": 276,
+"head": "seem",
+"pt": "parecer",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"seemed|past",
+"pareceu"
+]
+],
+"subst": [],
+"adj": [],
+"adv": [
+[
+"seemingly",
+"aparentemente"
+]
+],
+"pref": []
+},
+"notes": "removed seeming|ing (rare as verb form); added seemingly"
+},
+{
+"id": 277,
+"head": "sign",
+"pt": "sinal (gesto)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"signed|past",
+"assinou · assinado"
+],
+[
+"signify",
+"significar"
+]
+],
+"subst": [
+[
+"signature",
+"assinatura"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed signer, signifier (rare/technical); added signature"
+},
+{
+"id": 278,
+"head": "walk",
+"pt": "andar (caminhar)",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"walked|past",
+"andou"
+]
+],
+"subst": [
+[
+"walking",
+"caminhada"
+],
+[
+"walker",
+"caminhante"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged except shorter pt for walked"
+},
+{
+"id": 279,
+"head": "die",
+"pt": "morrer",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"died|past",
+"morreu"
+],
+[
+"dying|ing",
+"morrendo"
+]
+],
+"subst": [
+[
+"death",
+"morte"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "gave dying pt; added death (dead is used elsewhere)"
+},
+{
+"id": 280,
+"head": "hospital",
+"pt": "hospital",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"hospitalise",
+"hospitalizar"
+]
+],
+"subst": [
+[
+"hospitalisation",
+"internação"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed American duplicate hospitalization"
+},
+{
+"id": 281,
+"head": "popular",
+"pt": "popular",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"popularise",
+"popularizar"
+]
+],
+"subst": [
+[
+"popularity",
+"popularidade"
+],
+[
+"popularisation",
+"popularização"
+]
+],
+"adj": [
+[
+"unpopular",
+"impopular"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 282,
+"head": "safe",
+"pt": "seguro (protegido)",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"safety",
+"segurança"
+]
+],
+"adj": [
+[
+"unsafe",
+"inseguro (perigoso)"
+]
+],
+"adv": [
+[
+"safely",
+"com segurança"
+]
+],
+"pref": []
+},
+"notes": "unchanged (pt shortened)"
+},
+{
+"id": 283,
+"head": "voice",
+"pt": "voz · expressar (opinião)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"voiced|past",
+"expressou"
+]
+],
+"subst": [
+[
+"voicemail",
+"correio de voz"
+]
+],
+"adj": [
+[
+"voiceless",
+"sem voz"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added voicemail (in list); voiceless kept with pt 'sem voz'"
+},
+{
+"id": 284,
+"head": "forget",
+"pt": "esquecer",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"forgot|past",
+"esqueceu"
+],
+[
+"forgotten|past",
+"esquecido"
+],
+[
+"forgetting|ing",
+"esquecendo"
+]
+],
+"subst": [],
+"adj": [
+[
+"forgetful",
+"esquecido (distraído)"
+],
+[
+"unforgettable",
+"inesquecível"
+],
+[
+"forgettable",
+"esquecível"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "gave forgetting pt; added unforgettable"
+},
+{
+"id": 285,
+"head": "listen",
+"pt": "escutar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"listened|past",
+"escutou"
+],
+[
+"listening|ing",
+"escutando"
+]
+],
+"subst": [
+[
+"listener",
+"ouvinte"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "gave listening pt; added listener"
+},
+{
+"id": 286,
+"head": "practice",
+"pt": "prática (repetição)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"practitioner",
+"profissional (praticante)"
+],
+[
+"practicality",
+"praticidade"
+]
+],
+"adj": [
+[
+"practical",
+"prático"
+],
+[
+"impractical",
+"pouco prático"
+]
+],
+"adv": [
+[
+"practically",
+"praticamente"
+]
+],
+"pref": []
+},
+"notes": "removed practicability, practicable (rare); added practitioner; practise is used elsewhere"
+},
+{
+"id": 287,
+"head": "success",
+"pt": "sucesso",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"succeed",
+"ter sucesso"
+]
+],
+"subst": [],
+"adj": [
+[
+"successful",
+"bem-sucedido"
+],
+[
+"unsuccessful",
+"malsucedido"
+]
+],
+"adv": [
+[
+"successfully",
+"com sucesso"
+],
+[
+"unsuccessfully",
+"sem sucesso"
+]
+],
+"pref": []
+},
+"notes": "added succeed"
+},
+{
+"id": 288,
+"head": "access",
+"pt": "acesso",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"accessed|past",
+"acessou"
+]
+],
+"subst": [
+[
+"accessibility",
+"acessibilidade"
+]
+],
+"adj": [
+[
+"accessible",
+"acessível"
+],
+[
+"inaccessible",
+"inacessível"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed accession (rare, different meaning)"
+},
+{
+"id": 289,
+"head": "base",
+"pt": "base · basear",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"based|past",
+"baseou · baseado"
+]
+],
+"subst": [
+[
+"basis",
+"base (fundamento)"
+],
+[
+"basement",
+"porão"
+]
+],
+"adj": [
+[
+"basic",
+"básico"
+],
+[
+"baseless",
+"infundado"
+]
+],
+"adv": [
+[
+"basically",
+"basicamente"
+]
+],
+"pref": []
+},
+"notes": "removed basal, debase (rare) and basely (base = vil, other meaning); added basis, basement, basically (in list)"
+},
+{
+"id": 290,
+"head": "mark",
+"pt": "marca (sinal)",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"marked|past",
+"marcou · marcado"
+]
+],
+"subst": [
+[
+"marker",
+"marcador"
+],
+[
+"marking",
+"marcação"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "marking pt 'marcação'"
+},
+{
+"id": 291,
+"head": "offer",
+"pt": "oferecer",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"offered|past",
+"ofereceu"
+]
+],
+"subst": [
+[
+"offering",
+"oferta"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "removed offeror (rare)"
+},
+{
+"id": 292,
+"head": "pass",
+"pt": "passar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"passed|past",
+"passou · aprovou"
+]
+],
+"subst": [
+[
+"passenger",
+"passageiro"
+],
+[
+"passage",
+"passagem (corredor)"
+],
+[
+"passing",
+"passagem (do tempo)"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"bypass",
+"contornar · desvio"
+],
+[
+"overpass",
+"viaduto"
+]
+]
+},
+"notes": "added passenger, bypass"
+},
+{
+"id": 293,
+"head": "risk",
+"pt": "risco",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"risked|past",
+"arriscou"
+]
+],
+"subst": [],
+"adj": [
+[
+"risky",
+"arriscado"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 294,
+"head": "sleep",
+"pt": "dormir · sono",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"slept|past",
+"dormiu"
+],
+[
+"sleeping|ing",
+"dormindo"
+]
+],
+"subst": [
+[
+"sleepiness",
+"sonolência"
+]
+],
+"adj": [
+[
+"asleep",
+"dormindo (adormecido)"
+],
+[
+"sleepy",
+"com sono"
+],
+[
+"sleepless",
+"sem dormir"
+]
+],
+"adv": [
+[
+"sleepily",
+"sonolentamente"
+]
+],
+"pref": [
+[
+"oversleep",
+"dormir demais"
+]
+]
+},
+"notes": "filled sleeping pt; added asleep (in list); kept sleepily (in draft)"
+},
+{
+"id": 295,
+"head": "box",
+"pt": "caixa · encaixotar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"boxed|past",
+"encaixotou"
+]
+],
+"subst": [
+[
+"inbox",
+"caixa de entrada"
+]
+],
+"adj": [
+[
+"boxy",
+"quadrado (formato)"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed boxing, boxer (box = lutar is a different word); added inbox (in list)"
+},
+{
+"id": 296,
+"head": "build",
+"pt": "construir",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"built|past",
+"construiu · construído"
+]
+],
+"subst": [
+[
+"building",
+"prédio"
+],
+[
+"builder",
+"construtor"
+]
+],
+"adj": [],
+"adv": [],
+"pref": [
+[
+"rebuild",
+"reconstruir"
+]
+]
+},
+"notes": "fixed key built -> built|past; removed outbuilding (rare)"
+},
+{
+"id": 297,
+"head": "dark",
+"pt": "escuro",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"darken",
+"escurecer"
+]
+],
+"subst": [
+[
+"darkness",
+"escuridão"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "unchanged"
+},
+{
+"id": 298,
+"head": "note",
+"pt": "nota (anotação) · observar",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"noted|past",
+"observou · anotado"
+]
+],
+"subst": [
+[
+"notebook",
+"caderno"
+],
+[
+"notation",
+"notação"
+]
+],
+"adj": [
+[
+"notable",
+"notável"
+]
+],
+"adv": [
+[
+"notably",
+"especialmente"
+]
+],
+"pref": []
+},
+"notes": "added notebook (in list); notice used elsewhere"
+},
+{
+"id": 299,
+"head": "straight",
+"pt": "reto",
+"pos": "a",
+"drop": false,
+"groups": {
+"conj": [
+[
+"straighten",
+"endireitar"
+]
+],
+"subst": [
+[
+"straightener",
+"alisador (cabelo)"
+]
+],
+"adj": [
+[
+"straightforward",
+"simples (direto)"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "removed straightness (rare); added straightforward"
 }
 ]
