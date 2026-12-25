@@ -1,0 +1,100 @@
+{
+  "_about": "Word families (lexical maps) for families.html. Each group lists [english, portuguese]. Words outside the vocabulary are flagged by build_families.py; daily-use ones go to the pending additions.",
+  "families": [
+    {"head": "sell", "pt": "vender", "pos": "v", "groups": {
+      "conj": [["sold", "vendeu · vendido"], ["selling", "vendendo"]],
+      "subst": [["sale", "venda"], ["seller", "vendedor"], ["resale", "revenda"]],
+      "pref": [["resell", "revender"]]}},
+    {"head": "work", "pt": "trabalhar · trabalho", "pos": "v", "groups": {
+      "conj": [["worked", "trabalhou"], ["working", "trabalhando"]],
+      "subst": [["worker", "trabalhador"], ["workplace", "local de trabalho"]],
+      "adj": [["workable", "viável"]],
+      "pref": [["rework", "refazer"]]}},
+    {"head": "play", "pt": "jogar · brincar", "pos": "v", "groups": {
+      "conj": [["played", "jogou"], ["playing", "jogando"]],
+      "subst": [["player", "jogador"]],
+      "adj": [["playful", "brincalhão"]],
+      "pref": [["replay", "repetição (lance)"]]}},
+    {"head": "teach", "pt": "ensinar", "pos": "v", "groups": {
+      "conj": [["taught", "ensinou · ensinado"]],
+      "subst": [["teacher", "professor"], ["teaching", "ensino"]]}},
+    {"head": "write", "pt": "escrever", "pos": "v", "groups": {
+      "conj": [["wrote", "escreveu"], ["written", "escrito"]],
+      "subst": [["writer", "escritor"], ["writing", "escrita"]],
+      "pref": [["rewrite", "reescrever"]]}},
+    {"head": "read", "pt": "ler", "pos": "v", "groups": {
+      "conj": [["read|past", "leu · lido"]],
+      "subst": [["reader", "leitor"], ["reading", "leitura"]]}},
+    {"head": "drive", "pt": "dirigir", "pos": "v", "groups": {
+      "conj": [["drove", "dirigiu"], ["driven", "dirigido"]],
+      "subst": [["driver", "motorista"], ["driving", "direção (ao volante)"]]}},
+    {"head": "help", "pt": "ajudar · ajuda", "pos": "v", "groups": {
+      "conj": [["helped", "ajudou"], ["helping", "ajudando"]],
+      "subst": [["helper", "ajudante"]],
+      "adj": [["helpful", "útil · prestativo"], ["helpless", "indefeso"], ["unhelpful", "pouco prestativo"]]}},
+    {"head": "use", "pt": "usar · uso", "pos": "v", "groups": {
+      "conj": [["used", "usou"], ["using", "usando"]],
+      "subst": [["user", "usuário"], ["usage", "uso"]],
+      "adj": [["useful", "útil"], ["useless", "inútil"]],
+      "pref": [["reuse", "reutilizar"], ["misuse", "uso indevido"]]}},
+    {"head": "build", "pt": "construir", "pos": "v", "groups": {
+      "conj": [["built", "construiu · construído"]],
+      "subst": [["building", "prédio"], ["builder", "construtor"]],
+      "pref": [["rebuild", "reconstruir"]]}},
+    {"head": "care", "pt": "cuidado · importar-se", "pos": "s", "groups": {
+      "conj": [["cared", "importou-se"]],
+      "adj": [["careful", "cuidadoso"], ["careless", "descuidado"], ["caring", "atencioso"]],
+      "adv": [["carefully", "com cuidado"], ["carelessly", "sem cuidado"]]}},
+    {"head": "speak", "pt": "falar", "pos": "v", "groups": {
+      "conj": [["spoke", "falou"], ["spoken", "falado"], ["speaking", "falando"]],
+      "subst": [["speaker", "palestrante"], ["speech", "discurso"]]}},
+    {"head": "pay", "pt": "pagar", "pos": "v", "groups": {
+      "conj": [["paid", "pagou · pago"], ["paying", "pagando"]],
+      "subst": [["payment", "pagamento"]],
+      "adj": [["prepaid", "pré-pago"]],
+      "pref": [["repay", "reembolsar"]]}},
+    {"head": "believe", "pt": "acreditar", "pos": "v", "groups": {
+      "conj": [["believed", "acreditou"], ["believing", "acreditando"]],
+      "subst": [["belief", "crença"]],
+      "adj": [["believable", "crível"], ["unbelievable", "inacreditável"]]}},
+    {"head": "decide", "pt": "decidir", "pos": "v", "groups": {
+      "conj": [["decided", "decidiu"], ["deciding", "decidindo"]],
+      "subst": [["decision", "decisão"]],
+      "adj": [["decisive", "decisivo"], ["undecided", "indeciso"]]}},
+    {"head": "create", "pt": "criar", "pos": "v", "groups": {
+      "conj": [["created", "criou"], ["creating", "criando"]],
+      "subst": [["creation", "criação"], ["creator", "criador"], ["creativity", "criatividade"]],
+      "adj": [["creative", "criativo"]],
+      "pref": [["recreate", "recriar"]]}},
+    {"head": "act", "pt": "agir", "pos": "v", "groups": {
+      "conj": [["acted", "agiu"], ["acting", "agindo"]],
+      "subst": [["action", "ação"], ["actor", "ator"], ["actress", "atriz"], ["activity", "atividade"]],
+      "adj": [["active", "ativo"]],
+      "adv": [["actively", "ativamente"]],
+      "pref": [["react", "reagir"]]}},
+    {"head": "agree", "pt": "concordar", "pos": "v", "groups": {
+      "conj": [["agreed", "concordou"], ["agreeing", "concordando"]],
+      "subst": [["agreement", "acordo"], ["disagreement", "desentendimento"]],
+      "adj": [["agreeable", "agradável"]],
+      "pref": [["disagree", "discordar"]]}},
+    {"head": "happy", "pt": "feliz", "pos": "a", "groups": {
+      "subst": [["happiness", "felicidade"], ["unhappiness", "infelicidade"]],
+      "adj": [["unhappy", "infeliz"]],
+      "adv": [["happily", "alegremente"]]}},
+    {"head": "employ", "pt": "empregar", "pos": "v", "groups": {
+      "conj": [["employed", "empregou · empregado"]],
+      "subst": [["employer", "empregador"], ["employee", "funcionário"], ["employment", "emprego"], ["unemployment", "desemprego"]],
+      "adj": [["unemployed", "desempregado"]]}},
+    {"head": "friend", "pt": "amigo", "pos": "s", "groups": {
+      "subst": [["friendship", "amizade"]],
+      "adj": [["friendly", "simpático"], ["unfriendly", "antipático"]],
+      "pref": [["befriend", "fazer amizade"]]}},
+    {"head": "know", "pt": "saber · conhecer", "pos": "v", "groups": {
+      "conj": [["knew", "sabia · conhecia"], ["known", "conhecido"], ["knowing", "sabendo"]],
+      "subst": [["knowledge", "conhecimento"]],
+      "adj": [["unknown", "desconhecido"]]}},
+    {"head": "grow", "pt": "crescer", "pos": "v", "groups": {
+      "conj": [["grew", "cresceu"], ["grown", "crescido"], ["growing", "crescendo"]],
+      "subst": [["growth", "crescimento"], ["grower", "produtor"]]}}
+  ]
+}

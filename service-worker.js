@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen526";
+    "zwords-static-v20261128-listen527";
 
 // v2: a small cache of the last ~2,000 files used. The old v1 (the full
 // 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
@@ -248,7 +248,7 @@ self.addEventListener(
         // ====================================================
 
         if (
-            /\/(listen\.(js|css|webmanifest)|speak\.(js|css)|game\.(js|css)|speak-worker\.js|app\.js|asr-worker\.js|style\.css|shared\/[^/]+\.js)$/.test(
+            /\/(listen\.(js|css|webmanifest)|speak\.(js|css)|game\.(js|css)|families\.(js|css)|speak-worker\.js|app\.js|asr-worker\.js|style\.css|shared\/[^/]+\.js)$/.test(
                 pathname
             )
             ||
@@ -792,7 +792,7 @@ async function navigationRequest(
     const pageKey =
         (() => {
             const page = new URL(request.url).pathname.split("/").pop();
-            return ["listen.html", "speak.html", "game.html"].includes(page)
+            return ["listen.html", "speak.html", "game.html", "families.html"].includes(page)
                 ? "./" + page
                 : "./index.html";
         })();

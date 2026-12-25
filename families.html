@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#f7f4fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZWords Famílias">
+    <title>ZWords Famílias</title>
+    <link rel="manifest" href="listen.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="stylesheet" href="families.css?v=1">
+</head>
+
+<body>
+
+    <main class="fam" id="fam">
+
+        <header class="top">
+            <a class="top-back" href="./" aria-label="Voltar ao ZWords">Z</a>
+            <div class="top-title">
+                <strong>Famílias de palavras</strong>
+                <span id="countLabel">…</span>
+            </div>
+            <button type="button" class="round" id="filterBtn" aria-pressed="false" aria-label="Mostrar só as famílias para estudar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v15.2a.8.8 0 0 1-1.25.66L12 17l-5.75 3.86A.8.8 0 0 1 5 20.2V5a2 2 0 0 1 2-2z"/></svg>
+            </button>
+        </header>
+
+        <section class="stage" id="stage">
+            <div class="card" id="card" role="button" tabindex="0" aria-label="Virar o card">
+                <div class="face front" id="front"></div>
+                <div class="face back" id="back"></div>
+            </div>
+            <p class="hint" id="hint">Toque no card para ver em português · toque numa palavra para ouvir</p>
+        </section>
+
+        <footer class="bar">
+            <button type="button" class="nav" id="prevBtn" aria-label="Família anterior">‹</button>
+            <button type="button" class="mark study" id="studyBtn">Estudar</button>
+            <button type="button" class="mark know" id="knowBtn">Sei</button>
+            <button type="button" class="nav" id="nextBtn" aria-label="Próxima família">›</button>
+        </footer>
+
+    </main>
+
+    <script src="families.js?v=1"></script>
+</body>
+
+</html>
