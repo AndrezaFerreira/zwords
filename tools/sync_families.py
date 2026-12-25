@@ -51,6 +51,13 @@ def verb_item(w):
     return None
 
 fams = json.load(open(SRC)); log = []
+def clean_family(f):
+    """No pronunciation in any family label (titles, grey line, groups)."""
+    for k in ("pt", "sub"):
+        if f.get(k): f[k] = clean(f[k])
+    for g in f["groups"].values():
+        for e in g: e[1] = clean(e[1])
+for f in fams: clean_family(f)
 for f in fams:
     if f.get("drop"): continue
     h = f["head"]

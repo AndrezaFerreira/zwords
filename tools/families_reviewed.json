@@ -1233,7 +1233,7 @@
  {
   "id": 29,
   "head": "used",
-  "pt": "usou (juːzd)",
+  "pt": "usou",
   "pos": "v",
   "drop": true,
   "groups": {
@@ -1654,7 +1654,7 @@
  {
   "id": 39,
   "head": "house",
-  "pt": "casa (haʊs)",
+  "pt": "casa",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -2788,7 +2788,7 @@
  {
   "id": 64,
   "head": "live",
-  "pt": "morar (lɪv)",
+  "pt": "morar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -7831,7 +7831,7 @@
    "pref": [
     [
      "update",
-     "atualizar (ʌpˈdeɪt)"
+     "atualizar"
     ]
    ]
   },
@@ -7903,7 +7903,7 @@
  {
   "id": 184,
   "head": "project",
-  "pt": "projeto (ˈprɒdʒekt)",
+  "pt": "projeto",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -8019,7 +8019,7 @@
  {
   "id": 187,
   "head": "record",
-  "pt": "gravar (rɪˈkɔːd)",
+  "pt": "gravar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -8198,7 +8198,7 @@
  {
   "id": 192,
   "head": "lead",
-  "pt": "liderar (liːd)",
+  "pt": "liderar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -8284,7 +8284,7 @@
  {
   "id": 194,
   "head": "perfect",
-  "pt": "perfeito (ˈpɜːfɪkt)",
+  "pt": "perfeito",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -14551,7 +14551,7 @@
  {
   "id": 346,
   "head": "subject",
-  "pt": "assunto (ˈsʌbdʒekt)",
+  "pt": "assunto",
   "pos": "s",
   "drop": true,
   "groups": {
@@ -15821,7 +15821,7 @@
  {
   "id": 379,
   "head": "address",
-  "pt": "endereço (ˈædres)",
+  "pt": "endereço",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -18008,7 +18008,7 @@
  {
   "id": 434,
   "head": "wind",
-  "pt": "vento (wɪnd)",
+  "pt": "vento",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -18381,7 +18381,7 @@
  {
   "id": 442,
   "head": "separate",
-  "pt": "separado (ˈseprət)",
+  "pt": "separado",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -21806,7 +21806,7 @@
  {
   "id": 532,
   "head": "transfer",
-  "pt": "transferir (trænsˈfɜː)",
+  "pt": "transferir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -22434,7 +22434,7 @@
  {
   "id": 549,
   "head": "survey",
-  "pt": "pesquisa (ˈsɜːveɪ)",
+  "pt": "pesquisa",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -22752,7 +22752,7 @@
  {
   "id": 557,
   "head": "appropriate",
-  "pt": "apropriado (əˈprəʊpriət)",
+  "pt": "apropriado",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -26189,7 +26189,7 @@
  {
   "id": 647,
   "head": "excuse",
-  "pt": "desculpa (ɪkˈskjuːs)",
+  "pt": "desculpa",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -31517,7 +31517,7 @@
  {
   "id": 790,
   "head": "desert",
-  "pt": "deserto (ˈdezət)",
+  "pt": "deserto",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -32252,7 +32252,7 @@
  {
   "id": 811,
   "head": "refuse",
-  "pt": "recusar (rɪˈfjuːz)",
+  "pt": "recusar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -44965,7 +44965,7 @@
  {
   "id": 1162,
   "head": "extract",
-  "pt": "extrair (tirar, ɪkˈstrækt)",
+  "pt": "extrair (tirar)",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -45297,7 +45297,7 @@
  {
   "id": 1170,
   "head": "insert",
-  "pt": "inserir (ɪnˈsɜːt)",
+  "pt": "inserir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -48061,7 +48061,7 @@
  {
   "id": 1248,
   "head": "aggregate",
-  "pt": "agregar (ˈæɡrɪɡeɪt)",
+  "pt": "agregar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -52131,7 +52131,7 @@
  {
   "id": 1365,
   "head": "exploit",
-  "pt": "explorar (tirar proveito, ɪkˈsplɔɪt)",
+  "pt": "explorar (tirar proveito)",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -52399,7 +52399,7 @@
  {
   "id": 1373,
   "head": "coordinate",
-  "pt": "coordenar (kəʊˈɔːdɪneɪt)",
+  "pt": "coordenar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -52445,7 +52445,7 @@
  {
   "id": 1374,
   "head": "deliberate",
-  "pt": "deliberado (dɪˈlɪbərət)",
+  "pt": "deliberado",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -57530,7 +57530,7 @@
  {
   "id": 1519,
   "head": "delegate",
-  "pt": "delegado (representante, ˈdelɪɡət)",
+  "pt": "delegado (representante)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -66103,7 +66103,7 @@
  {
   "id": 1765,
   "head": "implant",
-  "pt": "implante (ˈɪmplɑːnt)",
+  "pt": "implante",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -71685,7 +71685,7 @@
  {
   "id": 1928,
   "head": "commune",
-  "pt": "comuna (ˈkɒmjuːn)",
+  "pt": "comuna",
   "pos": "s",
   "drop": false,
   "groups": {

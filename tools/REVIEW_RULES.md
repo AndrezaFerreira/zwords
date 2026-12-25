@@ -171,3 +171,4 @@ Para cada palavra, antes das outras regras:
 - Palavras na fila (sair ou entrar na lista) esperam a reorganização, junto com a lista.
 - Família fala só inglês ao tocar.
 - Vale para as palavras já revisadas; a cada rodada, `tools/sync_families.py REPO INÍCIO FIM` roda junto (já está no passo de cada rodada).
+- Rótulo de família nunca mostra pronúncia: "casa (haʊs)" fica "casa". O áudio de cada sentido continua certo (house substantivo /haʊs/, verbo /haʊz/).
