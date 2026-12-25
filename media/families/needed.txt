@@ -53,6 +53,7 @@ annotation
 announcer
 announcing
 annoyingly
+anonymously
 appearing
 applying
 appreciating
@@ -104,6 +105,8 @@ bending
 bet
 betraying
 betting
+bewildered
+bewildering
 bickering
 binding
 biting
@@ -135,6 +138,7 @@ bringing
 browsing
 bruising
 brutally
+burgeoning
 burning
 bursting
 burying
@@ -216,6 +220,7 @@ confirming
 confronting
 congratulating
 connecting
+conniving
 conquering
 consciously
 considering
@@ -264,6 +269,7 @@ daring
 dashing
 deactivate
 dealing
+debilitating
 deceiving
 decently
 deciding
@@ -287,8 +293,10 @@ depending
 depicting
 deploying
 deportation
+depraved
 descending
 describing
+desensitise
 deserving
 destroying
 detecting
@@ -523,6 +531,7 @@ hoarder
 hoarding
 holding
 hopping
+housebroken
 hovering
 howling
 hugging
@@ -651,6 +660,8 @@ manipulating
 marginally
 marrying
 measuring
+mechanically
+mechanics
 meddling
 meditating
 melting
@@ -670,6 +681,7 @@ mocking
 modifying
 mooring
 motivating
+mottled
 mounting
 mourning
 mowing
@@ -732,6 +744,7 @@ pleading
 plunging
 poisoning
 poking
+polarised
 polishing
 pollination
 pollutant
@@ -830,6 +843,7 @@ relocation
 relying
 remembering
 removing
+remuneration
 rendering
 renewing
 repairing
