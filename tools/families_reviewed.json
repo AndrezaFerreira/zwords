@@ -2,38 +2,38 @@
  {
   "id": 0,
   "head": "be",
-  "pt": "ser · estar",
+  "pt": "ser",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "am",
-     "sou · estou"
+     "sou"
     ],
     [
      "is",
-     "é · está"
+     "é"
     ],
     [
      "are",
-     "são · estão"
+     "são"
     ],
     [
      "being|ing",
-     "sendo · estando"
+     "sendo"
     ],
     [
      "was|past",
-     "era · foi · estava"
+     "era · foi"
     ],
     [
      "were|past",
-     "eram · foram · estavam"
+     "eram · foram"
     ],
     [
      "been|past",
-     "sido · estado"
+     "sido"
     ]
    ],
    "subst": [],
@@ -41,7 +41,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added being|ing; were pt in plural"
+  "notes": "added being|ing; were pt in plural",
+  "sub": "estar"
  },
  {
   "id": 1,
@@ -148,7 +149,7 @@
  {
   "id": 4,
   "head": "time",
-  "pt": "tempo · vez",
+  "pt": "tempo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -198,31 +199,32 @@
     ]
    ]
   },
-  "notes": "removed mistime, uptime; added timely"
+  "notes": "removed mistime, uptime; added timely",
+  "sub": "vez"
  },
  {
   "id": 5,
   "head": "get",
-  "pt": "pegar · conseguir",
+  "pt": "pegar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "gets|s",
-     "pega · consegue"
+     "pega"
     ],
     [
      "getting|ing",
-     "conseguindo · ficando"
+     "pegando"
     ],
     [
      "got|past",
-     "pegou · conseguiu"
+     "pegou"
     ],
     [
      "gotten|past",
-     "conseguido"
+     "pegado"
     ]
    ],
    "subst": [],
@@ -230,7 +232,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled getting pt"
+  "notes": "filled getting pt",
+  "sub": "conseguir"
  },
  {
   "id": 6,
@@ -259,14 +262,14 @@
  {
   "id": 7,
   "head": "know",
-  "pt": "saber · conhecer",
+  "pt": "saber",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "knows|s",
-     "sabe · conhece"
+     "sabe"
     ],
     [
      "knowing|ing",
@@ -274,11 +277,11 @@
     ],
     [
      "knew|past",
-     "sabia · conhecia"
+     "sabia"
     ],
     [
      "known|past",
-     "sabido · conhecido"
+     "sabido"
     ]
    ],
    "subst": [
@@ -296,7 +299,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "fixed keys knew|past, known|past, knowing|ing"
+  "notes": "fixed keys knew|past, known|past, knowing|ing",
+  "sub": "conhecer"
  },
  {
   "id": 8,
@@ -376,14 +380,14 @@
  {
   "id": 10,
   "head": "think",
-  "pt": "pensar · achar",
+  "pt": "pensar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "thinks|s",
-     "pensa · acha"
+     "pensa"
     ],
     [
      "thinking|ing",
@@ -391,7 +395,7 @@
     ],
     [
      "thought|past",
-     "pensou · achou"
+     "pensou"
     ]
    ],
    "subst": [
@@ -706,26 +710,26 @@
  {
   "id": 18,
   "head": "take",
-  "pt": "pegar · levar",
+  "pt": "pegar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "takes|s",
-     "pega · leva"
+     "pega"
     ],
     [
      "taking|ing",
-     "pegando · levando"
+     "pegando"
     ],
     [
      "took|past",
-     "pegou · levou"
+     "pegou"
     ],
     [
      "taken|past",
-     "pegado · levado"
+     "pegado"
     ]
    ],
    "subst": [
@@ -735,7 +739,7 @@
     ],
     [
      "taker",
-     "quem aceita"
+     "tomador (quem pega)"
     ]
    ],
    "adj": [
@@ -764,7 +768,8 @@
     ]
    ]
   },
-  "notes": "removed undertaker; added mistaken; filled taking"
+  "notes": "removed undertaker; added mistaken; filled taking",
+  "sub": "levar"
  },
  {
   "id": 19,
@@ -877,7 +882,7 @@
  {
   "id": 22,
   "head": "great",
-  "pt": "ótimo · grande",
+  "pt": "ótimo",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -897,7 +902,8 @@
    ],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "grande"
  },
  {
   "id": 23,
@@ -2255,14 +2261,14 @@
  {
   "id": 54,
   "head": "play",
-  "pt": "jogar · brincar",
+  "pt": "jogar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "plays|s",
-     "joga · brinca"
+     "joga"
     ],
     [
      "playing|ing",
@@ -2297,7 +2303,8 @@
     ]
    ]
   },
-  "notes": "fixed keys; removed playfulness, outplay, overplay, underplay (rare); added playground"
+  "notes": "fixed keys; removed playfulness, outplay, overplay, underplay (rare); added playground",
+  "sub": "brincar"
  },
  {
   "id": 55,
@@ -2850,7 +2857,7 @@
  {
   "id": 67,
   "head": "hard",
-  "pt": "difícil · duro",
+  "pt": "difícil",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -2892,7 +2899,8 @@
    ],
    "pref": []
   },
-  "notes": "removed hardening (rare); added hard-working (in list)"
+  "notes": "removed hardening (rare); added hard-working (in list)",
+  "sub": "duro"
  },
  {
   "id": 68,
@@ -2981,14 +2989,14 @@
  {
   "id": 70,
   "head": "tell",
-  "pt": "contar · dizer",
+  "pt": "contar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "tells|s",
-     "conta · diz"
+     "conta"
     ],
     [
      "telling|ing",
@@ -2996,7 +3004,7 @@
     ],
     [
      "told|past",
-     "contou · disse"
+     "contou"
     ]
    ],
    "subst": [
@@ -3009,7 +3017,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed foretell (rare); gave pt for telling"
+  "notes": "removed foretell (rare); gave pt for telling",
+  "sub": "dizer"
  },
  {
   "id": 71,
@@ -3044,7 +3053,7 @@
  {
   "id": 72,
   "head": "power",
-  "pt": "poder · energia",
+  "pt": "poder",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -3081,7 +3090,8 @@
     ]
    ]
   },
-  "notes": "added powerless, superpower (in list)"
+  "notes": "added powerless, superpower (in list)",
+  "sub": "energia"
  },
  {
   "id": 73,
@@ -3436,14 +3446,14 @@
  {
   "id": 80,
   "head": "try",
-  "pt": "tentar · experimentar",
+  "pt": "tentar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "tries|s",
-     "tenta · experimenta"
+     "tenta"
     ],
     [
      "trying|ing",
@@ -3464,12 +3474,13 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed trier, retrial, mistrial (rare); added trying|ing"
+  "notes": "removed trier, retrial, mistrial (rare); added trying|ing",
+  "sub": "experimentar"
  },
  {
   "id": 81,
   "head": "line",
-  "pt": "linha · fila",
+  "pt": "linha",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -3523,7 +3534,8 @@
     ]
    ]
   },
-  "notes": "removed lineal, outliner (rare); added online and linear (in list)"
+  "notes": "removed lineal, outliner (rare); added online and linear (in list)",
+  "sub": "fila"
  },
  {
   "id": 82,
@@ -3881,7 +3893,7 @@
  {
   "id": 89,
   "head": "law",
-  "pt": "lei · direito",
+  "pt": "lei",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -3918,7 +3930,8 @@
     ]
    ]
   },
-  "notes": "removed lawlessness (rare); added lawyer, lawsuit, outlaw (in list), unlawful"
+  "notes": "removed lawlessness (rare); added lawyer, lawsuit, outlaw (in list), unlawful",
+  "sub": "direito"
  },
  {
   "id": 90,
@@ -4343,7 +4356,7 @@
  {
   "id": 100,
   "head": "court",
-  "pt": "tribunal · quadra (esportes)",
+  "pt": "tribunal",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -4366,7 +4379,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed courtly (rare); added courtroom, courtyard"
+  "notes": "removed courtly (rare); added courtroom, courtyard",
+  "sub": "quadra (esportes)"
  },
  {
   "id": 101,
@@ -4519,7 +4533,7 @@
  {
   "id": 104,
   "head": "single",
-  "pt": "único · solteiro",
+  "pt": "único",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -4551,7 +4565,8 @@
    ],
    "pref": []
   },
-  "notes": "removed singleness (rare); fixed singly pt; added singled|past (single out)"
+  "notes": "removed singleness (rare); fixed singly pt; added singled|past (single out)",
+  "sub": "solteiro"
  },
  {
   "id": 105,
@@ -4755,7 +4770,7 @@
  {
   "id": 110,
   "head": "room",
-  "pt": "quarto · sala · espaço",
+  "pt": "quarto",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -4783,19 +4798,20 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed roomer, roominess (rare); added bedroom, bathroom, roommate"
+  "notes": "removed roomer, roominess (rare); added bedroom, bathroom, roommate",
+  "sub": "sala · espaço"
  },
  {
   "id": 111,
   "head": "win",
-  "pt": "ganhar · vencer",
+  "pt": "ganhar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "wins|s",
-     "ganha · vence"
+     "ganha"
     ],
     [
      "winning|ing",
@@ -4863,7 +4879,7 @@
  {
   "id": 113,
   "head": "girl",
-  "pt": "menina · garota",
+  "pt": "menina",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -4930,7 +4946,7 @@
  {
   "id": 115,
   "head": "pretty",
-  "pt": "bonita · bastante",
+  "pt": "bonita",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -4950,7 +4966,8 @@
    ],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "bastante"
  },
  {
   "id": 116,
@@ -5121,7 +5138,7 @@
  {
   "id": 120,
   "head": "class",
-  "pt": "aula · turma · classe",
+  "pt": "aula",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -5171,7 +5188,8 @@
     ]
    ]
   },
-  "notes": "removed classifier, classless, classifiable (rare); added classroom, classmate, classification; underclass is a prefixed noun (pref)"
+  "notes": "removed classifier, classless, classifiable (rare); added classroom, classmate, classification; underclass is a prefixed noun (pref)",
+  "sub": "turma · classe"
  },
  {
   "id": 121,
@@ -6362,7 +6380,7 @@
  {
   "id": 149,
   "head": "child",
-  "pt": "criança · filho",
+  "pt": "criança",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -6394,7 +6412,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added children, childcare, childish"
+  "notes": "added children, childcare, childish",
+  "sub": "filho"
  },
  {
   "id": 150,
@@ -6800,22 +6819,22 @@
  {
   "id": 162,
   "head": "meet",
-  "pt": "conhecer · encontrar",
+  "pt": "conhecer",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "meets|s",
-     "conhece · encontra"
+     "conhece"
     ],
     [
      "meeting|ing",
-     "conhecendo · encontrando"
+     "conhecendo"
     ],
     [
      "met|past",
-     "conheceu · encontrou"
+     "conheceu"
     ]
    ],
    "subst": [
@@ -6828,7 +6847,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged apart from short pt"
+  "notes": "unchanged apart from short pt",
+  "sub": "encontrar"
  },
  {
   "id": 163,
@@ -8376,14 +8396,14 @@
  {
   "id": 202,
   "head": "return",
-  "pt": "voltar · devolver",
+  "pt": "voltar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "returns|s",
-     "volta · devolve"
+     "volta"
     ],
     [
      "returning|ing",
@@ -8391,7 +8411,7 @@
     ],
     [
      "returned|past",
-     "voltou · devolveu"
+     "voltou"
     ]
    ],
    "subst": [],
@@ -8404,7 +8424,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed returner (rare); kept returnable; filled returning pt"
+  "notes": "removed returner (rare); kept returnable; filled returning pt",
+  "sub": "devolver"
  },
  {
   "id": 203,
@@ -8570,7 +8591,7 @@
  {
   "id": 206,
   "head": "view",
-  "pt": "vista · opinião",
+  "pt": "vista",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -8619,7 +8640,8 @@
     ]
    ]
   },
-  "notes": "removed viewership (rare); added review, preview, viewpoint"
+  "notes": "removed viewership (rare); added review, preview, viewpoint",
+  "sub": "opinião"
  },
  {
   "id": 207,
@@ -9289,7 +9311,7 @@
  {
   "id": 224,
   "head": "cool",
-  "pt": "legal · fresco",
+  "pt": "legal",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -9330,7 +9352,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added cooler"
+  "notes": "added cooler",
+  "sub": "fresco"
  },
  {
   "id": 225,
@@ -10381,14 +10404,14 @@
  {
   "id": 251,
   "head": "send",
-  "pt": "enviar · mandar",
+  "pt": "enviar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "sends|s",
-     "envia · manda"
+     "envia"
     ],
     [
      "sending|ing",
@@ -10573,7 +10596,7 @@
  {
   "id": 256,
   "head": "lord",
-  "pt": "senhor (dono) · lorde",
+  "pt": "senhor (dono)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -10593,12 +10616,13 @@
     ]
    ]
   },
-  "notes": "removed lordly (rare)"
+  "notes": "removed lordly (rare)",
+  "sub": "lorde"
  },
  {
   "id": 257,
   "head": "oil",
-  "pt": "óleo · petróleo",
+  "pt": "óleo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -10630,7 +10654,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed oiliness (rare)"
+  "notes": "removed oiliness (rare)",
+  "sub": "petróleo"
  },
  {
   "id": 258,
@@ -10660,7 +10685,7 @@
  {
   "id": 259,
   "head": "stage",
-  "pt": "palco · fase",
+  "pt": "palco",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -10697,7 +10722,8 @@
     ]
    ]
   },
-  "notes": "added backstage; head pt gives both main noun senses"
+  "notes": "added backstage; head pt gives both main noun senses",
+  "sub": "fase"
  },
  {
   "id": 260,
@@ -10752,14 +10778,14 @@
  {
   "id": 261,
   "head": "add",
-  "pt": "adicionar · somar",
+  "pt": "adicionar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "adds|s",
-     "adiciona · soma"
+     "adiciona"
     ],
     [
      "adding|ing",
@@ -10828,14 +10854,14 @@
  {
   "id": 263,
   "head": "enjoy",
-  "pt": "curtir · aproveitar",
+  "pt": "curtir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "enjoys|s",
-     "curte · aproveita"
+     "curte"
     ],
     [
      "enjoying|ing",
@@ -10843,7 +10869,7 @@
     ],
     [
      "enjoyed|past",
-     "curtiu · aproveitou"
+     "curtiu"
     ]
    ],
    "subst": [
@@ -10933,14 +10959,14 @@
  {
   "id": 266,
   "head": "release",
-  "pt": "lançar · soltar",
+  "pt": "lançar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "releases|s",
-     "lança · solta"
+     "lança"
     ],
     [
      "releasing|ing",
@@ -10956,7 +10982,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "released gets participle; added gerund pt"
+  "notes": "released gets participle; added gerund pt",
+  "sub": "soltar"
  },
  {
   "id": 267,
@@ -11106,7 +11133,7 @@
  {
   "id": 270,
   "head": "hair",
-  "pt": "cabelo · pelo",
+  "pt": "cabelo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -11134,7 +11161,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed hairiness (rare); added haircut, hairdresser (everyday, in list)"
+  "notes": "removed hairiness (rare); added haircut, hairdresser (everyday, in list)",
+  "sub": "pelo"
  },
  {
   "id": 271,
@@ -11177,7 +11205,7 @@
  {
   "id": 272,
   "head": "legal",
-  "pt": "jurídico · legal (permitido)",
+  "pt": "jurídico",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -11231,7 +11259,8 @@
    ],
    "pref": []
   },
-  "notes": "family correct"
+  "notes": "family correct",
+  "sub": "legal (permitido)"
  },
  {
   "id": 273,
@@ -11273,14 +11302,14 @@
  {
   "id": 274,
   "head": "pick",
-  "pt": "escolher · colher",
+  "pt": "escolher",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "picks|s",
-     "escolhe · colhe"
+     "escolhe"
     ],
     [
      "picking|ing",
@@ -11288,7 +11317,7 @@
     ],
     [
      "picked|past",
-     "escolheu · colheu"
+     "escolheu"
     ]
    ],
    "subst": [],
@@ -11301,12 +11330,13 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed unpick (rare); added picky (in list); added gerund pt"
+  "notes": "removed unpick (rare); added picky (in list); added gerund pt",
+  "sub": "colher"
  },
  {
   "id": 275,
   "head": "race",
-  "pt": "corrida · raça (etnia)",
+  "pt": "corrida",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -11355,7 +11385,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed racy (unrelated meaning); added racial (in list); head pt shows both senses so racism/racist fit"
+  "notes": "removed racy (unrelated meaning); added racial (in list); head pt shows both senses so racism/racist fit",
+  "sub": "raça (etnia)"
  },
  {
   "id": 276,
@@ -13085,14 +13116,14 @@
  {
   "id": 318,
   "head": "beat",
-  "pt": "bater · vencer",
+  "pt": "bater",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "beats|s",
-     "bate · vence"
+     "bate"
     ],
     [
      "beating|ing",
@@ -13100,7 +13131,7 @@
     ],
     [
      "beaten|past",
-     "batido · vencido"
+     "batido"
     ]
    ],
    "subst": [],
@@ -13121,7 +13152,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed beater (wrong pt 'alguém', rare); added unbeaten and unbeatable (in list); pt for beating|ing"
+  "notes": "removed beater (wrong pt 'alguém', rare); added unbeaten and unbeatable (in list); pt for beating|ing",
+  "sub": "vencer"
  },
  {
   "id": 319,
@@ -13398,7 +13430,7 @@
  {
   "id": 326,
   "head": "individual",
-  "pt": "individual · indivíduo",
+  "pt": "individual",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -13440,27 +13472,28 @@
    ],
    "pref": []
   },
-  "notes": "removed individualisation (rare); added individualistic (in list); pos a"
+  "notes": "removed individualisation (rare); added individualistic (in list); pos a",
+  "sub": "indivíduo"
  },
  {
   "id": 327,
   "head": "join",
-  "pt": "entrar em (grupo) · juntar-se",
+  "pt": "entrar em (grupo)",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "joins|s",
-     "entra em · junta-se"
+     "entra em"
     ],
     [
      "joining|ing",
-     "entrando em · juntando-se"
+     "entrando em"
     ],
     [
      "joined|past",
-     "entrou em · juntou-se"
+     "entrou em"
     ]
    ],
    "subst": [],
@@ -13478,7 +13511,8 @@
     ]
    ]
   },
-  "notes": "removed joining|ing (empty, not needed); added joint (in list)"
+  "notes": "removed joining|ing (empty, not needed); added joint (in list)",
+  "sub": "juntar-se"
  },
  {
   "id": 328,
@@ -14260,22 +14294,22 @@
  {
   "id": 349,
   "head": "claim",
-  "pt": "afirmar · reivindicar",
+  "pt": "afirmar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "claims|s",
-     "afirma · reivindica"
+     "afirma"
     ],
     [
      "claiming|ing",
-     "afirmando · reivindicando"
+     "afirmando"
     ],
     [
      "claimed|past",
-     "afirmou · reivindicou"
+     "afirmou"
     ]
    ],
    "subst": [
@@ -14297,7 +14331,8 @@
     ]
    ]
   },
-  "notes": "removed claiming|ing (empty), disclaim and counterclaim (rare)"
+  "notes": "removed claiming|ing (empty), disclaim and counterclaim (rare)",
+  "sub": "reivindicar"
  },
  {
   "id": 350,
@@ -14343,22 +14378,22 @@
  {
   "id": 351,
   "head": "fit",
-  "pt": "caber · servir (tamanho)",
+  "pt": "caber",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "fits|s",
-     "cabe · serve"
+     "cabe"
     ],
     [
      "fitting|ing",
-     "cabendo · servindo"
+     "cabendo"
     ],
     [
      "fitted|past",
-     "coube · serviu"
+     "coube"
     ]
    ],
    "subst": [
@@ -14385,7 +14420,8 @@
     ]
    ]
   },
-  "notes": "removed fitment and fitful (rare); added unfit and misfit (prefixed noun, in list)"
+  "notes": "removed fitment and fitful (rare); added unfit and misfit (prefixed noun, in list)",
+  "sub": "servir (tamanho)"
  },
  {
   "id": 352,
@@ -14628,14 +14664,14 @@
  {
   "id": 358,
   "head": "hurt",
-  "pt": "machucar · magoar",
+  "pt": "machucar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "hurts|s",
-     "machuca · magoa"
+     "machuca"
     ],
     [
      "hurting|ing",
@@ -14656,7 +14692,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled gerund"
+  "notes": "filled gerund",
+  "sub": "magoar"
  },
  {
   "id": 359,
@@ -14710,14 +14747,14 @@
  {
   "id": 361,
   "head": "reach",
-  "pt": "alcançar · chegar a",
+  "pt": "alcançar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "reaches|s",
-     "alcança · chega a"
+     "alcança"
     ],
     [
      "reaching|ing",
@@ -14725,7 +14762,7 @@
     ],
     [
      "reached|past",
-     "alcançou · chegou"
+     "alcançou"
     ]
    ],
    "subst": [],
@@ -14742,7 +14779,8 @@
     ]
    ]
   },
-  "notes": "filled gerund"
+  "notes": "filled gerund",
+  "sub": "chegar a"
  },
  {
   "id": 362,
@@ -15043,7 +15081,7 @@
  {
   "id": 370,
   "head": "stock",
-  "pt": "estoque · ações (bolsa)",
+  "pt": "estoque",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -15062,7 +15100,8 @@
     ]
    ]
   },
-  "notes": "removed stocking (meia-calça, meaning not recognisable from stock)"
+  "notes": "removed stocking (meia-calça, meaning not recognisable from stock)",
+  "sub": "ações (bolsa)"
  },
  {
   "id": 371,
@@ -15203,7 +15242,7 @@
  {
   "id": 374,
   "head": "multiple",
-  "pt": "múltiplo · vários",
+  "pt": "múltiplo",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -15591,7 +15630,7 @@
  {
   "id": 383,
   "head": "dream",
-  "pt": "sonho · sonhar",
+  "pt": "sonho",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -18340,14 +18379,14 @@
  {
   "id": 454,
   "head": "push",
-  "pt": "empurrar · apertar (botão)",
+  "pt": "empurrar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "pushes|s",
-     "empurra · aperta"
+     "empurra"
     ],
     [
      "pushing|ing",
@@ -18368,7 +18407,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled pushing pt"
+  "notes": "filled pushing pt",
+  "sub": "apertar (botão)"
  },
  {
   "id": 455,
@@ -18457,22 +18497,22 @@
  {
   "id": 457,
   "head": "apply",
-  "pt": "aplicar · candidatar-se (vaga)",
+  "pt": "aplicar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "applies|s",
-     "aplica · candidata-se"
+     "aplica"
     ],
     [
      "applying|ing",
-     "aplicando · candidatando-se"
+     "aplicando"
     ],
     [
      "applied|past",
-     "aplicou · candidatou-se"
+     "aplicou"
     ]
    ],
    "subst": [
@@ -18494,7 +18534,8 @@
     ]
    ]
   },
-  "notes": "removed misapply (rare); added application, applicant, reapply"
+  "notes": "removed misapply (rare); added application, applicant, reapply",
+  "sub": "candidatar-se (vaga)"
  },
  {
   "id": 458,
@@ -18548,14 +18589,14 @@
  {
   "id": 459,
   "head": "enter",
-  "pt": "entrar · inserir (dados)",
+  "pt": "entrar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "enters|s",
-     "entra · insere"
+     "entra"
     ],
     [
      "entering|ing",
@@ -18563,7 +18604,7 @@
     ],
     [
      "entered|past",
-     "entrou · inseriu"
+     "entrou"
     ]
    ],
    "subst": [
@@ -18580,7 +18621,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added entry, entrance; filled entering pt"
+  "notes": "added entry, entrance; filled entering pt",
+  "sub": "inserir (dados)"
  },
  {
   "id": 460,
@@ -18623,7 +18665,7 @@
  {
   "id": 461,
   "head": "prime",
-  "pt": "principal · nobre (horário)",
+  "pt": "principal",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -18655,7 +18697,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "nobre (horário)"
  },
  {
   "id": 462,
@@ -18896,7 +18939,7 @@
  {
   "id": 468,
   "head": "grade",
-  "pt": "nota (avaliação) · série (escolar)",
+  "pt": "nota (avaliação)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -18932,7 +18975,8 @@
     ]
    ]
   },
-  "notes": "removed grader, gradation (rare), degrade, degradation (meaning drifted); added downgrade; removed IPA"
+  "notes": "removed grader, gradation (rare), degrade, degradation (meaning drifted); added downgrade; removed IPA",
+  "sub": "série (escolar)"
  },
  {
   "id": 469,
@@ -19131,7 +19175,7 @@
  {
   "id": 474,
   "head": "correct",
-  "pt": "correto · corrigir",
+  "pt": "correto",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -20041,7 +20085,7 @@
  {
   "id": 499,
   "head": "magic",
-  "pt": "magia · mágica",
+  "pt": "magia",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -22577,22 +22621,22 @@
  {
   "id": 568,
   "head": "perform",
-  "pt": "realizar · apresentar-se",
+  "pt": "realizar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "performs|s",
-     "realiza · apresenta-se"
+     "realiza"
     ],
     [
      "performing|ing",
-     "apresentando-se"
+     "realizando"
     ],
     [
      "performed|past",
-     "realizou · apresentou-se"
+     "realizou"
     ]
    ],
    "subst": [
@@ -22614,7 +22658,8 @@
     ]
    ]
   },
-  "notes": "removed nonperformance (rare); outperform pt fixed"
+  "notes": "removed nonperformance (rare); outperform pt fixed",
+  "sub": "apresentar-se"
  },
  {
   "id": 569,
@@ -24049,14 +24094,14 @@
  {
   "id": 608,
   "head": "seek",
-  "pt": "procurar · buscar",
+  "pt": "procurar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "seeks|s",
-     "procura · busca"
+     "procura"
     ],
     [
      "seeking|ing",
@@ -24610,14 +24655,14 @@
  {
   "id": 624,
   "head": "admit",
-  "pt": "admitir · confessar",
+  "pt": "admitir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "admits|s",
-     "admite · confessa"
+     "admite"
     ],
     [
      "admitting|ing",
@@ -25837,14 +25882,14 @@
  {
   "id": 657,
   "head": "attend",
-  "pt": "frequentar · comparecer",
+  "pt": "frequentar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "attends|s",
-     "frequenta · comparece"
+     "frequenta"
     ],
     [
      "attending|ing",
@@ -25852,7 +25897,7 @@
     ],
     [
      "attended|past",
-     "frequentou · compareceu"
+     "frequentou"
     ]
    ],
    "subst": [
@@ -25882,7 +25927,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed attender (rare); filled attending; added attention, attentive (in list), attendee (new)"
+  "notes": "removed attender (rare); filled attending; added attention, attentive (in list), attendee (new)",
+  "sub": "comparecer"
  },
  {
   "id": 658,
@@ -26188,7 +26234,7 @@
  {
   "id": 667,
   "head": "tip",
-  "pt": "gorjeta · dica",
+  "pt": "gorjeta",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -26220,7 +26266,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed tipper (rare); added tipping|ing, tiptoe (in list)"
+  "notes": "removed tipper (rare); added tipping|ing, tiptoe (in list)",
+  "sub": "dica"
  },
  {
   "id": 668,
@@ -32908,14 +32955,14 @@
  {
   "id": 855,
   "head": "extend",
-  "pt": "estender · prorrogar",
+  "pt": "estender",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "extends|s",
-     "estende · prorroga"
+     "estende"
     ],
     [
      "extending|ing",
@@ -32945,7 +32992,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added extent, extension, extensive (all in vocab)"
+  "notes": "added extent, extension, extensive (all in vocab)",
+  "sub": "prorrogar"
  },
  {
   "id": 856,
@@ -33104,14 +33152,14 @@
  {
   "id": 861,
   "head": "commit",
-  "pt": "cometer · comprometer-se",
+  "pt": "cometer",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "commits|s",
-     "comete · compromete-se"
+     "comete"
     ],
     [
      "committing|ing",
@@ -33119,7 +33167,7 @@
     ],
     [
      "committed|past",
-     "cometeu · comprometido"
+     "cometeu"
     ]
    ],
    "subst": [
@@ -33136,7 +33184,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed committal (rare); added pt for committing"
+  "notes": "removed committal (rare); added pt for committing",
+  "sub": "comprometer-se"
  },
  {
   "id": 862,
@@ -33166,14 +33215,14 @@
  {
   "id": 863,
   "head": "foster",
-  "pt": "promover · acolher",
+  "pt": "promover",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "fosters|s",
-     "promove · acolhe"
+     "promove"
     ],
     [
      "fostering|ing",
@@ -33181,7 +33230,7 @@
     ],
     [
      "fostered|past",
-     "promoveu · acolheu"
+     "promoveu"
     ]
    ],
    "subst": [],
@@ -33189,7 +33238,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added pt for fostering"
+  "notes": "added pt for fostering",
+  "sub": "acolher"
  },
  {
   "id": 864,
@@ -33836,7 +33886,7 @@
  {
   "id": 881,
   "head": "bat",
-  "pt": "morcego · taco",
+  "pt": "morcego",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -33868,7 +33918,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed batter (main everyday sense massa, a false relative); added batsman (in vocab)"
+  "notes": "removed batter (main everyday sense massa, a false relative); added batsman (in vocab)",
+  "sub": "taco"
  },
  {
   "id": 882,
@@ -33888,7 +33939,7 @@
  {
   "id": 883,
   "head": "craft",
-  "pt": "artesanato · ofício",
+  "pt": "artesanato",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -33933,7 +33984,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed craftiness, craftily (rare); added craftsman, craftsmanship, handcrafted (in vocab)"
+  "notes": "removed craftiness, craftily (rare); added craftsman, craftsmanship, handcrafted (in vocab)",
+  "sub": "ofício"
  },
  {
   "id": 884,
@@ -34314,14 +34366,14 @@
  {
   "id": 895,
   "head": "rely",
-  "pt": "depender · confiar",
+  "pt": "depender",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "relies|s",
-     "depende · confia"
+     "depende"
     ],
     [
      "relying|ing",
@@ -34329,7 +34381,7 @@
     ],
     [
      "relied|past",
-     "dependeu · confiou"
+     "dependeu"
     ]
    ],
    "subst": [
@@ -34364,7 +34416,8 @@
    ],
    "pref": []
   },
-  "notes": "added reliably; shortened unreliable"
+  "notes": "added reliably; shortened unreliable",
+  "sub": "confiar"
  },
  {
   "id": 896,
@@ -35040,14 +35093,14 @@
  {
   "id": 915,
   "head": "pursue",
-  "pt": "buscar (objetivo) · perseguir",
+  "pt": "buscar (objetivo)",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "pursues|s",
-     "busca · persegue"
+     "busca"
     ],
     [
      "pursuing|ing",
@@ -35055,7 +35108,7 @@
     ],
     [
      "pursued|past",
-     "perseguiu · buscou"
+     "buscou"
     ]
    ],
    "subst": [
@@ -35072,7 +35125,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed pursuant, pursuance (rare/formal); added pursuit; filled -ing"
+  "notes": "removed pursuant, pursuance (rare/formal); added pursuit; filled -ing",
+  "sub": "perseguir"
  },
  {
   "id": 916,
@@ -36005,22 +36059,22 @@
  {
   "id": 942,
   "head": "climb",
-  "pt": "subir · escalar",
+  "pt": "subir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "climbs|s",
-     "sobe · escala"
+     "sobe"
     ],
     [
      "climbing|ing",
-     "subindo · escalando"
+     "subindo"
     ],
     [
      "climbed|past",
-     "subiu · escalou"
+     "subiu"
     ]
    ],
    "subst": [
@@ -36336,7 +36390,7 @@
  {
   "id": 952,
   "head": "advocate",
-  "pt": "defender · defensor",
+  "pt": "defender",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -36364,7 +36418,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt shows verb and noun; added advocacy (in list)"
+  "notes": "head pt shows verb and noun; added advocacy (in list)",
+  "sub": "defensor"
  },
  {
   "id": 953,
@@ -37273,7 +37328,7 @@
  {
   "id": 977,
   "head": "nerve",
-  "pt": "nervo · coragem",
+  "pt": "nervo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -37307,7 +37362,8 @@
     ]
    ]
   },
-  "notes": "removed nervy, nerveless (rare); added nerve-racking (in vocab)"
+  "notes": "removed nervy, nerveless (rare); added nerve-racking (in vocab)",
+  "sub": "coragem"
  },
  {
   "id": 978,
@@ -37349,18 +37405,18 @@
  {
   "id": 979,
   "head": "qualify",
-  "pt": "qualificar · classificar-se",
+  "pt": "qualificar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "qualifies|s",
-     "qualifica · classifica-se"
+     "qualifica"
     ],
     [
      "qualifying|ing",
-     "classificando-se"
+     "qualificando"
     ],
     [
      "qualified|past",
@@ -37386,7 +37442,8 @@
     ]
    ]
   },
-  "notes": "added qualification, disqualify; unqualified is used elsewhere"
+  "notes": "added qualification, disqualify; unqualified is used elsewhere",
+  "sub": "classificar-se"
  },
  {
   "id": 980,
@@ -39373,7 +39430,7 @@
  {
   "id": 1037,
   "head": "sweat",
-  "pt": "suar · suor",
+  "pt": "suar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -39406,7 +39463,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added sweaty (in list); filled -ing pt"
+  "notes": "added sweaty (in list); filled -ing pt",
+  "sub": "suor"
  },
  {
   "id": 1038,
@@ -39856,18 +39914,18 @@
  {
   "id": 1053,
   "head": "heal",
-  "pt": "curar · cicatrizar",
+  "pt": "curar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "heals|s",
-     "cura · cicatriza"
+     "cura"
     ],
     [
      "healing|ing",
-     "curando · cicatrizando"
+     "curando"
     ],
     [
      "healed|past",
@@ -39888,7 +39946,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "health/healthy belong to another family"
+  "notes": "health/healthy belong to another family",
+  "sub": "cicatrizar"
  },
  {
   "id": 1054,
@@ -40010,7 +40069,7 @@
  {
   "id": 1057,
   "head": "drum",
-  "pt": "tambor · bateria",
+  "pt": "tambor",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -40046,7 +40105,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "pos s (main use noun); filled drumming; added drumstick (in list)"
+  "notes": "pos s (main use noun); filled drumming; added drumstick (in list)",
+  "sub": "bateria"
  },
  {
   "id": 1058,
@@ -40197,7 +40257,7 @@
  {
   "id": 1062,
   "head": "rage",
-  "pt": "raiva · fúria",
+  "pt": "raiva",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -40553,14 +40613,14 @@
  {
   "id": 1073,
   "head": "pour",
-  "pt": "despejar · servir (bebida)",
+  "pt": "despejar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "pours|s",
-     "despeja · serve"
+     "despeja"
     ],
     [
      "pouring|ing",
@@ -40568,7 +40628,7 @@
     ],
     [
      "poured|past",
-     "despejou · serviu"
+     "despejou"
     ]
    ],
    "subst": [
@@ -40581,7 +40641,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled pouring; added downpour"
+  "notes": "filled pouring; added downpour",
+  "sub": "servir (bebida)"
  },
  {
   "id": 1074,
@@ -42872,7 +42933,7 @@
  {
   "id": 1139,
   "head": "nut",
-  "pt": "noz · porca (de parafuso)",
+  "pt": "noz",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -42896,7 +42957,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed nutation (false relative); added nutshell, nuts; nutty pt fixed"
+  "notes": "removed nutation (false relative); added nutshell, nuts; nutty pt fixed",
+  "sub": "porca (de parafuso)"
  },
  {
   "id": 1140,
@@ -42943,7 +43005,7 @@
  {
   "id": 1141,
   "head": "sponsor",
-  "pt": "patrocinar · patrocinador",
+  "pt": "patrocinar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -42971,7 +43033,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt matched verb pos; filled -ing"
+  "notes": "head pt matched verb pos; filled -ing",
+  "sub": "patrocinador"
  },
  {
   "id": 1142,
@@ -43014,7 +43077,7 @@
  {
   "id": 1143,
   "head": "differ",
-  "pt": "ser diferente · discordar",
+  "pt": "ser diferente",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -43025,7 +43088,7 @@
     ],
     [
      "differs|s",
-     "é diferente · discorda"
+     "é diferente"
     ],
     [
      "differing|ing",
@@ -43033,7 +43096,7 @@
     ],
     [
      "differed|past",
-     "diferiu · discordou"
+     "foi diferente"
     ]
    ],
    "subst": [
@@ -43064,7 +43127,8 @@
    ],
    "pref": []
   },
-  "notes": "added differentiate (in list); gerund pt"
+  "notes": "added differentiate (in list); gerund pt",
+  "sub": "discordar"
  },
  {
   "id": 1144,
@@ -43149,7 +43213,7 @@
  {
   "id": 1146,
   "head": "harvest",
-  "pt": "colheita · colher",
+  "pt": "colheita",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -43742,7 +43806,7 @@
  {
   "id": 1163,
   "head": "gut",
-  "pt": "intestino · intuição",
+  "pt": "intestino",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -43783,7 +43847,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed gutter (false relative); added guts, gutsy (in list)"
+  "notes": "removed gutter (false relative); added guts, gutsy (in list)",
+  "sub": "intuição"
  },
  {
   "id": 1164,
@@ -45542,7 +45607,7 @@
  {
   "id": 1213,
   "head": "fortune",
-  "pt": "sorte · fortuna",
+  "pt": "sorte",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -46822,14 +46887,14 @@
  {
   "id": 1251,
   "head": "float",
-  "pt": "flutuar · boiar",
+  "pt": "flutuar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "floats|s",
-     "flutua · boia"
+     "flutua"
     ],
     [
      "floating|ing",
@@ -46837,7 +46902,7 @@
     ],
     [
      "floated|past",
-     "flutuou · boiou"
+     "flutuou"
     ]
    ],
    "subst": [],
@@ -46888,7 +46953,7 @@
  {
   "id": 1253,
   "head": "gum",
-  "pt": "chiclete · gengiva",
+  "pt": "chiclete",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -46908,7 +46973,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed gummed (rare); added bubblegum (in vocab); shortened gummy pt"
+  "notes": "removed gummed (rare); added bubblegum (in vocab); shortened gummy pt",
+  "sub": "gengiva"
  },
  {
   "id": 1254,
@@ -47061,14 +47127,14 @@
  {
   "id": 1258,
   "head": "squeeze",
-  "pt": "apertar · espremer",
+  "pt": "apertar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "squeezes|s",
-     "aperta · espreme"
+     "aperta"
     ],
     [
      "squeezing|ing",
@@ -47076,7 +47142,7 @@
     ],
     [
      "squeezed|past",
-     "apertou · espremeu"
+     "apertou"
     ]
    ],
    "subst": [],
@@ -47164,7 +47230,7 @@
  {
   "id": 1262,
   "head": "dial",
-  "pt": "discar · mostrador",
+  "pt": "discar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -47187,19 +47253,20 @@
    "adv": [],
    "pref": []
   },
-  "notes": "British spelling dialling for -ing"
+  "notes": "British spelling dialling for -ing",
+  "sub": "mostrador"
  },
  {
   "id": 1263,
   "head": "dodge",
-  "pt": "esquivar-se · desviar",
+  "pt": "esquivar-se",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "dodges|s",
-     "esquiva-se · desvia"
+     "esquiva-se"
     ],
     [
      "dodging|ing",
@@ -47318,7 +47385,7 @@
  {
   "id": 1266,
   "head": "mentor",
-  "pt": "mentor · orientar",
+  "pt": "mentor",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -47333,7 +47400,7 @@
     ],
     [
      "mentoring|ing",
-     "orientando · mentoria"
+     "mentoria"
     ],
     [
      "mentored|past",
@@ -47379,7 +47446,7 @@
  {
   "id": 1268,
   "head": "norm",
-  "pt": "norma · padrão",
+  "pt": "norma",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -47557,14 +47624,14 @@
  {
   "id": 1273,
   "head": "sustain",
-  "pt": "sustentar · manter",
+  "pt": "sustentar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "sustains|s",
-     "sustenta · mantém"
+     "sustenta"
     ],
     [
      "sustaining|ing",
@@ -48133,7 +48200,7 @@
  {
   "id": 1289,
   "head": "paste",
-  "pt": "colar · pasta",
+  "pt": "colar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -48161,7 +48228,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head is mainly verb now; pt gives both"
+  "notes": "head is mainly verb now; pt gives both",
+  "sub": "pasta"
  },
  {
   "id": 1290,
@@ -49543,18 +49611,18 @@
  {
   "id": 1329,
   "head": "zip",
-  "pt": "fechar o zíper · zíper",
+  "pt": "fechar o zíper",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "zips|s",
-     "fecha o zíper · zípe"
+     "fecha o zíper"
     ],
     [
      "zipping|ing",
-     "fechando o zíper · zípendo"
+     "fechando o zíper"
     ],
     [
      "zipped|past",
@@ -49576,12 +49644,13 @@
     ]
    ]
   },
-  "notes": "head pt verb-first since pos v; added unzip"
+  "notes": "head pt verb-first since pos v; added unzip",
+  "sub": "zíper"
  },
  {
   "id": 1330,
   "head": "antique",
-  "pt": "antiguidade (objeto) · antigo",
+  "pt": "antiguidade (objeto)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -49601,7 +49670,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed antiqued (rare verb use); added antiquated (in vocab)"
+  "notes": "removed antiqued (rare verb use); added antiquated (in vocab)",
+  "sub": "antigo"
  },
  {
   "id": 1331,
@@ -49643,18 +49713,18 @@
  {
   "id": 1332,
   "head": "fade",
-  "pt": "desbotar (cor) · sumir aos poucos",
+  "pt": "desbotar (cor)",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "fades|s",
-     "desbota · some aos poucos"
+     "desbota"
     ],
     [
      "fading|ing",
-     "desbotando · sumindo"
+     "desbotando"
     ],
     [
      "faded|past",
@@ -49666,7 +49736,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed fader (technical); filled -ing pt"
+  "notes": "removed fader (technical); filled -ing pt",
+  "sub": "sumir aos poucos"
  },
  {
   "id": 1333,
@@ -52039,7 +52110,7 @@
  {
   "id": 1403,
   "head": "glue",
-  "pt": "cola · colar",
+  "pt": "cola",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -52679,7 +52750,7 @@
  {
   "id": 1421,
   "head": "definite",
-  "pt": "definido · certo",
+  "pt": "definido",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -55404,7 +55475,7 @@
  {
   "id": 1502,
   "head": "cork",
-  "pt": "rolha · cortiça",
+  "pt": "rolha",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -55441,7 +55512,8 @@
     ]
    ]
   },
-  "notes": "added corkscrew (in list); head pt gives both everyday meanings"
+  "notes": "added corkscrew (in list); head pt gives both everyday meanings",
+  "sub": "cortiça"
  },
  {
   "id": 1503,
@@ -56097,14 +56169,14 @@
  {
   "id": 1521,
   "head": "gaze",
-  "pt": "fitar · olhar fixo",
+  "pt": "fitar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "gazes|s",
-     "fita · olha fixo"
+     "fita"
     ],
     [
      "gazing|ing",
@@ -56125,7 +56197,7 @@
  {
   "id": 1522,
   "head": "hustle",
-  "pt": "agitação · correria",
+  "pt": "agitação",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -56157,7 +56229,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "hustled = apressou (main sense), not empurrou"
+  "notes": "hustled = apressou (main sense), not empurrou",
+  "sub": "correria"
  },
  {
   "id": 1523,
@@ -56199,14 +56272,14 @@
  {
   "id": 1524,
   "head": "overlap",
-  "pt": "sobrepor-se · coincidir",
+  "pt": "sobrepor-se",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "overlaps|s",
-     "sobrepõe-se · coincide"
+     "sobrepõe-se"
     ],
     [
      "overlapping|ing",
@@ -56214,7 +56287,7 @@
     ],
     [
      "overlapped|past",
-     "sobrepôs-se · coincidiu"
+     "sobrepôs-se"
     ]
    ],
    "subst": [],
@@ -58430,14 +58503,14 @@
  {
   "id": 1588,
   "head": "terminate",
-  "pt": "terminar · encerrar",
+  "pt": "terminar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "terminates|s",
-     "termina · encerra"
+     "termina"
     ],
     [
      "terminating|ing",
@@ -58445,7 +58518,7 @@
     ],
     [
      "terminated|past",
-     "terminou · encerrado"
+     "terminou"
     ]
    ],
    "subst": [
@@ -60193,22 +60266,22 @@
  {
   "id": 1642,
   "head": "hum",
-  "pt": "zumbir · cantarolar",
+  "pt": "zumbir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "hums|s",
-     "zumbe · cantarola"
+     "zumbe"
     ],
     [
      "humming|ing",
-     "zumbindo · cantarolando"
+     "zumbindo"
     ],
     [
      "hummed|past",
-     "zumbiu · cantarolou"
+     "zumbiu"
     ]
    ],
    "subst": [
@@ -60221,7 +60294,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled humming; added hummingbird (in list)"
+  "notes": "filled humming; added hummingbird (in list)",
+  "sub": "cantarolar"
  },
  {
   "id": 1643,
@@ -61425,18 +61499,18 @@
  {
   "id": 1675,
   "head": "amend",
-  "pt": "alterar · emendar",
+  "pt": "alterar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "amends|s",
-     "altera · emenda"
+     "altera"
     ],
     [
      "amending|ing",
-     "alterando · emendando"
+     "alterando"
     ],
     [
      "amended|past",
@@ -61779,14 +61853,14 @@
  {
   "id": 1686,
   "head": "clap",
-  "pt": "bater palmas · aplaudir",
+  "pt": "bater palmas",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "claps|s",
-     "bate palmas · aplaude"
+     "bate palmas"
     ],
     [
      "clapping|ing",
@@ -61794,7 +61868,7 @@
     ],
     [
      "clapped|past",
-     "bateu palmas · aplaudiu"
+     "bateu palmas"
     ]
    ],
    "subst": [],
@@ -61947,14 +62021,14 @@
  {
   "id": 1691,
   "head": "mitigate",
-  "pt": "atenuar · mitigar",
+  "pt": "atenuar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "mitigates|s",
-     "atenua · mitiga"
+     "atenua"
     ],
     [
      "mitigating|ing",
@@ -62204,22 +62278,22 @@
  {
   "id": 1698,
   "head": "flourish",
-  "pt": "florescer · prosperar",
+  "pt": "florescer",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "flourishes|s",
-     "floresce · prospera"
+     "floresce"
     ],
     [
      "flourishing|ing",
-     "prosperando"
+     "florescendo"
     ],
     [
      "flourished|past",
-     "floresceu · prosperou"
+     "floresceu"
     ]
    ],
    "subst": [],
@@ -65384,7 +65458,7 @@
  {
   "id": 1795,
   "head": "mould",
-  "pt": "molde · mofo",
+  "pt": "molde",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -65421,7 +65495,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added moulding (in list); mouldy pt mofado"
+  "notes": "added moulding (in list); mouldy pt mofado",
+  "sub": "mofo"
  },
  {
   "id": 1796,
@@ -68091,7 +68166,7 @@
  {
   "id": 1875,
   "head": "discredit",
-  "pt": "desacreditar · descrédito",
+  "pt": "desacreditar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -68119,7 +68194,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head is mainly a verb: pos v, pt gives verb and noun; past gets participle"
+  "notes": "head is mainly a verb: pos v, pt gives verb and noun; past gets participle",
+  "sub": "descrédito"
  },
  {
   "id": 1876,
@@ -68553,22 +68629,22 @@
  {
   "id": 1888,
   "head": "lighten",
-  "pt": "clarear · aliviar",
+  "pt": "clarear",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "lightens|s",
-     "clareia · alivia"
+     "clareia"
     ],
     [
      "lightening|ing",
-     "clareando · aliviando"
+     "clareando"
     ],
     [
      "lightened|past",
-     "clareou · aliviou"
+     "clareou"
     ]
    ],
    "subst": [],
@@ -68576,7 +68652,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled in the lightening pt (borderline frequency, kept); head pt shows both meanings"
+  "notes": "filled in the lightening pt (borderline frequency, kept); head pt shows both meanings",
+  "sub": "aliviar"
  },
  {
   "id": 1889,
@@ -68622,7 +68699,7 @@
  {
   "id": 1890,
   "head": "palate",
-  "pt": "céu da boca · paladar",
+  "pt": "céu da boca",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -68641,7 +68718,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed palatal (technical); added unpalatable (not in vocab); head pt shortened"
+  "notes": "removed palatal (technical); added unpalatable (not in vocab); head pt shortened",
+  "sub": "paladar"
  },
  {
   "id": 1891,
@@ -68908,14 +68986,14 @@
  {
   "id": 1899,
   "head": "loom",
-  "pt": "pairar (ameaça) · tear",
+  "pt": "pairar (ameaça)",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "looms|s",
-     "paira · teia"
+     "paira"
     ],
     [
      "looming|ing",
@@ -68931,7 +69009,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled in the looming pt (common, mostly used as 'iminente')"
+  "notes": "filled in the looming pt (common, mostly used as 'iminente')",
+  "sub": "tear"
  },
  {
   "id": 1900,
@@ -70751,18 +70830,18 @@
  {
   "id": 1957,
   "head": "abort",
-  "pt": "abortar · cancelar",
+  "pt": "abortar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "aborts|s",
-     "aborta · cancela"
+     "aborta"
     ],
     [
      "aborting|ing",
-     "abortando · cancelando"
+     "abortando"
     ],
     [
      "aborted|past",
@@ -73301,14 +73380,14 @@
  {
   "id": 2032,
   "head": "nag",
-  "pt": "importunar · pegar no pé",
+  "pt": "importunar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "nags|s",
-     "importuna · pega no pé"
+     "importuna"
     ],
     [
      "nagging|ing",
@@ -73324,7 +73403,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled nagging"
+  "notes": "filled nagging",
+  "sub": "pegar no pé"
  },
  {
   "id": 2033,
@@ -73382,18 +73462,18 @@
  {
   "id": 2035,
   "head": "circulate",
-  "pt": "circular (mover-se) · distribuir",
+  "pt": "circular (mover-se)",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "circulates|s",
-     "circula · distribui"
+     "circula"
     ],
     [
      "circulating|ing",
-     "circulando · distribuindo"
+     "circulando"
     ],
     [
      "circulated|past",
@@ -73415,7 +73495,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "pos fixed to v; past pt fixed; added circulatory (in vocab; circular is used elsewhere)"
+  "notes": "pos fixed to v; past pt fixed; added circulatory (in vocab; circular is used elsewhere)",
+  "sub": "distribuir"
  },
  {
   "id": 2036,
@@ -73453,7 +73534,7 @@
  {
   "id": 2037,
   "head": "desolate",
-  "pt": "desolado · deserto",
+  "pt": "desolado",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -73485,23 +73566,24 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt fixed (desolado, not melancólico)"
+  "notes": "head pt fixed (desolado, not melancólico)",
+  "sub": "deserto"
  },
  {
   "id": 2038,
   "head": "embody",
-  "pt": "encarnar · incorporar",
+  "pt": "encarnar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "embodies|s",
-     "encarna · incorpora"
+     "encarna"
     ],
     [
      "embodying|ing",
-     "encarnando · incorporando"
+     "encarnando"
     ],
     [
      "embodied|past",
@@ -73635,18 +73717,18 @@
  {
   "id": 2042,
   "head": "rectify",
-  "pt": "corrigir · retificar",
+  "pt": "corrigir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "rectifies|s",
-     "corrige · retifica"
+     "corrige"
     ],
     [
      "rectifying|ing",
-     "corrigindo · retificando"
+     "corrigindo"
     ],
     [
      "rectified|past",
@@ -73683,14 +73765,14 @@
  {
   "id": 2044,
   "head": "skim",
-  "pt": "ler por cima · desnatar",
+  "pt": "ler por cima",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "skims|s",
-     "lê por cima · desnata"
+     "lê por cima"
     ],
     [
      "skimming|ing",
@@ -73698,7 +73780,7 @@
     ],
     [
      "skimmed|past",
-     "leu por cima · desnatado"
+     "leu por cima"
     ]
    ],
    "subst": [],
@@ -73706,7 +73788,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head and past pt aligned with screen text"
+  "notes": "head and past pt aligned with screen text",
+  "sub": "desnatar"
  },
  {
   "id": 2045,
@@ -73748,22 +73831,22 @@
  {
   "id": 2046,
   "head": "infer",
-  "pt": "concluir · deduzir",
+  "pt": "concluir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "infers|s",
-     "conclui · deduz"
+     "conclui"
     ],
     [
      "inferring|ing",
-     "concluindo · deduzindo"
+     "concluindo"
     ],
     [
      "inferred|past",
-     "concluiu · deduzido"
+     "concluiu"
     ]
    ],
    "subst": [
@@ -73796,18 +73879,18 @@
  {
   "id": 2048,
   "head": "procure",
-  "pt": "obter · adquirir",
+  "pt": "obter",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "procures|s",
-     "obtém · adquire"
+     "obtém"
     ],
     [
      "procuring|ing",
-     "obtendo · adquirindo"
+     "obtendo"
     ],
     [
      "procured|past",
@@ -73903,14 +73986,14 @@
  {
   "id": 2051,
   "head": "deteriorate",
-  "pt": "deteriorar · piorar",
+  "pt": "deteriorar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "deteriorates|s",
-     "deteriora · piora"
+     "deteriora"
     ],
     [
      "deteriorating|ing",
@@ -73973,18 +74056,18 @@
  {
   "id": 2053,
   "head": "entice",
-  "pt": "atrair · seduzir",
+  "pt": "atrair",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "entices|s",
-     "atrai · seduz"
+     "atrai"
     ],
     [
      "enticing|ing",
-     "atraindo · seduzindo"
+     "atraindo"
     ],
     [
      "enticed|past",
@@ -74117,18 +74200,18 @@
  {
   "id": 2057,
   "head": "sever",
-  "pt": "cortar · romper",
+  "pt": "cortar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "severs|s",
-     "corta · rompe"
+     "corta"
     ],
     [
      "severing|ing",
-     "cortando · rompendo"
+     "cortando"
     ],
     [
      "severed|past",
@@ -74220,18 +74303,18 @@
  {
   "id": 2060,
   "head": "furnish",
-  "pt": "mobiliar · fornecer",
+  "pt": "mobiliar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "furnishes|s",
-     "mobilia · fornece"
+     "mobilia"
     ],
     [
      "furnishing|ing",
-     "mobiliando · fornecendo"
+     "mobiliando"
     ],
     [
      "furnished|past",
@@ -74257,7 +74340,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt 'dar' fixed; replaced furnishing|ing with furnishings; added furniture, unfurnished"
+  "notes": "head pt 'dar' fixed; replaced furnishing|ing with furnishings; added furniture, unfurnished",
+  "sub": "fornecer"
  },
  {
   "id": 2061,
@@ -74412,22 +74496,22 @@
  {
   "id": 2065,
   "head": "pluck",
-  "pt": "arrancar · colher",
+  "pt": "arrancar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "plucks|s",
-     "arranca · colhe"
+     "arranca"
     ],
     [
      "plucking|ing",
-     "arrancando · colhendo"
+     "arrancando"
     ],
     [
      "plucked|past",
-     "arrancou · colheu"
+     "arrancou"
     ]
    ],
    "subst": [],
@@ -74440,27 +74524,28 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed pluckily (rare); head pt tirar -> arrancar"
+  "notes": "removed pluckily (rare); head pt tirar -> arrancar",
+  "sub": "colher"
  },
  {
   "id": 2066,
   "head": "resonate",
-  "pt": "ressoar · repercutir",
+  "pt": "ressoar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "resonates|s",
-     "ressoa · repercute"
+     "ressoa"
     ],
     [
      "resonating|ing",
-     "ressoando · repercutindo"
+     "ressoando"
     ],
     [
      "resonated|past",
-     "ressoou · repercutiu"
+     "ressoou"
     ]
    ],
    "subst": [
@@ -74662,22 +74747,22 @@
  {
   "id": 2072,
   "head": "grapple",
-  "pt": "lutar · lidar (com)",
+  "pt": "lutar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "grapples|s",
-     "luta · lida"
+     "luta"
     ],
     [
      "grappling|ing",
-     "lutando · lidando"
+     "lutando"
     ],
     [
      "grappled|past",
-     "lutou · lidou"
+     "lutou"
     ]
    ],
    "subst": [],
@@ -74685,12 +74770,13 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt 'apanhar' wrong -> lutar · lidar"
+  "notes": "head pt 'apanhar' wrong -> lutar · lidar",
+  "sub": "lidar (com)"
  },
  {
   "id": 2073,
   "head": "grub",
-  "pt": "rango (comida) · larva",
+  "pt": "rango (comida)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -74722,7 +74808,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed grubber (rare); head pos s, pt main noun senses"
+  "notes": "removed grubber (rare); head pos s, pt main noun senses",
+  "sub": "larva"
  },
  {
   "id": 2074,
@@ -75630,18 +75717,18 @@
  {
   "id": 2101,
   "head": "deduct",
-  "pt": "descontar · deduzir",
+  "pt": "descontar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "deducts|s",
-     "desconta · deduz"
+     "desconta"
     ],
     [
      "deducting|ing",
-     "descontando · deduzindo"
+     "descontando"
     ],
     [
      "deducted|past",
@@ -76234,22 +76321,22 @@
  {
   "id": 2120,
   "head": "churn",
-  "pt": "bater (manteiga) · revirar",
+  "pt": "bater (manteiga)",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "churns|s",
-     "bate · revira"
+     "bate"
     ],
     [
      "churning|ing",
-     "revirando"
+     "batendo"
     ],
     [
      "churned|past",
-     "bateu · revirou"
+     "bateu"
     ]
    ],
    "subst": [],
@@ -76257,7 +76344,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt 'bater a nata' -> list meaning; filled churning|ing pt"
+  "notes": "head pt 'bater a nata' -> list meaning; filled churning|ing pt",
+  "sub": "revirar"
  },
  {
   "id": 2121,
@@ -76654,14 +76742,14 @@
  {
   "id": 2134,
   "head": "spar",
-  "pt": "treinar (luta) · discutir",
+  "pt": "treinar (luta)",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "spars|s",
-     "treina · discute"
+     "treina"
     ],
     [
      "sparring|ing",
@@ -76677,7 +76765,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt fixed (spar = treinar luta / discutir, not brigar); added sparring pt"
+  "notes": "head pt fixed (spar = treinar luta / discutir, not brigar); added sparring pt",
+  "sub": "discutir"
  },
  {
   "id": 2135,
@@ -76851,18 +76940,18 @@
  {
   "id": 2140,
   "head": "convene",
-  "pt": "convocar · reunir",
+  "pt": "convocar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "convenes|s",
-     "convoca · reune"
+     "convoca"
     ],
     [
      "convening|ing",
-     "convocando · reunindo"
+     "convocando"
     ],
     [
      "convened|past",
@@ -76879,7 +76968,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "shorter pt for convener; added participle"
+  "notes": "shorter pt for convener; added participle",
+  "sub": "reunir"
  },
  {
   "id": 2141,
@@ -77297,7 +77387,7 @@
  {
   "id": 2153,
   "head": "jailbreak",
-  "pt": "fuga da prisão · desbloqueio",
+  "pt": "fuga da prisão",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -77328,7 +77418,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "clarified translations"
+  "notes": "clarified translations",
+  "sub": "desbloqueio"
  },
  {
   "id": 2154,
@@ -77370,18 +77461,18 @@
  {
   "id": 2155,
   "head": "retract",
-  "pt": "retrair · retratar",
+  "pt": "retrair",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "retracts|s",
-     "retrai · retrata"
+     "retrai"
     ],
     [
      "retracting|ing",
-     "retraindo · retratando"
+     "retraindo"
     ],
     [
      "retracted|past",
@@ -77403,7 +77494,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged except participle"
+  "notes": "unchanged except participle",
+  "sub": "retratar"
  },
  {
   "id": 2156,
@@ -77668,18 +77760,18 @@
  {
   "id": 2165,
   "head": "wobble",
-  "pt": "balançar · oscilar",
+  "pt": "balançar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "wobbles|s",
-     "balança · oscila"
+     "balança"
     ],
     [
      "wobbling|ing",
-     "balançando · oscilando"
+     "balançando"
     ],
     [
      "wobbled|past",
@@ -77701,18 +77793,18 @@
  {
   "id": 2166,
   "head": "detract",
-  "pt": "diminuir · tirar o mérito",
+  "pt": "diminuir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "detracts|s",
-     "diminui · tira o mérito"
+     "diminui"
     ],
     [
      "detracting|ing",
-     "diminuindo · tirando o mérito"
+     "diminuindo"
     ],
     [
      "detracted|past",
@@ -77729,7 +77821,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "tirar o mérito"
  },
  {
   "id": 2167,
@@ -78161,7 +78254,7 @@
  {
   "id": 2180,
   "head": "goof",
-  "pt": "bobo · gafe",
+  "pt": "bobo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -78198,7 +78291,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added goofball (in list)"
+  "notes": "added goofball (in list)",
+  "sub": "gafe"
  },
  {
   "id": 2181,
@@ -78925,7 +79019,7 @@
  {
   "id": 2201,
   "head": "silt",
-  "pt": "lodo · sedimento",
+  "pt": "lodo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -79042,14 +79136,14 @@
  {
   "id": 2205,
   "head": "embed",
-  "pt": "incorporar · encaixar",
+  "pt": "incorporar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "embeds|s",
-     "incorpora · encaixa"
+     "incorpora"
     ],
     [
      "embedding|ing",
@@ -79065,27 +79159,28 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt cravar->incorporar · encaixar; filled -ing"
+  "notes": "head pt cravar->incorporar · encaixar; filled -ing",
+  "sub": "encaixar"
  },
  {
   "id": 2206,
   "head": "immerse",
-  "pt": "mergulhar · imergir",
+  "pt": "mergulhar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "immerses|s",
-     "mergulha · imerge"
+     "mergulha"
     ],
     [
      "immersing|ing",
-     "mergulhando · imergindo"
+     "mergulhando"
     ],
     [
      "immersed|past",
-     "imergiu · imerso"
+     "mergulhou"
     ]
    ],
    "subst": [
@@ -79108,18 +79203,18 @@
  {
   "id": 2207,
   "head": "oust",
-  "pt": "destituir · expulsar",
+  "pt": "destituir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "ousts|s",
-     "destitui · expulsa"
+     "destitui"
     ],
     [
      "ousting|ing",
-     "destituindo · expulsando"
+     "destituindo"
     ],
     [
      "ousted|past",
@@ -79141,18 +79236,18 @@
  {
   "id": 2208,
   "head": "profess",
-  "pt": "declarar · professar",
+  "pt": "declarar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "professes|s",
-     "declara · professa"
+     "declara"
     ],
     [
      "professing|ing",
-     "declarando · professando"
+     "declarando"
     ],
     [
      "professed|past",
@@ -79411,18 +79506,18 @@
  {
   "id": 2215,
   "head": "confine",
-  "pt": "confinar · limitar",
+  "pt": "confinar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "confines|s",
-     "confina · limita"
+     "confina"
     ],
     [
      "confining|ing",
-     "confinando · limitando"
+     "confinando"
     ],
     [
      "confined|past",
@@ -79477,18 +79572,18 @@
  {
   "id": 2217,
   "head": "corroborate",
-  "pt": "corroborar · confirmar",
+  "pt": "corroborar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "corroborates|s",
-     "corrobora · confirma"
+     "corrobora"
     ],
     [
      "corroborating|ing",
-     "corroborando · confirmando"
+     "corroborando"
     ],
     [
      "corroborated|past",
@@ -79510,14 +79605,14 @@
  {
   "id": 2218,
   "head": "dangle",
-  "pt": "balançar · pendurar",
+  "pt": "balançar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "dangles|s",
-     "balança · pendura"
+     "balança"
     ],
     [
      "dangling|ing",
@@ -79525,7 +79620,7 @@
     ],
     [
      "dangled|past",
-     "balançou · pendurado"
+     "balançou"
     ]
    ],
    "subst": [],
@@ -79533,7 +79628,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled -ing"
+  "notes": "filled -ing",
+  "sub": "pendurar"
  },
  {
   "id": 2219,
@@ -79571,18 +79667,18 @@
  {
   "id": 2220,
   "head": "enquire",
-  "pt": "perguntar · indagar",
+  "pt": "perguntar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "enquires|s",
-     "pergunta · indaga"
+     "pergunta"
     ],
     [
      "enquiring|ing",
-     "perguntando · indagando"
+     "perguntando"
     ],
     [
      "enquired|past",
@@ -88446,18 +88542,18 @@
  {
   "id": 2482,
   "head": "interdict",
-  "pt": "interditar · proibir",
+  "pt": "interditar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "interdicts|s",
-     "interdita · proibe"
+     "interdita"
     ],
     [
      "interdicting|ing",
-     "interditando · proibindo"
+     "interditando"
     ],
     [
      "interdicted|past",
@@ -88615,18 +88711,18 @@
  {
   "id": 2487,
   "head": "constrict",
-  "pt": "apertar · contrair",
+  "pt": "apertar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "constricts|s",
-     "aperta · contrai"
+     "aperta"
     ],
     [
      "constricting|ing",
-     "apertando · contraindo"
+     "apertando"
     ],
     [
      "constricted|past",
@@ -88780,18 +88876,18 @@
  {
   "id": 2492,
   "head": "astound",
-  "pt": "espantar · surpreender",
+  "pt": "espantar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "astounds|s",
-     "espanta · surpreende"
+     "espanta"
     ],
     [
      "astounding|ing",
-     "espantando · surpreendendo"
+     "espantando"
     ],
     [
      "astounded|past",
@@ -89093,18 +89189,18 @@
  {
   "id": 2502,
   "head": "ventilate",
-  "pt": "ventilar · arejar",
+  "pt": "ventilar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "ventilates|s",
-     "ventila · areja"
+     "ventila"
     ],
     [
      "ventilating|ing",
-     "ventilando · arejando"
+     "ventilando"
     ],
     [
      "ventilated|past",
@@ -89209,22 +89305,22 @@
  {
   "id": 2505,
   "head": "gratify",
-  "pt": "gratificar · satisfazer",
+  "pt": "gratificar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "gratifies|s",
-     "gratifica · satisfaz"
+     "gratifica"
     ],
     [
      "gratifying|ing",
-     "gratificando · satisfazendo"
+     "gratificando"
     ],
     [
      "gratified|past",
-     "satisfez · satisfeito"
+     "gratificou"
     ]
    ],
    "subst": [
@@ -89367,18 +89463,18 @@
  {
   "id": 2509,
   "head": "plod",
-  "pt": "arrastar-se · caminhar pesadamente",
+  "pt": "arrastar-se",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "plods|s",
-     "arrasta-se · caminha pesadamente"
+     "arrasta-se"
     ],
     [
      "plodding|ing",
-     "arrastando-se · caminhando pesadamente"
+     "arrastando-se"
     ],
     [
      "plodded|past",
@@ -89400,18 +89496,18 @@
  {
   "id": 2510,
   "head": "ail",
-  "pt": "afligir · estar doente",
+  "pt": "afligir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "ails|s",
-     "aflige · está doente"
+     "aflige"
     ],
     [
      "ailing|ing",
-     "afligindo · estando doente"
+     "afligindo"
     ],
     [
      "ailed|past",
@@ -89433,7 +89529,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "ailing moved from ing (empty pt) to adj, its main use"
+  "notes": "ailing moved from ing (empty pt) to adj, its main use",
+  "sub": "estar doente"
  },
  {
   "id": 2511,
@@ -89514,18 +89611,18 @@
  {
   "id": 2513,
   "head": "induct",
-  "pt": "empossar · admitir",
+  "pt": "empossar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "inducts|s",
-     "empossa · admite"
+     "empossa"
     ],
     [
      "inducting|ing",
-     "empossando · admitindo"
+     "empossando"
     ],
     [
      "inducted|past",
@@ -89542,7 +89639,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "induction pt reordered to the meaning linked to induct"
+  "notes": "induction pt reordered to the meaning linked to induct",
+  "sub": "admitir"
  },
  {
   "id": 2514,
@@ -89793,18 +89891,18 @@
  {
   "id": 2521,
   "head": "gird",
-  "pt": "cingir · preparar-se",
+  "pt": "cingir",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "girds|s",
-     "cinge · prepara-se"
+     "cinge"
     ],
     [
      "girding|ing",
-     "cingindo · preparando-se"
+     "cingindo"
     ],
     [
      "girded|past",
@@ -89821,7 +89919,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed girt (archaic past); girder pt viga"
+  "notes": "removed girt (archaic past); girder pt viga",
+  "sub": "preparar-se"
  },
  {
   "id": 2522,
@@ -91567,18 +91666,18 @@
  {
   "id": 2575,
   "head": "attune",
-  "pt": "sintonizar · ajustar",
+  "pt": "sintonizar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "attunes|s",
-     "sintoniza · ajusta"
+     "sintoniza"
     ],
     [
      "attuning|ing",
-     "sintonizando · ajustando"
+     "sintonizando"
     ],
     [
      "attuned|past",
@@ -91600,18 +91699,18 @@
  {
   "id": 2576,
   "head": "connote",
-  "pt": "conotar · sugerir",
+  "pt": "conotar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "connotes|s",
-     "conota · sugere"
+     "conota"
     ],
     [
      "connoting|ing",
-     "conotando · sugerindo"
+     "conotando"
     ],
     [
      "connoted|past",
@@ -91863,18 +91962,18 @@
  {
   "id": 2583,
   "head": "impute",
-  "pt": "imputar · atribuir",
+  "pt": "imputar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "imputes|s",
-     "imputa · atribui"
+     "imputa"
     ],
     [
      "imputing|ing",
-     "imputando · atribuindo"
+     "imputando"
     ],
     [
      "imputed|past",
@@ -92153,18 +92252,18 @@
  {
   "id": 2591,
   "head": "steamroll",
-  "pt": "atropelar · passar por cima",
+  "pt": "atropelar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "steamrolls|s",
-     "atropela · passa por cima"
+     "atropela"
     ],
     [
      "steamrolling|ing",
-     "atropelando · passando por cima"
+     "atropelando"
     ],
     [
      "steamrolled|past",
@@ -92181,7 +92280,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "passar por cima"
  },
  {
   "id": 2592,
@@ -92252,22 +92352,22 @@
  {
   "id": 2594,
   "head": "deprecate",
-  "pt": "depreciar · desaprovar",
+  "pt": "depreciar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "deprecates|s",
-     "deprecia · desaprova"
+     "deprecia"
     ],
     [
      "deprecating|ing",
-     "depreciando · desaprovando"
+     "depreciando"
     ],
     [
      "deprecated|past",
-     "desaprovou · obsoleto"
+     "depreciou"
     ]
    ],
    "subst": [
@@ -92436,18 +92536,18 @@
  {
   "id": 2599,
   "head": "dissemble",
-  "pt": "dissimular · fingir",
+  "pt": "dissimular",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "dissembles|s",
-     "dissimula · finge"
+     "dissimula"
     ],
     [
      "dissembling|ing",
-     "dissimulando · fingindo"
+     "dissimulando"
     ],
     [
      "dissembled|past",
@@ -92743,22 +92843,22 @@
  {
   "id": 2608,
   "head": "whop",
-  "pt": "bater · surrar",
+  "pt": "bater",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "whops|s",
-     "bate · surra"
+     "bate"
     ],
     [
      "whopping|ing",
-     "batendo · surrando"
+     "batendo"
     ],
     [
      "whopped|past",
-     "bateu · surrado"
+     "bateu"
     ]
    ],
    "subst": [
@@ -92819,18 +92919,18 @@
  {
   "id": 2610,
   "head": "emend",
-  "pt": "emendar · corrigir",
+  "pt": "emendar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "emends|s",
-     "emenda · corrige"
+     "emenda"
     ],
     [
      "emending|ing",
-     "emendando · corrigindo"
+     "emendando"
     ],
     [
      "emended|past",
@@ -93047,22 +93147,22 @@
  {
   "id": 2616,
   "head": "bespeak",
-  "pt": "indicar · encomendar",
+  "pt": "indicar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "bespeaks|s",
-     "indica · encomenda"
+     "indica"
     ],
     [
      "bespeaking|ing",
-     "indicando · encomendando"
+     "indicando"
     ],
     [
      "bespoken|past",
-     "indicado · encomendado"
+     "indicado"
     ]
    ],
    "subst": [],
@@ -93075,7 +93175,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "bespoke moved to adj (main use 'sob medida'); bespoken pt as participle"
+  "notes": "bespoke moved to adj (main use 'sob medida'); bespoken pt as participle",
+  "sub": "encomendar"
  },
  {
   "id": 2617,
@@ -95517,18 +95618,18 @@
  {
   "id": 2689,
   "head": "housebreak",
-  "pt": "arrombar casa · adestrar (animal)",
+  "pt": "arrombar casa",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "housebreaks|s",
-     "arromba casa · adestra"
+     "arromba casa"
     ],
     [
      "housebreaking|ing",
-     "arrombando casa · adestrando"
+     "arrombando casa"
     ],
     [
      "housebroke|past",
@@ -95536,7 +95637,7 @@
     ],
     [
      "housebroken|past",
-     "arrombado · adestrado"
+     "arrombado"
     ]
    ],
    "subst": [
@@ -95554,7 +95655,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "housebroken moved to adj (main use: a house-trained pet); added housebreaking (in the list); removed housebreaker (rare)"
+  "notes": "housebroken moved to adj (main use: a house-trained pet); added housebreaking (in the list); removed housebreaker (rare)",
+  "sub": "adestrar (animal)"
  },
  {
   "id": 2690,

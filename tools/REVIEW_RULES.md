@@ -157,3 +157,4 @@ Para cada palavra, antes das outras regras:
 - `tools/verb_inflections.py` completa o -s e o -ing com o português do próprio verbo; o -s de verbos com duas pronúncias (records, lives) é gravado com o som do verbo.
 - Título da família: um sentido só, o principal, com a cor da classe dele. Os outros sentidos da mesma palavra vão para o grupo da classe deles (work: título "trabalhar"; "work = trabalho" em Substantivos). `tools/family_title_split.py` faz isso.
 - Quando o título não é verbo, o grupo Verbo começa pelo próprio verbo (book = reservar · books · booking · booked).
+- Título com um termo só. Um sentido realmente diferente da mesma palavra fica embaixo, em cinza, só no lado português (take: "pegar", cinza "levar"); sinônimo sai (think: só "pensar"). Dentro dos grupos fica só o sentido principal (pega · pegando · pegou · pegado). Sem o rótulo "português/inglês". `tools/family_title_sub.py` faz isso.
