@@ -1,4 +1,6 @@
+absent-minded
 accepting
+accommodating
 accounting
 accustomed
 achievable
@@ -6,6 +8,7 @@ achieving
 acknowledging
 acquiring
 acting
+adapting
 adding
 adjustable
 adjusting
@@ -19,6 +22,7 @@ ageing
 alarmingly
 alertness
 allowing
+altering
 announcer
 announcing
 appearing
@@ -27,6 +31,7 @@ appreciating
 approving
 arguably
 arguing
+arranging
 arresting
 arriving
 asking
@@ -41,6 +46,8 @@ avoiding
 awakening
 banning
 beating
+begging
+behaving
 being
 believing
 belonging
@@ -54,6 +61,7 @@ blankly
 blindly
 blowing
 boarding
+borrowing
 bothering
 bowling
 breaking
@@ -63,8 +71,10 @@ bringing
 brutally
 burning
 bursting
+busting
 buyer
 buying
+buzzing
 calling
 cancelling
 capturing
@@ -77,7 +87,11 @@ charging
 chasing
 chatbot
 chatting
+cheater
+cheating
 checking
+cheering
+cheers
 choosing
 cleaning
 clicking
@@ -94,6 +108,7 @@ communicating
 comparing
 competing
 complaining
+complying
 concentrating
 conducting
 confirming
@@ -106,6 +121,7 @@ contributing
 conventionally
 converting
 cooler
+coping
 correctness
 counting
 covering
@@ -113,9 +129,11 @@ creating
 crushing
 crying
 daring
+dashing
 dealing
 decently
 deciding
+declaring
 decreasing
 defending
 defining
@@ -128,9 +146,12 @@ depending
 describing
 deserving
 destroying
+detecting
 determining
 dieting
+differing
 digging
+dipping
 disappearing
 discovering
 discussing
@@ -138,10 +159,13 @@ displaying
 distantly
 distinctly
 dividing
+docking
 doing
+donating
 doubly
 downloading
 dragging
+draining
 dreamer
 dressing
 drinker
@@ -153,11 +177,13 @@ earning
 easing
 eating
 editing
+electing
 eliminating
 embracing
 encountering
 endangered
 engaging
+enhancing
 enjoying
 enraged
 ensuring
@@ -178,6 +204,7 @@ exporting
 expressing
 extending
 externally
+facilitating
 failing
 falling
 falsely
@@ -209,6 +236,7 @@ grabbing
 gracefully
 granting
 guessing
+hacking
 hanging
 happening
 hating
@@ -234,9 +262,12 @@ incorrectly
 increasing
 indicating
 informing
+insisting
+inspiring
 installer
 installing
 intentionally
+interacting
 introducing
 investigating
 investing
@@ -262,6 +293,7 @@ liking
 listener
 listening
 loading
+lobbying
 lockdown
 lodging
 looking
@@ -286,7 +318,10 @@ mounting
 nationally
 needed
 needing
+negotiating
 noticing
+nuts
+observing
 obtaining
 occurring
 operating
@@ -298,6 +333,7 @@ owing
 packaging
 painfully
 participating
+passively
 paying
 performing
 permitting
@@ -319,8 +355,10 @@ preserving
 pretending
 preventable
 preventing
+probing
 producing
 promoting
+proposing
 protecting
 protesting
 providing
@@ -334,6 +372,8 @@ quitting
 quoting
 raining
 raising
+rationally
+re-elect
 reaching
 realising
 reappear
@@ -373,6 +413,7 @@ restoring
 resulting
 resuming
 retaining
+retiring
 retreating
 returning
 revealing
@@ -384,6 +425,9 @@ ripping
 rising
 robbing
 roughness
+savagely
+scanning
+scaring
 scoring
 scratching
 screaming
@@ -406,6 +450,7 @@ sharing
 shifting
 shining
 shopper
+shouting
 shutting
 shyly
 signalling
@@ -418,12 +463,14 @@ sliding
 slipping
 smashing
 snapping
+sneaking
 socially
 solidly
 solving
 speaking
 speeding
 spinning
+sponsoring
 spraying
 spreading
 squarely
@@ -452,6 +499,7 @@ t-shirt
 tackling
 taking
 talking
+tanning
 tearing
 telling
 tending
@@ -463,6 +511,7 @@ thinking
 throwing
 timely
 tipping
+tired
 touching
 tracing
 transferring
@@ -487,6 +536,7 @@ unlawful
 unofficial
 unsalted
 unwrap
+uploading
 used
 using
 varying
@@ -500,10 +550,14 @@ wasting
 watching
 waving
 wearing
+weighing
+well-behaved
 whiteness
 winning
+wiping
 wiring
 wishing
+withdrawing
 wonderfully
 wondering
 wording
