@@ -1,3 +1,4 @@
+abetting
 abiding
 abolishing
 absent-minded
@@ -46,6 +47,7 @@ allowing
 alphabetically
 altering
 analysing
+annotation
 announcer
 announcing
 annoyingly
@@ -53,6 +55,7 @@ appearing
 applying
 appreciating
 approving
+arbitration
 arguably
 arguing
 arising
@@ -68,9 +71,12 @@ assigning
 assisting
 associating
 assuming
+astonishingly
+astounding
 attaching
 attendee
 attending
+attenuation
 attracting
 attribution
 authentication
@@ -96,8 +102,10 @@ bending
 bet
 betraying
 betting
+bickering
 binding
 biting
+blabbermouth
 blackness
 blaming
 blankly
@@ -136,6 +144,7 @@ calculating
 calling
 cancelling
 canoeing
+captivating
 capturing
 carbonated
 carrying
@@ -230,6 +239,7 @@ correctness
 correlation
 corroboration
 cosiness
+counterintuitive
 counting
 covering
 cramming
@@ -288,6 +298,7 @@ dieting
 differing
 digging
 digitally
+dilation
 diminishing
 dining
 dipping
@@ -343,11 +354,13 @@ dying
 earning
 easing
 eating
+eavesdropping
 editing
 educating
 electing
 elevating
 eliminating
+emanating
 embarking
 embarrassingly
 embedding
@@ -364,6 +377,7 @@ endorsement
 enduring
 enforcing
 engaging
+engraving
 enhancing
 enjoying
 enlightening
@@ -392,6 +406,7 @@ exceeded
 exceeding
 excited
 excluding
+excretion
 executing
 exhibiting
 expanding
@@ -443,6 +458,7 @@ forgetting
 forging
 forgiving
 fostering
+fragmentation
 freshly
 freshness
 fryer
@@ -450,8 +466,10 @@ frying
 gaining
 gambler
 gamer
+gaping
 gaslighting
 gasping
+gawking
 gazing
 generating
 getting
@@ -532,6 +550,7 @@ indulging
 infertility
 infiltration
 informing
+infuriating
 inhaling
 initiation
 injecting
@@ -554,6 +573,7 @@ intervening
 intimidating
 intimidation
 introducing
+intuitively
 invader
 inventing
 investigating
@@ -596,6 +616,7 @@ lingering
 liquidation
 listener
 listening
+litigation
 loading
 lobbying
 locating
@@ -608,6 +629,7 @@ looting
 losing
 loving
 lowering
+lubrication
 lurking
 luxuriously
 lying
@@ -702,6 +724,7 @@ plunging
 poisoning
 poking
 polishing
+pollination
 pollutant
 polluting
 pondering
@@ -737,6 +760,7 @@ proposing
 prosecuting
 protecting
 protesting
+protruding
 providing
 proving
 prudently
@@ -773,6 +797,7 @@ recovering
 recruiter
 recuperation
 recurring
+recusal
 recycled
 redeeming
 redesign
@@ -1100,8 +1125,10 @@ vanishing
 varying
 verifying
 vibrating
+vindication
 violating
 visiting
+visually
 vomiting
 wading
 wagging
@@ -1125,6 +1152,7 @@ weighing
 welder
 welding
 well-behaved
+wheezing
 whining
 whispering
 whiteness
