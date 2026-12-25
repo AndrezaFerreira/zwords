@@ -154,6 +154,10 @@
   "groups": {
    "conj": [
     [
+     "time",
+     "cronometrar"
+    ],
+    [
      "times|s",
      "cronometra"
     ],
@@ -427,11 +431,15 @@
  {
   "id": 11,
   "head": "back",
-  "pt": "de volta · costas",
+  "pt": "de volta",
   "pos": "d",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "back",
+     "apoiar"
+    ],
     [
      "backs|s",
      "apoia"
@@ -446,6 +454,10 @@
     ]
    ],
    "subst": [
+    [
+     "back",
+     "costas"
+    ],
     [
      "backing",
      "apoio"
@@ -563,7 +575,7 @@
  {
   "id": 15,
   "head": "need",
-  "pt": "precisar · necessidade",
+  "pt": "precisar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -581,7 +593,12 @@
      "precisou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "need",
+     "necessidade"
+    ]
+   ],
    "adj": [
     [
      "needy",
@@ -600,12 +617,17 @@
  {
   "id": 16,
   "head": "right",
-  "pt": "certo · direito",
+  "pt": "certo",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [],
-   "subst": [],
+   "subst": [
+    [
+     "right",
+     "direito"
+    ]
+   ],
    "adj": [
     [
      "rightful",
@@ -629,7 +651,7 @@
  {
   "id": 17,
   "head": "work",
-  "pt": "trabalhar · trabalho",
+  "pt": "trabalhar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -648,6 +670,10 @@
     ]
    ],
    "subst": [
+    [
+     "work",
+     "trabalho"
+    ],
     [
      "worker",
      "trabalhador"
@@ -811,6 +837,10 @@
   "groups": {
    "conj": [
     [
+     "down",
+     "derrubar"
+    ],
+    [
      "downs|s",
      "derruba"
     ],
@@ -872,11 +902,15 @@
  {
   "id": 23,
   "head": "last",
-  "pt": "último · durar",
+  "pt": "último",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "last",
+     "durar"
+    ],
     [
      "lasts|s",
      "dura"
@@ -919,11 +953,15 @@
  {
   "id": 24,
   "head": "love",
-  "pt": "amor · amar",
+  "pt": "amor",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "love",
+     "amar"
+    ],
     [
      "loves|s",
      "ama"
@@ -1092,7 +1130,7 @@
  {
   "id": 28,
   "head": "use",
-  "pt": "usar · uso",
+  "pt": "usar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -1111,6 +1149,10 @@
     ]
    ],
    "subst": [
+    [
+     "use",
+     "uso"
+    ],
     [
      "user",
      "usuário"
@@ -1194,6 +1236,22 @@
     [
      "come|pp",
      "vindo"
+    ],
+    [
+     "come|pp",
+     "vindo"
+    ],
+    [
+     "come|pp",
+     "vindo"
+    ],
+    [
+     "come|pp",
+     "vindo"
+    ],
+    [
+     "come|pp",
+     "vindo"
     ]
    ],
    "subst": [
@@ -1239,6 +1297,10 @@
   "groups": {
    "conj": [
     [
+     "part",
+     "separar"
+    ],
+    [
      "parts|s",
      "separa"
     ],
@@ -1276,6 +1338,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "state",
+     "declarar"
+    ],
     [
      "states|s",
      "declara"
@@ -1363,7 +1429,7 @@
  {
   "id": 34,
   "head": "help",
-  "pt": "ajudar · ajuda",
+  "pt": "ajudar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -1382,6 +1448,10 @@
     ]
    ],
    "subst": [
+    [
+     "help",
+     "ajuda"
+    ],
     [
      "helper",
      "ajudante"
@@ -1425,6 +1495,10 @@
     [
      "heightening|ing",
      "intensificando"
+    ],
+    [
+     "heightened|past",
+     "intensificou · intensificado"
     ]
    ],
    "subst": [
@@ -1456,6 +1530,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "own",
+     "possuir"
+    ],
     [
      "owns|s",
      "possui"
@@ -1555,6 +1633,10 @@
   "groups": {
    "conj": [
     [
+     "house",
+     "abrigar"
+    ],
+    [
      "houses|s",
      "abriga"
     ],
@@ -1591,6 +1673,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "place",
+     "colocar"
+    ],
     [
      "places|s",
      "coloca"
@@ -1646,6 +1732,10 @@
   "groups": {
    "conj": [
     [
+     "school",
+     "ensinar"
+    ],
+    [
      "schools|s",
      "ensina"
     ],
@@ -1683,6 +1773,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "end",
+     "terminar"
+    ],
     [
      "ends|s",
      "termina"
@@ -1907,6 +2001,10 @@
   "groups": {
    "conj": [
     [
+     "please",
+     "agradar"
+    ],
+    [
      "pleases|s",
      "agrada"
     ],
@@ -1957,6 +2055,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "free",
+     "libertar"
+    ],
     [
      "frees|s",
      "liberta"
@@ -2053,6 +2155,10 @@
   "groups": {
    "conj": [
     [
+     "number",
+     "numerar"
+    ],
+    [
      "numbers|s",
      "numera"
     ],
@@ -2085,11 +2191,15 @@
  {
   "id": 53,
   "head": "name",
-  "pt": "nome · chamar",
+  "pt": "nome",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "name",
+     "chamar"
+    ],
     [
      "names|s",
      "chama"
@@ -2276,6 +2386,10 @@
   "groups": {
    "conj": [
     [
+     "group",
+     "agrupar"
+    ],
+    [
      "groups|s",
      "agrupa"
     ],
@@ -2328,6 +2442,10 @@
     [
      "publicising|ing",
      "fazendo propaganda de"
+    ],
+    [
+     "publicised|past",
+     "fez propaganda de · feito propaganda de"
     ]
    ],
    "subst": [
@@ -2355,6 +2473,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "top",
+     "superar"
+    ],
     [
      "tops|s",
      "supera"
@@ -2388,11 +2510,15 @@
  {
   "id": 60,
   "head": "care",
-  "pt": "cuidado · importar-se",
+  "pt": "cuidado",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "care",
+     "importar-se"
+    ],
     [
      "cares|s",
      "importa-se · cuida"
@@ -2509,6 +2635,10 @@
     [
      "personalising|ing",
      "personalizando"
+    ],
+    [
+     "personalised|past",
+     "personalizou · personalizado"
     ]
    ],
    "subst": [
@@ -2638,6 +2768,10 @@
   "groups": {
    "conj": [
     [
+     "point",
+     "apontar"
+    ],
+    [
      "points|s",
      "aponta"
     ],
@@ -2732,6 +2866,10 @@
     [
      "hardening|ing",
      "endurecendo"
+    ],
+    [
+     "hardened|past",
+     "endureceu · endurecido"
     ]
    ],
    "subst": [
@@ -2806,6 +2944,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "support",
+     "apoiar · torcer"
+    ],
     [
      "supports|s",
      "apoia · torce"
@@ -2996,6 +3138,10 @@
   "groups": {
    "conj": [
     [
+     "water",
+     "regar"
+    ],
+    [
      "waters|s",
      "rega"
     ],
@@ -3136,6 +3282,10 @@
   "groups": {
    "conj": [
     [
+     "head",
+     "ir para · chefiar"
+    ],
+    [
      "heads|s",
      "vai para · chefia"
     ],
@@ -3198,6 +3348,10 @@
     [
      "whitening|ing",
      "branqueando"
+    ],
+    [
+     "whitened|past",
+     "branqueou · branqueado"
     ]
    ],
    "subst": [
@@ -3225,6 +3379,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "side",
+     "ficar do lado de"
+    ],
     [
      "sides|s",
      "fica do lado de"
@@ -3317,6 +3475,10 @@
   "groups": {
    "conj": [
     [
+     "line",
+     "forrar · pautar"
+    ],
+    [
      "lines|s",
      "forra · pauta"
     ],
@@ -3371,6 +3533,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "order",
+     "pedir · ordenar"
+    ],
     [
      "orders|s",
      "pede · ordena"
@@ -3428,6 +3594,22 @@
     [
      "run|pp",
      "corrido"
+    ],
+    [
+     "run|pp",
+     "corrido"
+    ],
+    [
+     "run|pp",
+     "corrido"
+    ],
+    [
+     "run|pp",
+     "corrido"
+    ],
+    [
+     "run|pp",
+     "corrido"
     ]
    ],
    "subst": [
@@ -3463,7 +3645,7 @@
  {
   "id": 84,
   "head": "open",
-  "pt": "abrir · aberto",
+  "pt": "abrir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -3497,6 +3679,10 @@
    ],
    "adj": [
     [
+     "open",
+     "aberto"
+    ],
+    [
      "unopened",
      "lacrado (não aberto)"
     ]
@@ -3524,6 +3710,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "season",
+     "temperar"
+    ],
     [
      "seasons|s",
      "tempera"
@@ -3620,6 +3810,10 @@
     [
      "generalising|ing",
      "generalizando"
+    ],
+    [
+     "generalised|past",
+     "generalizou · generalizado"
     ]
    ],
    "subst": [
@@ -3735,6 +3929,10 @@
   "groups": {
    "conj": [
     [
+     "face",
+     "enfrentar"
+    ],
+    [
      "faces|s",
      "enfrenta"
     ],
@@ -3835,6 +4033,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "hope",
+     "esperar"
+    ],
     [
      "hopes|s",
      "espera"
@@ -3945,11 +4147,15 @@
  {
   "id": 96,
   "head": "book",
-  "pt": "livro · reservar",
+  "pt": "livro",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "book",
+     "reservar"
+    ],
     [
      "books|s",
      "reserva"
@@ -3986,7 +4192,7 @@
  {
   "id": 97,
   "head": "post",
-  "pt": "postar · publicação",
+  "pt": "postar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -4005,6 +4211,10 @@
     ]
    ],
    "subst": [
+    [
+     "post",
+     "publicação"
+    ],
     [
      "poster",
      "cartaz"
@@ -4052,6 +4262,10 @@
     [
      "socialising|ing",
      "socializando"
+    ],
+    [
+     "socialised|past",
+     "socializou · socializado"
     ]
    ],
    "subst": [
@@ -4157,11 +4371,15 @@
  {
   "id": 101,
   "head": "hand",
-  "pt": "mão · entregar",
+  "pt": "mão",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "hand",
+     "entregar"
+    ],
     [
      "hands|s",
      "entrega"
@@ -4209,11 +4427,15 @@
  {
   "id": 102,
   "head": "level",
-  "pt": "nível · nivelar",
+  "pt": "nível",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "level",
+     "nivelar"
+    ],
     [
      "levels|s",
      "nivela"
@@ -4242,11 +4464,15 @@
  {
   "id": 103,
   "head": "mind",
-  "pt": "mente · importar-se",
+  "pt": "mente",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "mind",
+     "importar-se"
+    ],
     [
      "minds|s",
      "importa-se"
@@ -4298,6 +4524,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "single",
+     "destacar"
+    ],
     [
      "singles|s",
      "destaca"
@@ -4356,11 +4586,15 @@
  {
   "id": 106,
   "head": "control",
-  "pt": "controle · controlar",
+  "pt": "controle",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "control",
+     "controlar"
+    ],
     [
      "controls|s",
      "controla"
@@ -4398,7 +4632,7 @@
  {
   "id": 107,
   "head": "pay",
-  "pt": "pagar · salário",
+  "pt": "pagar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -4417,6 +4651,10 @@
     ]
    ],
    "subst": [
+    [
+     "pay",
+     "salário"
+    ],
     [
      "payment",
      "pagamento"
@@ -4589,6 +4827,10 @@
   "groups": {
    "conj": [
     [
+     "wrong",
+     "prejudicar"
+    ],
+    [
      "wrongs|s",
      "prejudica"
     ],
@@ -4650,7 +4892,7 @@
  {
   "id": 114,
   "head": "matter",
-  "pt": "importar · assunto",
+  "pt": "importar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -4668,7 +4910,12 @@
      "importou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "matter",
+     "assunto"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": [
@@ -4746,6 +4993,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "air",
+     "transmitir · arejar"
+    ],
     [
      "airs|s",
      "transmite · areja"
@@ -4833,7 +5084,7 @@
  {
   "id": 119,
   "head": "hit",
-  "pt": "bater · sucesso",
+  "pt": "bater",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -4852,6 +5103,10 @@
     ]
    ],
    "subst": [
+    [
+     "hit",
+     "sucesso"
+    ],
     [
      "hitter",
      "rebatedor"
@@ -4882,6 +5137,10 @@
     [
      "classifying|ing",
      "classificando"
+    ],
+    [
+     "classified|past",
+     "classificou · classificado"
     ]
    ],
    "subst": [
@@ -4917,7 +5176,7 @@
  {
   "id": 121,
   "head": "close",
-  "pt": "fechar · perto",
+  "pt": "fechar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -4952,6 +5211,10 @@
    "adj": [],
    "adv": [
     [
+     "close",
+     "perto"
+    ],
+    [
      "closely",
      "de perto"
     ]
@@ -4984,6 +5247,10 @@
     [
      "internationalising|ing",
      "internacionalizando"
+    ],
+    [
+     "internationalised|past",
+     "internacionalizou · internacionalizado"
     ]
    ],
    "subst": [
@@ -5040,11 +5307,15 @@
  {
   "id": 124,
   "head": "cause",
-  "pt": "causa · causar",
+  "pt": "causa",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "cause",
+     "causar"
+    ],
     [
      "causes|s",
      "causa"
@@ -5192,6 +5463,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "question",
+     "questionar"
+    ],
     [
      "questions|s",
      "questiona"
@@ -5373,6 +5648,10 @@
     [
      "specialising|ing",
      "especializando-se"
+    ],
+    [
+     "specialised|past",
+     "especializou-se · especializado-se"
     ]
    ],
    "subst": [
@@ -5471,6 +5750,10 @@
   "groups": {
    "conj": [
     [
+     "light",
+     "acender"
+    ],
+    [
      "lights|s",
      "acende"
     ],
@@ -5531,6 +5814,10 @@
     [
      "shortening|ing",
      "encurtando"
+    ],
+    [
+     "shortened|past",
+     "encurtou · encurtado"
     ]
    ],
    "subst": [
@@ -5603,6 +5890,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "age",
+     "envelhecer"
+    ],
     [
      "ages|s",
      "envelhece"
@@ -5683,6 +5974,10 @@
   "groups": {
    "conj": [
     [
+     "deal",
+     "lidar"
+    ],
+    [
      "deals|s",
      "lida"
     ],
@@ -5719,6 +6014,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "reason",
+     "raciocinar"
+    ],
     [
      "reasons|s",
      "raciocina"
@@ -5770,6 +6069,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "report",
+     "relatar"
+    ],
     [
      "reports|s",
      "relata"
@@ -5897,6 +6200,10 @@
   "groups": {
    "conj": [
     [
+     "form",
+     "formar"
+    ],
+    [
      "forms|s",
      "forma"
     ],
@@ -5987,7 +6294,7 @@
  {
   "id": 148,
   "head": "act",
-  "pt": "agir · ato",
+  "pt": "agir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -6006,6 +6313,10 @@
     ]
    ],
    "subst": [
+    [
+     "act",
+     "ato"
+    ],
     [
      "action",
      "ação"
@@ -6113,11 +6424,15 @@
  {
   "id": 151,
   "head": "phone",
-  "pt": "telefone · telefonar",
+  "pt": "telefone",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "phone",
+     "telefonar"
+    ],
     [
      "phones|s",
      "telefona"
@@ -6205,11 +6520,15 @@
  {
   "id": 154,
   "head": "market",
-  "pt": "mercado · comercializar",
+  "pt": "mercado",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "market",
+     "comercializar"
+    ],
     [
      "markets|s",
      "comercializa"
@@ -6248,11 +6567,15 @@
  {
   "id": 155,
   "head": "plan",
-  "pt": "plano · planejar",
+  "pt": "plano",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "plan",
+     "planejar"
+    ],
     [
      "plans|s",
      "planeja"
@@ -6306,6 +6629,10 @@
     [
      "finalising|ing",
      "finalizando"
+    ],
+    [
+     "finalised|past",
+     "finalizou · finalizado"
     ]
    ],
    "subst": [
@@ -6353,11 +6680,15 @@
  {
   "id": 158,
   "head": "list",
-  "pt": "lista · listar",
+  "pt": "lista",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "list",
+     "listar"
+    ],
     [
      "lists|s",
      "lista"
@@ -6502,11 +6833,15 @@
  {
   "id": 163,
   "head": "type",
-  "pt": "tipo · digitar",
+  "pt": "tipo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "type",
+     "digitar"
+    ],
     [
      "types|s",
      "digita"
@@ -6549,7 +6884,7 @@
  {
   "id": 164,
   "head": "march",
-  "pt": "marchar · marcha",
+  "pt": "marchar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -6569,6 +6904,10 @@
    ],
    "subst": [
     [
+     "march",
+     "marcha"
+    ],
+    [
      "marcher",
      "manifestante"
     ]
@@ -6582,11 +6921,15 @@
  {
   "id": 165,
   "head": "process",
-  "pt": "processo · processar",
+  "pt": "processo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "process",
+     "processar"
+    ],
     [
      "processes|s",
      "processa"
@@ -6619,7 +6962,7 @@
  {
   "id": 166,
   "head": "study",
-  "pt": "estudar · estudo",
+  "pt": "estudar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -6638,6 +6981,10 @@
     ]
    ],
    "subst": [
+    [
+     "study",
+     "estudo"
+    ],
     [
      "student",
      "aluno"
@@ -6662,6 +7009,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "word",
+     "redigir"
+    ],
     [
      "words|s",
      "redige"
@@ -6699,11 +7050,15 @@
  {
   "id": 168,
   "head": "clear",
-  "pt": "claro · limpar",
+  "pt": "claro",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "clear",
+     "limpar"
+    ],
     [
      "clears|s",
      "limpa · libera"
@@ -6742,11 +7097,15 @@
  {
   "id": 169,
   "head": "board",
-  "pt": "quadro · embarcar",
+  "pt": "quadro",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "board",
+     "embarcar"
+    ],
     [
      "boards|s",
      "embarca"
@@ -6784,7 +7143,7 @@
  {
   "id": 170,
   "head": "cut",
-  "pt": "cortar · corte",
+  "pt": "cortar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -6803,6 +7162,10 @@
     ]
    ],
    "subst": [
+    [
+     "cut",
+     "corte"
+    ],
     [
      "cutting",
      "corte (ato de cortar)"
@@ -6894,7 +7257,7 @@
  {
   "id": 174,
   "head": "fight",
-  "pt": "lutar · luta",
+  "pt": "lutar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -6913,6 +7276,10 @@
     ]
    ],
    "subst": [
+    [
+     "fight",
+     "luta"
+    ],
     [
      "fighting",
      "briga (entre pessoas)"
@@ -6941,6 +7308,10 @@
   "groups": {
    "conj": [
     [
+     "fine",
+     "multar"
+    ],
+    [
      "fines|s",
      "multa"
     ],
@@ -6968,11 +7339,15 @@
  {
   "id": 176,
   "head": "force",
-  "pt": "força · forçar",
+  "pt": "força",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "force",
+     "forçar"
+    ],
     [
      "forces|s",
      "força"
@@ -7059,6 +7434,10 @@
   "groups": {
    "conj": [
     [
+     "issue",
+     "emitir"
+    ],
+    [
      "issues|s",
      "emite"
     ],
@@ -7096,6 +7475,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "price",
+     "precificar"
+    ],
     [
      "prices|s",
      "precifica"
@@ -7137,6 +7520,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rest",
+     "descansar"
+    ],
     [
      "rests|s",
      "descansa"
@@ -7180,6 +7567,10 @@
   "groups": {
    "conj": [
     [
+     "space",
+     "espaçar"
+    ],
+    [
      "spaces|s",
      "espaça"
     ],
@@ -7217,6 +7608,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "date",
+     "namorar · antiquar"
+    ],
     [
      "dates|s",
      "namora · antiqua"
@@ -7260,6 +7655,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "land",
+     "pousar"
+    ],
     [
      "lands|s",
      "pousa"
@@ -7318,6 +7717,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "project",
+     "projetar"
+    ],
     [
      "projects|s",
      "projeta"
@@ -7497,6 +7900,10 @@
   "groups": {
    "conj": [
     [
+     "total",
+     "totalizar"
+    ],
+    [
      "totals|s",
      "totaliza"
     ],
@@ -7563,6 +7970,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "film",
+     "filmar"
+    ],
     [
      "films|s",
      "filma"
@@ -7673,6 +8084,10 @@
   "groups": {
    "conj": [
     [
+     "perfect",
+     "aperfeiçoar"
+    ],
+    [
      "perfects|s",
      "aperfeiçoa"
     ],
@@ -7752,6 +8167,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "couple",
+     "acoplar"
+    ],
     [
      "couples|s",
      "acopla"
@@ -7881,6 +8300,10 @@
     [
      "industrialising|ing",
      "industrializando"
+    ],
+    [
+     "industrialised|past",
+     "industrializou · industrializado"
     ]
    ],
    "subst": [
@@ -7923,6 +8346,10 @@
     [
      "privatising|ing",
      "privatizando"
+    ],
+    [
+     "privatised|past",
+     "privatizou · privatizado"
     ]
    ],
    "subst": [
@@ -7982,11 +8409,15 @@
  {
   "id": 203,
   "head": "sense",
-  "pt": "sentido · sentir",
+  "pt": "sentido",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "sense",
+     "sentir"
+    ],
     [
      "senses|s",
      "sente"
@@ -8052,6 +8483,10 @@
   "groups": {
    "conj": [
     [
+     "star",
+     "estrelar"
+    ],
+    [
      "stars|s",
      "estrela"
     ],
@@ -8093,11 +8528,15 @@
  {
   "id": 205,
   "head": "test",
-  "pt": "teste · testar",
+  "pt": "teste",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "test",
+     "testar"
+    ],
     [
      "tests|s",
      "testa"
@@ -8136,6 +8575,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "view",
+     "ver"
+    ],
     [
      "views|s",
      "vê"
@@ -8181,7 +8624,7 @@
  {
   "id": 207,
   "head": "break",
-  "pt": "quebrar · pausa",
+  "pt": "quebrar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -8204,6 +8647,10 @@
     ]
    ],
    "subst": [
+    [
+     "break",
+     "pausa"
+    ],
     [
      "breakdown",
      "pane (colapso)"
@@ -8264,11 +8711,15 @@
  {
   "id": 209,
   "head": "present",
-  "pt": "presente · apresentar",
+  "pt": "presente",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "present",
+     "apresentar"
+    ],
     [
      "presents|s",
      "apresenta"
@@ -8315,11 +8766,15 @@
  {
   "id": 210,
   "head": "result",
-  "pt": "resultado · resultar",
+  "pt": "resultado",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "result",
+     "resultar"
+    ],
     [
      "results|s",
      "resulta"
@@ -8348,7 +8803,7 @@
  {
   "id": 211,
   "head": "wish",
-  "pt": "desejar · desejo",
+  "pt": "desejar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -8366,7 +8821,12 @@
      "desejou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "wish",
+     "desejo"
+    ]
+   ],
    "adj": [
     [
      "wishful",
@@ -8381,11 +8841,15 @@
  {
   "id": 212,
   "head": "design",
-  "pt": "projeto · projetar",
+  "pt": "projeto",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "design",
+     "projetar"
+    ],
     [
      "designs|s",
      "projeta"
@@ -8419,7 +8883,7 @@
  {
   "id": 213,
   "head": "guess",
-  "pt": "adivinhar · palpite",
+  "pt": "adivinhar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -8437,7 +8901,12 @@
      "adivinhou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "guess",
+     "palpite"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -8447,11 +8916,15 @@
  {
   "id": 214,
   "head": "interest",
-  "pt": "interesse · interessar",
+  "pt": "interesse",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "interest",
+     "interessar"
+    ],
     [
      "interests|s",
      "interessa"
@@ -8563,6 +9036,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bank",
+     "depositar"
+    ],
     [
      "banks|s",
      "deposita"
@@ -8697,11 +9174,15 @@
  {
   "id": 221,
   "head": "park",
-  "pt": "parque · estacionar",
+  "pt": "parque",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "park",
+     "estacionar"
+    ],
     [
      "parks|s",
      "estaciona"
@@ -8730,7 +9211,7 @@
  {
   "id": 222,
   "head": "press",
-  "pt": "apertar · imprensa",
+  "pt": "apertar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -8750,6 +9231,10 @@
    ],
    "subst": [
     [
+     "press",
+     "imprensa"
+    ],
+    [
      "pressure",
      "pressão"
     ]
@@ -8768,13 +9253,17 @@
  {
   "id": 223,
   "head": "worth",
-  "pt": "valor · valer a pena",
+  "pt": "valor",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [],
    "subst": [],
    "adj": [
+    [
+     "worth",
+     "que vale"
+    ],
     [
      "worthy",
      "digno"
@@ -8805,6 +9294,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "cool",
+     "esfriar"
+    ],
     [
      "cools|s",
      "esfria"
@@ -8847,6 +9340,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "ground",
+     "deixar de castigo"
+    ],
     [
      "grounds|s",
      "deixa de castigo"
@@ -8922,6 +9419,10 @@
   "groups": {
    "conj": [
     [
+     "sound",
+     "soar · parecer"
+    ],
+    [
      "sounds|s",
      "soa · parece"
     ],
@@ -8979,6 +9480,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "value",
+     "valorizar"
+    ],
     [
      "values|s",
      "valoriza"
@@ -9111,6 +9616,10 @@
   "groups": {
    "conj": [
     [
+     "rate",
+     "avaliar"
+    ],
+    [
      "rates|s",
      "avalia"
     ],
@@ -9241,6 +9750,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tax",
+     "taxar"
+    ],
     [
      "taxes|s",
      "taxa"
@@ -9394,6 +9907,10 @@
   "groups": {
    "conj": [
     [
+     "match",
+     "combinar"
+    ],
+    [
      "matches|s",
      "combina"
     ],
@@ -9432,6 +9949,10 @@
   "groups": {
    "conj": [
     [
+     "model",
+     "modelar"
+    ],
+    [
      "models|s",
      "modela"
     ],
@@ -9469,6 +9990,10 @@
   "groups": {
    "conj": [
     [
+     "size",
+     "dimensionar"
+    ],
+    [
      "sizes|s",
      "dimensiona"
     ],
@@ -9505,6 +10030,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "step",
+     "pisar"
+    ],
     [
      "steps|s",
      "pisa"
@@ -9600,6 +10129,10 @@
     [
      "centralising|ing",
      "centralizando"
+    ],
+    [
+     "centralised|past",
+     "centralizou · centralizado"
     ]
    ],
    "subst": [
@@ -9642,6 +10175,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "trade",
+     "negociar · trocar"
+    ],
     [
      "trades|s",
      "negocia · troca"
@@ -9690,6 +10227,10 @@
     [
      "characterising|ing",
      "caracterizando"
+    ],
+    [
+     "characterised|past",
+     "caracterizou · caracterizado"
     ]
    ],
    "subst": [
@@ -9797,6 +10338,10 @@
     [
      "naturalising|ing",
      "naturalizando"
+    ],
+    [
+     "naturalised|past",
+     "naturalizou · naturalizado"
     ]
    ],
    "subst": [
@@ -9880,6 +10425,10 @@
   "groups": {
    "conj": [
     [
+     "style",
+     "arrumar · estilizar"
+    ],
+    [
      "styles|s",
      "arruma · estiliza"
     ],
@@ -9912,11 +10461,15 @@
  {
   "id": 253,
   "head": "vote",
-  "pt": "voto · votar",
+  "pt": "voto",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "vote",
+     "votar"
+    ],
     [
      "votes|s",
      "vota"
@@ -9973,11 +10526,15 @@
  {
   "id": 255,
   "head": "complete",
-  "pt": "completo · completar",
+  "pt": "completo",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "complete",
+     "completar"
+    ],
     [
      "completes|s",
      "completa"
@@ -10047,6 +10604,10 @@
   "groups": {
    "conj": [
     [
+     "oil",
+     "lubrificar"
+    ],
+    [
      "oils|s",
      "lubrifica"
     ],
@@ -10105,6 +10666,10 @@
   "groups": {
    "conj": [
     [
+     "stage",
+     "encenar"
+    ],
+    [
      "stages|s",
      "encena"
     ],
@@ -10142,6 +10707,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "title",
+     "intitular"
+    ],
     [
      "titles|s",
      "intitula"
@@ -10490,7 +11059,7 @@
  {
   "id": 269,
   "head": "cover",
-  "pt": "cobrir · capa",
+  "pt": "cobrir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -10509,6 +11078,10 @@
     ]
    ],
    "subst": [
+    [
+     "cover",
+     "capa"
+    ],
     [
      "coverage",
      "cobertura"
@@ -10566,7 +11139,7 @@
  {
   "id": 271,
   "head": "increase",
-  "pt": "aumentar · aumento",
+  "pt": "aumentar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -10584,7 +11157,12 @@
      "aumentou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "increase",
+     "aumento"
+    ]
+   ],
    "adj": [],
    "adv": [
     [
@@ -10615,6 +11193,10 @@
     [
      "legalising|ing",
      "legalizando"
+    ],
+    [
+     "legalised|past",
+     "legalizou · legalizado"
     ]
    ],
    "subst": [
@@ -10729,6 +11311,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "race",
+     "correr"
+    ],
     [
      "races|s",
      "corre"
@@ -10930,6 +11516,10 @@
     [
      "hospitalising|ing",
      "hospitalizando"
+    ],
+    [
+     "hospitalised|past",
+     "hospitalizou · hospitalizado"
     ]
    ],
    "subst": [
@@ -10963,6 +11553,10 @@
     [
      "popularising|ing",
      "popularizando"
+    ],
+    [
+     "popularised|past",
+     "popularizou · popularizado"
     ]
    ],
    "subst": [
@@ -11019,11 +11613,15 @@
  {
   "id": 283,
   "head": "voice",
-  "pt": "voz · expressar (opinião)",
+  "pt": "voz",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "voice",
+     "expressar (opinião)"
+    ],
     [
      "voices|s",
      "expressa"
@@ -11189,6 +11787,10 @@
     [
      "succeeding|ing",
      "tendo sucesso"
+    ],
+    [
+     "succeeded|past",
+     "teve sucesso · tido sucesso"
     ]
    ],
    "subst": [],
@@ -11224,6 +11826,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "access",
+     "acessar"
+    ],
     [
      "accesses|s",
      "acessa"
@@ -11261,11 +11867,15 @@
  {
   "id": 289,
   "head": "base",
-  "pt": "base · basear",
+  "pt": "base",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "base",
+     "basear"
+    ],
     [
      "bases|s",
      "baseia"
@@ -11317,6 +11927,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "mark",
+     "marcar"
+    ],
     [
      "marks|s",
      "marca"
@@ -11438,6 +12052,10 @@
   "groups": {
    "conj": [
     [
+     "risk",
+     "arriscar"
+    ],
+    [
      "risks|s",
      "arrisca"
     ],
@@ -11465,7 +12083,7 @@
  {
   "id": 294,
   "head": "sleep",
-  "pt": "dormir · sono",
+  "pt": "dormir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -11484,6 +12102,10 @@
     ]
    ],
    "subst": [
+    [
+     "sleep",
+     "sono"
+    ],
     [
      "sleepiness",
      "sonolência"
@@ -11521,11 +12143,15 @@
  {
   "id": 295,
   "head": "box",
-  "pt": "caixa · encaixotar",
+  "pt": "caixa",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "box",
+     "encaixotar"
+    ],
     [
      "boxes|s",
      "encaixota"
@@ -11617,6 +12243,10 @@
     [
      "darkening|ing",
      "escurecendo"
+    ],
+    [
+     "darkened|past",
+     "escureceu · escurecido"
     ]
    ],
    "subst": [
@@ -11634,11 +12264,15 @@
  {
   "id": 298,
   "head": "note",
-  "pt": "nota (anotação) · observar",
+  "pt": "nota (anotação)",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "note",
+     "observar"
+    ],
     [
      "notes|s",
      "observa · anota"
@@ -11697,6 +12331,10 @@
     [
      "straightening|ing",
      "endireitando"
+    ],
+    [
+     "straightened|past",
+     "endireitou · endireitado"
     ]
    ],
    "subst": [
@@ -11719,7 +12357,7 @@
  {
   "id": 300,
   "head": "visit",
-  "pt": "visitar · visita",
+  "pt": "visitar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -11738,6 +12376,10 @@
     ]
    ],
    "subst": [
+    [
+     "visit",
+     "visita"
+    ],
     [
      "visitor",
      "visitante"
@@ -11839,11 +12481,15 @@
  {
   "id": 304,
   "head": "respect",
-  "pt": "respeito · respeitar",
+  "pt": "respeito",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "respect",
+     "respeitar"
+    ],
     [
      "respects|s",
      "respeita"
@@ -11900,6 +12546,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rock",
+     "balançar"
+    ],
     [
      "rocks|s",
      "balança"
@@ -12032,6 +12682,10 @@
     [
      "standardising|ing",
      "padronizando"
+    ],
+    [
+     "standardised|past",
+     "padronizou · padronizado"
     ]
    ],
    "subst": [
@@ -12217,6 +12871,10 @@
   "groups": {
    "conj": [
     [
+     "effect",
+     "efetuar"
+    ],
+    [
      "effects|s",
      "efetua"
     ],
@@ -12289,6 +12947,10 @@
   "groups": {
    "conj": [
     [
+     "store",
+     "guardar"
+    ],
+    [
      "stores|s",
      "guarda"
     ],
@@ -12321,6 +12983,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "track",
+     "rastrear"
+    ],
     [
      "tracks|s",
      "rastreia"
@@ -12476,6 +13142,10 @@
     [
      "capitalising|ing",
      "capitalizando"
+    ],
+    [
+     "capitalised|past",
+     "capitalizou · capitalizado"
     ]
    ],
    "subst": [
@@ -12501,11 +13171,15 @@
  {
   "id": 320,
   "head": "double",
-  "pt": "duplo · dobrar",
+  "pt": "duplo",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "double",
+     "dobrar"
+    ],
     [
      "doubles|s",
      "dobra"
@@ -12606,6 +13280,10 @@
   "groups": {
    "conj": [
     [
+     "credit",
+     "creditar"
+    ],
+    [
      "credits|s",
      "credita"
     ],
@@ -12633,7 +13311,7 @@
  {
   "id": 324,
   "head": "cross",
-  "pt": "atravessar · cruz",
+  "pt": "atravessar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -12652,6 +13330,10 @@
     ]
    ],
    "subst": [
+    [
+     "cross",
+     "cruz"
+    ],
     [
      "crossing",
      "travessia"
@@ -12674,11 +13356,15 @@
  {
   "id": 325,
   "head": "focus",
-  "pt": "foco · focar",
+  "pt": "foco",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "focus",
+     "focar"
+    ],
     [
      "focuses|s",
      "foca"
@@ -12728,6 +13414,10 @@
     [
      "individualising|ing",
      "individualizando"
+    ],
+    [
+     "individualised|past",
+     "individualizou · individualizado"
     ]
    ],
    "subst": [
@@ -12808,11 +13498,15 @@
  {
   "id": 329,
   "head": "speed",
-  "pt": "velocidade · acelerar",
+  "pt": "velocidade",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "speed",
+     "acelerar"
+    ],
     [
      "speeds|s",
      "acelera"
@@ -12931,7 +13625,7 @@
  {
   "id": 332,
   "head": "drop",
-  "pt": "deixar cair · gota",
+  "pt": "deixar cair",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -12950,6 +13644,10 @@
     ]
    ],
    "subst": [
+    [
+     "drop",
+     "gota"
+    ],
     [
      "dropout",
      "desistente (escola)"
@@ -13008,6 +13706,10 @@
   "groups": {
    "conj": [
     [
+     "link",
+     "conectar"
+    ],
+    [
      "links|s",
      "conecta"
     ],
@@ -13065,6 +13767,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tour",
+     "fazer turnê"
+    ],
     [
      "tours|s",
      "faz turnê"
@@ -13241,11 +13947,15 @@
  {
   "id": 340,
   "head": "clean",
-  "pt": "limpo · limpar",
+  "pt": "limpo",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "clean",
+     "limpar"
+    ],
     [
      "cleans|s",
      "limpa"
@@ -13331,6 +14041,10 @@
   "groups": {
    "conj": [
     [
+     "coach",
+     "treinar"
+    ],
+    [
      "coaches|s",
      "treina"
     ],
@@ -13398,7 +14112,7 @@
  {
   "id": 345,
   "head": "search",
-  "pt": "procurar · busca",
+  "pt": "procurar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -13417,6 +14131,10 @@
     ]
    ],
    "subst": [
+    [
+     "search",
+     "busca"
+    ],
     [
      "researcher",
      "pesquisador"
@@ -13456,6 +14174,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "train",
+     "treinar"
+    ],
     [
      "trains|s",
      "treina"
@@ -13506,6 +14228,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "author",
+     "escrever"
+    ],
     [
      "authors|s",
      "escreve"
@@ -13576,11 +14302,15 @@
  {
   "id": 350,
   "head": "fear",
-  "pt": "medo · temer",
+  "pt": "medo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fear",
+     "temer"
+    ],
     [
      "fears|s",
      "teme"
@@ -13660,11 +14390,15 @@
  {
   "id": 352,
   "head": "judge",
-  "pt": "juiz · julgar",
+  "pt": "juiz",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "judge",
+     "julgar"
+    ],
     [
      "judges|s",
      "julga"
@@ -13748,6 +14482,10 @@
     [
      "regularising|ing",
      "regularizando"
+    ],
+    [
+     "regularised|past",
+     "regularizou · regularizado"
     ]
    ],
    "subst": [
@@ -13784,6 +14522,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "battle",
+     "lutar"
+    ],
     [
      "battles|s",
      "luta"
@@ -13840,11 +14582,15 @@
  {
   "id": 357,
   "head": "contract",
-  "pt": "contrato · contrair",
+  "pt": "contrato",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "contract",
+     "contrair"
+    ],
     [
      "contracts|s",
      "contrata · contrai"
@@ -14001,11 +14747,15 @@
  {
   "id": 362,
   "head": "rule",
-  "pt": "regra · governar",
+  "pt": "regra",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rule",
+     "governar"
+    ],
     [
      "rules|s",
      "governa"
@@ -14081,11 +14831,15 @@
  {
   "id": 364,
   "head": "approach",
-  "pt": "abordagem · aproximar-se",
+  "pt": "abordagem",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "approach",
+     "aproximar-se"
+    ],
     [
      "approaches|s",
      "aproxima-se"
@@ -14153,7 +14907,7 @@
  {
   "id": 367,
   "head": "dance",
-  "pt": "dançar · dança",
+  "pt": "dançar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -14173,6 +14927,10 @@
    ],
    "subst": [
     [
+     "dance",
+     "dança"
+    ],
+    [
      "dancing",
      "dança (atividade)"
     ],
@@ -14190,11 +14948,15 @@
  {
   "id": 368,
   "head": "master",
-  "pt": "mestre · dominar",
+  "pt": "mestre",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "master",
+     "dominar"
+    ],
     [
      "masters|s",
      "domina"
@@ -14232,11 +14994,15 @@
  {
   "id": 369,
   "head": "ship",
-  "pt": "navio · enviar",
+  "pt": "navio",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "ship",
+     "enviar"
+    ],
     [
      "ships|s",
      "envia"
@@ -14301,7 +15067,7 @@
  {
   "id": 371,
   "head": "wonder",
-  "pt": "perguntar-se · maravilha",
+  "pt": "perguntar-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -14319,7 +15085,12 @@
      "perguntou-se"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "wonder",
+     "maravilha"
+    ]
+   ],
    "adj": [
     [
      "wonderful",
@@ -14355,6 +15126,10 @@
     [
      "commercialising|ing",
      "comercializando"
+    ],
+    [
+     "commercialised|past",
+     "comercializou · comercializado"
     ]
    ],
    "subst": [
@@ -14444,6 +15219,10 @@
     [
      "multiplying|ing",
      "multiplicando"
+    ],
+    [
+     "multiplied|past",
+     "multiplicou · multiplicado"
     ]
    ],
    "subst": [
@@ -14515,7 +15294,7 @@
  {
   "id": 376,
   "head": "secret",
-  "pt": "segredo · secreto",
+  "pt": "segredo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -14526,7 +15305,12 @@
      "sigilo"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "secret",
+     "secreto"
+    ]
+   ],
    "adv": [
     [
      "secretly",
@@ -14545,6 +15329,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "spring",
+     "saltar"
+    ],
     [
      "springs|s",
      "salta"
@@ -14625,6 +15413,10 @@
   "groups": {
    "conj": [
     [
+     "address",
+     "tratar de"
+    ],
+    [
      "addresses|s",
      "trata de"
     ],
@@ -14700,6 +15492,10 @@
   "groups": {
    "conj": [
     [
+     "commission",
+     "encomendar"
+    ],
+    [
      "commissions|s",
      "encomenda"
     ],
@@ -14732,6 +15528,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "direct",
+     "dirigir"
+    ],
     [
      "directs|s",
      "dirige"
@@ -14796,6 +15596,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "dream",
+     "sonhar"
+    ],
     [
      "dreams|s",
      "sonha"
@@ -14939,6 +15743,10 @@
   "groups": {
    "conj": [
     [
+     "skin",
+     "esfolar"
+    ],
+    [
      "skins|s",
      "esfola"
     ],
@@ -15036,11 +15844,15 @@
  {
   "id": 390,
   "head": "doubt",
-  "pt": "dúvida · duvidar",
+  "pt": "dúvida",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "doubt",
+     "duvidar"
+    ],
     [
      "doubts|s",
      "duvida"
@@ -15078,7 +15890,7 @@
  {
   "id": 391,
   "head": "drink",
-  "pt": "beber · bebida",
+  "pt": "beber",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -15102,6 +15914,10 @@
    ],
    "subst": [
     [
+     "drink",
+     "bebida"
+    ],
+    [
      "drinker",
      "bebedor"
     ]
@@ -15120,11 +15936,15 @@
  {
   "id": 392,
   "head": "fish",
-  "pt": "peixe · pescar",
+  "pt": "peixe",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fish",
+     "pescar"
+    ],
     [
      "fishes|s",
      "pesca"
@@ -15430,6 +16250,10 @@
   "groups": {
    "conj": [
     [
+     "plant",
+     "plantar"
+    ],
+    [
      "plants|s",
      "planta"
     ],
@@ -15468,6 +16292,10 @@
   "groups": {
    "conj": [
     [
+     "spot",
+     "avistar"
+    ],
+    [
      "spots|s",
      "avista"
     ],
@@ -15505,6 +16333,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "block",
+     "bloquear"
+    ],
     [
      "blocks|s",
      "bloqueia"
@@ -15547,6 +16379,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "challenge",
+     "desafiar · contestar"
+    ],
     [
      "challenges|s",
      "desafia · contesta"
@@ -15621,6 +16457,10 @@
     [
      "nationalising|ing",
      "estatizando"
+    ],
+    [
+     "nationalised|past",
+     "estatizou · estatizado"
     ]
    ],
    "subst": [
@@ -15731,11 +16571,15 @@
  {
   "id": 408,
   "head": "shop",
-  "pt": "loja · fazer compras",
+  "pt": "loja",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "shop",
+     "fazer compras"
+    ],
     [
      "shops|s",
      "faz compras"
@@ -15784,6 +16628,10 @@
     [
      "sickening|ing",
      "adoecendo"
+    ],
+    [
+     "sickened|past",
+     "adoeceu · adoecido"
     ]
    ],
    "subst": [
@@ -15902,6 +16750,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "drug",
+     "dopar"
+    ],
     [
      "drugs|s",
      "dopa"
@@ -16024,6 +16876,10 @@
   "groups": {
    "conj": [
     [
+     "condition",
+     "condicionar"
+    ],
+    [
      "conditions|s",
      "condiciona"
     ],
@@ -16070,6 +16926,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "heat",
+     "aquecer · acalorar"
+    ],
     [
      "heats|s",
      "aquece · acalora"
@@ -16379,6 +17239,10 @@
   "groups": {
    "conj": [
     [
+     "slow",
+     "desacelerar"
+    ],
+    [
      "slows|s",
      "desacelera"
     ],
@@ -16482,6 +17346,10 @@
   "groups": {
    "conj": [
     [
+     "lie",
+     "deitar · mentir"
+    ],
+    [
      "lies|s",
      "deita · mente"
     ],
@@ -16522,6 +17390,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "partner",
+     "associar-se"
+    ],
     [
      "partners|s",
      "associa-se"
@@ -16581,6 +17453,10 @@
   "groups": {
    "conj": [
     [
+     "square",
+     "elevar ao quadrado"
+    ],
+    [
      "squares|s",
      "eleva ao quadrado"
     ],
@@ -16613,6 +17489,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "structure",
+     "estruturar"
+    ],
     [
      "structures|s",
      "estrutura"
@@ -16656,6 +17536,10 @@
   "groups": {
    "conj": [
     [
+     "wind",
+     "enrolar"
+    ],
+    [
      "winds|s",
      "enrola"
     ],
@@ -16697,7 +17581,7 @@
  {
   "id": 435,
   "head": "worry",
-  "pt": "preocupar-se · preocupação",
+  "pt": "preocupar-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -16715,7 +17599,12 @@
      "preocupou-se · preocupado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "worry",
+     "preocupação"
+    ]
+   ],
    "adj": [
     [
      "worrying",
@@ -16802,6 +17691,10 @@
     [
      "freshening|ing",
      "refrescando"
+    ],
+    [
+     "freshened|past",
+     "refrescou · refrescado"
     ]
    ],
    "subst": [
@@ -16915,6 +17808,10 @@
   "groups": {
    "conj": [
     [
+     "scale",
+     "escalar"
+    ],
+    [
      "scales|s",
      "escala"
     ],
@@ -16952,6 +17849,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "score",
+     "marcar"
+    ],
     [
      "scores|s",
      "marca"
@@ -16994,6 +17895,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "separate",
+     "separar"
+    ],
     [
      "separates|s",
      "separa"
@@ -17041,6 +17946,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "surface",
+     "emergir"
+    ],
     [
      "surfaces|s",
      "emerge"
@@ -17116,6 +18025,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "budget",
+     "orçar"
+    ],
     [
      "budgets|s",
      "orça"
@@ -17212,6 +18125,10 @@
   "groups": {
    "conj": [
     [
+     "fashion",
+     "moldar"
+    ],
+    [
      "fashions|s",
      "molda"
     ],
@@ -17253,6 +18170,10 @@
   "groups": {
    "conj": [
     [
+     "feature",
+     "destacar"
+    ],
+    [
      "features|s",
      "destaca"
     ],
@@ -17275,11 +18196,15 @@
  {
   "id": 450,
   "head": "fund",
-  "pt": "fundo (dinheiro) · financiar",
+  "pt": "fundo (dinheiro)",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fund",
+     "financiar"
+    ],
     [
      "funds|s",
      "financia"
@@ -17355,6 +18280,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "profile",
+     "traçar o perfil"
+    ],
     [
      "profiles|s",
      "traça o perfil"
@@ -17444,11 +18373,15 @@
  {
   "id": 455,
   "head": "seat",
-  "pt": "assento · sentar",
+  "pt": "assento",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "seat",
+     "sentar"
+    ],
     [
      "seats|s",
      "senta"
@@ -17566,7 +18499,7 @@
  {
   "id": 458,
   "head": "draw",
-  "pt": "desenhar · empate (jogo)",
+  "pt": "desenhar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -17589,6 +18522,10 @@
     ]
    ],
    "subst": [
+    [
+     "draw",
+     "empate (jogo)"
+    ],
     [
      "drawing",
      "desenho"
@@ -17648,7 +18585,7 @@
  {
   "id": 460,
   "head": "gain",
-  "pt": "ganhar · ganho",
+  "pt": "ganhar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -17666,7 +18603,12 @@
      "ganhou · ganho"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "gain",
+     "ganho"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": [
@@ -17686,6 +18628,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "prime",
+     "preparar"
+    ],
     [
      "primes|s",
      "prepara"
@@ -17714,11 +18660,15 @@
  {
   "id": 462,
   "head": "ring",
-  "pt": "anel · tocar (som)",
+  "pt": "anel",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "ring",
+     "tocar (som)"
+    ],
     [
      "rings|s",
      "toca · liga"
@@ -17755,7 +18705,7 @@
  {
   "id": 463,
   "head": "rise",
-  "pt": "subir · aumento",
+  "pt": "subir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -17778,6 +18728,10 @@
     ]
    ],
    "subst": [
+    [
+     "rise",
+     "aumento"
+    ],
     [
      "sunrise",
      "nascer do sol"
@@ -17863,7 +18817,7 @@
  {
   "id": 466,
   "head": "supply",
-  "pt": "fornecer · suprimento",
+  "pt": "fornecer",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -17883,6 +18837,10 @@
    ],
    "subst": [
     [
+     "supply",
+     "suprimento"
+    ],
+    [
      "supplier",
      "fornecedor"
     ]
@@ -17896,7 +18854,7 @@
  {
   "id": 467,
   "head": "waste",
-  "pt": "desperdiçar · desperdício",
+  "pt": "desperdiçar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -17915,6 +18873,10 @@
     ]
    ],
    "subst": [
+    [
+     "waste",
+     "desperdício"
+    ],
     [
      "wastage",
      "desperdício"
@@ -17939,6 +18901,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "grade",
+     "avaliar"
+    ],
     [
      "grades|s",
      "avalia"
@@ -17971,11 +18937,15 @@
  {
   "id": 469,
   "head": "institute",
-  "pt": "instituto · instituir",
+  "pt": "instituto",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "institute",
+     "instituir"
+    ],
     [
      "institutes|s",
      "institui"
@@ -18014,6 +18984,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "stone",
+     "apedrejar · chapar"
+    ],
     [
      "stones|s",
      "apedreja · chapa"
@@ -18075,7 +19049,7 @@
  {
   "id": 472,
   "head": "bet",
-  "pt": "apostar · aposta",
+  "pt": "apostar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -18093,7 +19067,12 @@
      "apostou · apostado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "bet",
+     "aposta"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -18103,11 +19082,15 @@
  {
   "id": 473,
   "head": "camp",
-  "pt": "acampamento · acampar",
+  "pt": "acampamento",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "camp",
+     "acampar"
+    ],
     [
      "camps|s",
      "acampa"
@@ -18153,6 +19136,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "correct",
+     "corrigir"
+    ],
     [
      "corrects|s",
      "corrige"
@@ -18450,11 +19437,15 @@
  {
   "id": 483,
   "head": "function",
-  "pt": "função · funcionar",
+  "pt": "função",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "function",
+     "funcionar"
+    ],
     [
      "functions|s",
      "funciona"
@@ -18547,11 +19538,15 @@
  {
   "id": 485,
   "head": "progress",
-  "pt": "progresso · progredir",
+  "pt": "progresso",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "progress",
+     "progredir"
+    ],
     [
      "progresses|s",
      "progride"
@@ -18709,11 +19704,15 @@
  {
   "id": 490,
   "head": "copy",
-  "pt": "cópia · copiar",
+  "pt": "cópia",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "copy",
+     "copiar"
+    ],
     [
      "copies|s",
      "copia"
@@ -18775,6 +19774,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "host",
+     "sediar · hospedar"
+    ],
     [
      "hosts|s",
      "sedia · hospeda"
@@ -18924,6 +19927,10 @@
     [
      "toughening|ing",
      "endurecendo"
+    ],
+    [
+     "toughened|past",
+     "endureceu · endurecido"
     ]
    ],
    "subst": [
@@ -18941,11 +19948,15 @@
  {
   "id": 497,
   "head": "balance",
-  "pt": "equilíbrio · equilibrar",
+  "pt": "equilíbrio",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "balance",
+     "equilibrar"
+    ],
     [
      "balances|s",
      "equilibra"
@@ -18979,11 +19990,15 @@
  {
   "id": 498,
   "head": "dress",
-  "pt": "vestido · vestir-se",
+  "pt": "vestido",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "dress",
+     "vestir-se"
+    ],
     [
      "dresses|s",
      "veste-se"
@@ -19056,11 +20071,15 @@
  {
   "id": 500,
   "head": "stick",
-  "pt": "vara (pau) · grudar",
+  "pt": "vara (pau)",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "stick",
+     "grudar"
+    ],
     [
      "sticks|s",
      "gruda"
@@ -19231,6 +20250,10 @@
   "groups": {
    "conj": [
     [
+     "farm",
+     "cultivar"
+    ],
+    [
      "farms|s",
      "cultiva"
     ],
@@ -19345,6 +20368,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "guide",
+     "guiar"
+    ],
     [
      "guides|s",
      "guia"
@@ -19602,6 +20629,10 @@
   "groups": {
    "conj": [
     [
+     "dry",
+     "secar"
+    ],
+    [
      "dries|s",
      "seca"
     ],
@@ -19639,6 +20670,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "edge",
+     "avançar devagar"
+    ],
     [
      "edges|s",
      "avança devagar"
@@ -19682,11 +20717,15 @@
  {
   "id": 518,
   "head": "arm",
-  "pt": "braço (corpo) · armar",
+  "pt": "braço (corpo)",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "arm",
+     "armar"
+    ],
     [
      "arms|s",
      "arma"
@@ -19926,6 +20965,10 @@
     [
      "solidifying|ing",
      "solidificando"
+    ],
+    [
+     "solidified|past",
+     "solidificou · solidificado"
     ]
    ],
    "subst": [
@@ -19953,6 +20996,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "stress",
+     "enfatizar · estressar"
+    ],
     [
      "stresses|s",
      "enfatiza · estressa"
@@ -19986,6 +21033,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "taste",
+     "provar"
+    ],
     [
      "tastes|s",
      "prova"
@@ -20032,6 +21083,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fuel",
+     "abastecer"
+    ],
     [
      "fuels|s",
      "abastece"
@@ -20123,6 +21178,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "shape",
+     "moldar"
+    ],
     [
      "shapes|s",
      "molda"
@@ -20247,7 +21306,7 @@
  {
   "id": 535,
   "head": "bear",
-  "pt": "suportar (tolerar) · urso",
+  "pt": "suportar (tolerar)",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -20269,7 +21328,12 @@
      "suportado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "bear",
+     "urso"
+    ]
+   ],
    "adj": [
     [
      "bearable",
@@ -20331,6 +21395,10 @@
   "groups": {
    "conj": [
     [
+     "promise",
+     "prometer"
+    ],
+    [
      "promises|s",
      "promete"
     ],
@@ -20364,6 +21432,10 @@
   "groups": {
    "conj": [
     [
+     "purchase",
+     "comprar"
+    ],
+    [
      "purchases|s",
      "compra"
     ],
@@ -20396,6 +21468,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rain",
+     "chover"
+    ],
     [
      "rains|s",
      "chove"
@@ -20487,6 +21563,10 @@
   "groups": {
    "conj": [
     [
+     "warm",
+     "aquecer"
+    ],
+    [
      "warms|s",
      "aquece"
     ],
@@ -20524,6 +21604,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "command",
+     "comandar"
+    ],
     [
      "commands|s",
      "comanda"
@@ -20589,6 +21673,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "limit",
+     "limitar"
+    ],
     [
      "limits|s",
      "limita"
@@ -20663,6 +21751,10 @@
     [
      "domesticating|ing",
      "domesticando"
+    ],
+    [
+     "domesticated|past",
+     "domesticou · domesticado"
     ]
    ],
    "subst": [],
@@ -20718,6 +21810,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "survey",
+     "pesquisar"
+    ],
     [
      "surveys|s",
      "pesquisa"
@@ -20817,11 +21913,15 @@
  {
   "id": 552,
   "head": "flow",
-  "pt": "fluxo · fluir",
+  "pt": "fluxo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "flow",
+     "fluir"
+    ],
     [
      "flows|s",
      "flui"
@@ -20898,6 +21998,10 @@
   "groups": {
    "conj": [
     [
+     "joke",
+     "brincar"
+    ],
+    [
      "jokes|s",
      "brinca"
     ],
@@ -20946,6 +22050,10 @@
     [
      "softening|ing",
      "amolecendo · suavizando"
+    ],
+    [
+     "softened|past",
+     "amoleceu · suavizou · amolecido"
     ]
    ],
    "subst": [
@@ -20972,11 +22080,15 @@
  {
   "id": 556,
   "head": "transport",
-  "pt": "transporte · transportar",
+  "pt": "transporte",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "transport",
+     "transportar"
+    ],
     [
      "transports|s",
      "transporta"
@@ -21010,6 +22122,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "appropriate",
+     "apropriar-se"
+    ],
     [
      "appropriates|s",
      "apropria-se"
@@ -21085,7 +22201,7 @@
  {
   "id": 559,
   "head": "grant",
-  "pt": "conceder · bolsa (estudos)",
+  "pt": "conceder",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -21103,7 +22219,12 @@
      "concedeu · concedido"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "grant",
+     "bolsa (estudos)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -21113,11 +22234,15 @@
  {
   "id": 560,
   "head": "schedule",
-  "pt": "agenda · agendar",
+  "pt": "agenda",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "schedule",
+     "agendar"
+    ],
     [
      "schedules|s",
      "agenda"
@@ -21156,11 +22281,15 @@
  {
   "id": 561,
   "head": "smoke",
-  "pt": "fumaça · fumar",
+  "pt": "fumaça",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "smoke",
+     "fumar"
+    ],
     [
      "smokes|s",
      "fuma · defuma"
@@ -21240,11 +22369,15 @@
  {
   "id": 563,
   "head": "abuse",
-  "pt": "abuso · abusar",
+  "pt": "abuso",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "abuse",
+     "abusar"
+    ],
     [
      "abuses|s",
      "abusa · maltrata"
@@ -21311,7 +22444,7 @@
  {
   "id": 565,
   "head": "laugh",
-  "pt": "rir · risada",
+  "pt": "rir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -21330,6 +22463,10 @@
     ]
    ],
    "subst": [
+    [
+     "laugh",
+     "risada"
+    ],
     [
      "laughter",
      "riso (risadas)"
@@ -21365,6 +22502,10 @@
     [
      "liberalising|ing",
      "liberalizando"
+    ],
+    [
+     "liberalised|past",
+     "liberalizou · liberalizado"
     ]
    ],
    "subst": [
@@ -21386,11 +22527,15 @@
  {
   "id": 567,
   "head": "pack",
-  "pt": "pacote · fazer as malas",
+  "pt": "pacote",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "pack",
+     "fazer as malas"
+    ],
     [
      "packs|s",
      "faz as malas · lota"
@@ -21480,6 +22625,10 @@
   "groups": {
    "conj": [
     [
+     "storm",
+     "invadir"
+    ],
+    [
      "storms|s",
      "invade"
     ],
@@ -21507,11 +22656,15 @@
  {
   "id": 570,
   "head": "strike",
-  "pt": "greve · bater",
+  "pt": "greve",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "strike",
+     "bater"
+    ],
     [
      "strikes|s",
      "bate"
@@ -21554,7 +22707,7 @@
  {
   "id": 571,
   "head": "advance",
-  "pt": "avançar · avanço",
+  "pt": "avançar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -21573,6 +22726,10 @@
     ]
    ],
    "subst": [
+    [
+     "advance",
+     "avanço"
+    ],
     [
      "advancement",
      "progresso"
@@ -21654,6 +22811,10 @@
     [
      "equalising|ing",
      "igualando"
+    ],
+    [
+     "equalised|past",
+     "igualou · igualado"
     ]
    ],
    "subst": [
@@ -21689,11 +22850,15 @@
  {
   "id": 574,
   "head": "fake",
-  "pt": "falso · fingir",
+  "pt": "falso",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fake",
+     "fingir"
+    ],
     [
      "fakes|s",
      "finge · falsifica"
@@ -21755,7 +22920,7 @@
  {
   "id": 576,
   "head": "measure",
-  "pt": "medir · medida",
+  "pt": "medir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -21774,6 +22939,10 @@
     ]
    ],
    "subst": [
+    [
+     "measure",
+     "medida"
+    ],
     [
      "measurement",
      "medida (medição)"
@@ -21797,11 +22966,15 @@
  {
   "id": 577,
   "head": "debate",
-  "pt": "debate · debater",
+  "pt": "debate",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "debate",
+     "debater"
+    ],
     [
      "debates|s",
      "debate"
@@ -21835,7 +23008,7 @@
  {
   "id": 578,
   "head": "escape",
-  "pt": "escapar · fuga",
+  "pt": "escapar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -21854,6 +23027,10 @@
     ]
    ],
    "subst": [
+    [
+     "escape",
+     "fuga"
+    ],
     [
      "escapism",
      "escapismo"
@@ -21992,6 +23169,10 @@
     [
      "purifying|ing",
      "purificando"
+    ],
+    [
+     "purified|past",
+     "purificou · purificado"
     ]
    ],
    "subst": [
@@ -22027,11 +23208,15 @@
  {
   "id": 583,
   "head": "secure",
-  "pt": "seguro · garantir",
+  "pt": "seguro",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "secure",
+     "garantir"
+    ],
     [
      "secures|s",
      "garante · protege"
@@ -22074,7 +23259,7 @@
  {
   "id": 584,
   "head": "blame",
-  "pt": "culpar · culpa",
+  "pt": "culpar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -22092,7 +23277,12 @@
      "culpou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "blame",
+     "culpa"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -22107,6 +23297,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bowl",
+     "lançar"
+    ],
     [
      "bowls|s",
      "lança"
@@ -22221,6 +23415,10 @@
     [
      "falsifying|ing",
      "falsificando"
+    ],
+    [
+     "falsified|past",
+     "falsificou · falsificado"
     ]
    ],
    "subst": [
@@ -22332,6 +23530,10 @@
   "groups": {
    "conj": [
     [
+     "champion",
+     "defender"
+    ],
+    [
      "champions|s",
      "defende"
     ],
@@ -22364,6 +23566,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "jail",
+     "prender"
+    ],
     [
      "jails|s",
      "prende"
@@ -22407,11 +23613,15 @@
  {
   "id": 595,
   "head": "signal",
-  "pt": "sinal · sinalizar",
+  "pt": "sinal",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "signal",
+     "sinalizar"
+    ],
     [
      "signals|s",
      "sinaliza"
@@ -22435,11 +23645,15 @@
  {
   "id": 596,
   "head": "stream",
-  "pt": "riacho · transmitir",
+  "pt": "riacho",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "stream",
+     "transmitir"
+    ],
     [
      "streams|s",
      "transmite"
@@ -22501,11 +23715,15 @@
  {
   "id": 598,
   "head": "wave",
-  "pt": "onda · acenar",
+  "pt": "onda",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "wave",
+     "acenar"
+    ],
     [
      "waves|s",
      "acena"
@@ -22583,6 +23801,10 @@
     [
      "brightening|ing",
      "iluminando · alegrando"
+    ],
+    [
+     "brightened|past",
+     "iluminou · alegrou · iluminado"
     ]
    ],
    "subst": [
@@ -22605,11 +23827,15 @@
  {
   "id": 601,
   "head": "desire",
-  "pt": "desejo · desejar",
+  "pt": "desejo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "desire",
+     "desejar"
+    ],
     [
      "desires|s",
      "deseja"
@@ -22740,6 +23966,10 @@
     [
      "familiarising|ing",
      "familiarizando"
+    ],
+    [
+     "familiarised|past",
+     "familiarizou · familiarizado"
     ]
    ],
    "subst": [
@@ -22847,11 +24077,15 @@
  {
   "id": 609,
   "head": "bomb",
-  "pt": "bomba · bombardear",
+  "pt": "bomba",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bomb",
+     "bombardear"
+    ],
     [
      "bombs|s",
      "bombardeia"
@@ -23000,7 +24234,7 @@
  {
   "id": 613,
   "head": "reserve",
-  "pt": "reservar · reserva",
+  "pt": "reservar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -23020,6 +24254,10 @@
    ],
    "subst": [
     [
+     "reserve",
+     "reserva"
+    ],
+    [
      "reservation",
      "reserva (hotel, restaurante)"
     ]
@@ -23038,6 +24276,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "salt",
+     "salgar"
+    ],
     [
      "salts|s",
      "salga"
@@ -23070,7 +24312,7 @@
  {
   "id": 615,
   "head": "switch",
-  "pt": "trocar · interruptor",
+  "pt": "trocar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -23088,7 +24330,12 @@
      "trocou · mudou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "switch",
+     "interruptor"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -23274,6 +24521,10 @@
   "groups": {
    "conj": [
     [
+     "empty",
+     "esvaziar"
+    ],
+    [
      "empties|s",
      "esvazia"
     ],
@@ -23403,6 +24654,10 @@
   "groups": {
    "conj": [
     [
+     "flag",
+     "sinalizar"
+    ],
+    [
      "flags|s",
      "sinaliza"
     ],
@@ -23449,11 +24704,15 @@
  {
   "id": 627,
   "head": "load",
-  "pt": "carga · carregar",
+  "pt": "carga",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "load",
+     "carregar"
+    ],
     [
      "loads|s",
      "carrega"
@@ -23497,6 +24756,10 @@
   "groups": {
    "conj": [
     [
+     "plot",
+     "tramar"
+    ],
+    [
      "plots|s",
      "trama"
     ],
@@ -23524,11 +24787,15 @@
  {
   "id": 629,
   "head": "rent",
-  "pt": "aluguel · alugar",
+  "pt": "aluguel",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rent",
+     "alugar"
+    ],
     [
      "rents|s",
      "aluga"
@@ -23750,7 +25017,7 @@
  {
   "id": 635,
   "head": "chat",
-  "pt": "conversar · bate-papo",
+  "pt": "conversar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -23769,6 +25036,10 @@
     ]
    ],
    "subst": [
+    [
+     "chat",
+     "bate-papo"
+    ],
     [
      "chatbot",
      "chatbot (robô de conversa)"
@@ -23794,12 +25065,20 @@
   "groups": {
    "conj": [
     [
+     "diet",
+     "fazer dieta"
+    ],
+    [
      "diets|s",
      "faz dieta"
     ],
     [
      "dieting|ing",
      "fazendo dieta"
+    ],
+    [
+     "dieted|past",
+     "fez dieta · feito dieta"
     ]
    ],
    "subst": [
@@ -23855,6 +25134,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "mess",
+     "bagunçar"
+    ],
     [
      "messes|s",
      "bagunça"
@@ -23990,6 +25273,10 @@
   "groups": {
    "conj": [
     [
+     "shift",
+     "mudar"
+    ],
+    [
      "shifts|s",
      "muda"
     ],
@@ -24066,6 +25353,10 @@
     [
      "tightening|ing",
      "apertando"
+    ],
+    [
+     "tightened|past",
+     "apertou · apertado"
     ]
    ],
    "subst": [
@@ -24164,6 +25455,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "excuse",
+     "desculpar · dispensar"
+    ],
     [
      "excuses|s",
      "desculpa · dispensa"
@@ -24271,11 +25566,15 @@
  {
   "id": 650,
   "head": "object",
-  "pt": "objeto · opor-se",
+  "pt": "objeto",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "object",
+     "opor-se"
+    ],
     [
      "objects|s",
      "opõe-se"
@@ -24380,6 +25679,10 @@
     [
      "revolutionising|ing",
      "revolucionando"
+    ],
+    [
+     "revolutionised|past",
+     "revolucionou · revolucionado"
     ]
    ],
    "subst": [],
@@ -24485,6 +25788,10 @@
     [
      "victimising|ing",
      "vitimizando"
+    ],
+    [
+     "victimised|past",
+     "vitimizou · vitimizado"
     ]
    ],
    "subst": [
@@ -24649,6 +25956,10 @@
     [
      "carbonising|ing",
      "carbonizando"
+    ],
+    [
+     "carbonised|past",
+     "carbonizou · carbonizado"
     ]
    ],
    "subst": [],
@@ -24671,6 +25982,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "circle",
+     "rodear · circundar"
+    ],
     [
      "circles|s",
      "rodeia · circunda"
@@ -24834,6 +26149,10 @@
   "groups": {
    "conj": [
     [
+     "shame",
+     "envergonhar"
+    ],
+    [
      "shames|s",
      "envergonha"
     ],
@@ -24874,6 +26193,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tip",
+     "dar gorjeta"
+    ],
     [
      "tips|s",
      "dá gorjeta"
@@ -24932,6 +26255,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "calm",
+     "acalmar"
+    ],
     [
      "calms|s",
      "acalma"
@@ -25157,6 +26484,10 @@
   "groups": {
    "conj": [
     [
+     "sight",
+     "avistar"
+    ],
+    [
      "sights|s",
      "avista"
     ],
@@ -25304,6 +26635,10 @@
   "groups": {
    "conj": [
     [
+     "reform",
+     "reformar"
+    ],
+    [
      "reforms|s",
      "reforma"
     ],
@@ -25383,6 +26718,10 @@
   "groups": {
    "conj": [
     [
+     "sample",
+     "provar"
+    ],
+    [
      "samples|s",
      "prova"
     ],
@@ -25415,6 +26754,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "blind",
+     "cegar"
+    ],
     [
      "blinds|s",
      "cega"
@@ -25458,6 +26801,10 @@
   "groups": {
    "conj": [
     [
+     "brief",
+     "instruir"
+    ],
+    [
      "briefs|s",
      "instrui"
     ],
@@ -25494,7 +26841,7 @@
  {
   "id": 684,
   "head": "conduct",
-  "pt": "conduzir · conduta",
+  "pt": "conduzir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -25513,6 +26860,10 @@
     ]
    ],
    "subst": [
+    [
+     "conduct",
+     "conduta"
+    ],
     [
      "conductor",
      "maestro (orquestra)"
@@ -25603,6 +26954,10 @@
     [
      "externalising|ing",
      "externalizando"
+    ],
+    [
+     "externalised|past",
+     "externalizou · externalizado"
     ]
    ],
    "subst": [],
@@ -25654,6 +27009,10 @@
   "groups": {
    "conj": [
     [
+     "paint",
+     "pintar"
+    ],
+    [
      "paints|s",
      "pinta"
     ],
@@ -25699,6 +27058,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "steam",
+     "cozinhar no vapor"
+    ],
     [
      "steams|s",
      "cozinha no vapor"
@@ -25779,6 +27142,10 @@
   "groups": {
    "conj": [
     [
+     "defeat",
+     "derrotar"
+    ],
+    [
      "defeats|s",
      "derrota"
     ],
@@ -25835,11 +27202,15 @@
  {
   "id": 693,
   "head": "lock",
-  "pt": "fechadura · trancar",
+  "pt": "fechadura",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "lock",
+     "trancar"
+    ],
     [
      "locks|s",
      "tranca"
@@ -25890,6 +27261,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "nose",
+     "cheirar"
+    ],
     [
      "noses|s",
      "cheira"
@@ -26080,6 +27455,10 @@
   "groups": {
    "conj": [
     [
+     "document",
+     "documentar"
+    ],
+    [
      "documents|s",
      "documenta"
     ],
@@ -26121,6 +27500,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "graduate",
+     "formar-se"
+    ],
     [
      "graduates|s",
      "forma-se"
@@ -26338,6 +27721,10 @@
   "groups": {
    "conj": [
     [
+     "colour",
+     "colorir"
+    ],
+    [
      "colours|s",
      "colore"
     ],
@@ -26469,6 +27856,10 @@
     [
      "roughening|ing",
      "tornando áspero"
+    ],
+    [
+     "roughened|past",
+     "tornou áspero · tornado áspero"
     ]
    ],
    "subst": [
@@ -26496,6 +27887,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "smell",
+     "cheirar"
+    ],
     [
      "smells|s",
      "cheira"
@@ -26533,6 +27928,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tone",
+     "tonificar"
+    ],
     [
      "tones|s",
      "tonifica"
@@ -26642,6 +28041,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "finger",
+     "tocar"
+    ],
     [
      "fingers|s",
      "toca"
@@ -26782,6 +28185,10 @@
     [
      "sharpening|ing",
      "afiando"
+    ],
+    [
+     "sharpened|past",
+     "afiou · afiado"
     ]
    ],
    "subst": [
@@ -26820,6 +28227,10 @@
     [
      "stabilising|ing",
      "estabilizando"
+    ],
+    [
+     "stabilised|past",
+     "estabilizou · estabilizado"
     ]
    ],
    "subst": [
@@ -26866,6 +28277,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "trick",
+     "enganar"
+    ],
     [
      "tricks|s",
      "engana"
@@ -26950,6 +28365,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "harm",
+     "prejudicar · machucar"
+    ],
     [
      "harms|s",
      "prejudica · machuca"
@@ -27167,6 +28586,10 @@
   "groups": {
    "conj": [
     [
+     "cloud",
+     "nublar"
+    ],
+    [
      "clouds|s",
      "nubla"
     ],
@@ -27267,6 +28690,10 @@
     [
      "loosening|ing",
      "afrouxando"
+    ],
+    [
+     "loosened|past",
+     "afrouxou · afrouxado"
     ]
    ],
    "subst": [],
@@ -27402,6 +28829,10 @@
     [
      "thickening|ing",
      "engrossando"
+    ],
+    [
+     "thickened|past",
+     "engrossou · engrossado"
     ]
    ],
    "subst": [
@@ -27609,6 +29040,10 @@
   "groups": {
    "conj": [
     [
+     "flash",
+     "piscar"
+    ],
+    [
      "flashes|s",
      "pisca"
     ],
@@ -27661,6 +29096,10 @@
     [
      "formalising|ing",
      "formalizando"
+    ],
+    [
+     "formalised|past",
+     "formalizou · formalizado"
     ]
    ],
    "subst": [
@@ -27751,6 +29190,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "protest",
+     "protestar"
+    ],
     [
      "protests|s",
      "protesta"
@@ -27935,6 +29378,10 @@
   "groups": {
    "conj": [
     [
+     "trail",
+     "seguir"
+    ],
+    [
      "trails|s",
      "segue"
     ],
@@ -28011,6 +29458,10 @@
     [
      "idealising|ing",
      "idealizando"
+    ],
+    [
+     "idealised|past",
+     "idealizou · idealizado"
     ]
    ],
    "subst": [
@@ -28072,11 +29523,15 @@
  {
   "id": 758,
   "head": "rank",
-  "pt": "posição · classificar",
+  "pt": "posição",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rank",
+     "classificar"
+    ],
     [
      "ranks|s",
      "classifica"
@@ -28185,6 +29640,10 @@
     [
      "customising|ing",
      "personalizando"
+    ],
+    [
+     "customised|past",
+     "personalizou · personalizado"
     ]
    ],
    "subst": [],
@@ -28221,11 +29680,15 @@
  {
   "id": 763,
   "head": "pitch",
-  "pt": "campo (de futebol) · lançar",
+  "pt": "campo (de futebol)",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "pitch",
+     "lançar"
+    ],
     [
      "pitches|s",
      "lança"
@@ -28313,6 +29776,10 @@
     [
      "romanticising|ing",
      "romantizando"
+    ],
+    [
+     "romanticised|past",
+     "romantizou · romantizado"
     ]
    ],
    "subst": [
@@ -28345,6 +29812,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "wire",
+     "conectar"
+    ],
     [
      "wires|s",
      "conecta"
@@ -28669,6 +30140,10 @@
   "groups": {
    "conj": [
     [
+     "trash",
+     "destruir"
+    ],
+    [
      "trashes|s",
      "destrói"
     ],
@@ -28707,6 +30182,10 @@
   "groups": {
    "conj": [
     [
+     "boost",
+     "impulsionar"
+    ],
+    [
      "boosts|s",
      "impulsiona"
     ],
@@ -28739,6 +30218,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "comfort",
+     "consolar"
+    ],
     [
      "comforts|s",
      "consola"
@@ -28799,6 +30282,10 @@
   "groups": {
    "conj": [
     [
+     "crack",
+     "rachar"
+    ],
+    [
      "cracks|s",
      "racha"
     ],
@@ -28856,6 +30343,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "dust",
+     "tirar o pó"
+    ],
     [
      "dusts|s",
      "tira o pó"
@@ -28946,6 +30437,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "root",
+     "enraizar"
+    ],
     [
      "roots|s",
      "enraiza"
@@ -29117,6 +30612,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "desert",
+     "abandonar"
+    ],
     [
      "deserts|s",
      "abandona"
@@ -29427,6 +30926,10 @@
   "groups": {
    "conj": [
     [
+     "string",
+     "enfiar"
+    ],
+    [
      "strings|s",
      "enfia"
     ],
@@ -29646,6 +31149,10 @@
     [
      "intensifying|ing",
      "intensificando"
+    ],
+    [
+     "intensified|past",
+     "intensificou · intensificado"
     ]
    ],
    "subst": [
@@ -29689,6 +31196,10 @@
     [
      "liquidising|ing",
      "liquidificando"
+    ],
+    [
+     "liquidised|past",
+     "liquidificou · liquidificado"
     ]
    ],
    "subst": [
@@ -29726,6 +31237,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "narrow",
+     "estreitar"
+    ],
     [
      "narrows|s",
      "estreita"
@@ -29869,6 +31384,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "angle",
+     "inclinar"
+    ],
     [
      "angles|s",
      "inclina"
@@ -30019,6 +31538,10 @@
   "groups": {
    "conj": [
     [
+     "experiment",
+     "experimentar"
+    ],
+    [
      "experiments|s",
      "experimenta"
     ],
@@ -30056,6 +31579,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "pace",
+     "andar de um lado para o outro"
+    ],
     [
      "paces|s",
      "anda de um lado para o outro"
@@ -30238,11 +31765,15 @@
  {
   "id": 824,
   "head": "honour",
-  "pt": "honra · honrar",
+  "pt": "honra",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "honour",
+     "honrar"
+    ],
     [
      "honours|s",
      "honra · homenageia"
@@ -30285,6 +31816,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "hook",
+     "fisgar · viciar"
+    ],
     [
      "hooks|s",
      "fisga · vicia"
@@ -30361,6 +31896,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "regret",
+     "arrepender-se · lamentar"
+    ],
     [
      "regrets|s",
      "arrepende-se · lamenta"
@@ -30518,6 +32057,10 @@
   "groups": {
    "conj": [
     [
+     "sin",
+     "pecar"
+    ],
+    [
      "sins|s",
      "peca"
     ],
@@ -30626,6 +32169,10 @@
   "groups": {
    "conj": [
     [
+     "coat",
+     "revestir"
+    ],
+    [
      "coats|s",
      "reveste"
     ],
@@ -30663,6 +32210,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "divorce",
+     "divorciar-se · divorciar"
+    ],
     [
      "divorces|s",
      "divorcia-se · divorcia"
@@ -30745,6 +32296,10 @@
     [
      "glorifying|ing",
      "glorificando"
+    ],
+    [
+     "glorified|past",
+     "glorificou · glorificado"
     ]
    ],
    "subst": [],
@@ -30767,6 +32322,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "strip",
+     "tirar a roupa"
+    ],
     [
      "strips|s",
      "tira a roupa"
@@ -30825,6 +32384,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "discount",
+     "descontar · descartar"
+    ],
     [
      "discounts|s",
      "desconta · descarta"
@@ -30921,6 +32484,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fancy",
+     "gostar de"
+    ],
     [
      "fancies|s",
      "gosta de"
@@ -31157,7 +32724,7 @@
  {
   "id": 850,
   "head": "tear",
-  "pt": "rasgar · lágrima",
+  "pt": "rasgar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -31179,7 +32746,12 @@
      "rasgado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "tear",
+     "lágrima"
+    ]
+   ],
    "adj": [
     [
      "tearful",
@@ -31299,11 +32871,15 @@
  {
   "id": 854,
   "head": "ease",
-  "pt": "facilidade · aliviar",
+  "pt": "facilidade",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "ease",
+     "aliviar"
+    ],
     [
      "eases|s",
      "alivia"
@@ -31403,18 +32979,18 @@
  {
   "id": 857,
   "head": "sum",
-  "pt": "soma · somar",
+  "pt": "soma",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
     [
-     "summarise",
-     "resumir"
+     "sum",
+     "somar"
     ],
     [
-     "summarises|s",
-     "resume"
+     "sums|s",
+     "soma"
     ],
     [
      "summarising|ing",
@@ -31423,6 +32999,14 @@
     [
      "summed|past",
      "somou"
+    ],
+    [
+     "summarise",
+     "resumir"
+    ],
+    [
+     "summarises|s",
+     "resume"
     ]
    ],
    "subst": [
@@ -31483,11 +33067,15 @@
  {
   "id": 860,
   "head": "alert",
-  "pt": "alerta · alertar",
+  "pt": "alerta",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "alert",
+     "alertar"
+    ],
     [
      "alerts|s",
      "alerta"
@@ -31681,11 +33269,15 @@
  {
   "id": 866,
   "head": "trap",
-  "pt": "armadilha · prender",
+  "pt": "armadilha",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "trap",
+     "prender"
+    ],
     [
      "traps|s",
      "prende"
@@ -31814,11 +33406,15 @@
  {
   "id": 870,
   "head": "pound",
-  "pt": "libra · bater",
+  "pt": "libra",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "pound",
+     "bater"
+    ],
     [
      "pounds|s",
      "bate · soca"
@@ -31871,7 +33467,7 @@
  {
   "id": 872,
   "head": "bite",
-  "pt": "morder · mordida",
+  "pt": "morder",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -31893,7 +33489,12 @@
      "mordido"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "bite",
+     "mordida"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -31903,7 +33504,7 @@
  {
   "id": 873,
   "head": "dare",
-  "pt": "ousar · desafio",
+  "pt": "ousar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -31921,7 +33522,12 @@
      "ousou · desafiou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "dare",
+     "desafio"
+    ]
+   ],
    "adj": [
     [
      "daring",
@@ -32029,11 +33635,15 @@
  {
   "id": 876,
   "head": "favour",
-  "pt": "favor · favorecer",
+  "pt": "favor",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "favour",
+     "favorecer"
+    ],
     [
      "favours|s",
      "favorece"
@@ -32117,11 +33727,15 @@
  {
   "id": 878,
   "head": "ruin",
-  "pt": "ruína · arruinar",
+  "pt": "ruína",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "ruin",
+     "arruinar"
+    ],
     [
      "ruins|s",
      "arruina"
@@ -32191,6 +33805,10 @@
     [
      "symbolising|ing",
      "simbolizando"
+    ],
+    [
+     "symbolised|past",
+     "simbolizou · simbolizado"
     ]
    ],
    "subst": [
@@ -32223,6 +33841,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bat",
+     "rebater"
+    ],
     [
      "bats|s",
      "rebate"
@@ -32271,6 +33893,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "craft",
+     "fabricar"
+    ],
     [
      "crafts|s",
      "fabrica"
@@ -32369,7 +33995,7 @@
  {
   "id": 886,
   "head": "invite",
-  "pt": "convidar · convite",
+  "pt": "convidar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -32389,6 +34015,10 @@
    ],
    "subst": [
     [
+     "invite",
+     "convite"
+    ],
+    [
      "invitation",
      "convite"
     ]
@@ -32407,11 +34037,15 @@
  {
   "id": 887,
   "head": "seal",
-  "pt": "selo (lacre) · selar",
+  "pt": "selo (lacre)",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "seal",
+     "selar"
+    ],
     [
      "seals|s",
      "sela"
@@ -32539,7 +34173,7 @@
  {
   "id": 891,
   "head": "estimate",
-  "pt": "estimar · estimativa",
+  "pt": "estimar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -32557,7 +34191,12 @@
      "estimou · estimado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "estimate",
+     "estimativa"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": [
@@ -32763,11 +34402,15 @@
  {
   "id": 897,
   "head": "alarm",
-  "pt": "alarme · alarmar",
+  "pt": "alarme",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "alarm",
+     "alarmar"
+    ],
     [
      "alarms|s",
      "alarma"
@@ -32900,6 +34543,10 @@
   "groups": {
    "conj": [
     [
+     "mature",
+     "amadurecer"
+    ],
+    [
      "matures|s",
      "amadurece"
     ],
@@ -33020,11 +34667,15 @@
  {
   "id": 905,
   "head": "dispute",
-  "pt": "disputa · contestar",
+  "pt": "disputa",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "dispute",
+     "contestar"
+    ],
     [
      "disputes|s",
      "contesta"
@@ -33062,6 +34713,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "frequent",
+     "frequentar"
+    ],
     [
      "frequents|s",
      "frequenta"
@@ -33131,6 +34786,10 @@
   "groups": {
    "conj": [
     [
+     "moderate",
+     "moderar"
+    ],
+    [
      "moderates|s",
      "modera"
     ],
@@ -33167,11 +34826,15 @@
  {
   "id": 909,
   "head": "tune",
-  "pt": "melodia · afinar",
+  "pt": "melodia",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tune",
+     "afinar"
+    ],
     [
      "tunes|s",
      "afina · sintoniza"
@@ -33287,11 +34950,15 @@
  {
   "id": 912,
   "head": "clip",
-  "pt": "clipe · cortar (aparar)",
+  "pt": "clipe",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "clip",
+     "cortar (aparar)"
+    ],
     [
      "clips|s",
      "corta · prende"
@@ -33489,6 +35156,10 @@
      "apavorando"
     ],
     [
+     "terrified|past",
+     "apavorou · apavorado"
+    ],
+    [
      "terrorise",
      "aterrorizar"
     ]
@@ -33622,6 +35293,10 @@
   "groups": {
    "conj": [
     [
+     "powder",
+     "polvilhar"
+    ],
+    [
      "powders|s",
      "polvilha"
     ],
@@ -33674,11 +35349,15 @@
  {
   "id": 924,
   "head": "screw",
-  "pt": "parafuso · parafusar",
+  "pt": "parafuso",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "screw",
+     "parafusar"
+    ],
     [
      "screws|s",
      "parafusa · ferra"
@@ -33824,11 +35503,15 @@
  {
   "id": 928,
   "head": "deposit",
-  "pt": "depósito · depositar",
+  "pt": "depósito",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "deposit",
+     "depositar"
+    ],
     [
      "deposits|s",
      "deposita"
@@ -33873,6 +35556,10 @@
     [
      "diversifying|ing",
      "diversificando"
+    ],
+    [
+     "diversified|past",
+     "diversificou · diversificado"
     ]
    ],
    "subst": [
@@ -33918,7 +35605,7 @@
  {
   "id": 931,
   "head": "export",
-  "pt": "exportar · exportação",
+  "pt": "exportar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -33937,6 +35624,10 @@
     ]
    ],
    "subst": [
+    [
+     "export",
+     "exportação"
+    ],
     [
      "exporter",
      "exportador"
@@ -34084,11 +35775,15 @@
  {
   "id": 936,
   "head": "brush",
-  "pt": "escova · escovar",
+  "pt": "escova",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "brush",
+     "escovar"
+    ],
     [
      "brushes|s",
      "escova"
@@ -34126,6 +35821,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "burden",
+     "sobrecarregar"
+    ],
     [
      "burdens|s",
      "sobrecarrega"
@@ -34206,11 +35905,15 @@
  {
   "id": 940,
   "head": "discipline",
-  "pt": "disciplina · disciplinar",
+  "pt": "disciplina",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "discipline",
+     "disciplinar"
+    ],
     [
      "disciplines|s",
      "disciplina"
@@ -34248,11 +35951,15 @@
  {
   "id": 941,
   "head": "photograph",
-  "pt": "foto · fotografar",
+  "pt": "foto",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "photograph",
+     "fotografar"
+    ],
     [
      "photographs|s",
      "fotografa"
@@ -34497,7 +36204,7 @@
  {
   "id": 948,
   "head": "permit",
-  "pt": "permitir · licença",
+  "pt": "permitir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -34516,6 +36223,10 @@
     ]
    ],
    "subst": [
+    [
+     "permit",
+     "licença"
+    ],
     [
      "permission",
      "permissão"
@@ -34658,11 +36369,15 @@
  {
   "id": 953,
   "head": "fence",
-  "pt": "cerca · cercar",
+  "pt": "cerca",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fence",
+     "cercar"
+    ],
     [
      "fences|s",
      "cerca"
@@ -34695,11 +36410,15 @@
  {
   "id": 954,
   "head": "highlight",
-  "pt": "destaque · destacar",
+  "pt": "destaque",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "highlight",
+     "destacar"
+    ],
     [
      "highlights|s",
      "destaca"
@@ -34985,6 +36704,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bug",
+     "incomodar"
+    ],
     [
      "bugs|s",
      "incomoda"
@@ -35309,6 +37032,10 @@
   "groups": {
    "conj": [
     [
+     "patch",
+     "remendar"
+    ],
+    [
      "patches|s",
      "remenda"
     ],
@@ -35484,11 +37211,15 @@
  {
   "id": 975,
   "head": "coin",
-  "pt": "moeda · cunhar",
+  "pt": "moeda",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "coin",
+     "cunhar"
+    ],
     [
      "coins|s",
      "cunha"
@@ -35660,11 +37391,15 @@
  {
   "id": 980,
   "head": "raid",
-  "pt": "ataque · invadir",
+  "pt": "ataque",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "raid",
+     "invadir"
+    ],
     [
      "raids|s",
      "invade"
@@ -35693,7 +37428,7 @@
  {
   "id": 981,
   "head": "trace",
-  "pt": "rastrear · vestígio",
+  "pt": "rastrear",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -35712,6 +37447,10 @@
     ]
    ],
    "subst": [
+    [
+     "trace",
+     "vestígio"
+    ],
     [
      "tracer",
      "traçador"
@@ -35801,11 +37540,15 @@
  {
   "id": 984,
   "head": "chill",
-  "pt": "frio · esfriar",
+  "pt": "frio",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "chill",
+     "esfriar"
+    ],
     [
      "chills|s",
      "esfria · gela"
@@ -35838,11 +37581,15 @@
  {
   "id": 985,
   "head": "collapse",
-  "pt": "colapso · desabar",
+  "pt": "colapso",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "collapse",
+     "desabar"
+    ],
     [
      "collapses|s",
      "desaba"
@@ -36006,7 +37753,7 @@
  {
   "id": 990,
   "head": "spray",
-  "pt": "borrifar · spray",
+  "pt": "borrifar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -36024,7 +37771,12 @@
      "borrifou · borrifado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "spray",
+     "spray"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -36034,11 +37786,28 @@
  {
   "id": 991,
   "head": "suit",
-  "pt": "terno · combinar",
+  "pt": "terno",
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "suit",
+     "combinar"
+    ],
+    [
+     "suits|s",
+     "combina"
+    ],
+    [
+     "suiting|ing",
+     "combinando"
+    ],
+    [
+     "suited|past",
+     "combinou · combinado"
+    ]
+   ],
    "subst": [
     [
      "suitability",
@@ -36102,7 +37871,7 @@
  {
   "id": 994,
   "head": "crush",
-  "pt": "esmagar · paixão (queda)",
+  "pt": "esmagar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -36122,6 +37891,10 @@
    ],
    "subst": [
     [
+     "crush",
+     "paixão (queda)"
+    ],
+    [
      "crusher",
      "britador"
     ]
@@ -36135,7 +37908,7 @@
  {
   "id": 995,
   "head": "decrease",
-  "pt": "diminuir · diminuição",
+  "pt": "diminuir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -36153,7 +37926,12 @@
      "diminuiu · diminuído"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "decrease",
+     "diminuição"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -36246,6 +38024,10 @@
     [
      "scandalising|ing",
      "escandalizando"
+    ],
+    [
+     "scandalised|past",
+     "escandalizou · escandalizado"
     ]
    ],
    "subst": [],
@@ -36310,6 +38092,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "substitute",
+     "substituir"
+    ],
     [
      "substitutes|s",
      "substitui"
@@ -36594,6 +38380,10 @@
   "groups": {
    "conj": [
     [
+     "shade",
+     "sombrear"
+    ],
+    [
      "shades|s",
      "sombreia"
     ],
@@ -36626,6 +38416,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "shy",
+     "esquivar-se"
+    ],
     [
      "shies|s",
      "esquiva-se"
@@ -36887,6 +38681,10 @@
   "groups": {
    "conj": [
     [
+     "strain",
+     "forçar · coar"
+    ],
+    [
      "strains|s",
      "força · coa"
     ],
@@ -36948,6 +38746,10 @@
   "groups": {
    "conj": [
     [
+     "torture",
+     "torturar"
+    ],
+    [
      "tortures|s",
      "tortura"
     ],
@@ -36985,6 +38787,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "abstract",
+     "abstrair"
+    ],
     [
      "abstracts|s",
      "abstrai"
@@ -37060,6 +38866,10 @@
   "groups": {
    "conj": [
     [
+     "blank",
+     "dar branco"
+    ],
+    [
      "blanks|s",
      "dá branco"
     ],
@@ -37092,6 +38902,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "corrupt",
+     "corromper"
+    ],
     [
      "corrupts|s",
      "corrompe"
@@ -37130,6 +38944,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "curve",
+     "curvar"
+    ],
     [
      "curves|s",
      "curva"
@@ -37247,7 +39065,7 @@
  {
   "id": 1028,
   "head": "lean",
-  "pt": "inclinar-se · magro",
+  "pt": "inclinar-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -37270,7 +39088,12 @@
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "lean",
+     "magro"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -37284,6 +39107,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "lecture",
+     "dar palestra"
+    ],
     [
      "lectures|s",
      "dá palestra"
@@ -37385,6 +39212,10 @@
   "groups": {
    "conj": [
     [
+     "peer",
+     "espiar"
+    ],
+    [
      "peers|s",
      "espia"
     ],
@@ -37417,6 +39248,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "pepper",
+     "apimentar"
+    ],
     [
      "peppers|s",
      "apimenta"
@@ -37478,6 +39313,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "plug",
+     "conectar"
+    ],
     [
      "plugs|s",
      "conecta"
@@ -37577,6 +39416,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "thunder",
+     "trovejar"
+    ],
     [
      "thunders|s",
      "troveja"
@@ -37915,7 +39758,7 @@
  {
   "id": 1050,
   "head": "dive",
-  "pt": "mergulhar · mergulho",
+  "pt": "mergulhar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -37934,6 +39777,10 @@
     ]
    ],
    "subst": [
+    [
+     "dive",
+     "mergulho"
+    ],
     [
      "diving",
      "mergulho"
@@ -38095,6 +39942,10 @@
     [
      "canonising|ing",
      "canonizando"
+    ],
+    [
+     "canonised|past",
+     "canonizou · canonizado"
     ]
    ],
    "subst": [
@@ -38164,6 +40015,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "drum",
+     "tamborilar"
+    ],
     [
      "drums|s",
      "tamborila"
@@ -38243,11 +40098,15 @@
  {
   "id": 1059,
   "head": "grip",
-  "pt": "aperto · agarrar",
+  "pt": "aperto",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "grip",
+     "agarrar"
+    ],
     [
      "grips|s",
      "agarra"
@@ -38343,6 +40202,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rage",
+     "enfurecer-se"
+    ],
     [
      "rages|s",
      "enfurece-se"
@@ -38450,11 +40313,15 @@
  {
   "id": 1066,
   "head": "urge",
-  "pt": "vontade · insistir",
+  "pt": "vontade",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "urge",
+     "insistir"
+    ],
     [
      "urges|s",
      "insiste"
@@ -38493,11 +40360,15 @@
  {
   "id": 1067,
   "head": "ally",
-  "pt": "aliado · aliar-se",
+  "pt": "aliado",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "ally",
+     "aliar-se"
+    ],
     [
      "allies|s",
      "alia-se · alia"
@@ -38571,6 +40442,10 @@
     [
      "brutalising|ing",
      "brutalizando"
+    ],
+    [
+     "brutalised|past",
+     "brutalizou · brutalizado"
     ]
    ],
    "subst": [
@@ -38593,7 +40468,7 @@
  {
   "id": 1070,
   "head": "import",
-  "pt": "importar · importação",
+  "pt": "importar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -38612,6 +40487,10 @@
     ]
    ],
    "subst": [
+    [
+     "import",
+     "importação"
+    ],
     [
      "importer",
      "importador"
@@ -38641,7 +40520,7 @@
  {
   "id": 1072,
   "head": "pose",
-  "pt": "posar · pose",
+  "pt": "posar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -38659,7 +40538,12 @@
      "posou · representou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "pose",
+     "pose"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -38856,7 +40740,7 @@
  {
   "id": 1078,
   "head": "hug",
-  "pt": "abraçar · abraço",
+  "pt": "abraçar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -38874,7 +40758,12 @@
      "abraçou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "hug",
+     "abraço"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -38979,6 +40868,10 @@
   "groups": {
    "conj": [
     [
+     "riot",
+     "amotinar-se"
+    ],
+    [
      "riots|s",
      "amotina-se"
     ],
@@ -39072,6 +40965,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "breed",
+     "criar"
+    ],
     [
      "breeds|s",
      "cria"
@@ -39214,6 +41111,10 @@
   "groups": {
    "conj": [
     [
+     "freak",
+     "pirar"
+    ],
+    [
      "freaks|s",
      "pira"
     ],
@@ -39332,11 +41233,15 @@
  {
   "id": 1092,
   "head": "poison",
-  "pt": "veneno · envenenar",
+  "pt": "veneno",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "poison",
+     "envenenar"
+    ],
     [
      "poisons|s",
      "envenena"
@@ -39425,6 +41330,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rebel",
+     "rebelar-se"
+    ],
     [
      "rebels|s",
      "rebela-se"
@@ -39682,6 +41591,10 @@
   "groups": {
    "conj": [
     [
+     "ink",
+     "assinar"
+    ],
+    [
      "inks|s",
      "assina"
     ],
@@ -39932,6 +41845,10 @@
     [
      "demonising|ing",
      "demonizando"
+    ],
+    [
+     "demonised|past",
+     "demonizou · demonizado"
     ]
    ],
    "subst": [
@@ -40024,6 +41941,10 @@
     [
      "rationalising|ing",
      "racionalizando"
+    ],
+    [
+     "rationalised|past",
+     "racionalizou · racionalizado"
     ]
    ],
    "subst": [
@@ -40108,6 +42029,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "streak",
+     "riscar"
+    ],
     [
      "streaks|s",
      "risca"
@@ -40405,6 +42330,10 @@
   "groups": {
    "conj": [
     [
+     "graph",
+     "representar graficamente"
+    ],
+    [
      "graphs|s",
      "representa graficamente"
     ],
@@ -40580,6 +42509,10 @@
   "groups": {
    "conj": [
     [
+     "savage",
+     "atacar"
+    ],
+    [
      "savages|s",
      "ataca"
     ],
@@ -40674,11 +42607,15 @@
  {
   "id": 1131,
   "head": "audit",
-  "pt": "auditoria · auditar",
+  "pt": "auditoria",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "audit",
+     "auditar"
+    ],
     [
      "audits|s",
      "audita"
@@ -40964,11 +42901,15 @@
  {
   "id": 1140,
   "head": "sketch",
-  "pt": "esboço · esboçar",
+  "pt": "esboço",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "sketch",
+     "esboçar"
+    ],
     [
      "sketches|s",
      "esboça"
@@ -41079,6 +43020,10 @@
   "groups": {
    "conj": [
     [
+     "differentiate",
+     "diferenciar"
+    ],
+    [
      "differs|s",
      "é diferente · discorda"
     ],
@@ -41089,10 +43034,6 @@
     [
      "differed|past",
      "diferiu · discordou"
-    ],
-    [
-     "differentiate",
-     "diferenciar"
     ]
    ],
    "subst": [
@@ -41214,6 +43155,10 @@
   "groups": {
    "conj": [
     [
+     "harvest",
+     "colher"
+    ],
+    [
      "harvests|s",
      "colhe"
     ],
@@ -41246,6 +43191,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "headline",
+     "encabeçar"
+    ],
     [
      "headlines|s",
      "encabeça"
@@ -41312,11 +43261,15 @@
  {
   "id": 1149,
   "head": "lobby",
-  "pt": "saguão · fazer lobby",
+  "pt": "saguão",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "lobby",
+     "fazer lobby"
+    ],
     [
      "lobbies|s",
      "pressiona"
@@ -41380,6 +43333,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "orbit",
+     "orbitar"
+    ],
     [
      "orbits|s",
      "orbita"
@@ -41497,6 +43454,10 @@
   "groups": {
    "conj": [
     [
+     "supplement",
+     "complementar"
+    ],
+    [
      "supplements|s",
      "complementa"
     ],
@@ -41529,6 +43490,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tin",
+     "enlatar"
+    ],
     [
      "tins|s",
      "enlata"
@@ -41634,6 +43599,10 @@
   "groups": {
    "conj": [
     [
+     "anchor",
+     "ancorar"
+    ],
+    [
      "anchors|s",
      "ancora"
     ],
@@ -41666,6 +43635,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "arch",
+     "arquear"
+    ],
     [
      "arches|s",
      "arqueia"
@@ -41774,6 +43747,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "gut",
+     "destruir · arrasar"
+    ],
     [
      "guts|s",
      "destrói · arrasa"
@@ -42092,6 +44069,10 @@
   "groups": {
    "conj": [
     [
+     "sail",
+     "velejar · navegar"
+    ],
+    [
      "sails|s",
      "veleja · navega"
     ],
@@ -42127,11 +44108,15 @@
  {
   "id": 1172,
   "head": "tan",
-  "pt": "bronzeado · bronzear-se",
+  "pt": "bronzeado",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tan",
+     "bronzear-se"
+    ],
     [
      "tans|s",
      "bronzeia-se · bronzeia"
@@ -42459,6 +44444,10 @@
   "groups": {
    "conj": [
     [
+     "telegraph",
+     "telegrafar"
+    ],
+    [
      "telegraphs|s",
      "telegrafa"
     ],
@@ -42491,11 +44480,15 @@
  {
   "id": 1183,
   "head": "affiliate",
-  "pt": "afiliado · afiliar",
+  "pt": "afiliado",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "affiliate",
+     "afiliar"
+    ],
     [
      "affiliates|s",
      "afilia"
@@ -42529,6 +44522,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "dock",
+     "atracar"
+    ],
     [
      "docks|s",
      "atraca"
@@ -42648,6 +44645,10 @@
   "groups": {
    "conj": [
     [
+     "freight",
+     "transportar"
+    ],
+    [
      "freights|s",
      "transporta"
     ],
@@ -42717,11 +44718,15 @@
  {
   "id": 1190,
   "head": "probe",
-  "pt": "sonda · investigar",
+  "pt": "sonda",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "probe",
+     "investigar"
+    ],
     [
      "probes|s",
      "investiga"
@@ -42975,6 +44980,10 @@
   "groups": {
    "conj": [
     [
+     "archive",
+     "arquivar"
+    ],
+    [
      "archives|s",
      "arquiva"
     ],
@@ -43031,6 +45040,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bump",
+     "esbarrar"
+    ],
     [
      "bumps|s",
      "esbarra"
@@ -43171,6 +45184,10 @@
   "groups": {
    "conj": [
     [
+     "hazard",
+     "arriscar"
+    ],
+    [
      "hazards|s",
      "arrisca"
     ],
@@ -43241,6 +45258,10 @@
   "groups": {
    "conj": [
     [
+     "pity",
+     "ter pena de"
+    ],
+    [
      "pities|s",
      "tem pena de"
     ],
@@ -43288,6 +45309,10 @@
     [
      "prophesying|ing",
      "profetizando"
+    ],
+    [
+     "prophesied|past",
+     "profetizou · profetizado"
     ]
    ],
    "subst": [
@@ -43409,11 +45434,15 @@
  {
   "id": 1210,
   "head": "caution",
-  "pt": "cautela · advertir",
+  "pt": "cautela",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "caution",
+     "advertir"
+    ],
     [
      "cautions|s",
      "adverte"
@@ -43481,6 +45510,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "delight",
+     "encantar"
+    ],
     [
      "delights|s",
      "encanta"
@@ -43606,6 +45639,10 @@
   "groups": {
    "conj": [
     [
+     "mandate",
+     "exigir"
+    ],
+    [
      "mandates|s",
      "exige"
     ],
@@ -43704,11 +45741,15 @@
  {
   "id": 1219,
   "head": "slap",
-  "pt": "tapa · dar um tapa",
+  "pt": "tapa",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "slap",
+     "dar um tapa"
+    ],
     [
      "slaps|s",
      "dá um tapa"
@@ -43903,6 +45944,10 @@
   "groups": {
    "conj": [
     [
+     "pirate",
+     "piratear"
+    ],
+    [
      "pirates|s",
      "pirateia"
     ],
@@ -43935,6 +45980,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "puzzle",
+     "intrigar"
+    ],
     [
      "puzzles|s",
      "intriga"
@@ -43974,6 +46023,10 @@
   "groups": {
    "conj": [
     [
+     "skirt",
+     "contornar"
+    ],
+    [
      "skirts|s",
      "contorna"
     ],
@@ -44006,6 +46059,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "sprint",
+     "correr"
+    ],
     [
      "sprints|s",
      "corre"
@@ -44073,6 +46130,10 @@
   "groups": {
    "conj": [
     [
+     "toast",
+     "torrar · brindar"
+    ],
+    [
      "toasts|s",
      "torra · brinda"
     ],
@@ -44105,6 +46166,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "triumph",
+     "triunfar"
+    ],
     [
      "triumphs|s",
      "triunfa"
@@ -44168,6 +46233,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "wreck",
+     "destruir"
+    ],
     [
      "wrecks|s",
      "destrói"
@@ -44270,6 +46339,10 @@
     [
      "criticising|ing",
      "criticando"
+    ],
+    [
+     "criticised|past",
+     "criticou · criticado"
     ]
    ],
    "subst": [
@@ -44302,6 +46375,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "distress",
+     "afligir · angustiar"
+    ],
     [
      "distresses|s",
      "aflige · angustia"
@@ -44411,6 +46488,10 @@
   "groups": {
    "conj": [
     [
+     "frost",
+     "gear"
+    ],
+    [
      "frosts|s",
      "geia"
     ],
@@ -44453,6 +46534,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "hike",
+     "fazer trilha"
+    ],
     [
      "hikes|s",
      "faz trilha"
@@ -44590,6 +46675,10 @@
     [
      "secularising|ing",
      "secularizando"
+    ],
+    [
+     "secularised|past",
+     "secularizou · secularizado"
     ]
    ],
    "subst": [
@@ -44616,6 +46705,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tense",
+     "tensionar"
+    ],
     [
      "tenses|s",
      "tensiona"
@@ -44927,11 +47020,15 @@
  {
   "id": 1257,
   "head": "refund",
-  "pt": "reembolso · reembolsar",
+  "pt": "reembolso",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "refund",
+     "reembolsar"
+    ],
     [
      "refunds|s",
      "reembolsa"
@@ -45133,7 +47230,7 @@
  {
   "id": 1264,
   "head": "halt",
-  "pt": "parar · parada",
+  "pt": "parar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -45151,7 +47248,12 @@
      "parou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "halt",
+     "parada"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -45222,6 +47324,10 @@
   "groups": {
    "conj": [
     [
+     "mentor",
+     "orientar"
+    ],
+    [
      "mentors|s",
      "orienta"
     ],
@@ -45289,6 +47395,10 @@
     [
      "normalising|ing",
      "normalizando"
+    ],
+    [
+     "normalised|past",
+     "normalizou · normalizado"
     ]
    ],
    "subst": [
@@ -45763,6 +47873,10 @@
   "groups": {
    "conj": [
     [
+     "lounge",
+     "relaxar"
+    ],
+    [
      "lounges|s",
      "relaxa"
     ],
@@ -45892,6 +48006,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "wax",
+     "encerar · depilar"
+    ],
     [
      "waxes|s",
      "encera · depila"
@@ -46110,6 +48228,10 @@
   "groups": {
    "conj": [
     [
+     "balloon",
+     "inflar"
+    ],
+    [
      "balloons|s",
      "infla"
     ],
@@ -46142,6 +48264,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "blunt",
+     "embotar"
+    ],
     [
      "blunts|s",
      "embota"
@@ -46214,6 +48340,10 @@
   "groups": {
    "conj": [
     [
+     "dope",
+     "drogar"
+    ],
+    [
      "dopes|s",
      "droga"
     ],
@@ -46246,6 +48376,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fog",
+     "embaçar"
+    ],
     [
      "fogs|s",
      "embaça"
@@ -46290,6 +48424,10 @@
     [
      "moisturising|ing",
      "hidratando"
+    ],
+    [
+     "moisturised|past",
+     "hidratou · hidratado"
     ],
     [
      "moisten",
@@ -46353,11 +48491,15 @@
  {
   "id": 1299,
   "head": "scrap",
-  "pt": "sucata · descartar",
+  "pt": "sucata",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "scrap",
+     "descartar"
+    ],
     [
      "scraps|s",
      "descarta"
@@ -46396,6 +48538,10 @@
   "groups": {
    "conj": [
     [
+     "shepherd",
+     "guiar"
+    ],
+    [
      "shepherds|s",
      "guia"
     ],
@@ -46428,6 +48574,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "spotlight",
+     "destacar · iluminar"
+    ],
     [
      "spotlights|s",
      "destaca · ilumina"
@@ -46471,6 +48621,10 @@
     [
      "stiffening|ing",
      "enrijecendo"
+    ],
+    [
+     "stiffened|past",
+     "enrijeceu · enrijecido"
     ]
    ],
    "subst": [
@@ -46540,6 +48694,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "broker",
+     "negociar · intermediar"
+    ],
     [
      "brokers|s",
      "negocia · intermedeia"
@@ -46701,7 +48859,7 @@
  {
   "id": 1309,
   "head": "recruit",
-  "pt": "recrutar · recruta",
+  "pt": "recrutar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -46720,6 +48878,10 @@
     ]
    ],
    "subst": [
+    [
+     "recruit",
+     "recruta"
+    ],
     [
      "recruitment",
      "recrutamento"
@@ -46776,6 +48938,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "voyage",
+     "viajar"
+    ],
     [
      "voyages|s",
      "viaja"
@@ -46866,6 +49032,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "gossip",
+     "fofocar"
+    ],
     [
      "gossips|s",
      "fofoca"
@@ -46995,6 +49165,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "sour",
+     "azedar"
+    ],
     [
      "sours|s",
      "azeda"
@@ -47438,6 +49612,10 @@
   "groups": {
    "conj": [
     [
+     "breeze",
+     "passar com facilidade"
+    ],
+    [
      "breezes|s",
      "passa com facilidade"
     ],
@@ -47542,11 +49720,15 @@
  {
   "id": 1335,
   "head": "prompt",
-  "pt": "imediato · provocar",
+  "pt": "imediato",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "prompt",
+     "provocar"
+    ],
     [
      "prompts|s",
      "provoca · leva a"
@@ -47623,8 +49805,8 @@
  {
   "id": 1338,
   "head": "surf",
-  "pt": "surfar · surfe",
-  "pos": "s",
+  "pt": "surfar",
+  "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
@@ -47642,6 +49824,10 @@
     ]
    ],
    "subst": [
+    [
+     "surf",
+     "surfe"
+    ],
     [
      "surfing",
      "surfe (esporte)"
@@ -47704,11 +49890,15 @@
  {
   "id": 1341,
   "head": "bark",
-  "pt": "latido (de cão) · latir",
+  "pt": "latido (de cão)",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bark",
+     "latir"
+    ],
     [
      "barks|s",
      "late"
@@ -47924,6 +50114,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "obscure",
+     "obscurecer"
+    ],
     [
      "obscures|s",
      "obscurece"
@@ -48155,11 +50349,15 @@
  {
   "id": 1354,
   "head": "envy",
-  "pt": "inveja · invejar",
+  "pt": "inveja",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "envy",
+     "invejar"
+    ],
     [
      "envies|s",
      "inveja"
@@ -48197,6 +50395,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "mat",
+     "emaranhar"
+    ],
     [
      "mats|s",
      "emaranha"
@@ -48296,6 +50498,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "swamp",
+     "sobrecarregar · atolar"
+    ],
     [
      "swamps|s",
      "sobrecarrega · atola"
@@ -48823,6 +51029,10 @@
   "groups": {
    "conj": [
     [
+     "deliberate",
+     "deliberar"
+    ],
+    [
      "deliberates|s",
      "delibera"
     ],
@@ -48957,6 +51167,10 @@
   "groups": {
    "conj": [
     [
+     "hatch",
+     "chocar · bolar"
+    ],
+    [
      "hatches|s",
      "choca · bola"
     ],
@@ -48989,6 +51203,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "lace",
+     "amarrar"
+    ],
     [
      "laces|s",
      "amarra"
@@ -49132,6 +51350,10 @@
   "groups": {
    "conj": [
     [
+     "remedy",
+     "remediar"
+    ],
+    [
      "remedies|s",
      "remedeia"
     ],
@@ -49256,6 +51478,10 @@
   "groups": {
    "conj": [
     [
+     "accord",
+     "conceder"
+    ],
+    [
      "accords|s",
      "concede"
     ],
@@ -49298,6 +51524,10 @@
   "groups": {
    "conj": [
     [
+     "bash",
+     "bater · criticar"
+    ],
+    [
      "bashes|s",
      "bate · critica"
     ],
@@ -49325,6 +51555,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "exhaust",
+     "esgotar"
+    ],
     [
      "exhausts|s",
      "esgota"
@@ -49557,6 +51791,10 @@
   "groups": {
    "conj": [
     [
+     "temper",
+     "moderar · temperar"
+    ],
+    [
      "tempers|s",
      "modera · tempera"
     ],
@@ -49668,6 +51906,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "crow",
+     "cantar"
+    ],
     [
      "crows|s",
      "canta"
@@ -49803,6 +52045,10 @@
   "groups": {
    "conj": [
     [
+     "glue",
+     "colar"
+    ],
+    [
      "glues|s",
      "cola"
     ],
@@ -49830,11 +52076,15 @@
  {
   "id": 1404,
   "head": "peel",
-  "pt": "casca · descascar",
+  "pt": "casca",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "peel",
+     "descascar"
+    ],
     [
      "peels|s",
      "descasca"
@@ -49938,11 +52188,15 @@
  {
   "id": 1407,
   "head": "tick",
-  "pt": "tique-taque · marcar (com visto)",
+  "pt": "tique-taque",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tick",
+     "marcar (com visto)"
+    ],
     [
      "ticks|s",
      "marca"
@@ -50105,7 +52359,7 @@
  {
   "id": 1412,
   "head": "gamble",
-  "pt": "apostar · aposta",
+  "pt": "apostar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -50124,6 +52378,10 @@
     ]
    ],
    "subst": [
+    [
+     "gamble",
+     "aposta"
+    ],
     [
      "gambling",
      "jogos de azar"
@@ -50241,7 +52499,7 @@
  {
   "id": 1416,
   "head": "neglect",
-  "pt": "negligenciar · negligência",
+  "pt": "negligenciar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -50259,7 +52517,12 @@
      "negligenciou · abandonado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "neglect",
+     "negligência"
+    ]
+   ],
    "adj": [
     [
      "neglectful",
@@ -50342,6 +52605,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "backpack",
+     "viajar de mochila"
+    ],
     [
      "backpacks|s",
      "viaja de mochila"
@@ -50484,11 +52751,15 @@
  {
   "id": 1423,
   "head": "exempt",
-  "pt": "isento · isentar",
+  "pt": "isento",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "exempt",
+     "isentar"
+    ],
     [
      "exempts|s",
      "isenta"
@@ -50517,11 +52788,15 @@
  {
   "id": 1424,
   "head": "faint",
-  "pt": "fraco · desmaiar",
+  "pt": "fraco",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "faint",
+     "desmaiar"
+    ],
     [
      "faints|s",
      "desmaia"
@@ -50560,6 +52835,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "foam",
+     "espumar"
+    ],
     [
      "foams|s",
      "espuma"
@@ -50739,11 +53018,15 @@
  {
   "id": 1431,
   "head": "attribute",
-  "pt": "atributo · atribuir",
+  "pt": "atributo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "attribute",
+     "atribuir"
+    ],
     [
      "attributes|s",
      "atribui"
@@ -50820,6 +53103,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "complement",
+     "complementar"
+    ],
     [
      "complements|s",
      "complementa"
@@ -50964,6 +53251,10 @@
     [
      "digitising|ing",
      "digitalizando"
+    ],
+    [
+     "digitised|past",
+     "digitalizou · digitalizado"
     ]
    ],
    "subst": [
@@ -50996,6 +53287,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "herd",
+     "pastorear"
+    ],
     [
      "herds|s",
      "pastoreia"
@@ -51125,6 +53420,10 @@
   "groups": {
    "conj": [
     [
+     "scar",
+     "marcar"
+    ],
+    [
      "scars|s",
      "marca"
     ],
@@ -51152,6 +53451,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "worm",
+     "rastejar"
+    ],
     [
      "worms|s",
      "rasteja"
@@ -51345,6 +53648,10 @@
   "groups": {
    "conj": [
     [
+     "armour",
+     "blindar"
+    ],
+    [
      "armours|s",
      "blinda"
     ],
@@ -51448,6 +53755,10 @@
   "groups": {
    "conj": [
     [
+     "butcher",
+     "abater · massacrar"
+    ],
+    [
      "butchers|s",
      "abate · massacra"
     ],
@@ -51529,6 +53840,10 @@
   "groups": {
    "conj": [
     [
+     "perfume",
+     "perfumar"
+    ],
+    [
      "perfumes|s",
      "perfuma"
     ],
@@ -51561,6 +53876,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "telescope",
+     "encurtar"
+    ],
     [
      "telescopes|s",
      "encurta"
@@ -51720,11 +54039,15 @@
  {
   "id": 1462,
   "head": "rust",
-  "pt": "ferrugem · enferrujar",
+  "pt": "ferrugem",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "rust",
+     "enferrujar"
+    ],
     [
      "rusts|s",
      "enferruja"
@@ -51753,11 +54076,15 @@
  {
   "id": 1463,
   "head": "skate",
-  "pt": "patins · patinar",
+  "pt": "patins",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "skate",
+     "patinar"
+    ],
     [
      "skates|s",
      "patina"
@@ -51790,7 +54117,7 @@
  {
   "id": 1464,
   "head": "whisper",
-  "pt": "sussurrar · sussurro",
+  "pt": "sussurrar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -51808,7 +54135,12 @@
      "sussurrou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "whisper",
+     "sussurro"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -51890,6 +54222,10 @@
   "groups": {
    "conj": [
     [
+     "coil",
+     "enrolar"
+    ],
+    [
      "coils|s",
      "enrola"
     ],
@@ -51922,6 +54258,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "disgrace",
+     "desonrar"
+    ],
     [
      "disgraces|s",
      "desonra"
@@ -52108,6 +54448,10 @@
     [
      "magnetising|ing",
      "magnetizando"
+    ],
+    [
+     "magnetised|past",
+     "magnetizou · magnetizado"
     ]
    ],
    "subst": [
@@ -52184,6 +54528,10 @@
     [
      "patronising|ing",
      "tratando com condescendência"
+    ],
+    [
+     "patronised|past",
+     "tratou com condescendência · tratado com condescendência"
     ]
    ],
    "subst": [
@@ -52282,6 +54630,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "saddle",
+     "selar"
+    ],
     [
      "saddles|s",
      "sela"
@@ -52469,6 +54821,10 @@
     [
      "atomising|ing",
      "atomizando"
+    ],
+    [
+     "atomised|past",
+     "atomizou · atomizado"
     ]
    ],
    "subst": [
@@ -52644,6 +55000,10 @@
   "groups": {
    "conj": [
     [
+     "grease",
+     "lubrificar"
+    ],
+    [
      "greases|s",
      "lubrifica"
     ],
@@ -52715,6 +55075,10 @@
   "groups": {
    "conj": [
     [
+     "knot",
+     "amarrar"
+    ],
+    [
      "knots|s",
      "amarra"
     ],
@@ -52747,6 +55111,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "lust",
+     "cobiçar"
+    ],
     [
      "lusts|s",
      "cobiça"
@@ -52877,6 +55245,10 @@
   "groups": {
    "conj": [
     [
+     "thrill",
+     "emocionar · empolgar"
+    ],
+    [
      "thrills|s",
      "emociona · empolga"
     ],
@@ -52914,6 +55286,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tile",
+     "ladrilhar · azulejar"
+    ],
     [
      "tiles|s",
      "ladrilha · azuleja"
@@ -53033,6 +55409,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "cork",
+     "arrolhar"
+    ],
     [
      "corks|s",
      "arrolha"
@@ -53221,6 +55601,10 @@
   "groups": {
    "conj": [
     [
+     "lump",
+     "agrupar"
+    ],
+    [
      "lumps|s",
      "agrupa"
     ],
@@ -53254,6 +55638,10 @@
   "groups": {
    "conj": [
     [
+     "mug",
+     "assaltar"
+    ],
+    [
      "mugs|s",
      "assalta"
     ],
@@ -53285,7 +55673,7 @@
  {
   "id": 1509,
   "head": "salute",
-  "pt": "saudar · continência",
+  "pt": "saudar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -53304,6 +55692,10 @@
     ]
    ],
    "subst": [
+    [
+     "salute",
+     "continência"
+    ],
     [
      "salutation",
      "saudação"
@@ -53424,6 +55816,10 @@
     [
      "alphabetising|ing",
      "pondo em ordem alfabética"
+    ],
+    [
+     "alphabetised|past",
+     "pôs em ordem alfabética · posto em ordem alfabética"
     ]
    ],
    "subst": [],
@@ -53489,6 +55885,10 @@
   "groups": {
    "conj": [
     [
+     "apprentice",
+     "ir aprendiz"
+    ],
+    [
      "apprentices|s",
      "vai aprendiz"
     ],
@@ -53521,6 +55921,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "chronicle",
+     "relatar"
+    ],
     [
      "chronicles|s",
      "relata"
@@ -53555,6 +55959,10 @@
   "groups": {
    "conj": [
     [
+     "crisp",
+     "tostar"
+    ],
+    [
      "crisps|s",
      "tosta"
     ],
@@ -53588,6 +55996,10 @@
   "groups": {
    "conj": [
     [
+     "crust",
+     "formar crosta"
+    ],
+    [
      "crusts|s",
      "forma crosta"
     ],
@@ -53620,6 +56032,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "delegate",
+     "delegar"
+    ],
     [
      "delegates|s",
      "delega"
@@ -53715,6 +56131,10 @@
   "groups": {
    "conj": [
     [
+     "hustle",
+     "apressar"
+    ],
+    [
      "hustles|s",
      "apressa"
     ],
@@ -53747,6 +56167,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "idle",
+     "ficar parado"
+    ],
     [
      "idles|s",
      "fica parado"
@@ -53870,6 +56294,10 @@
   "groups": {
    "conj": [
     [
+     "stain",
+     "manchar"
+    ],
+    [
      "stains|s",
      "mancha"
     ],
@@ -53928,6 +56356,10 @@
   "groups": {
    "conj": [
     [
+     "chalk",
+     "riscar com giz"
+    ],
+    [
      "chalks|s",
      "risca com giz"
     ],
@@ -53965,6 +56397,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "feather",
+     "emplumar"
+    ],
     [
      "feathers|s",
      "empluma"
@@ -54174,6 +56610,10 @@
   "groups": {
    "conj": [
     [
+     "troop",
+     "marchar"
+    ],
+    [
      "troops|s",
      "marcha"
     ],
@@ -54235,6 +56675,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "defect",
+     "desertar"
+    ],
     [
      "defects|s",
      "deserta"
@@ -54316,6 +56760,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "freelance",
+     "trabalhar como freelancer"
+    ],
     [
      "freelances|s",
      "trabalha como freelancer"
@@ -54453,6 +56901,10 @@
   "groups": {
    "conj": [
     [
+     "pulp",
+     "triturar"
+    ],
+    [
      "pulps|s",
      "tritura"
     ],
@@ -54551,6 +57003,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "staple",
+     "grampear"
+    ],
     [
      "staples|s",
      "grampeia"
@@ -54809,6 +57265,10 @@
   "groups": {
    "conj": [
     [
+     "intern",
+     "estagiar"
+    ],
+    [
      "interns|s",
      "estagia"
     ],
@@ -54841,6 +57301,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "mist",
+     "embaçar"
+    ],
     [
      "mists|s",
      "embaça"
@@ -54931,6 +57395,10 @@
     [
      "ripening|ing",
      "amadurecendo"
+    ],
+    [
+     "ripened|past",
+     "amadureceu · amadurecido"
     ]
    ],
    "subst": [],
@@ -55407,11 +57875,15 @@
  {
   "id": 1572,
   "head": "mute",
-  "pt": "mudo · silenciar",
+  "pt": "mudo",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "mute",
+     "silenciar"
+    ],
     [
      "mutes|s",
      "silencia"
@@ -55456,6 +57928,10 @@
     [
      "oxidising|ing",
      "oxidando"
+    ],
+    [
+     "oxidised|past",
+     "oxidou · oxidado"
     ]
    ],
    "subst": [
@@ -55519,11 +57995,15 @@
  {
   "id": 1575,
   "head": "remark",
-  "pt": "comentário · comentar",
+  "pt": "comentário",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "remark",
+     "comentar"
+    ],
     [
      "remarks|s",
      "comenta"
@@ -55626,7 +58106,7 @@
  {
   "id": 1578,
   "head": "tilt",
-  "pt": "inclinar · inclinação",
+  "pt": "inclinar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -55644,7 +58124,12 @@
      "inclinou · inclinado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "tilt",
+     "inclinação"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -55670,6 +58155,10 @@
     [
      "trivialising|ing",
      "banalizando"
+    ],
+    [
+     "trivialised|past",
+     "banalizou · banalizado"
     ]
    ],
    "subst": [
@@ -55696,6 +58185,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "veil",
+     "encobrir · velar"
+    ],
     [
      "veils|s",
      "encobre · vela"
@@ -55850,6 +58343,10 @@
     [
      "satirising|ing",
      "satirizando"
+    ],
+    [
+     "satirised|past",
+     "satirizou · satirizado"
     ]
    ],
    "subst": [
@@ -55872,7 +58369,7 @@
  {
   "id": 1586,
   "head": "slash",
-  "pt": "cortar · barra (símbolo)",
+  "pt": "cortar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -55890,7 +58387,12 @@
      "cortou · reduziu"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "slash",
+     "barra (símbolo)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -55989,11 +58491,15 @@
  {
   "id": 1590,
   "head": "approximate",
-  "pt": "aproximado · aproximar",
+  "pt": "aproximado",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "approximate",
+     "aproximar"
+    ],
     [
      "approximates|s",
      "aproxima"
@@ -56142,11 +58648,15 @@
  {
   "id": 1595,
   "head": "dread",
-  "pt": "pavor · temer",
+  "pt": "pavor",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "dread",
+     "temer"
+    ],
     [
      "dreads|s",
      "teme"
@@ -56241,6 +58751,10 @@
   "groups": {
    "conj": [
     [
+     "stitch",
+     "costurar"
+    ],
+    [
      "stitches|s",
      "costura"
     ],
@@ -56310,6 +58824,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "thirst",
+     "ter sede"
+    ],
     [
      "thirsts|s",
      "tem sede"
@@ -56621,6 +59139,10 @@
     [
      "dampening|ing",
      "umedecendo"
+    ],
+    [
+     "dampened|past",
+     "umedeceu · umedecido"
     ]
    ],
    "subst": [
@@ -56654,6 +59176,10 @@
     [
      "fertilising|ing",
      "fertilizando"
+    ],
+    [
+     "fertilised|past",
+     "fertilizou · fertilizado"
     ]
    ],
    "subst": [
@@ -56694,6 +59220,10 @@
   "groups": {
    "conj": [
     [
+     "fuse",
+     "fundir"
+    ],
+    [
      "fuses|s",
      "funde"
     ],
@@ -56731,6 +59261,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fuss",
+     "preocupar-se"
+    ],
     [
      "fusses|s",
      "preocupa-se"
@@ -56805,6 +59339,10 @@
   "groups": {
    "conj": [
     [
+     "crank",
+     "girar"
+    ],
+    [
      "cranks|s",
      "gira"
     ],
@@ -56837,6 +59375,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "disgust",
+     "enojar"
+    ],
     [
      "disgusts|s",
      "enoja"
@@ -57071,6 +59613,10 @@
   "groups": {
    "conj": [
     [
+     "chant",
+     "entoar"
+    ],
+    [
      "chants|s",
      "entoa"
     ],
@@ -57256,6 +59802,10 @@
   "groups": {
    "conj": [
     [
+     "sap",
+     "esgotar"
+    ],
+    [
      "saps|s",
      "esgota"
     ],
@@ -57326,6 +59876,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "avail",
+     "aproveitar"
+    ],
     [
      "avails|s",
      "aproveita"
@@ -57487,6 +60041,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "crusade",
+     "fazer campanha"
+    ],
     [
      "crusades|s",
      "faz campanha"
@@ -57699,6 +60257,10 @@
   "groups": {
    "conj": [
     [
+     "sponge",
+     "limpar com esponja"
+    ],
+    [
      "sponges|s",
      "limpa com esponja"
     ],
@@ -57811,6 +60373,10 @@
   "groups": {
    "conj": [
     [
+     "drip",
+     "pingar"
+    ],
+    [
      "drips|s",
      "pinga"
     ],
@@ -57869,6 +60435,10 @@
   "groups": {
    "conj": [
     [
+     "orphan",
+     "ficar órfão"
+    ],
+    [
      "orphans|s",
      "fica órfão"
     ],
@@ -57901,6 +60471,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "prostitute",
+     "prostituir"
+    ],
     [
      "prostitutes|s",
      "prostitui"
@@ -58026,6 +60600,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "trumpet",
+     "proclamar"
+    ],
     [
      "trumpets|s",
      "proclama"
@@ -58460,6 +61038,10 @@
   "groups": {
    "conj": [
     [
+     "commute",
+     "ir e voltar do trabalho"
+    ],
+    [
      "commutes|s",
      "vai e volta do trabalho"
     ],
@@ -58535,6 +61117,10 @@
   "groups": {
    "conj": [
     [
+     "convict",
+     "condenar"
+    ],
+    [
      "convicts|s",
      "condena"
     ],
@@ -58567,6 +61153,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "dissent",
+     "discordar"
+    ],
     [
      "dissents|s",
      "discorda"
@@ -58639,6 +61229,10 @@
   "groups": {
    "conj": [
     [
+     "flop",
+     "fracassar · jogar-se"
+    ],
+    [
      "flops|s",
      "fracassa · joga-se"
     ],
@@ -58671,6 +61265,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "glitter",
+     "brilhar"
+    ],
     [
      "glitters|s",
      "brilha"
@@ -58785,7 +61383,7 @@
  {
   "id": 1674,
   "head": "tame",
-  "pt": "domar · manso",
+  "pt": "domar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -58805,6 +61403,10 @@
    ],
    "subst": [],
    "adj": [
+    [
+     "tame",
+     "manso"
+    ],
     [
      "untamed",
      "indomado (selvagem)"
@@ -59013,11 +61615,15 @@
  {
   "id": 1681,
   "head": "puff",
-  "pt": "sopro (de ar) · soprar",
+  "pt": "sopro (de ar)",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "puff",
+     "soprar"
+    ],
     [
      "puffs|s",
      "sopra · ofega"
@@ -59135,7 +61741,7 @@
  {
   "id": 1685,
   "head": "articulate",
-  "pt": "articular (expressar) · articulado",
+  "pt": "articular (expressar)",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -59159,7 +61765,12 @@
      "articulação"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "articulate",
+     "articulado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -59685,6 +62296,10 @@
   "groups": {
    "conj": [
     [
+     "plaster",
+     "rebocar"
+    ],
+    [
      "plasters|s",
      "reboca"
     ],
@@ -59938,6 +62553,10 @@
     [
      "vulgarising|ing",
      "vulgarizando"
+    ],
+    [
+     "vulgarised|past",
+     "vulgarizou · vulgarizado"
     ]
    ],
    "subst": [
@@ -60830,6 +63449,10 @@
   "groups": {
    "conj": [
     [
+     "buckle",
+     "afivelar · ceder"
+    ],
+    [
      "buckles|s",
      "afivela · cede"
     ],
@@ -61027,6 +63650,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "pivot",
+     "girar"
+    ],
     [
      "pivots|s",
      "gira"
@@ -61353,6 +63980,10 @@
   "groups": {
    "conj": [
     [
+     "fingerprint",
+     "coletar impressões"
+    ],
+    [
      "fingerprints|s",
      "coleta impressões"
     ],
@@ -61385,6 +64016,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "homestead",
+     "colonizar"
+    ],
     [
      "homesteads|s",
      "coloniza"
@@ -61471,6 +64106,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "loot",
+     "saquear"
+    ],
     [
      "loots|s",
      "saqueia"
@@ -61777,6 +64416,10 @@
   "groups": {
    "conj": [
     [
+     "implant",
+     "implantar"
+    ],
+    [
      "implants|s",
      "implanta"
     ],
@@ -61894,6 +64537,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "scalp",
+     "escalpar"
+    ],
     [
      "scalps|s",
      "escalpa"
@@ -62230,6 +64877,10 @@
   "groups": {
    "conj": [
     [
+     "leash",
+     "prender"
+    ],
+    [
      "leashes|s",
      "prende"
     ],
@@ -62374,6 +65025,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "martyr",
+     "martirizar"
+    ],
     [
      "martyrs|s",
      "martiriza"
@@ -62637,6 +65292,10 @@
   "groups": {
    "conj": [
     [
+     "beep",
+     "apitar · buzinar"
+    ],
+    [
      "beeps|s",
      "apita · buzina"
     ],
@@ -62731,6 +65390,10 @@
   "groups": {
    "conj": [
     [
+     "mould",
+     "moldar"
+    ],
+    [
      "moulds|s",
      "molda"
     ],
@@ -62768,6 +65431,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "quake",
+     "tremer"
+    ],
     [
      "quakes|s",
      "treme"
@@ -62881,11 +65548,15 @@
  {
   "id": 1800,
   "head": "blackmail",
-  "pt": "chantagem · chantagear",
+  "pt": "chantagem",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "blackmail",
+     "chantagear"
+    ],
     [
      "blackmails|s",
      "chantageia"
@@ -63235,7 +65906,7 @@
  {
   "id": 1811,
   "head": "fiddle",
-  "pt": "mexer (com as mãos) · violino",
+  "pt": "mexer (com as mãos)",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -63254,6 +65925,10 @@
     ]
    ],
    "subst": [
+    [
+     "fiddle",
+     "violino"
+    ],
     [
      "fiddler",
      "violinista"
@@ -63278,6 +65953,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "grit",
+     "ranger"
+    ],
     [
      "grits|s",
      "range"
@@ -63395,11 +66074,15 @@
  {
   "id": 1815,
   "head": "stereotype",
-  "pt": "estereótipo · estereotipar",
+  "pt": "estereótipo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "stereotype",
+     "estereotipar"
+    ],
     [
      "stereotypes|s",
      "estereotipa"
@@ -63605,6 +66288,10 @@
   "groups": {
    "conj": [
     [
+     "hitch",
+     "engatar · pegar carona"
+    ],
+    [
      "hitches|s",
      "engata · pega carona"
     ],
@@ -63719,6 +66406,10 @@
     [
      "coarsening|ing",
      "tornando grosseiro"
+    ],
+    [
+     "coarsened|past",
+     "tornou grosseiro · tornado grosseiro"
     ]
    ],
    "subst": [
@@ -64434,6 +67125,10 @@
   "groups": {
    "conj": [
     [
+     "counterfeit",
+     "falsificar"
+    ],
+    [
      "counterfeits|s",
      "falsifica"
     ],
@@ -65044,6 +67739,10 @@
     [
      "hastening|ing",
      "apressando"
+    ],
+    [
+     "hastened|past",
+     "apressou · apressado"
     ]
    ],
    "subst": [],
@@ -65168,6 +67867,10 @@
     [
      "sanitising|ing",
      "higienizando"
+    ],
+    [
+     "sanitised|past",
+     "higienizou · higienizado"
     ]
    ],
    "subst": [
@@ -65460,6 +68163,10 @@
   "groups": {
    "conj": [
     [
+     "fleece",
+     "extorquir"
+    ],
+    [
      "fleeces|s",
      "extorque"
     ],
@@ -65525,7 +68232,7 @@
  {
   "id": 1879,
   "head": "intrigue",
-  "pt": "intrigar · intriga",
+  "pt": "intrigar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -65543,7 +68250,12 @@
      "intrigou · intrigado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "intrigue",
+     "intriga"
+    ]
+   ],
    "adj": [
     [
      "intriguing",
@@ -65616,11 +68328,15 @@
  {
   "id": 1882,
   "head": "torment",
-  "pt": "tormento · atormentar",
+  "pt": "tormento",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "torment",
+     "atormentar"
+    ],
     [
      "torments|s",
      "atormenta"
@@ -65654,6 +68370,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "conjecture",
+     "conjecturar"
+    ],
     [
      "conjectures|s",
      "conjectura"
@@ -65725,6 +68445,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "craze",
+     "enlouquecer"
+    ],
     [
      "crazes|s",
      "enlouquece"
@@ -65857,11 +68581,15 @@
  {
   "id": 1889,
   "head": "moor",
-  "pt": "charneca · atracar (barco)",
+  "pt": "charneca",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "moor",
+     "atracar (barco)"
+    ],
     [
      "moors|s",
      "atraca"
@@ -66022,6 +68750,10 @@
   "groups": {
    "conj": [
     [
+     "bog",
+     "atolar"
+    ],
+    [
      "bogs|s",
      "atola"
     ],
@@ -66129,6 +68861,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "libel",
+     "difamar"
+    ],
     [
      "libels|s",
      "difama"
@@ -66314,6 +69050,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "disdain",
+     "desprezar"
+    ],
     [
      "disdains|s",
      "despreza"
@@ -66686,6 +69426,10 @@
   "groups": {
    "conj": [
     [
+     "ornament",
+     "enfeitar"
+    ],
+    [
      "ornaments|s",
      "enfeita"
     ],
@@ -67044,11 +69788,15 @@
  {
   "id": 1927,
   "head": "slug",
-  "pt": "lesma · socar (golpear)",
+  "pt": "lesma",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "slug",
+     "socar (golpear)"
+    ],
     [
      "slugs|s",
      "soca"
@@ -67087,6 +69835,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "commune",
+     "comungar"
+    ],
     [
      "communes|s",
      "comunga"
@@ -67368,6 +70120,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "starch",
+     "engomar"
+    ],
     [
      "starches|s",
      "engoma"
@@ -67809,6 +70565,10 @@
     [
      "predominating|ing",
      "predominando"
+    ],
+    [
+     "predominated|past",
+     "predominou · predominado"
     ]
    ],
    "subst": [
@@ -68320,7 +71080,7 @@
  {
   "id": 1967,
   "head": "excise",
-  "pt": "extirpar · imposto (consumo)",
+  "pt": "extirpar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -68339,6 +71099,10 @@
     ]
    ],
    "subst": [
+    [
+     "excise",
+     "imposto (consumo)"
+    ],
     [
      "excision",
      "excisão"
@@ -68469,11 +71233,15 @@
  {
   "id": 1971,
   "head": "brood",
-  "pt": "ninhada · remoer",
+  "pt": "ninhada",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "brood",
+     "remoer"
+    ],
     [
      "broods|s",
      "remoe · choca"
@@ -68685,6 +71453,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "snare",
+     "prender"
+    ],
     [
      "snares|s",
      "prende"
@@ -69513,6 +72285,10 @@
   "groups": {
    "conj": [
     [
+     "flake",
+     "descascar"
+    ],
+    [
      "flakes|s",
      "descasca"
     ],
@@ -69583,6 +72359,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "skateboard",
+     "andar de skate"
+    ],
     [
      "skateboards|s",
      "anda de skate"
@@ -69871,6 +72651,10 @@
   "groups": {
    "conj": [
     [
+     "fluff",
+     "afofar"
+    ],
+    [
      "fluffs|s",
      "afofa"
     ],
@@ -69979,6 +72763,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "caricature",
+     "caricaturar"
+    ],
     [
      "caricatures|s",
      "caricatura"
@@ -70228,7 +73016,7 @@
  {
   "id": 2024,
   "head": "sneeze",
-  "pt": "espirrar · espirro",
+  "pt": "espirrar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -70246,7 +73034,12 @@
      "espirrou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "sneeze",
+     "espirro"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -70294,11 +73087,15 @@
  {
   "id": 2026,
   "head": "bruise",
-  "pt": "hematoma · machucar",
-  "pos": "v",
+  "pt": "hematoma",
+  "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bruise",
+     "machucar"
+    ],
     [
      "bruises|s",
      "machuca"
@@ -70438,7 +73235,7 @@
  {
   "id": 2030,
   "head": "howl",
-  "pt": "uivar · uivo",
+  "pt": "uivar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -70456,7 +73253,12 @@
      "uivou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "howl",
+     "uivo"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -70657,6 +73459,10 @@
   "groups": {
    "conj": [
     [
+     "desolate",
+     "devastar · desolar"
+    ],
+    [
      "desolates|s",
      "devasta · desola"
     ],
@@ -70792,11 +73598,15 @@
  {
   "id": 2041,
   "head": "ration",
-  "pt": "ração · racionar",
+  "pt": "ração",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "ration",
+     "racionar"
+    ],
     [
      "rations|s",
      "raciona"
@@ -71126,11 +73936,15 @@
  {
   "id": 2052,
   "head": "drizzle",
-  "pt": "garoa · garoar",
+  "pt": "garoa",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "drizzle",
+     "garoar"
+    ],
     [
      "drizzles|s",
      "garoa · rega"
@@ -71192,7 +74006,7 @@
  {
   "id": 2054,
   "head": "incline",
-  "pt": "inclinar · inclinação (rampa)",
+  "pt": "inclinar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -71212,6 +74026,10 @@
    ],
    "subst": [
     [
+     "incline",
+     "inclinação (rampa)"
+    ],
+    [
      "inclination",
      "inclinação (tendência)"
     ]
@@ -71230,6 +74048,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "ply",
+     "percorrer · exercer"
+    ],
     [
      "plies|s",
      "percorre · exerce"
@@ -71263,6 +74085,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "putt",
+     "dar tacada leve"
+    ],
     [
      "putts|s",
      "dá tacada leve"
@@ -71657,11 +74483,15 @@
  {
   "id": 2067,
   "head": "scorn",
-  "pt": "desprezo · desprezar",
+  "pt": "desprezo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "scorn",
+     "desprezar"
+    ],
     [
      "scorns|s",
      "despreza"
@@ -71866,6 +74696,10 @@
   "groups": {
    "conj": [
     [
+     "grub",
+     "escavar"
+    ],
+    [
      "grubs|s",
      "escava"
     ],
@@ -71964,6 +74798,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "muck",
+     "sujar"
+    ],
     [
      "mucks|s",
      "suja"
@@ -72347,6 +75185,10 @@
   "groups": {
    "conj": [
     [
+     "gust",
+     "soprar"
+    ],
+    [
      "gusts|s",
      "sopra"
     ],
@@ -72379,6 +75221,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "haemorrhage",
+     "sangrar"
+    ],
     [
      "haemorrhages|s",
      "sangra"
@@ -72694,11 +75540,15 @@
  {
   "id": 2098,
   "head": "tangle",
-  "pt": "emaranhado · emaranhar",
+  "pt": "emaranhado",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "tangle",
+     "emaranhar"
+    ],
     [
      "tangles|s",
      "emaranha"
@@ -73512,7 +76362,7 @@
  {
   "id": 2125,
   "head": "yawn",
-  "pt": "bocejar · bocejo",
+  "pt": "bocejar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -73530,7 +76380,12 @@
      "bocejou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "yawn",
+     "bocejo"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -73545,6 +76400,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "brim",
+     "encher até a borda"
+    ],
     [
      "brims|s",
      "enche até a borda"
@@ -73598,7 +76457,7 @@
  {
   "id": 2128,
   "head": "jest",
-  "pt": "brincar · piada",
+  "pt": "brincar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -73617,6 +76476,10 @@
     ]
    ],
    "subst": [
+    [
+     "jest",
+     "piada"
+    ],
     [
      "jester",
      "bobo da corte"
@@ -73673,6 +76536,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "quack",
+     "grasnar"
+    ],
     [
      "quacks|s",
      "grasna"
@@ -74275,11 +77142,15 @@
  {
   "id": 2149,
   "head": "blot",
-  "pt": "mancha · manchar",
+  "pt": "mancha",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "blot",
+     "manchar"
+    ],
     [
      "blots|s",
      "mancha"
@@ -74432,6 +77303,10 @@
   "groups": {
    "conj": [
     [
+     "jailbreak",
+     "fugir · desbloquear"
+    ],
+    [
      "jailbreaks|s",
      "foge · desbloqueia"
     ],
@@ -74458,11 +77333,15 @@
  {
   "id": 2154,
   "head": "manoeuvre",
-  "pt": "manobra · manobrar",
+  "pt": "manobra",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "manoeuvre",
+     "manobrar"
+    ],
     [
      "manoeuvres|s",
      "manobra"
@@ -74605,7 +77484,7 @@
  {
   "id": 2159,
   "head": "graze",
-  "pt": "pastar · arranhão",
+  "pt": "pastar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -74623,7 +77502,12 @@
      "pastou · arranhado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "graze",
+     "arranhão"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -74699,7 +77583,7 @@
  {
   "id": 2162,
   "head": "mince",
-  "pt": "picar · carne moída",
+  "pt": "picar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -74718,6 +77602,10 @@
     ]
    ],
    "subst": [
+    [
+     "mince",
+     "carne moída"
+    ],
     [
      "mincer",
      "moedor de carne"
@@ -74960,6 +77848,10 @@
   "groups": {
    "conj": [
     [
+     "snowboard",
+     "praticar snowboard"
+    ],
+    [
      "snowboards|s",
      "pratica snowboard"
     ],
@@ -75011,6 +77903,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "buoy",
+     "animar"
+    ],
     [
      "buoys|s",
      "anima"
@@ -75271,6 +78167,10 @@
   "groups": {
    "conj": [
     [
+     "goof",
+     "errar"
+    ],
+    [
      "goofs|s",
      "erra"
     ],
@@ -75308,6 +78208,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "incarnate",
+     "encarnar"
+    ],
     [
      "incarnates|s",
      "encarna"
@@ -75347,6 +78251,10 @@
   "groups": {
    "conj": [
     [
+     "manicure",
+     "fazer as unhas"
+    ],
+    [
      "manicures|s",
      "faz as unhas"
     ],
@@ -75379,6 +78287,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "mush",
+     "amassar"
+    ],
     [
      "mushes|s",
      "amassa"
@@ -75573,6 +78485,10 @@
   "groups": {
    "conj": [
     [
+     "sass",
+     "retrucar"
+    ],
+    [
      "sasses|s",
      "retruca"
     ],
@@ -75605,6 +78521,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "crumb",
+     "esfarelar · empanar"
+    ],
     [
      "crumbs|s",
      "esfarela · empana"
@@ -75732,7 +78652,7 @@
  {
   "id": 2193,
   "head": "gleam",
-  "pt": "brilhar · brilho",
+  "pt": "brilhar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -75750,7 +78670,12 @@
      "brilhou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "gleam",
+     "brilho"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -75917,11 +78842,15 @@
  {
   "id": 2199,
   "head": "profane",
-  "pt": "profano · profanar",
+  "pt": "profano",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "profane",
+     "profanar"
+    ],
     [
      "profanes|s",
      "profana"
@@ -76001,6 +78930,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "silt",
+     "assorear"
+    ],
     [
      "silts|s",
      "assoreia"
@@ -76296,11 +79229,15 @@
  {
   "id": 2210,
   "head": "reproach",
-  "pt": "censura · censurar",
+  "pt": "censura",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "reproach",
+     "censurar"
+    ],
     [
      "reproaches|s",
      "censura"
@@ -77042,7 +79979,7 @@
  {
   "id": 2232,
   "head": "squeak",
-  "pt": "chiar · guincho",
+  "pt": "chiar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -77060,7 +79997,12 @@
      "chiou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "squeak",
+     "guincho"
+    ]
+   ],
    "adj": [
     [
      "squeaky",
@@ -77424,6 +80366,10 @@
   "groups": {
    "conj": [
     [
+     "prison",
+     "aprisionar"
+    ],
+    [
      "prisons|s",
      "aprisiona"
     ],
@@ -77460,7 +80406,7 @@
  {
   "id": 2244,
   "head": "laminate",
-  "pt": "laminar · laminado",
+  "pt": "laminar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -77479,6 +80425,10 @@
     ]
    ],
    "subst": [
+    [
+     "laminate",
+     "laminado"
+    ],
     [
      "laminator",
      "plastificadora"
@@ -77875,7 +80825,7 @@
  {
   "id": 2255,
   "head": "brainstorm",
-  "pt": "debater ideias · tempestade de ideias",
+  "pt": "debater ideias",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -77894,6 +80844,10 @@
     ]
    ],
    "subst": [
+    [
+     "brainstorm",
+     "tempestade de ideias"
+    ],
     [
      "brainstorming",
      "brainstorming"
@@ -78058,11 +81012,15 @@
  {
   "id": 2260,
   "head": "predicate",
-  "pt": "predicado · basear",
+  "pt": "predicado",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "predicate",
+     "basear"
+    ],
     [
      "predicates|s",
      "baseia"
@@ -78787,6 +81745,10 @@
   "groups": {
    "conj": [
     [
+     "smudge",
+     "borrar"
+    ],
+    [
      "smudges|s",
      "borra"
     ],
@@ -79346,6 +82308,10 @@
   "groups": {
    "conj": [
     [
+     "scab",
+     "criar casca"
+    ],
+    [
      "scabs|s",
      "cria casca"
     ],
@@ -79505,7 +82471,7 @@
  {
   "id": 2304,
   "head": "precipitate",
-  "pt": "precipitar · precipitado",
+  "pt": "precipitar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -79529,7 +82495,12 @@
      "precipitação"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "precipitate",
+     "precipitado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -79845,7 +82816,7 @@
  {
   "id": 2314,
   "head": "pillage",
-  "pt": "saquear · saque",
+  "pt": "saquear",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -79864,6 +82835,10 @@
     ]
    ],
    "subst": [
+    [
+     "pillage",
+     "saque"
+    ],
     [
      "pillager",
      "saqueador"
@@ -79893,7 +82868,7 @@
  {
   "id": 2316,
   "head": "sedate",
-  "pt": "sedar · calmo",
+  "pt": "sedar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -79921,7 +82896,12 @@
      "sedação"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "sedate",
+     "calmo"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -79963,11 +82943,15 @@
  {
   "id": 2318,
   "head": "bristle",
-  "pt": "cerda · eriçar-se",
+  "pt": "cerda",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bristle",
+     "eriçar-se"
+    ],
     [
      "bristles|s",
      "eriça-se"
@@ -80072,6 +83056,10 @@
   "groups": {
    "conj": [
     [
+     "froth",
+     "espumar"
+    ],
+    [
      "froths|s",
      "espuma"
     ],
@@ -80104,6 +83092,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "heft",
+     "levantar"
+    ],
     [
      "hefts|s",
      "levanta"
@@ -80715,11 +83707,15 @@
  {
   "id": 2340,
   "head": "lactate",
-  "pt": "lactato · lactar",
+  "pt": "lactato",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "lactate",
+     "lactar"
+    ],
     [
      "lactates|s",
      "lacta"
@@ -80920,6 +83916,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "slop",
+     "derramar"
+    ],
     [
      "slops|s",
      "derrama"
@@ -81301,6 +84301,10 @@
   "groups": {
    "conj": [
     [
+     "prostrate",
+     "prostrar"
+    ],
+    [
      "prostrates|s",
      "prostra"
     ],
@@ -81600,6 +84604,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fib",
+     "mentir"
+    ],
     [
      "fibs|s",
      "mente"
@@ -82423,7 +85431,7 @@
  {
   "id": 2392,
   "head": "wrangle",
-  "pt": "discutir · disputa",
+  "pt": "discutir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -82442,6 +85450,10 @@
     ]
    ],
    "subst": [
+    [
+     "wrangle",
+     "disputa"
+    ],
     [
      "wrangler",
      "vaqueiro"
@@ -82575,6 +85587,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "bluster",
+     "bravatear"
+    ],
     [
      "blusters|s",
      "bravateia"
@@ -83243,7 +86259,7 @@
  {
   "id": 2417,
   "head": "creak",
-  "pt": "ranger · rangido",
+  "pt": "ranger",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -83261,7 +86277,12 @@
      "rangeu"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "creak",
+     "rangido"
+    ]
+   ],
    "adj": [
     [
      "creaky",
@@ -84010,7 +87031,7 @@
  {
   "id": 2440,
   "head": "conscript",
-  "pt": "convocar · recruta",
+  "pt": "convocar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -84030,6 +87051,10 @@
    ],
    "subst": [
     [
+     "conscript",
+     "recruta"
+    ],
+    [
      "conscription",
      "serviço militar obrigatório"
     ]
@@ -84043,11 +87068,15 @@
  {
   "id": 2441,
   "head": "fragment",
-  "pt": "fragmento · fragmentar",
+  "pt": "fragmento",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "fragment",
+     "fragmentar"
+    ],
     [
      "fragments|s",
      "fragmenta"
@@ -84130,6 +87159,10 @@
     [
      "emoting|ing",
      "expressando emoção"
+    ],
+    [
+     "emoted|past",
+     "expressou emoção · expressado emoção"
     ]
    ],
    "subst": [],
@@ -84364,11 +87397,15 @@
  {
   "id": 2451,
   "head": "indent",
-  "pt": "recuo · recuar",
+  "pt": "recuo",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "indent",
+     "recuar"
+    ],
     [
      "indents|s",
      "recua"
@@ -84946,6 +87983,10 @@
   "groups": {
    "conj": [
     [
+     "frizz",
+     "frisar"
+    ],
+    [
      "frizzes|s",
      "frisa"
     ],
@@ -85001,7 +88042,7 @@
  {
   "id": 2470,
   "head": "wheeze",
-  "pt": "chiar (respirar) · chiado",
+  "pt": "chiar (respirar)",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -85019,7 +88060,12 @@
      "chiou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "wheeze",
+     "chiado"
+    ]
+   ],
    "adj": [
     [
      "wheezy",
@@ -85892,6 +88938,10 @@
   "groups": {
    "conj": [
     [
+     "blabber",
+     "tagarelar"
+    ],
+    [
      "blabs|s",
      "tagarela"
     ],
@@ -85902,10 +88952,6 @@
     [
      "blabbed|past",
      "tagarelou"
-    ],
-    [
-     "blabber",
-     "tagarelar"
     ]
    ],
    "subst": [
@@ -86084,11 +89130,15 @@
  {
   "id": 2503,
   "head": "blotch",
-  "pt": "mancha · manchar",
+  "pt": "mancha",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "blotch",
+     "manchar"
+    ],
     [
      "blotches|s",
      "mancha"
@@ -86606,6 +89656,10 @@
   "groups": {
    "conj": [
     [
+     "clunk",
+     "bater"
+    ],
+    [
      "clunks|s",
      "bate"
     ],
@@ -86638,11 +89692,31 @@
  {
   "id": 2518,
   "head": "comment",
-  "pt": "comentário · comentar",
+  "pt": "comentário",
   "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "comment",
+     "comentar"
+    ],
+    [
+     "comments|s",
+     "narra · comenta"
+    ],
+    [
+     "commentating|ing",
+     "narrando"
+    ],
+    [
+     "commented|past",
+     "comentou · comentado"
+    ],
+    [
+     "commentated|past",
+     "narrou · narrado"
+    ],
     [
      "commentate",
      "narrar (esporte)"
@@ -86650,18 +89724,6 @@
     [
      "commentates|s",
      "narra"
-    ],
-    [
-     "commentating|ing",
-     "narrando"
-    ],
-    [
-     "commentated|past",
-     "narrou · narrado"
-    ],
-    [
-     "commented|past",
-     "comentou · comentado"
     ]
    ],
    "subst": [
@@ -86868,6 +89930,10 @@
   "groups": {
    "conj": [
     [
+     "deputise",
+     "substituir (como vice)"
+    ],
+    [
      "deputes|s",
      "delega"
     ],
@@ -86878,10 +89944,6 @@
     [
      "deputed|past",
      "delegou · delegado"
-    ],
-    [
-     "deputise",
-     "substituir (como vice)"
     ]
    ],
    "subst": [
@@ -90724,7 +93786,7 @@
  {
   "id": 2638,
   "head": "agglomerate",
-  "pt": "aglomerar · aglomerado",
+  "pt": "aglomerar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -90743,6 +93805,10 @@
     ]
    ],
    "subst": [
+    [
+     "agglomerate",
+     "aglomerado"
+    ],
     [
      "agglomeration",
      "aglomeração"
@@ -92174,7 +95240,7 @@
  {
   "id": 2681,
   "head": "drowse",
-  "pt": "cochilar · cochilo",
+  "pt": "cochilar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -92193,6 +95259,10 @@
     ]
    ],
    "subst": [
+    [
+     "drowse",
+     "cochilo"
+    ],
     [
      "drowsiness",
      "sonolência"
@@ -93142,6 +96212,10 @@
     [
      "systematising|ing",
      "sistematizando"
+    ],
+    [
+     "systematised|past",
+     "sistematizou · sistematizado"
     ]
    ],
    "subst": [],

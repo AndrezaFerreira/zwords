@@ -769,6 +769,7 @@ commending
 commends
 commentates
 commentating
+comments
 commercialises
 commercialising
 commercially
@@ -1249,6 +1250,7 @@ dictates
 dictating
 dictation
 dies
+dieted
 dieting
 diets
 differing
@@ -2566,6 +2568,7 @@ links
 liquidates
 liquidating
 liquidation
+liquidised
 liquidises
 liquidising
 listener
@@ -3623,6 +3626,7 @@ samples
 sampling
 sandblasting
 sandblasts
+sanitised
 sanitises
 sanitising
 sapping
@@ -4162,6 +4166,7 @@ substitutes
 substituting
 subtracting
 subtracts
+succeeded
 succeeding
 succeeds
 sucking
@@ -4178,12 +4183,15 @@ suggesting
 suggests
 suing
 suited
+suiting
+suits
 sulking
 sulks
 summarises
 summarising
 summoning
 summons
+sums
 sunbathes
 sunbathing
 sunburned
