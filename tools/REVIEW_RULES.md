@@ -163,3 +163,11 @@ Para cada palavra, antes das outras regras:
 - Passado raro fica (decisão da dona). Um passado sai só se a base não tem verbo na tela (dogged), se só existe dentro de phrasal verb (singled), se a tradução é quebrada ou se é grafia americana.
 - Nem toda palavra em -ed é forma verbal: o uso real decide. Se o uso do dia a dia é adjetivo (tired = cansado, bearded = barbudo, crooked = torto, anguished = angustiado), o sentido de adjetivo vem primeiro, a classe é adjetivo e o exemplo mostra esse uso. O passado fica depois só se também for comum. Adjetivo em -ed cuja base não tem verbo (bearded, anguished) não sai da lista.
 - Aplicado em 25/12 nas 4.837 palavras em -ed (dois revisores): 86 viraram só adjetivo, 190 adjetivo primeiro com o passado depois ("cansado · cansou (passado de tire)"), 180 passados ganharam o adjetivo ("passado de cook · cozinhou · cozido"), 29 saíram da fila de remoção e 27 adjetivos voltam na próxima reorganização.
+
+## Famílias acompanham a lista
+- Quando lista e família discordam, a lista vale (passou pelos dois revisores); a família mantém o formato dela (título com um termo, sentido diferente em cinza, só o sentido principal nos grupos).
+- Sentido novo do título: mesma classe e realmente diferente vai em cinza; outra classe vai para o grupo dela (só o primeiro de cada classe); sinônimo não entra. Os sentidos diferentes são os blocos do jogo.
+- Saem das famílias só nomes, nacionalidades e grafia americana. Phrasal verbs e passados de base sem verbo ficam.
+- Palavras na fila (sair ou entrar na lista) esperam a reorganização, junto com a lista.
+- Família fala só inglês ao tocar.
+- Vale para as palavras já revisadas; a cada rodada, `tools/sync_families.py REPO INÍCIO FIM` roda junto (já está no passo de cada rodada).
