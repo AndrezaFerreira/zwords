@@ -105,9 +105,11 @@
         playingEl = el;
         el.classList.add("playing");
         audio.src = `media/families/${encodeURIComponent(slug)}.mp3?v=${DATA_VERSION}`;
-        audio.play().catch(() => {});
+        audio.play().catch(done);
     }
-    audio.addEventListener("ended", () => { if (playingEl) playingEl.classList.remove("playing"); });
+    const done = () => { if (playingEl) playingEl.classList.remove("playing"); playingEl = null; };
+    audio.addEventListener("ended", done);
+    audio.addEventListener("error", done);
 
     els.card.addEventListener("click", event => {
         const target = event.target.closest("[data-audio]");
