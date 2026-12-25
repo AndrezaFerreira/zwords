@@ -1,3 +1,4 @@
+abiding
 absent-minded
 absorbing
 abundantly
@@ -22,6 +23,7 @@ addicted
 adding
 adjustable
 adjusting
+administering
 admirer
 admiring
 admitting
@@ -48,6 +50,7 @@ arising
 arranging
 arresting
 arriving
+articulation
 asking
 assembling
 assessing
@@ -61,6 +64,7 @@ attending
 attracting
 attribution
 avoiding
+awaiting
 awakening
 baking
 baldness
@@ -87,6 +91,7 @@ blindly
 blinking
 blowing
 bluntly
+blushing
 boarding
 booing
 borrowing
@@ -98,6 +103,7 @@ breeding
 brewing
 briefing
 bringing
+browsing
 brutally
 burning
 bursting
@@ -116,6 +122,7 @@ catching
 cautiously
 celebrating
 changing
+chanting
 charging
 chasing
 chatbot
@@ -130,6 +137,7 @@ choking
 choosing
 chopping
 citing
+clapping
 clarifying
 cleaning
 clicking
@@ -140,6 +148,7 @@ coding
 collecting
 combining
 coming
+commencing
 commercially
 committing
 communicating
@@ -149,6 +158,7 @@ competently
 competing
 complaining
 complying
+comprising
 concentrating
 concluding
 condemning
@@ -156,6 +166,7 @@ conducting
 confessing
 confirming
 confronting
+congratulating
 connecting
 conquering
 consciously
@@ -210,6 +221,7 @@ destroying
 detecting
 determining
 dialling
+dictation
 dieting
 differing
 digging
@@ -222,6 +234,8 @@ discovering
 discussing
 dismissing
 displaying
+disposing
+disrupting
 distantly
 distinctly
 distinguishing
@@ -243,9 +257,12 @@ dressing
 drifting
 drinker
 drinking
+dripping
 drowning
 drumming
 dumping
+duplication
+dwelling
 dying
 earning
 easing
@@ -259,6 +276,7 @@ emerging
 employing
 encountering
 endangered
+endorsement
 enduring
 enforcing
 engaging
@@ -309,10 +327,13 @@ fined
 finishing
 firmness
 fixing
+flawed
+flawlessly
 fleeing
 flexing
 flipping
 floating
+flourishing
 folding
 fondly
 forbidding
@@ -346,6 +367,7 @@ hanging
 happening
 hating
 hauling
+haunting
 having
 helper
 helping
@@ -357,7 +379,11 @@ hitting
 holding
 hopping
 hugging
+humanely
+humming
 hurting
+iced
+icing
 identifying
 ignoring
 illustrating
@@ -375,6 +401,9 @@ incorporation
 incorrectly
 increasing
 indicating
+inducing
+indulging
+infertility
 informing
 initiation
 insisting
@@ -386,12 +415,16 @@ intentionally
 interacting
 interfering
 interpreting
+interrupting
 intervening
 introducing
+invader
+inventing
 investigating
 investing
 inviting
 involving
+isolating
 joking
 jumping
 justifying
@@ -403,6 +436,7 @@ knocking
 knowing
 lasting
 laughing
+law-abiding
 leaking
 leaning
 learner
@@ -443,9 +477,12 @@ mentoring
 merging
 messing
 misinformation
+mitigating
+mitigation
 mixing
 mocking
 modifying
+motivating
 mounting
 mugging
 napping
@@ -464,6 +501,7 @@ observing
 obtaining
 occupying
 occurring
+offending
 operating
 opposing
 opting
@@ -486,7 +524,9 @@ picking
 piglet
 pinching
 playing
+pleading
 poisoning
+poking
 polishing
 popping
 posing
@@ -502,12 +542,14 @@ preoccupied
 preparing
 preserving
 pretending
+prevailing
 preventable
 preventing
 probing
 producing
 promoting
 proposing
+prosecuting
 protecting
 protesting
 providing
@@ -547,6 +589,7 @@ regimented
 registering
 regrettably
 reinforcing
+reinvent
 relating
 releasing
 reliably
@@ -593,9 +636,11 @@ rising
 roaring
 roasting
 robbing
+rotating
 rotting
 roughness
 rubbing
+safeguarding
 savagely
 scanning
 scaring
@@ -678,6 +723,7 @@ stopping
 streaming
 stretching
 striving
+strolling
 structured
 studying
 subjectively
@@ -686,6 +732,7 @@ sucking
 suggesting
 suing
 suited
+summons
 supplying
 suppressing
 surfer
@@ -700,6 +747,7 @@ swearing
 sweating
 sweeping
 sweetly
+swelling
 swinging
 switching
 t-shirt
@@ -708,6 +756,7 @@ taking
 talking
 tanning
 tearing
+teasing
 telling
 tending
 tensely
@@ -767,6 +816,7 @@ unrecognisable
 unripe
 unsalted
 unspecified
+untamed
 unwrap
 unzip
 uploading
