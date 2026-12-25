@@ -89,8 +89,11 @@ for f in fams:
                 ws.append([w.split("|")[0], pt, audio(w, pt, needed)])
         if ws:
             groups.append([g, ws])
-    out.append({"h": f["head"], "pt": f["pt"], "pos": f["pos"] if f["pos"] in "vsad" else "s",
-                "a": audio(f["head"], f["pt"], needed), "g": groups})
+    fam = {"h": f["head"], "pt": f["pt"], "pos": f["pos"] if f["pos"] in "vsad" else "s",
+           "a": audio(f["head"], f["pt"], needed), "g": groups}
+    if f.get("sub"):
+        fam["s"] = f["sub"]           # another meaning of the title, in grey under it (Portuguese side)
+    out.append(fam)
 
 json.dump(out, open(os.path.join(repo, "data", "families.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 os.makedirs(os.path.join(repo, "media", "families"), exist_ok=True)

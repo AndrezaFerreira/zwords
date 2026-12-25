@@ -4,7 +4,7 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 61;
+    const DATA_VERSION = 62;
     const EAR_VERSION = 366;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
@@ -37,7 +37,7 @@
         const pt = side === "back";
         const head = `<div class="head">
             <span class="head-word pos-${fam.pos}" data-w="-1">${escapeHtml(pt ? fam.pt : fam.h)}</span>
-            <span class="head-side">${pt ? "português" : "inglês"}</span>
+            ${pt && fam.s ? `<span class="head-sub">${escapeHtml(fam.s)}</span>` : ""}
         </div>`;
         let n = 0;
         const groups = fam.g.map(([g, words]) => `

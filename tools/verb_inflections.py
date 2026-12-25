@@ -8,7 +8,7 @@ Usage: verb_inflections.py [REPO] [--dry]"""
 import json, os, re, sys
 from lemminflect import getInflection
 
-repo = next((a for a in sys.argv[1:] if not a.startswith("--")), ".")
+repo = next((a for a in sys.argv[1:] if not a.startswith("--") and not a.endswith(".py")), ".")
 DRY = "--dry" in sys.argv
 SRC = os.path.join(repo, "tools", "families_reviewed.json")
 
@@ -257,19 +257,20 @@ def build(f, log):
     out += [[w, pt] for w, pt in conj if w not in seen]
     return out
 
-fams = json.load(open(SRC))
-log, changed, samples = [], 0, []
-for f in fams:
-    if f.get("drop"):
-        continue
-    new = build(f, log)
-    if new != f["groups"].get("conj", []):
-        changed += 1
-        if len(samples) < 400:
-            samples.append((f["head"], f["groups"].get("conj", []), new))
-        f["groups"]["conj"] = new
-print("families changed", changed, "unresolved", len(log), [l[0] for l in log])
-if DRY:
-    json.dump({"samples": samples, "unresolved": log}, open(os.environ.get("OUT", "/dev/stdout"), "w"), ensure_ascii=False, indent=0)
-else:
-    json.dump(fams, open(SRC, "w"), ensure_ascii=False, indent=1)
+if __name__ == "__main__":
+    fams = json.load(open(SRC))
+    log, changed, samples = [], 0, []
+    for f in fams:
+        if f.get("drop"):
+            continue
+        new = build(f, log)
+        if new != f["groups"].get("conj", []):
+            changed += 1
+            if len(samples) < 400:
+                samples.append((f["head"], f["groups"].get("conj", []), new))
+            f["groups"]["conj"] = new
+    print("families changed", changed, "unresolved", len(log), [l[0] for l in log])
+    if DRY:
+        json.dump({"samples": samples, "unresolved": log}, open(os.environ.get("OUT", "/dev/stdout"), "w"), ensure_ascii=False, indent=0)
+    else:
+        json.dump(fams, open(SRC, "w"), ensure_ascii=False, indent=1)

@@ -135,14 +135,12 @@ html, body {
 .head-word.pos-s { color: var(--pos-s); }
 .head-word.pos-a { color: var(--pos-a); }
 .back .head-word { font-size: 2rem; text-transform: none; }
-.head-side {
+.head-sub {
     display: block;
-    margin-top: 6px;
-    font-size: 0.78rem;
-    font-weight: 600;
+    margin-top: 2px;
+    font-size: 1.05rem;
+    font-weight: 500;
     color: var(--text-3);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
 }
 
 .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
