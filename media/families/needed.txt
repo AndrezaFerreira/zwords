@@ -12,6 +12,8 @@ adapting
 adding
 adjustable
 adjusting
+admirer
+admiring
 admitting
 adopting
 advancing
@@ -31,6 +33,7 @@ appreciating
 approving
 arguably
 arguing
+arising
 arranging
 arresting
 arriving
@@ -44,6 +47,7 @@ attending
 attracting
 avoiding
 awakening
+baking
 banning
 beating
 begging
@@ -58,9 +62,12 @@ biting
 blackness
 blaming
 blankly
+blending
 blindly
 blowing
+bluntly
 boarding
+booing
 borrowing
 bothering
 bowling
@@ -106,15 +113,20 @@ commercially
 committing
 communicating
 comparing
+competently
 competing
 complaining
 complying
 concentrating
+concluding
 conducting
 confirming
 connecting
 consciously
 considering
+consisting
+constructing
+constructively
 containing
 continuing
 contributing
@@ -148,6 +160,7 @@ deserving
 destroying
 detecting
 determining
+dialling
 dieting
 differing
 digging
@@ -160,6 +173,7 @@ distantly
 distinctly
 dividing
 docking
+dodging
 doing
 donating
 doubly
@@ -177,11 +191,14 @@ earning
 easing
 eating
 editing
+educating
 electing
 eliminating
 embracing
+employing
 encountering
 endangered
+enforcing
 engaging
 enhancing
 enjoying
@@ -194,6 +211,9 @@ escaping
 establishing
 estimating
 examining
+exceeded
+exceeding
+executing
 exhibiting
 expanding
 expecting
@@ -201,6 +221,7 @@ explaining
 exploring
 exporter
 exporting
+exposing
 expressing
 extending
 externally
@@ -219,6 +240,7 @@ finishing
 firmness
 fixing
 flipping
+floating
 folding
 forcefully
 forgetting
@@ -235,8 +257,11 @@ going
 grabbing
 gracefully
 granting
+grasping
+grinding
 guessing
 hacking
+halting
 hanging
 happening
 hating
@@ -244,6 +269,7 @@ having
 helper
 helping
 hiding
+hiking
 hiring
 hit
 hitting
@@ -256,6 +282,9 @@ ignoring
 imagining
 implementing
 importing
+imposing
+impressing
+impressively
 improving
 inconsistency
 incorrectly
@@ -286,6 +315,8 @@ leaking
 leaning
 learner
 leaving
+lender
+lending
 let
 letting
 lifting
@@ -294,6 +325,7 @@ listener
 listening
 loading
 lobbying
+locating
 lockdown
 lodging
 looking
@@ -303,6 +335,7 @@ loving
 lowering
 luxuriously
 lying
+lynching
 magically
 maintaining
 making
@@ -310,7 +343,9 @@ managing
 marginally
 marrying
 measuring
+melting
 mentioning
+mentoring
 messing
 misinformation
 mixing
@@ -319,12 +354,16 @@ nationally
 needed
 needing
 negotiating
+non-refundable
 noticing
 nuts
 observing
 obtaining
+occupying
 occurring
 operating
+opposing
+opting
 orderly
 outbid
 outrun
@@ -350,6 +389,7 @@ pounding
 pouring
 powerless
 praying
+preoccupied
 preparing
 preserving
 pretending
@@ -364,9 +404,11 @@ protesting
 providing
 proving
 pulling
+punishing
 purposely
 pursuing
 pushing
+puzzling
 qualifying
 quitting
 quoting
@@ -379,6 +421,8 @@ realising
 reappear
 receiving
 rechargeable
+recognisable
+recognising
 recommending
 recovering
 recycled
@@ -387,6 +431,7 @@ reducing
 referring
 reflecting
 refusing
+regimented
 registering
 regrettably
 relating
@@ -405,6 +450,7 @@ reread
 rerun
 rescuing
 resend
+resigning
 resisting
 resolving
 responding
@@ -418,6 +464,7 @@ retreating
 returning
 revealing
 reversing
+rhetorically
 rider
 riding
 ringing
@@ -425,6 +472,7 @@ ripping
 rising
 robbing
 roughness
+rubbing
 savagely
 scanning
 scaring
@@ -458,6 +506,7 @@ singled
 sinking
 sitting
 skipping
+slapping
 sleeping
 sliding
 slipping
@@ -474,10 +523,13 @@ sponsoring
 spraying
 spreading
 squarely
+squeezing
+staring
 starring
 starting
 staying
 stealing
+stirring
 stopping
 streaming
 stretching
@@ -490,8 +542,12 @@ suing
 suited
 supplying
 surviving
+sustainably
+sustaining
+swapping
 swearing
 sweating
+sweeping
 sweetly
 swinging
 switching
@@ -503,6 +559,7 @@ tanning
 tearing
 telling
 tending
+tensely
 terrified
 thanking
 thanks
@@ -512,11 +569,14 @@ throwing
 timely
 tipping
 tired
+tossing
 touching
 tracing
 transferring
+translating
 travelling
 treating
+triumphantly
 trusting
 trying
 twisting
@@ -532,8 +592,11 @@ undisputed
 unease
 unequal
 unexplained
+unimpressed
 unlawful
+unoccupied
 unofficial
+unrecognisable
 unsalted
 unwrap
 uploading
@@ -541,6 +604,7 @@ used
 using
 varying
 visiting
+wading
 waiting
 waking
 wanting
