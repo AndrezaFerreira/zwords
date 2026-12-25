@@ -1,4 +1,5 @@
 abiding
+abolishing
 absent-minded
 absorbing
 abundantly
@@ -9,6 +10,7 @@ accompaniment
 accompanying
 accordingly
 accounting
+accumulating
 accusing
 accustomed
 achievable
@@ -38,8 +40,10 @@ alertness
 allowing
 alphabetically
 altering
+analysing
 announcer
 announcing
+annoyingly
 appearing
 applying
 appreciating
@@ -71,6 +75,7 @@ baldness
 banning
 barking
 bashing
+beaded
 beating
 begging
 behaving
@@ -93,11 +98,13 @@ blowing
 bluntly
 blushing
 boarding
+boasting
 booing
 borrowing
 bothering
 bowling
 bracing
+bragging
 breaking
 breeding
 brewing
@@ -115,6 +122,7 @@ buzzing
 calculating
 calling
 cancelling
+canoeing
 capturing
 carbonated
 carrying
@@ -140,14 +148,20 @@ citing
 clapping
 clarifying
 cleaning
+cleanser
+cleansing
 clicking
 climber
+clinging
 closing
 coating
 coding
+coincidentally
+collaborating
 collecting
 combining
 coming
+commemoration
 commencing
 commercially
 committing
@@ -158,7 +172,9 @@ competently
 competing
 complaining
 complying
+composing
 comprising
+concealing
 concentrating
 concluding
 condemning
@@ -172,6 +188,8 @@ conquering
 consciously
 considering
 consisting
+consolidating
+consolidation
 constructing
 constructively
 consulting
@@ -197,6 +215,7 @@ creeping
 crunching
 crushing
 crying
+curling
 daring
 dashing
 deactivate
@@ -215,6 +234,7 @@ denying
 departing
 depending
 deploying
+descending
 describing
 deserving
 destroying
@@ -226,16 +246,21 @@ dieting
 differing
 digging
 digitally
+diminishing
+dining
 dipping
+disabling
 disadvantaged
 disappearing
 disclosing
 discovering
+discriminating
 discussing
 dismissing
 displaying
 disposing
 disrupting
+dissolving
 distantly
 distinctly
 distinguishing
@@ -288,6 +313,7 @@ entering
 entitled
 entrenched
 environmentalist
+equipping
 erasing
 escaping
 establishing
@@ -332,6 +358,7 @@ flawlessly
 fleeing
 flexing
 flipping
+flirting
 floating
 flourishing
 folding
@@ -349,6 +376,7 @@ frying
 gaining
 gambler
 gamer
+gasping
 gazing
 generating
 getting
@@ -369,6 +397,7 @@ hating
 hauling
 haunting
 having
+heeded
 helper
 helping
 hiding
@@ -413,6 +442,7 @@ installing
 integrating
 intentionally
 interacting
+interchangeably
 interfering
 interpreting
 interrupting
@@ -430,6 +460,7 @@ jumping
 justifying
 keeping
 kicking
+kidnapping
 knitted
 knitting
 knocking
@@ -457,6 +488,7 @@ lockdown
 lodging
 looking
 loosely
+looting
 losing
 loving
 lowering
@@ -506,10 +538,12 @@ operating
 opposing
 opting
 orderly
+organising
 outbid
 outrun
 overlapping
 overrated
+overseeing
 owing
 packaging
 painfully
@@ -517,14 +551,17 @@ participating
 passively
 patronising
 paying
+pecking
 performing
 permitting
+persistently
 persuading
 picking
 piglet
 pinching
 playing
 pleading
+plunging
 poisoning
 poking
 polishing
@@ -535,6 +572,7 @@ posting
 pounding
 pouring
 powerless
+practising
 praying
 preacher
 preaching
@@ -547,6 +585,7 @@ preventable
 preventing
 probing
 producing
+prohibiting
 promoting
 proposing
 prosecuting
@@ -566,11 +605,13 @@ quoting
 raining
 raising
 rationally
+raving
 re-elect
 reaching
 reactivate
 realising
 reappear
+rebounding
 receiving
 rechargeable
 reckoning
@@ -580,6 +621,7 @@ recommending
 recovering
 recruiter
 recycled
+redeeming
 redesign
 reducing
 referring
@@ -626,6 +668,7 @@ retrieving
 returning
 revealing
 reversing
+revising
 reviving
 rhetorically
 rider
@@ -633,6 +676,7 @@ riding
 ringing
 ripping
 rising
+roaming
 roaring
 roasting
 robbing
@@ -674,9 +718,11 @@ shopper
 shouting
 shoving
 shrunken
+shuffling
 shutting
 shyly
 signalling
+simplifying
 singled
 sinking
 sipping
@@ -698,6 +744,8 @@ solving
 sorrowfully
 speaking
 specifying
+speculating
+speculative
 speeding
 spilling
 spinning
@@ -710,6 +758,7 @@ spreading
 squarely
 squeezing
 stabbing
+stalking
 staring
 starring
 starting
@@ -717,6 +766,7 @@ staying
 stealing
 steering
 stimulating
+stinking
 stirring
 stitching
 stopping
@@ -812,6 +862,7 @@ unlawful
 unmute
 unoccupied
 unofficial
+unprovoked
 unrecognisable
 unripe
 unsalted
@@ -819,6 +870,7 @@ unspecified
 untamed
 unwrap
 unzip
+upholding
 uploading
 used
 using
@@ -826,6 +878,7 @@ varying
 verifying
 violating
 visiting
+vomiting
 wading
 waiting
 waking
@@ -836,7 +889,10 @@ washing
 wasting
 watching
 waving
+weakening
+weakly
 wearing
+weaving
 weighing
 well-behaved
 whispering
@@ -852,5 +908,6 @@ wording
 working
 worshipping
 wrapping
+wrestling
 yelling
 yielding
