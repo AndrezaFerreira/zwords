@@ -1,12 +1,14 @@
 absent-minded
 absorbing
 abundantly
+accelerating
 accepting
 accommodating
 accompaniment
 accompanying
 accordingly
 accounting
+accusing
 accustomed
 achievable
 achieving
@@ -16,6 +18,7 @@ acting
 activating
 activation
 adapting
+addicted
 adding
 adjustable
 adjusting
@@ -31,6 +34,7 @@ ageing
 alarmingly
 alertness
 allowing
+alphabetically
 altering
 announcer
 announcing
@@ -45,7 +49,9 @@ arranging
 arresting
 arriving
 asking
+assembling
 assessing
+assigning
 assisting
 associating
 assuming
@@ -89,6 +95,7 @@ bowling
 bracing
 breaking
 breeding
+brewing
 briefing
 bringing
 brutally
@@ -118,9 +125,11 @@ cheating
 checking
 cheering
 cheers
+chewing
 choking
 choosing
 chopping
+citing
 clarifying
 cleaning
 clicking
@@ -168,11 +177,13 @@ coordinating
 coordination
 coping
 correctness
+cosiness
 counting
 covering
 crawling
 creating
 creeping
+crunching
 crushing
 crying
 daring
@@ -190,7 +201,9 @@ deletion
 delivering
 demonstrating
 denying
+departing
 depending
+deploying
 describing
 deserving
 destroying
@@ -202,6 +215,7 @@ differing
 digging
 digitally
 dipping
+disadvantaged
 disappearing
 disclosing
 discovering
@@ -211,6 +225,7 @@ displaying
 distantly
 distinctly
 distinguishing
+distracting
 distributing
 distributor
 dividing
@@ -228,6 +243,7 @@ dressing
 drifting
 drinker
 drinking
+drowning
 drumming
 dumping
 dying
@@ -252,7 +268,9 @@ enraged
 ensuring
 entering
 entitled
+entrenched
 environmentalist
+erasing
 escaping
 establishing
 estimating
@@ -297,6 +315,7 @@ flipping
 floating
 folding
 fondly
+forbidding
 forcefully
 forgetting
 forging
@@ -309,10 +328,12 @@ frying
 gaining
 gambler
 gamer
+gazing
 generating
 getting
 giving
 going
+governing
 grabbing
 gracefully
 granting
@@ -339,6 +360,7 @@ hugging
 hurting
 identifying
 ignoring
+illustrating
 imagining
 implementing
 implying
@@ -364,6 +386,7 @@ intentionally
 interacting
 interfering
 interpreting
+intervening
 introducing
 investigating
 investing
@@ -374,6 +397,8 @@ jumping
 justifying
 keeping
 kicking
+knitted
+knitting
 knocking
 knowing
 lasting
@@ -408,6 +433,7 @@ magically
 maintaining
 making
 managing
+manipulating
 marginally
 marrying
 measuring
@@ -421,8 +447,10 @@ mixing
 mocking
 modifying
 mounting
+mugging
 napping
 nationally
+navigating
 needed
 needing
 neglecting
@@ -442,6 +470,7 @@ opting
 orderly
 outbid
 outrun
+overlapping
 overrated
 owing
 packaging
@@ -467,6 +496,8 @@ pounding
 pouring
 powerless
 praying
+preacher
+preaching
 preoccupied
 preparing
 preserving
@@ -515,6 +546,7 @@ refusing
 regimented
 registering
 regrettably
+reinforcing
 relating
 releasing
 reliably
@@ -534,6 +566,7 @@ rerun
 rescuing
 resembling
 resend
+residing
 resigning
 resisting
 resolving
@@ -546,17 +579,21 @@ resuming
 retaining
 retiring
 retreating
+retrieving
 returning
 revealing
 reversing
+reviving
 rhetorically
 rider
 riding
 ringing
 ripping
 rising
+roaring
 roasting
 robbing
+rotting
 roughness
 rubbing
 savagely
@@ -567,6 +604,7 @@ scoring
 scratching
 screaming
 scrolling
+scrubbing
 sealant
 seasoning
 securely
@@ -589,16 +627,20 @@ shifting
 shining
 shopper
 shouting
+shoving
 shrunken
 shutting
 shyly
 signalling
 singled
 sinking
+sipping
 sitting
 skater
 skipping
+slacker
 slapping
+slashing
 sleeping
 sliding
 slipping
@@ -629,7 +671,9 @@ starting
 staying
 stealing
 steering
+stimulating
 stirring
+stitching
 stopping
 streaming
 stretching
@@ -643,12 +687,15 @@ suggesting
 suing
 suited
 supplying
+suppressing
 surfer
 surviving
+suspending
 sustainably
 sustaining
 swallowing
 swapping
+swaying
 swearing
 sweating
 sweeping
@@ -664,6 +711,7 @@ tearing
 telling
 tending
 tensely
+terminating
 terraced
 terrified
 testifying
@@ -672,6 +720,7 @@ thanks
 thinker
 thinking
 throwing
+tilting
 timely
 tipping
 tired
@@ -681,6 +730,8 @@ towing
 tracing
 transferring
 translating
+transmitter
+transmitting
 travelling
 treating
 trimmer
@@ -698,6 +749,7 @@ undecided
 undefined
 undemocratic
 undergoing
+undermining
 underrated
 underweight
 undisciplined
@@ -708,9 +760,11 @@ unexplained
 unimpressed
 uniting
 unlawful
+unmute
 unoccupied
 unofficial
 unrecognisable
+unripe
 unsalted
 unspecified
 unwrap
@@ -725,6 +779,7 @@ visiting
 wading
 waiting
 waking
+wandering
 wanting
 warming
 washing
