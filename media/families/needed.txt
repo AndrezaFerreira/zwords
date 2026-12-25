@@ -36,6 +36,8 @@ advocating
 affecting
 affirmation
 ageing
+aggravating
+aggravation
 alarmingly
 alertness
 alienating
@@ -205,6 +207,7 @@ considering
 consisting
 consolidating
 consolidation
+conspirator
 constructing
 constructively
 consulting
@@ -223,6 +226,7 @@ coordination
 coping
 correctness
 correlation
+corroboration
 cosiness
 counting
 covering
@@ -238,6 +242,7 @@ cuddling
 cuddly
 cultivating
 curling
+dangling
 daring
 dashing
 deactivate
@@ -340,6 +345,7 @@ elevating
 eliminating
 embarking
 embarrassingly
+embedding
 embracing
 emerging
 emitting
@@ -359,6 +365,7 @@ enlightening
 enraged
 enriching
 enrichment
+ensuing
 ensuring
 entering
 enticing
@@ -393,6 +400,7 @@ exposing
 expressing
 extending
 externally
+fabrication
 facilitating
 fading
 failing
@@ -454,6 +462,7 @@ grating
 grazing
 grieving
 grinding
+grumbling
 guessing
 hacking
 haemorrhaged
@@ -465,6 +474,7 @@ hating
 hauling
 haunting
 having
+heaving
 heeded
 helper
 helping
@@ -484,6 +494,7 @@ howling
 hugging
 humanely
 humming
+hurling
 hurting
 iced
 icing
@@ -522,12 +533,14 @@ inspiring
 installer
 installing
 instructing
+insulating
 integrating
 intentionally
 interacting
 interchangeably
 interfering
 interpreting
+interrogation
 interrupting
 intervening
 intimidating
@@ -571,6 +584,7 @@ lifting
 lightening
 liking
 lingering
+liquidation
 listener
 listening
 loading
@@ -597,6 +611,7 @@ manipulating
 marginally
 marrying
 measuring
+meddling
 meditating
 melting
 mending
@@ -620,6 +635,7 @@ mowing
 mugging
 nagging
 napping
+narration
 nationally
 navigating
 needed
@@ -629,14 +645,17 @@ negotiating
 nodding
 non-refundable
 noticing
+nourishing
 nurturing
 nuts
 obeying
 observing
+obsessively
 obtaining
 occupying
 occurring
 offending
+oozing
 operating
 opposing
 opting
@@ -659,8 +678,10 @@ paying
 pecking
 performing
 permitting
+persecution
 persistently
 persuading
+pertaining
 picking
 piglet
 pinching
@@ -670,6 +691,8 @@ plunging
 poisoning
 poking
 polishing
+pollutant
+polluting
 pondering
 popping
 posing
@@ -682,6 +705,8 @@ practising
 praying
 preacher
 preaching
+preceded
+preceding
 preoccupied
 preparing
 prescribing
@@ -694,6 +719,7 @@ preventing
 probing
 proclaiming
 producing
+professionally
 prohibiting
 promoting
 proposing
@@ -712,8 +738,10 @@ puzzling
 qualifying
 quitting
 quoting
+radiating
 raining
 raising
+rambling
 rationally
 raving
 re-elect
@@ -743,6 +771,7 @@ refusing
 regimented
 registering
 regrettably
+rehearsing
 reinforcing
 reinvent
 relating
@@ -857,6 +886,7 @@ singled
 sinking
 sipping
 sitting
+sizzling
 skateboarder
 skater
 skimming
@@ -869,6 +899,7 @@ sleeping
 sliding
 slipping
 smashing
+smitten
 smuggling
 snapping
 sneaking
@@ -891,6 +922,7 @@ specifying
 speculating
 speculative
 speeding
+spewing
 spilling
 spinning
 spitting
@@ -922,13 +954,18 @@ strolling
 structured
 studying
 stumbling
+stuttering
 subjectively
 submitting
 sucking
+suffocating
+suffocation
 suggesting
 suing
 suited
 summons
+sunburned
+sunburnt
 supervising
 supplying
 suppressing
@@ -954,6 +991,7 @@ taking
 talking
 tanning
 tapering
+taunting
 tearing
 teasing
 telling
@@ -995,6 +1033,7 @@ tumbling
 tweaking
 twisting
 typing
+unauthorised
 unblock
 unconstitutional
 uncooperative
@@ -1043,9 +1082,11 @@ visiting
 vomiting
 wading
 wagging
+wailing
 waiting
 waking
 wandering
+waning
 wanting
 warming
 washing
