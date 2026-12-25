@@ -87,6 +87,35 @@ PAST_IRR = {"fez": "fazer", "foi": "ir", "teve": "ter", "deu": "dar", "disse": "
             "pôs": "pôr", "veio": "vir", "viu": "ver", "quis": "querer", "soube": "saber", "pôde": "poder",
             "houve": "haver", "coube": "caber", "leu": "ler", "creu": "crer", "esteve": "estar"}
 
+PRET_IRR = {"fazer": "fez", "ter": "teve", "pôr": "pôs", "ver": "viu", "vir": "veio", "dar": "deu", "dizer": "disse",
+            "trazer": "trouxe", "querer": "quis", "saber": "soube", "poder": "pôde", "ser": "foi", "ir": "foi",
+            "estar": "esteve", "haver": "houve", "caber": "coube", "manter": "manteve", "obter": "obteve",
+            "conter": "conteve", "deter": "deteve", "reter": "reteve", "desfazer": "desfez", "refazer": "refez",
+            "satisfazer": "satisfez", "intervir": "interveio"}
+PART_IRR = {"fazer": "feito", "dizer": "dito", "pôr": "posto", "ver": "visto", "vir": "vindo", "abrir": "aberto",
+            "cobrir": "coberto", "escrever": "escrito", "ganhar": "ganho", "gastar": "gasto", "pagar": "pago",
+            "desfazer": "desfeito", "refazer": "refeito", "satisfazer": "satisfeito", "descobrir": "descoberto"}
+
+def preterite(inf):
+    if inf in PRET_IRR:
+        return PRET_IRR[inf]
+    if re.search(r"p[oô]r$", inf):
+        return inf[:-3] + "pôs"
+    for a, b in (("ar", "ou"), ("er", "eu"), ("ir", "iu")):
+        if inf.endswith(a):
+            return inf[:-2] + b
+    return None
+
+def participle(inf):
+    if inf in PART_IRR:
+        return PART_IRR[inf]
+    if re.search(r"p[oô]r$", inf):
+        return inf[:-3] + "posto"
+    for a, b in (("ar", "ado"), ("er", "ido"), ("ir", "ido")):
+        if inf.endswith(a):
+            return inf[:-2] + b
+    return None
+
 def inf_from_past(w):
     if w in PAST_IRR:
         return PAST_IRR[w]
@@ -172,26 +201,34 @@ def build(f, log):
     sources = []
     if f["pos"] == "v" and lemma == head:
         sources.append((alts(f["pt"]), ident))
-    if base_entry and lemma != head:
+    if base_entry:
         sources.append((alts(base_entry[1]), ident))
     sources.append(([a for p in past for a in alts(p)], inf_from_past))
     if ing:
         sources.append((alts(ing), inf_from_gerund))
     s_pt = g_pt = None
+    src_alts, src_inf = sources[0]
     for src, to_inf in sources:
+        if not forms_pt(src_alts, src_inf, third) and forms_pt(src, to_inf, third):
+            src_alts, src_inf = src, to_inf
         s_pt = s_pt or forms_pt(src, to_inf, third)
         g_pt = g_pt or forms_pt(src, to_inf, gerund)
     g_pt = ing or g_pt
     if not s_pt or not g_pt:
         log.append((head, lemma, f["pt"], ing, past))
         return conj
+    if not base_entry and f["pos"] != "v":
+        # title in another class (time = tempo): the verb itself opens the group (time = cronometrar)
+        inf = forms_pt(src_alts, src_inf, lambda i: i)
+        if inf:
+            base_entry = [head, inf]
     vbz = getInflection(lemma, "VBZ")[0]
     vbg_opts = getInflection(lemma, "VBG")
     vbg = next((o for o in vbg_opts if "ll" in o), vbg_opts[0])   # British: travelling
     have = {w.split("|")[0]: [w, pt] for w, pt in conj}
     out = []
-    if base_entry and lemma != head:
-        out.append(base_entry)
+    if base_entry:
+        out.append(base_entry)            # the verb itself first when the title is another class (book = reservar)
     if vbz != lemma:
         out.append(have.get(vbz) or [vbz + "|s", s_pt])
     ing_entry = next(([w, pt] for w, pt in conj if w.endswith("|ing")), None)
@@ -204,6 +241,14 @@ def build(f, log):
     pasts.sort(key=lambda e: 0 if e[0].split("|")[0] in vbd else 1)
     if not pasts and lemma in SAME_FORM:
         pasts = [list(e) for e in SAME_FORM[lemma]]
+    elif not pasts:
+        # regular verb with no past listed (its meaning came from the title): the -ed form, past and participle
+        vbd_l, vbn_l = getInflection(lemma, "VBD"), getInflection(lemma, "VBN")
+        if len(vbd_l) == 1 and vbd_l == vbn_l and vbd_l[0].endswith("ed"):
+            p1 = forms_pt(src_alts, src_inf, preterite)
+            p2 = forms_pt(src_alts[:1], src_inf, participle)
+            if p1 and p2:
+                pasts = [[vbd_l[0] + "|past", p1 + " · " + p2]]
     elif lemma in ("run", "come"):
         pasts += [list(e) for e in SAME_FORM[lemma]]
     out += pasts
@@ -223,7 +268,7 @@ for f in fams:
         if len(samples) < 400:
             samples.append((f["head"], f["groups"].get("conj", []), new))
         f["groups"]["conj"] = new
-print("families changed", changed, "unresolved", len(log))
+print("families changed", changed, "unresolved", len(log), [l[0] for l in log])
 if DRY:
     json.dump({"samples": samples, "unresolved": log}, open(os.environ.get("OUT", "/dev/stdout"), "w"), ensure_ascii=False, indent=0)
 else:

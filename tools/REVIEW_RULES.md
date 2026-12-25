@@ -155,3 +155,5 @@ Para cada palavra, antes das outras regras:
 - Todas as inflexões do verbo, sempre na mesma ordem: -s (3ª pessoa) · -ing · passado · particípio (runs · running · ran · run).
 - Só as que existem de verdade, sem inventar. Passado e particípio britânico e americano ficam juntos.
 - `tools/verb_inflections.py` completa o -s e o -ing com o português do próprio verbo; o -s de verbos com duas pronúncias (records, lives) é gravado com o som do verbo.
+- Título da família: um sentido só, o principal, com a cor da classe dele. Os outros sentidos da mesma palavra vão para o grupo da classe deles (work: título "trabalhar"; "work = trabalho" em Substantivos). `tools/family_title_split.py` faz isso.
+- Quando o título não é verbo, o grupo Verbo começa pelo próprio verbo (book = reservar · books · booking · booked).
