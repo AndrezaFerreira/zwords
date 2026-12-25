@@ -24,6 +24,7 @@ activation
 adapting
 addicted
 adding
+adjoining
 adjustable
 adjusting
 administering
@@ -39,6 +40,7 @@ affirmation
 ageing
 aggravating
 aggravation
+ailing
 alarmingly
 alertness
 alienating
@@ -181,6 +183,7 @@ clinging
 closing
 coating
 coding
+coherently
 coincidentally
 collaborating
 collecting
@@ -206,6 +209,7 @@ concealing
 concentrating
 concluding
 condemning
+condescending
 conducting
 confessing
 confirming
@@ -361,9 +365,11 @@ electing
 elevating
 eliminating
 emanating
+emancipation
 embarking
 embarrassingly
 embedding
+embezzlement
 embracing
 emerging
 emitting
@@ -402,6 +408,7 @@ etching
 evolving
 exaggerating
 examining
+exasperating
 exceeded
 exceeding
 excited
@@ -483,6 +490,7 @@ gracefully
 granting
 grappling
 grasping
+gratifying
 grating
 grazing
 grieving
@@ -652,6 +660,7 @@ mentoring
 merging
 messing
 migrating
+mind-boggling
 misinformation
 mitigating
 mitigation
@@ -901,6 +910,7 @@ seeing
 seeking
 seizing
 selecting
+self-deprecating
 seller
 selling
 sender
@@ -939,6 +949,7 @@ slapping
 slashing
 slaying
 sleeping
+sleepwalking
 sliding
 slipping
 smashing
@@ -1045,6 +1056,7 @@ tending
 tensely
 terminating
 terraced
+terraforming
 terrified
 testifying
 thanking
@@ -1083,6 +1095,7 @@ unauthorised
 unblock
 unconstitutional
 uncooperative
+undaunted
 undecided
 undefined
 undemocratic
@@ -1107,6 +1120,7 @@ unmute
 unoccupied
 unofficial
 unpalatable
+unperturbed
 unprovoked
 unrecognisable
 unripe
@@ -1123,6 +1137,8 @@ used
 using
 vanishing
 varying
+vending
+ventilation
 verifying
 vibrating
 vindication
