@@ -158,3 +158,7 @@ Para cada palavra, antes das outras regras:
 - Título da família: um sentido só, o principal, com a cor da classe dele. Os outros sentidos da mesma palavra vão para o grupo da classe deles (work: título "trabalhar"; "work = trabalho" em Substantivos). `tools/family_title_split.py` faz isso.
 - Quando o título não é verbo, o grupo Verbo começa pelo próprio verbo (book = reservar · books · booking · booked).
 - Título com um termo só. Um sentido realmente diferente da mesma palavra fica embaixo, em cinza, só no lado português (take: "pegar", cinza "levar"); sinônimo sai (think: só "pensar"). Dentro dos grupos fica só o sentido principal (pega · pegando · pegou · pegado). Sem o rótulo "português/inglês". `tools/family_title_sub.py` faz isso.
+
+## Passados raros e palavras em -ed
+- Passado raro fica (decisão da dona). Um passado sai só se a base não tem verbo na tela (dogged), se só existe dentro de phrasal verb (singled), se a tradução é quebrada ou se é grafia americana.
+- Nem toda palavra em -ed é forma verbal: o uso real decide. Se o uso do dia a dia é adjetivo (tired = cansado, bearded = barbudo, crooked = torto, anguished = angustiado), o sentido de adjetivo vem primeiro, a classe é adjetivo e o exemplo mostra esse uso. O passado fica depois só se também for comum. Adjetivo em -ed cuja base não tem verbo (bearded, anguished) não sai da lista.
