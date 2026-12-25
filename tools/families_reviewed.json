@@ -9,15 +9,15 @@
    "conj": [
     [
      "am",
-     "sou"
+     "sou · estou"
     ],
     [
      "is",
-     "é"
+     "é · está"
     ],
     [
      "are",
-     "são"
+     "são · estão"
     ],
     [
      "being|ing",
@@ -1238,6 +1238,10 @@
     [
      "came|past",
      "veio"
+    ],
+    [
+     "come|pp",
+     "vindo"
     ],
     [
      "come|pp",
@@ -3602,6 +3606,10 @@
     [
      "ran|past",
      "correu · comandou"
+    ],
+    [
+     "run|pp",
+     "corrido"
     ],
     [
      "run|pp",
