@@ -78544,5 +78544,257 @@
 "pref": []
 },
 "notes": "concussed pt fixed (abalou was wrong)"
+},
+{
+"id": 2700,
+"head": "americanise",
+"pt": "americanizar",
+"pos": "v",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "dropped: head and all members rare (zipf < 2.5), not an everyday base"
+},
+{
+"id": 2701,
+"head": "amortise",
+"pt": "amortizar",
+"pos": "v",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "dropped: technical finance term, all members rare; head pt was wrong (amortecer -> amortizar)"
+},
+{
+"id": 2702,
+"head": "bereave",
+"pt": "enlutar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [],
+"subst": [
+[
+"bereavement",
+"luto"
+]
+],
+"adj": [
+[
+"bereaved",
+"enlutado"
+],
+[
+"bereft",
+"desprovido (de)"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "bereaved and bereft are used as adjectives, moved to adj; added bereavement (luto)"
+},
+{
+"id": 2703,
+"head": "constellate",
+"pt": "constelar",
+"pos": "v",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "dropped: constellate/constellated very rare; constellation alone is not a family"
+},
+{
+"id": 2704,
+"head": "deodorise",
+"pt": "desodorizar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"deodorised|past",
+"desodorizou · desodorizado"
+]
+],
+"subst": [
+[
+"deodorant",
+"desodorante"
+],
+[
+"deodoriser",
+"desodorizador"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added deodorant (everyday, in list, not used elsewhere); fixed past pt"
+},
+{
+"id": 2705,
+"head": "extemporise",
+"pt": "improvisar",
+"pos": "v",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "dropped: head and members very rare, learner will not meet them"
+},
+{
+"id": 2706,
+"head": "globalise",
+"pt": "globalizar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"globalised|past",
+"globalizou · globalizado"
+]
+],
+"subst": [
+[
+"globalisation",
+"globalização"
+]
+],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "added participle to past pt; global/globally belong to another family"
+},
+{
+"id": 2707,
+"head": "nasalise",
+"pt": "nasalizar",
+"pos": "v",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "dropped: phonetics jargon, all members rare"
+},
+{
+"id": 2708,
+"head": "pasteurise",
+"pt": "pasteurizar",
+"pos": "v",
+"drop": false,
+"groups": {
+"conj": [
+[
+"pasteurised|past",
+"pasteurizou · pasteurizado"
+]
+],
+"subst": [
+[
+"pasteurisation",
+"pasteurização"
+]
+],
+"adj": [
+[
+"unpasteurised",
+"não pasteurizado"
+]
+],
+"adv": [],
+"pref": []
+},
+"notes": "added unpasteurised (seen on food labels); participle added to past pt"
+},
+{
+"id": 2709,
+"head": "polymerise",
+"pt": "polimerizar",
+"pos": "v",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "dropped: chemistry jargon, all members rare"
+},
+{
+"id": 2710,
+"head": "quantise",
+"pt": "quantizar",
+"pos": "v",
+"drop": true,
+"groups": {
+"conj": [],
+"subst": [],
+"adj": [],
+"adv": [],
+"pref": []
+},
+"notes": "dropped: technical jargon, all members rare"
+},
+{
+"id": 2711,
+"head": "system",
+"pt": "sistema",
+"pos": "s",
+"drop": false,
+"groups": {
+"conj": [
+[
+"systematise",
+"sistematizar"
+]
+],
+"subst": [],
+"adj": [
+[
+"systematic",
+"sistemático"
+],
+[
+"systemic",
+"sistêmico"
+]
+],
+"adv": [
+[
+"systematically",
+"sistematicamente"
+]
+],
+"pref": []
+},
+"notes": "head changed to base word system (in list, not used elsewhere); added systematic, systemic, systematically; systematise as derived verb; removed rare systematised and systematisation"
 }
 ]
