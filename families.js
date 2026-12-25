@@ -4,7 +4,8 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 1;
+    const DATA_VERSION = 2;
+    const EAR_VERSION = 337;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
         conj: "Verbo",
@@ -29,19 +30,20 @@
 
     /** The families shown: all, or only those marked "Estudar". */
     function visible() {
-        return state.onlyStudy ? families.filter(f => state.marks[f.head] === "study") : families;
+        return state.onlyStudy ? families.filter(f => state.marks[f.h] === "study") : families;
     }
 
     function face(fam, side) {
         const pt = side === "back";
         const head = `<div class="head">
-            <span class="head-word pos-${fam.pos}" data-audio="${escapeHtml(fam.audio)}">${escapeHtml(pt ? fam.pt : fam.head)}</span>
+            <span class="head-word pos-${fam.pos}" data-w="-1">${escapeHtml(pt ? fam.pt : fam.h)}</span>
             <span class="head-side">${pt ? "português" : "inglês"}</span>
         </div>`;
-        const groups = fam.groups.map(group => `
-            <div class="group g-${group.g}">
-                <h3>${GROUP_NAMES[group.g]}</h3>
-                ${group.words.map(w => `<button type="button" class="word" data-audio="${escapeHtml(w.audio)}">${escapeHtml(pt ? w.pt : w.en)}</button>`).join("")}
+        let n = 0;
+        const groups = fam.g.map(([g, words]) => `
+            <div class="group g-${g}">
+                <h3>${GROUP_NAMES[g]}</h3>
+                ${words.map(w => `<button type="button" class="word" data-w="${n++}">${escapeHtml(pt ? w[1] : w[0])}</button>`).join("")}
             </div>`).join("");
         return head + `<div class="groups">${groups}</div>`;
     }
@@ -60,13 +62,13 @@
         const fam = list[state.index];
         els.front.innerHTML = face(fam, "front");
         els.back.innerHTML = face(fam, "back");
-        const known = families.filter(f => state.marks[f.head] === "know").length;
+        const known = families.filter(f => state.marks[f.h] === "know").length;
         els.count.textContent = `${state.index + 1} de ${list.length}` + (known ? ` · ${known} que você sabe` : "");
         els.prev.disabled = state.index === 0;
         els.next.disabled = state.index >= list.length - 1;
         els.study.disabled = els.know.disabled = false;
-        els.study.classList.toggle("on", state.marks[fam.head] === "study");
-        els.know.classList.toggle("on", state.marks[fam.head] === "know");
+        els.study.classList.toggle("on", state.marks[fam.h] === "study");
+        els.know.classList.toggle("on", state.marks[fam.h] === "know");
         els.filter.setAttribute("aria-pressed", String(state.onlyStudy));
         if (direction) {
             els.card.classList.remove("slide-left", "slide-right");
@@ -87,9 +89,9 @@
     function mark(kind) {
         const fam = visible()[state.index];
         if (!fam) return;
-        state.marks[fam.head] = state.marks[fam.head] === kind ? undefined : kind;
-        if (!state.marks[fam.head]) delete state.marks[fam.head];
-        if (kind === "know" && state.marks[fam.head] === "know" && !els.next.disabled) {
+        state.marks[fam.h] = state.marks[fam.h] === kind ? undefined : kind;
+        if (!state.marks[fam.h]) delete state.marks[fam.h];
+        if (kind === "know" && state.marks[fam.h] === "know" && !els.next.disabled) {
             render();
             setTimeout(() => go(1), 250);
             return;
@@ -98,22 +100,108 @@
     }
 
     // Sound: the English word, same voice as the rest of the app.
-    const audio = new Audio();
+    // Words of the word list are cut from its audio blocks (like the game); the others have a clip.
+    const parts = new Map();
+    const blocks = new Map();
+    let clip = new Audio();
     let playingEl = null;
-    function play(slug, el) {
-        if (playingEl) playingEl.classList.remove("playing");
+    let token = 0;
+    let stopTimer = 0;
+    const done = () => { if (playingEl) playingEl.classList.remove("playing"); playingEl = null; };
+
+    function part(p) {
+        if (!parts.has(p)) parts.set(p, fetch(`ear/${String(p).padStart(3, "0")}.json?v=${EAR_VERSION}`).then(r => r.json()).catch(() => null));
+        return parts.get(p);
+    }
+    function block(p) {
+        if (!blocks.has(p)) {
+            const a = new Audio();
+            a.preload = "auto";
+            a.src = `ear/${String(p).padStart(3, "0")}.m4a?v=${EAR_VERSION}`;
+            a.addEventListener("pause", () => { if (a === current) done(); });
+            blocks.set(p, a);
+        }
+        return blocks.get(p);
+    }
+    let current = null;
+
+    function stopAll() {
+        token++;
+        clearTimeout(stopTimer);
+        clip.pause();
+        blocks.forEach(a => a.pause());
+        done();
+    }
+
+    function playClip(src) {
+        clip = new Audio(src);
+        clip.addEventListener("ended", done);
+        clip.addEventListener("error", done);
+        clip.play().catch(done);
+    }
+
+    function playSegment(p, startMs, endMs) {
+        const a = block(p);
+        current = a;
+        const my = ++token;
+        const stopAt = endMs / 1000 + 0.08;
+        a.onplaying = () => {
+            if (my !== token) return;
+            clearTimeout(stopTimer);
+            stopTimer = setTimeout(() => a.pause(), Math.max(300, endMs - startMs + 120));
+        };
+        a.ontimeupdate = () => { if (my === token && a.currentTime >= stopAt) a.pause(); };
+        const go = () => {
+            if (my !== token) return;
+            a.pause();
+            a.muted = false;
+            a.currentTime = startMs / 1000;
+            a.play().catch(done);
+        };
+        if (a.readyState >= 1) go();
+        else {
+            // iPhone only lets sound play from the tap itself: start silently, then jump to the word.
+            a.addEventListener("loadedmetadata", go, { once: true });
+            a.muted = true;
+            a.play().catch(() => {});
+            if (a.readyState === 0 && a.networkState !== 2) a.load();
+        }
+    }
+
+    async function playWord(word, ref, el) {
+        stopAll();
         playingEl = el;
         el.classList.add("playing");
-        audio.src = `media/families/${encodeURIComponent(slug)}.mp3?v=${DATA_VERSION}`;
-        audio.play().catch(done);
+        if (typeof ref === "string") {
+            if (ref.startsWith("het:")) playClip(`data/game/het/${ref.slice(4)}.m4a?v=1`);
+            else playClip(`media/families/${encodeURIComponent(ref)}.mp3?v=${DATA_VERSION}`);
+            return;
+        }
+        const [p, i] = ref;
+        const my = token;
+        // The block is started inside the tap (iPhone); the word's place is checked right after.
+        const a = block(p);
+        if (a.readyState === 0) { a.muted = true; a.play().catch(() => {}); }
+        const data = await part(p);
+        if (my !== token) return;
+        let row = data && data.words[i];
+        if (!row || row[0] !== word) row = data && data.words.find(r => r[0] === word);
+        if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.mp3?v=${DATA_VERSION}`); return; }
+        playSegment(p, row[2], row[3]);
     }
-    const done = () => { if (playingEl) playingEl.classList.remove("playing"); playingEl = null; };
-    audio.addEventListener("ended", done);
-    audio.addEventListener("error", done);
 
     els.card.addEventListener("click", event => {
-        const target = event.target.closest("[data-audio]");
-        if (target) { play(target.dataset.audio, target); return; }
+        const target = event.target.closest("[data-w]");
+        if (target && !els.card.classList.contains("flipped")) {
+            const fam = visible()[state.index];
+            const n = Number(target.dataset.w);
+            if (n < 0) playWord(fam.h, fam.a, target);
+            else {
+                const w = fam.g.flatMap(([, words]) => words)[n];
+                if (w) playWord(w[0], w[2], target);
+            }
+            return;
+        }
         els.card.classList.toggle("flipped");
         els.hint.hidden = true;
     });
