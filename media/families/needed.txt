@@ -73,10 +73,12 @@ attendee
 attending
 attracting
 attribution
+authentication
 avoiding
 awaiting
 awakening
 babysitting
+baffling
 baking
 baldness
 banning
@@ -240,6 +242,7 @@ crushing
 crying
 cuddling
 cuddly
+culminating
 cultivating
 curling
 dangling
@@ -253,6 +256,7 @@ deciding
 declaring
 decorating
 decreasing
+decrypt
 defending
 defiantly
 defining
@@ -334,6 +338,7 @@ drumming
 dumping
 duplication
 dwelling
+dwindling
 dying
 earning
 easing
@@ -379,6 +384,7 @@ escalation
 escaping
 establishing
 estimating
+etching
 evolving
 exaggerating
 examining
@@ -444,6 +450,7 @@ frying
 gaining
 gambler
 gamer
+gaslighting
 gasping
 gazing
 generating
@@ -462,6 +469,7 @@ grating
 grazing
 grieving
 grinding
+groping
 grumbling
 guessing
 hacking
@@ -569,6 +577,7 @@ knocking
 knowing
 lasting
 laughing
+laundering
 law-abiding
 leaking
 leaning
@@ -604,6 +613,7 @@ luxuriously
 lying
 lynching
 magically
+magnifying
 maintaining
 making
 managing
@@ -655,6 +665,7 @@ obtaining
 occupying
 occurring
 offending
+officiating
 oozing
 operating
 opposing
@@ -760,6 +771,8 @@ reconfigure
 reconstructed
 recovering
 recruiter
+recuperation
+recurring
 recycled
 redeeming
 redesign
@@ -767,6 +780,7 @@ reducing
 referring
 refining
 reflecting
+refrigeration
 refusing
 regimented
 registering
@@ -789,6 +803,7 @@ repayment
 repeating
 replying
 representing
+reputed
 requiring
 reread
 rerun
@@ -835,17 +850,20 @@ rotating
 rotting
 roughness
 rubbing
+rustling
 safeguarding
 savagely
 scanning
 scaring
 scarring
 scattering
+scorching
 scoring
 scrambling
 scraping
 scratching
 screaming
+scribbling
 scrolling
 scrubbing
 sealant
@@ -906,6 +924,7 @@ sneaking
 sneezing
 sniffing
 snooping
+snoring
 snowboarder
 sobbing
 socially
@@ -938,6 +957,7 @@ stalking
 staring
 starring
 starting
+startling
 staying
 stealing
 steering
@@ -1006,6 +1026,7 @@ thanking
 thanks
 thinker
 thinking
+throbbing
 throwing
 tilting
 timely
@@ -1054,6 +1075,7 @@ unfurnished
 unimpressed
 uninhibited
 uninsured
+unintelligible
 uniting
 unlawful
 unmute
@@ -1067,6 +1089,7 @@ unsalted
 unsociable
 unspecified
 untamed
+unvaccinated
 unwrap
 unzip
 upholding
