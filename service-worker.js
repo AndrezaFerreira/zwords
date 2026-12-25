@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen528";
+    "zwords-static-v20261128-listen529";
 
 // v2: a small cache of the last ~2,000 files used. The old v1 (the full
 // 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
@@ -182,7 +182,8 @@ self.addEventListener(
         // requests -- straight from the network, never cached here.
         if (
             requestURL.pathname.includes("/ear/") ||
-            requestURL.pathname.includes("/ear_pt/")
+            requestURL.pathname.includes("/ear_pt/") ||
+            requestURL.pathname.includes("/media/families/")
         ) {
             return;
         }
