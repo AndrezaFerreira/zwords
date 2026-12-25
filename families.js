@@ -4,8 +4,8 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 46;
-    const EAR_VERSION = 358;
+    const DATA_VERSION = 47;
+    const EAR_VERSION = 359;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
         conj: "Verbo",
