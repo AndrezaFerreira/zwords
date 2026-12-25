@@ -7,7 +7,7 @@
     const DATA_VERSION = 1;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
-        conj: "Conjugação",
+        conj: "Verbo",
         subst: "Substantivos",
         adj: "Adjetivos",
         adv: "Advérbios",
