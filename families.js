@@ -4,7 +4,7 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 59;
+    const DATA_VERSION = 60;
     const EAR_VERSION = 366;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
@@ -207,6 +207,18 @@
     });
     els.card.addEventListener("keydown", event => {
         if (event.key === " " || event.key === "Enter") { event.preventDefault(); els.card.classList.toggle("flipped"); }
+    });
+    // Tap the counter to jump to a family by its number, like the word list on Ouvir.
+    els.count.addEventListener("click", () => {
+        const list = visible();
+        if (!list.length) return;
+        const n = Number(prompt(`Ir para a família número (1 a ${list.length.toLocaleString("pt-BR")}):`, String(state.index + 1)));
+        if (!n || n < 1) return;
+        const target = Math.min(Math.round(n), list.length) - 1;
+        if (target === state.index) return;
+        const dir = target > state.index ? "next" : "prev";
+        state.index = target;
+        render(dir);
     });
     els.prev.addEventListener("click", () => go(-1));
     els.next.addEventListener("click", () => go(1));

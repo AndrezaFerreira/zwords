@@ -150,3 +150,8 @@ Para cada palavra, antes das outras regras:
 - **Áudio de todas as palavras:** toda palavra e todo bloco do jogo precisa ter áudio em inglês e em português. Se uma palavra que já existe ou que for criada não tiver áudio, gerar o áudio (inglês: `gen_all.py`; português do jogo: `game_pt.py`, que gera o que faltar). Gerar aos poucos: a cada rodada de 100 palavras, gera-se o áudio que faltar até a última palavra revisada.
 - **Jogadores que já passaram da palavra:** palavras novas entram pela fila (data/game/added.json) e sentidos novos também (data/game/new_senses.json, gerado a cada rodada por `new_senses.py`). Ninguém perde palavra nem sentido novo.
 
+
+## Famílias: grupo Verbo
+- Todas as inflexões do verbo, sempre na mesma ordem: -s (3ª pessoa) · -ing · passado · particípio (runs · running · ran · run).
+- Só as que existem de verdade, sem inventar. Passado e particípio britânico e americano ficam juntos.
+- `tools/verb_inflections.py` completa o -s e o -ing com o português do próprio verbo; o -s de verbos com duas pronúncias (records, lives) é gravado com o som do verbo.

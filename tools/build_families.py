@@ -5,7 +5,9 @@ until the first round is reviewed, tools/families.json (the 23 test families).
 Audio for each word:
   [part, row]      -> cut from the word-list audio (ear/NNN.m4a), like the game does;
   "het:word_N"     -> data/game/het/word_N.m4a (words with two pronunciations: the one of this meaning);
-  "word"           -> media/families/word.mp3 (words not in the word list, -ing forms).
+  "word"           -> media/families/word.mp3 (words not in the word list, -s and -ing forms);
+  "word_v"         -> media/families/word_v.mp3: -s form of a two-pronunciation verb, recorded from
+                      its phonemes (media/families/phonemes.tsv) so it has the verb's sound.
 Also writes media/families/needed.txt: the clips still to record (gen_families.py).
 Usage: build_families.py [REPO]"""
 import json, glob, os, sys, re
@@ -26,13 +28,34 @@ for line in open(os.path.join(repo, "tools", "heteronyms.tsv")):
         continue
     c = line.rstrip("\n").split("\t")
     if len(c) >= 7:
-        het[c[0]] = (c[3], c[6])
+        het[c[0]] = (c[3], c[6], c[1], c[4])
+
+def het_variant(base, pt):
+    """1 or 2: which pronunciation of a two-pronunciation word this Portuguese meaning is."""
+    words = set(re.findall(r"\w+", pt.lower()))
+    return 2 if words & set(re.findall(r"\w+", het[base][1].lower())) and not words & set(re.findall(r"\w+", het[base][0].lower())) else 1
+
+def verb_variant(base, pt):
+    """Which pronunciation is the verb's: the one whose meaning is a Portuguese verb (estimar, not estimativa)."""
+    isv = [any(re.search(r"^\S*?(ar|er|ir|p[oô]r)(-se)?$", x.strip().split(" ")[0]) for x in het[base][i].split(",")) for i in (0, 1)]
+    if isv[0] != isv[1]:
+        return 1 if isv[0] else 2
+    return het_variant(base, pt)
+
+def s_phonemes(ph):
+    """Kokoro phonemes of the -s form: +ᵻz after a hissing sound, +s after a voiceless one, else +z."""
+    if re.search(r"(s|z|ʃ|ʒ|tʃ|dʒ)$", ph):
+        return ph + "ᵻz"
+    if re.search(r"(p|t|k|f|θ)$", ph):
+        return ph + "s"
+    return ph + "z"
+
+phonemes = {}   # clip name -> Kokoro phonemes (verb forms of two-pronunciation verbs: records, lives...)
 
 def audio(key, pt, needed):
     base = key.split("|")[0]
     if "|" not in key and base in het:
-        words = set(re.findall(r"\w+", pt.lower()))
-        n = 2 if words & set(re.findall(r"\w+", het[base][1].lower())) and not words & set(re.findall(r"\w+", het[base][0].lower())) else 1
+        n = het_variant(base, pt)
         if os.path.exists(os.path.join(repo, "data", "game", "het", f"{base}_{n}.m4a")):
             return f"het:{base}_{n}"
     if key.endswith("|ing") or key not in rows:
@@ -51,8 +74,19 @@ else:
 needed, out = set(), []
 for f in fams:
     groups = []
+    verb = f["head"] if f["pos"] == "v" else next((w for w, _ in f["groups"].get("conj", []) if "|" not in w), f["head"])
+    verb_pt = f["pt"] if verb == f["head"] else dict(f["groups"]["conj"]).get(verb, f["pt"])
     for g in GROUPS:
-        ws = [[w.split("|")[0], pt, audio(w, pt, needed)] for w, pt in f["groups"].get(g, [])]
+        ws = []
+        for w, pt in f["groups"].get(g, []):
+            if w.endswith("|s") and verb in het:
+                # -s form of a two-pronunciation verb: the verb's own sound (records = reCORDS, lives = /lɪvz/)
+                name = w.split("|")[0] + "_v"
+                phonemes[name] = s_phonemes(het[verb][2 if verb_variant(verb, verb_pt) == 1 else 3])
+                needed.add(name)
+                ws.append([w.split("|")[0], pt, name])
+            else:
+                ws.append([w.split("|")[0], pt, audio(w, pt, needed)])
         if ws:
             groups.append([g, ws])
     out.append({"h": f["head"], "pt": f["pt"], "pos": f["pos"] if f["pos"] in "vsad" else "s",
@@ -61,5 +95,6 @@ for f in fams:
 json.dump(out, open(os.path.join(repo, "data", "families.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 os.makedirs(os.path.join(repo, "media", "families"), exist_ok=True)
 open(os.path.join(repo, "media", "families", "needed.txt"), "w").write("\n".join(sorted(needed)) + "\n")
+open(os.path.join(repo, "media", "families", "phonemes.tsv"), "w").write("".join(f"{k}\t{v}\n" for k, v in sorted(phonemes.items())))
 missing = [w for w in needed if not os.path.exists(os.path.join(repo, "media", "families", w + ".mp3"))]
 print("families", len(out), "words", len(out) + sum(len(g[1]) for f in out for g in f["g"]), "clips needed", len(needed), "missing", len(missing))
