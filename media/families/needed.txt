@@ -38,6 +38,8 @@ affirmation
 ageing
 alarmingly
 alertness
+alienating
+alienation
 allowing
 alphabetically
 altering
@@ -72,6 +74,7 @@ attribution
 avoiding
 awaiting
 awakening
+babysitting
 baking
 baldness
 banning
@@ -113,6 +116,7 @@ breaking
 breeding
 brewing
 briefing
+brimming
 bringing
 browsing
 bruising
@@ -135,6 +139,7 @@ carving
 catching
 cautiously
 celebrating
+certification
 changing
 chanting
 charging
@@ -150,6 +155,7 @@ chewing
 choking
 choosing
 chopping
+churning
 citing
 clapping
 clarifying
@@ -290,6 +296,7 @@ dismissing
 displaying
 disposing
 disrupting
+dissemination
 dissolving
 distantly
 distinctly
@@ -310,11 +317,13 @@ downloading
 dragging
 draining
 dreamer
+dredging
 dressing
 drifting
 drinker
 drinking
 dripping
+drooling
 drowning
 drumming
 dumping
@@ -410,6 +419,7 @@ flipping
 flirting
 floating
 flourishing
+fluctuating
 folding
 fondly
 foraging
@@ -431,6 +441,7 @@ gazing
 generating
 getting
 giving
+gleaming
 gliding
 going
 governing
@@ -440,6 +451,7 @@ granting
 grappling
 grasping
 grating
+grazing
 grieving
 grinding
 guessing
@@ -531,6 +543,7 @@ involving
 isolating
 itching
 joking
+juggling
 jumping
 justifying
 keeping
@@ -673,6 +686,7 @@ preoccupied
 preparing
 prescribing
 preserving
+presiding
 pretending
 prevailing
 preventable
@@ -714,6 +728,7 @@ reckoning
 recognisable
 recognising
 recommending
+reconfigure
 reconstructed
 recovering
 recruiter
@@ -828,6 +843,7 @@ shaving
 shears
 shifting
 shining
+shivering
 shopper
 shouting
 shoving
@@ -859,6 +875,7 @@ sneaking
 sneezing
 sniffing
 snooping
+snowboarder
 sobbing
 socially
 solemnly
@@ -866,6 +883,8 @@ solidly
 solving
 sorrowfully
 sowing
+spanking
+sparring
 spawning
 speaking
 specifying
@@ -964,6 +983,7 @@ transmitter
 transmitting
 travelling
 treating
+trembling
 trespassing
 trimmer
 trimming
@@ -990,6 +1010,7 @@ undisputed
 unease
 unequal
 unexplained
+unfasten
 unfurnished
 unimpressed
 uninhibited
@@ -1004,6 +1025,7 @@ unprovoked
 unrecognisable
 unripe
 unsalted
+unsociable
 unspecified
 untamed
 unwrap
@@ -1015,10 +1037,12 @@ using
 vanishing
 varying
 verifying
+vibrating
 violating
 visiting
 vomiting
 wading
+wagging
 waiting
 waking
 wandering
@@ -1048,6 +1072,7 @@ wiring
 wishing
 withdrawing
 withholding
+wobbly
 wonderfully
 wondering
 wording
@@ -1055,5 +1080,7 @@ working
 worshipping
 wrapping
 wrestling
+yawning
+yearning
 yelling
 yielding
