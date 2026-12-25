@@ -1199,3 +1199,613 @@ teacher	professor	s
 waitress	garçonete	s
 writer	escritor	s
 trying	difícil	a
+abridged	resumido	a
+abridged	condensado	a
+accented	com sotaque	a
+accented	acentuou (passado de accent)	v
+acclaimed	aclamado	a
+acclaimed	aclamou (passado de acclaim)	v
+accomplished	talentoso	a
+accomplished	consumado	a
+accomplished	realizou (passado de accomplish)	v
+accustomed	acostumado	a
+acquainted	familiarizado	a
+acquainted	conhecido	a
+acquainted	familiarizou (passado de acquaint)	v
+addicted	viciado	a
+addled	confuso	a
+addled	zonzo	a
+advanced	avançado	a
+advanced	avançou (passado de advance)	v
+aged	envelhecido	a
+aged	idoso	a
+aged	envelheceu (passado de age)	v
+agitated	agitado	a
+agitated	nervoso	a
+agitated	agitou (passado de agitate)	v
+alarmed	assustado	a
+alarmed	alarmado	a
+alarmed	alarmou (passado de alarm)	v
+alleged	suposto	a
+alleged	alegado	a
+alleged	alegou (passado de allege)	v
+allied	aliado	a
+allied	aliou-se (passado de ally)	v
+amazed	impressionado	a
+amazed	maravilhado	a
+amazed	surpreendeu (passado de amaze)	v
+amused	achando graça	a
+amused	entretido	a
+amused	divertiu (passado de amuse)	v
+anguished	angustiado	a
+annoyed	irritado	a
+annoyed	chateado	a
+annoyed	irritou (passado de annoy)	v
+appalled	horrorizado	a
+appalled	chocado	a
+appalled	horrorizou (passado de appall)	v
+armoured	blindado	a
+astonished	espantado	a
+astonished	surpreso	a
+astonished	espantou (passado de astonish)	v
+astounded	pasmo	a
+astounded	assombrado	a
+astounded	pasmou (passado de astound)	v
+attired	vestido (formal)	a
+attired	vestiu (passado de attire)	v
+attuned	sintonizado	a
+attuned	em sintonia	a
+avowed	declarado	a
+avowed	assumido	a
+avowed	confessou (passado de avow)	v
+baffled	perplexo	a
+baffled	confuso	a
+baffled	confundiu (passado de baffle)	v
+beaded	de miçangas	a
+beaded	bordado com contas	a
+bedecked	enfeitado	a
+bedecked	enfeitou (passado de bedeck)	v
+befuddled	confuso	a
+befuddled	atordoado	a
+bemused	perplexo	a
+bemused	confuso	a
+bereaved	enlutado	a
+bewildered	atordoado	a
+bewildered	perplexo	a
+bewildered	confundiu (passado de bewilder)	v
+biased	parcial	a
+biased	tendencioso	a
+bloated	inchado	a
+bloated	estufado	a
+bloated	inchou (passado de bloat)	v
+bored	entediado	a
+bored	entediou (passado de bore)	v
+breaded	empanado	a
+bummed	chateado	a
+bummed	desanimado	a
+bummed	filou (passado de bum)	v
+callused	calejado	a
+carbonated	gaseificado	a
+carbonated	com gás	a
+chagrined	aborrecido	a
+chagrined	desgostoso	a
+chapped	rachado (lábios, pele)	a
+chartered	fretado	a
+chartered	habilitado (profissional)	a
+chartered	fretou (passado de charter)	v
+chastened	castigado	a
+chastened	arrependido	a
+chastened	castigou (passado de chasten)	v
+civilised	civilizado	a
+civilised	civilizou (passado de civilise)	v
+cloistered	enclausurado	a
+cloistered	recluso	a
+closeted	no armário (não assumido)	a
+closeted	trancou (passado de closet)	v
+clotted	coagulado	a
+clotted	espesso (creme)	a
+cluttered	bagunçado	a
+cluttered	entulhado	a
+cluttered	bagunçou (passado de clutter)	v
+coloured	colorido	a
+coloured	de cor	a
+coloured	coloriu (passado de colour)	v
+complicated	complicado	a
+complicated	complicou (passado de complicate)	v
+concerned	preocupado	a
+concerned	preocupou (passado de concern)	v
+concussed	com concussão	a
+concussed	abalou (passado de concuss)	v
+conflicted	dividido (indeciso)	a
+conflicted	conflitou (passado de conflict)	v
+confused	confuso	a
+confused	confundiu (passado de confuse)	v
+conjoined	siamês (gêmeos)	a
+conjoined	unido	a
+conjoined	uniu (passado de conjoin)	v
+contrived	forçado	a
+contrived	artificial	a
+convinced	convencido	a
+convinced	convenceu (passado de convince)	v
+cramped	apertado (espaço)	a
+crazed	enlouquecido	a
+crazed	desvairado	a
+crowded	lotado	a
+crowded	cheio	a
+crowded	lotou (passado de crowd)	v
+curried	ao curry	a
+curried	temperou (passado de curry)	v
+curved	curvo	a
+curved	curvado	a
+curved	curvou (passado de curve)	v
+dappled	malhado	a
+dappled	salpicado de luz	a
+dazed	atordoado	a
+dazed	atordoou (passado de daze)	v
+deceased	falecido	a
+dedicated	dedicado	a
+dedicated	dedicou (passado de dedicate)	v
+delighted	encantado	a
+delighted	muito contente	a
+delighted	encantou (passado de delight)	v
+deluded	iludido	a
+deluded	iludiu (passado de delude)	v
+demoralised	desmoralizado	a
+demoralised	desanimado	a
+demoralised	desmoralizou (passado de demoralise)	v
+depraved	depravado	a
+depressed	deprimido	a
+depressed	deprimiu (passado de depress)	v
+deprived	carente	a
+deprived	desfavorecido	a
+deprived	privou (passado de deprive)	v
+deserted	deserto	a
+deserted	abandonado	a
+deserted	abandonou (passado de desert)	v
+detailed	detalhado	a
+detailed	detalhou (passado de detail)	v
+determined	determinado	a
+determined	decidido	a
+determined	determinou (passado de determine)	v
+devastated	arrasado	a
+devastated	devastou (passado de devastate)	v
+dignified	digno	a
+dignified	imponente	a
+dimpled	com covinhas	a
+disadvantaged	desfavorecido	a
+disappointed	decepcionado	a
+disappointed	decepcionou (passado de disappoint)	v
+disconcerted	desconcertado	a
+disconcerted	desconcertou (passado de disconcert)	v
+disgusted	enojado	a
+disgusted	indignado	a
+disgusted	enojou (passado de disgust)	v
+disheartened	desanimado	a
+disheartened	desanimou (passado de dishearten)	v
+dismayed	consternado	a
+dismayed	desanimado	a
+dismayed	consternou (passado de dismay)	v
+disorientated	desorientado	a
+disorientated	desorientou (passado de disorientate)	v
+displeased	descontente	a
+displeased	insatisfeito	a
+displeased	desagradou (passado de displease)	v
+distended	distendido	a
+distended	inchado	a
+distended	distendeu (passado de distend)	v
+distinguished	distinto	a
+distinguished	ilustre	a
+distinguished	distinguiu (passado de distinguish)	v
+distracted	distraído	a
+distracted	distraiu (passado de distract)	v
+distressed	angustiado	a
+distressed	aflito	a
+distressed	afligiu (passado de distress)	v
+divorced	divorciado	a
+divorced	divorciou-se (passado de divorce)	v
+doomed	condenado	a
+doomed	fadado ao fracasso	a
+doomed	condenou (passado de doom)	v
+dotted	pontilhado	a
+dotted	pontilhou (passado de dot)	v
+drained	esgotado	a
+drained	exausto	a
+drained	drenou (passado de drain)	v
+drenched	encharcado	a
+drenched	encharcou (passado de drench)	v
+dumbfounded	pasmo	a
+dumbfounded	boquiaberto	a
+educated	instruído	a
+educated	culto	a
+educated	educou (passado de educate)	v
+embarrassed	envergonhado	a
+embarrassed	sem graça	a
+embarrassed	envergonhou (passado de embarrass)	v
+embittered	amargurado	a
+embossed	em relevo	a
+enamelled	esmaltado	a
+endangered	ameaçado de extinção	a
+endangered	pôs em perigo (passado de endanger)	v
+engaged	noivo	a
+engaged	ocupado (linha)	a
+engaged	envolveu (passado de engage)	v
+engrossed	absorto	a
+engrossed	concentrado	a
+enraged	enfurecido	a
+enraged	enfureceu (passado de enrage)	v
+enraptured	extasiado	a
+enraptured	encantado	a
+ensconced	acomodado	a
+ensconced	instalado	a
+ensconced	aninhou (passado de ensconce)	v
+entrenched	arraigado	a
+entrenched	entrincheirado	a
+entrenched	entrincheirou (passado de entrench)	v
+esteemed	estimado	a
+esteemed	respeitado	a
+exasperated	exasperado	a
+exasperated	irritado	a
+exasperated	exasperou (passado de exasperate)	v
+excited	animado	a
+excited	empolgado	a
+excited	empolgou (passado de excite)	v
+exhausted	exausto	a
+exhausted	esgotou (passado de exhaust)	v
+exhilarated	eufórico	a
+exhilarated	empolgado	a
+exhilarated	animou (passado de exhilarate)	v
+experienced	experiente	a
+experienced	vivenciou (passado de experience)	v
+fascinated	fascinado	a
+fascinated	fascinou (passado de fascinate)	v
+fatigued	fatigado	a
+fatigued	cansado	a
+fatigued	cansou (passado de fatigue)	v
+flabbergasted	pasmo	a
+flabbergasted	estupefato	a
+flavoured	com sabor	a
+flavoured	aromatizado	a
+flavoured	temperou (passado de flavour)	v
+flawed	falho	a
+flawed	defeituoso	a
+flecked	salpicado	a
+flummoxed	confuso	a
+flummoxed	perplexo	a
+flustered	atrapalhado	a
+flustered	nervoso	a
+flustered	atrapalhou (passado de fluster)	v
+frazzled	esgotado	a
+frazzled	estressado	a
+freckled	sardento	a
+fried	frito	a
+fried	fritou (passado de fry)	v
+frightened	assustado	a
+frightened	com medo	a
+frightened	assustou (passado de frighten)	v
+frosted	fosco (vidro)	a
+frosted	com cobertura	a
+frustrated	frustrado	a
+frustrated	frustrou (passado de frustrate)	v
+garbled	truncado	a
+garbled	confuso	a
+garbled	distorceu (passado de garble)	v
+gated	fechado (condomínio)	a
+gated	com portão	a
+gilded	dourado	a
+grizzled	grisalho	a
+grounded	de castigo	a
+grounded	pé no chão	a
+grounded	deixou de castigo (passado de ground)	v
+gutted	arrasado	a
+gutted	decepcionado	a
+gutted	destruiu (passado de gut)	v
+handicapped	deficiente (termo antigo)	a
+handicapped	prejudicou (passado de handicap)	v
+handpicked	escolhido a dedo	a
+handpicked	escolheu a dedo (passado de handpick)	v
+haunted	mal-assombrado	a
+haunted	assombrou (passado de haunt)	v
+horrified	horrorizado	a
+horrified	horrorizou (passado de horrify)	v
+humbled	honrado	a
+humbled	comovido	a
+humbled	humilhou (passado de humble)	v
+humiliated	humilhado	a
+humiliated	humilhou (passado de humiliate)	v
+iced	gelado	a
+iced	gelou (passado de ice)	v
+impaired	prejudicado	a
+impaired	com deficiência	a
+impaired	prejudicou (passado de impair)	v
+impoverished	empobrecido	a
+impoverished	pobre	a
+impoverished	empobreceu (passado de impoverish)	v
+impressed	impressionado	a
+impressed	impressionou (passado de impress)	v
+incensed	furioso	a
+incensed	indignado	a
+incensed	enfureceu (passado de incense)	v
+inclined	propenso	a
+inclined	inclinado	a
+inclined	inclinou (passado de incline)	v
+infuriated	furioso	a
+infuriated	enfureceu (passado de infuriate)	v
+ingrained	arraigado	a
+ingrained	entranhado	a
+injured	ferido	a
+injured	machucado	a
+injured	machucou (passado de injure)	v
+interested	interessado	a
+interested	interessou (passado de interest)	v
+intoxicated	embriagado	a
+intoxicated	bêbado	a
+intoxicated	embriagou (passado de intoxicate)	v
+intrigued	intrigado	a
+intrigued	curioso	a
+intrigued	intrigou (passado de intrigue)	v
+inured	acostumado	a
+inured	calejado	a
+involved	envolvido	a
+involved	complicado	a
+involved	envolveu (passado de involve)	v
+irritated	irritado	a
+irritated	irritou (passado de irritate)	v
+isolated	isolado	a
+isolated	isolou (passado de isolate)	v
+jaundiced	amargo	a
+jaundiced	cético (visão)	a
+jaundiced	amargurou (passado de jaundice)	v
+lacquered	laqueado	a
+lacquered	laqueou (passado de lacquer)	v
+malted	maltado	a
+manicured	bem cuidado	a
+marbled	marmorizado	a
+married	casado	a
+married	casou (passado de marry)	v
+matted	embaraçado (cabelo)	a
+mesmerised	hipnotizado	a
+mesmerised	fascinado	a
+mesmerised	hipnotizou (passado de mesmerise)	v
+mildewed	mofado	a
+misconceived	equivocado	a
+misconceived	mal concebido	a
+misconceived	concebeu mal (passado de misconceive)	v
+mismatched	desencontrado	a
+mismatched	que não combina	a
+mixed	misto	a
+mixed	variado	a
+mixed	misturou (passado de mix)	v
+mortified	morto de vergonha	a
+mortified	mortificou (passado de mortify)	v
+motivated	motivado	a
+motivated	motivou (passado de motivate)	v
+mottled	manchado	a
+mottled	mosqueado	a
+mystified	intrigado	a
+mystified	perplexo	a
+mystified	intrigou (passado de mystify)	v
+nauseated	enjoado	a
+nauseated	nauseado	a
+nauseated	enjoou (passado de nauseate)	v
+obsessed	obcecado	a
+obsessed	obcecou (passado de obsess)	v
+offended	ofendido	a
+offended	ofendeu (passado de offend)	v
+outraged	indignado	a
+outraged	indignou (passado de outrage)	v
+overawed	intimidado	a
+overawed	intimidou (passado de overawe)	v
+overrated	superestimado	a
+overrated	superestimou (passado de overrate)	v
+overwhelmed	sobrecarregado	a
+overwhelmed	emocionado	a
+overwhelmed	sobrecarregou (passado de overwhelm)	v
+overworked	sobrecarregado	a
+overworked	sobrecarregou (passado de overwork)	v
+padded	acolchoado	a
+padded	acolchoou (passado de pad)	v
+parboiled	parboilizado	a
+parboiled	pré-cozido	a
+parched	ressecado	a
+parched	morrendo de sede	a
+pasteurised	pasteurizado	a
+patterned	estampado	a
+perforated	perfurado	a
+perforated	picotado	a
+permed	com permanente (cabelo)	a
+permed	ondulou (passado de perm)	v
+perplexed	perplexo	a
+perplexed	perplexou (passado de perplex)	v
+perturbed	perturbado	a
+perturbed	inquieto	a
+perturbed	perturbou (passado de perturb)	v
+perverted	pervertido	a
+perverted	distorcido	a
+perverted	perverteu (passado de pervert)	v
+petrified	petrificado	a
+petrified	apavorado	a
+petrified	petrificou (passado de petrify)	v
+pickled	em conserva	a
+pickled	conservou (passado de pickle)	v
+pleased	satisfeito	a
+pleased	contente	a
+pleased	agradou (passado de please)	v
+pleated	plissado	a
+pleated	pregueado	a
+pocked	esburacado	a
+pocked	marcado	a
+pockmarked	marcado (cicatrizes)	a
+pockmarked	esburacado	a
+poised	preparado	a
+poised	sereno	a
+poised	equilibrou (passado de poise)	v
+powdered	em pó	a
+powdered	polvilhou (passado de powder)	v
+predetermined	predeterminado	a
+predisposed	predisposto	a
+prejudiced	preconceituoso	a
+preoccupied	preocupado	a
+preoccupied	absorto	a
+preoccupied	preocupou (passado de preoccupy)	v
+prized	precioso	a
+prized	valorizado	a
+prized	valorizou (passado de prize)	v
+proportioned	proporcionado	a
+psyched	empolgado	a
+psyched	intimidou (passado de psych)	v
+purported	suposto	a
+puzzled	intrigado	a
+puzzled	confuso	a
+puzzled	intrigou (passado de puzzle)	v
+quilted	acolchoado	a
+recessed	embutido	a
+recessed	suspendeu (passado de recess)	v
+refreshed	revigorado	a
+refreshed	refrescou (passado de refresh)	v
+regimented	regrado	a
+regimented	rígido	a
+related	relacionado	a
+related	parente	a
+related	identificou-se (passado de relate)	v
+relaxed	relaxado	a
+relaxed	tranquilo	a
+relaxed	relaxou (passado de relax)	v
+relieved	aliviado	a
+relieved	aliviou (passado de relieve)	v
+reputed	suposto	a
+reputed	conceituado	a
+retired	aposentado	a
+retired	aposentou-se (passado de retire)	v
+rumpled	amarrotado	a
+rumpled	desarrumado	a
+saddened	entristecido	a
+saddened	triste	a
+saddened	entristeceu (passado de sadden)	v
+salted	salgado (com sal)	a
+salted	salgou (passado de salt)	v
+satisfied	satisfeito	a
+satisfied	satisfez (passado de satisfy)	v
+scalloped	recortado em ondas	a
+scalloped	recortou (passado de scallop)	v
+scared	com medo	a
+scared	assustado	a
+scared	assustou (passado de scare)	v
+scented	perfumado	a
+seasoned	temperado	a
+seasoned	experiente	a
+seasoned	temperou (passado de season)	v
+shaded	sombreado	a
+shaded	na sombra	a
+shaded	sombreou (passado de shade)	v
+shattered	arrasado	a
+shattered	exausto	a
+shattered	estilhaçou (passado de shatter)	v
+shocked	chocado	a
+shocked	chocou (passado de shock)	v
+situated	situado	a
+situated	localizado	a
+situated	situou (passado de situate)	v
+slatted	de ripas	a
+sloped	inclinado	a
+sloped	inclinou (passado de slope)	v
+soaked	encharcado	a
+soaked	encharcou (passado de soak)	v
+spangled	cintilante	a
+spangled	com lantejoulas	a
+spangled	cobriu de lantejoulas (passado de spangle)	v
+speckled	salpicado	a
+speckled	pintado	a
+spiced	condimentado	a
+spiced	temperado	a
+spiced	temperou (passado de spice)	v
+spooked	assustado	a
+spooked	assustou (passado de spook)	v
+starched	engomado	a
+startled	assustado	a
+startled	sobressaltado	a
+startled	assustou (passado de startle)	v
+stoned	chapado (drogado)	a
+stoned	apedrejou (passado de stone)	v
+stressed	estressado	a
+stressed	enfatizou (passado de stress)	v
+striated	estriado	a
+studded	cravejado	a
+studded	com tachas	a
+stunned	atônito	a
+stunned	chocado	a
+stunned	atordoou (passado de stun)	v
+stupefied	estupefato	a
+stupefied	estupefez (passado de stupefy)	v
+stylised	estilizado	a
+subdued	contido	a
+subdued	discreto	a
+subdued	subjugou (passado de subdue)	v
+sunburned	queimado de sol	a
+sunburned	queimou (passado de sunburn)	v
+supposed	suposto	a
+supposed	supôs (passado de suppose)	v
+surprised	surpreso	a
+surprised	surpreendeu (passado de surprise)	v
+tanned	bronzeado	a
+tanned	bronzeou-se (passado de tan)	v
+terraced	geminado (casa)	a
+terraced	em terraços	a
+terrified	apavorado	a
+terrified	aterrorizou (passado de terrify)	v
+thatched	de palha (telhado)	a
+thrilled	muito contente	a
+thrilled	empolgado	a
+thrilled	emocionou (passado de thrill)	v
+tinned	enlatado	a
+tired	cansado	a
+tired	cansou (passado de tire)	v
+tousled	despenteado	a
+transfixed	paralisado	a
+transfixed	vidrado	a
+transfixed	paralisou (passado de transfix)	v
+traumatised	traumatizado	a
+traumatised	traumatizou (passado de traumatise)	v
+treasured	querido	a
+treasured	precioso	a
+treasured	valorizou (passado de treasure)	v
+troubled	perturbado	a
+troubled	problemático	a
+troubled	incomodou (passado de trouble)	v
+underrated	subestimado	a
+underrated	subestimou (passado de underrate)	v
+understated	discreto	a
+understated	sóbrio	a
+understated	minimizou (passado de understate)	v
+unnerved	abalado	a
+unnerved	nervoso	a
+unnerved	intimidou (passado de unnerve)	v
+upholstered	estofado	a
+upturned	virado para cima	a
+upturned	emborcado	a
+varied	variado	a
+varied	variou (passado de vary)	v
+vested	adquirido	a
+vested	próprio (interesse)	a
+vexed	irritado	a
+vexed	polêmico (questão)	a
+vexed	irritou (passado de vex)	v
+wedded	casado	a
+wedded	apegado (a uma ideia)	a
+wedded	casou (passado de wed)	v
+worried	preocupado	a
+worried	preocupou-se (passado de worry)	v
+zonked	exausto	a
+zonked	capotado	a
+armed	armado	a
+armed	armou (passado de arm)	v
+qualified	qualificado	a
+qualified	habilitado	a
+qualified	qualificou (passado de qualify)	v
+devoted	dedicado	a
+devoted	devoto	a
+devoted	dedicou (passado de devote)	v
+disabled	com deficiência (pessoa)	a
+disabled	desativado (função)	a
+disabled	desativou (passado de disable)	v
+secluded	isolado	a
+secluded	reservado	a
