@@ -76,6 +76,8 @@ for f in fams:
             done.add(g)   # groups keep only the main meaning: the first one of that class
             have = {bare(pt) for w, pt in f["groups"][g] if w.split("|")[0] == h}
             if bare(l) not in have:
+                # one entry for the head word in each group: the list's meaning replaces an older one
+                f["groups"][g] = [e for e in f["groups"][g] if e[0] != h]
                 f["groups"][g].insert(0, [h, l]); log.append((h, "add " + g, "", l))
     for g, entries in f["groups"].items():
         for e in entries:

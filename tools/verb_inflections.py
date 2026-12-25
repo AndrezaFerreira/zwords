@@ -250,7 +250,8 @@ def build(f, log):
             if p1 and p2:
                 pasts = [[vbd_l[0] + "|past", p1 + " · " + p2]]
     elif lemma in ("run", "come"):
-        pasts += [list(e) for e in SAME_FORM[lemma]]
+        have = {e[0] for e in pasts}
+        pasts += [list(e) for e in SAME_FORM[lemma] if e[0] not in have]
     out += pasts
     # anything else that was there (should be nothing) keeps its place at the end
     seen = {e[0] for e in out}
