@@ -340,6 +340,7 @@ awaiting
 awaits
 awakening
 awakens
+awakes
 babysits
 babysitting
 backing
@@ -417,6 +418,8 @@ bewildering
 bewilders
 bickering
 bickers
+bidding
+bids
 bifurcates
 bifurcating
 binding
@@ -488,6 +491,8 @@ bothering
 bothers
 bounces
 bouncing
+bounding
+bounds
 bowling
 bowls
 boxes
@@ -733,6 +738,7 @@ coating
 coats
 cobbles
 cobbling
+codes
 codifies
 codifying
 coding
@@ -765,6 +771,8 @@ colonising
 coloured
 colouring
 colours
+combating
+combats
 combines
 combining
 combusting
@@ -1003,6 +1011,8 @@ corroboration
 corrupting
 corrupts
 cosiness
+counselling
+counsels
 counterfeiting
 counterfeits
 counterintuitive
@@ -1082,6 +1092,9 @@ customising
 cut
 cuts
 cutting
+cycled
+cycles
+cycling
 dallies
 dallying
 dampening
@@ -1451,6 +1464,9 @@ downloads
 downs
 dowses
 dowsing
+drafted
+drafting
+drafts
 dragging
 drags
 drained
@@ -1896,6 +1912,8 @@ folds
 following
 follows
 fondly
+footing
+foots
 forages
 foraging
 forbearing
@@ -2244,6 +2262,8 @@ hybridises
 hybridising
 hydrates
 hydrating
+iced
+ices
 icing
 idealises
 idealising
@@ -2778,6 +2798,7 @@ messes
 messing
 migrates
 migrating
+mimes
 mimicing
 mimics
 minces
@@ -2898,6 +2919,9 @@ nourishes
 nourishing
 numbering
 numbers
+nursed
+nurses
+nursing
 nurtures
 nurturing
 nuts
@@ -2999,6 +3023,9 @@ packs
 painfully
 painting
 paints
+palated
+palates
+palating
 panhandles
 panhandling
 pardoning
@@ -3245,6 +3272,9 @@ professing
 professionally
 profiles
 profiling
+profited
+profiting
+profits
 progresses_v
 progressing
 prohibiting
@@ -3790,6 +3820,8 @@ seasoning
 seasons
 seating
 seats
+seconding
+seconds
 secretes
 secreting
 secularises
@@ -3910,6 +3942,7 @@ signalling
 signals
 signifies
 signifying
+signs
 silting
 silts
 simplifies
@@ -3957,6 +3990,7 @@ skiving
 slackening
 slackens
 slacker
+slacks
 slamming
 slams
 slandering
@@ -4497,6 +4531,7 @@ training
 trains
 tramples
 trampling
+tramps
 transacting
 transacts
 transcending
@@ -4805,6 +4840,9 @@ worries
 worrying
 worshipping
 worships
+worthed
+worthing
+worths
 wrangles
 wrangling
 wrapping
