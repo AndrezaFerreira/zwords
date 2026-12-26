@@ -8,9 +8,22 @@
 
 (() => {
     "use strict";
+    /** The word and its regular forms in a sentence: make → make, makes, making. */
+    function wordFormsRegex(word) {
+        const escR = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const w = String(word).toLowerCase();
+        const forms = new Set([w, w + "s", w + "es", w + "ing", w + "ed", w + "d", w + "'s"]);
+        if (/e$/.test(w)) forms.add(w.slice(0, -1) + "ing");
+        if (/[^aeiou]y$/.test(w)) { forms.add(w.slice(0, -1) + "ies"); forms.add(w.slice(0, -1) + "ied"); }
+        if (/[^aeiou][aeiou][bdgklmnprt]$/.test(w)) { forms.add(w + w.slice(-1) + "ing"); forms.add(w + w.slice(-1) + "ed"); }
+        if (/ie$/.test(w)) forms.add(w.slice(0, -2) + "ying");
+        const alt = [...forms].sort((a, b) => b.length - a.length).map(escR).join("|");
+        return new RegExp(`(?<![A-Za-z'])(${alt})(?![A-Za-z])`, "i");
+    }
+
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 381;
+    const EAR_VERSION = 382;
     const STORE_KEY = "zwords-game-v1";
     const RESET_ID = "2026-12-22";
     const SOUND_KEY = "zwords-game-sound";
@@ -18,9 +31,9 @@
     const POWERS = 3;
     const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
-    const SENSES_VERSION = 247;
-    const NEW_SENSES_VERSION = 187; // data/game/new_senses.json: bump when meanings are added to words
-    const PT_VOICE_VERSION = 190; // data/game/pt: Portuguese voice of each card, said after the English one on a match
+    const SENSES_VERSION = 248;
+    const NEW_SENSES_VERSION = 188; // data/game/new_senses.json: bump when meanings are added to words
+    const PT_VOICE_VERSION = 191; // data/game/pt: Portuguese voice of each card, said after the English one on a match
     const ADDED_VERSION = 6; // data/game/added.json: bump when words are added to the list
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
@@ -152,7 +165,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 250;
+    const POS_VERSION = 251;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
@@ -342,7 +355,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=265").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=266").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
@@ -384,7 +397,7 @@
         if (!e) { text.textContent = ""; return; }
         const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
         const word = w.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        text.innerHTML = esc(e[1]).replace(new RegExp(`\\b(${word})\\b`, "i"), "<b>$1</b>");
+        text.innerHTML = esc(e[1]).replace(wordFormsRegex(w.en), "<b>$1</b>");
         el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
     }
 

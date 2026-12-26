@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "493";
+    const APP_VERSION = "494";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "326";
+    const DICT_VERSION = "327";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=233").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=234").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,26 +1492,38 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=255").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=256").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // word -> family head, for the family button on the word card
     let familyIndex = null;
     function loadFamilyIndex() {
-        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=4").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
+        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=5").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
         return familyIndex;
     }
     const FAMILY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 1 1 4.79V10h4a2 2 0 0 1 2 2v2.21a2.5 2.5 0 1 1-2 0V12h-4v2.21a2.5 2.5 0 1 1-2 0V12H7v2.21a2.5 2.5 0 1 1-2 0V12a2 2 0 0 1 2-2h4V7.79A2.5 2.5 0 0 1 12 3z"/></svg>';
+    /** The word and its regular forms in a sentence: make → make, makes, making, made is its own row. */
+    function wordFormsRegex(word) {
+        const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const w = String(word).toLowerCase();
+        const forms = new Set([w, w + "s", w + "es", w + "ing", w + "ed", w + "d", w + "'s"]);
+        if (/e$/.test(w)) forms.add(w.slice(0, -1) + "ing");
+        if (/[^aeiou]y$/.test(w)) { forms.add(w.slice(0, -1) + "ies"); forms.add(w.slice(0, -1) + "ied"); }
+        if (/[^aeiou][aeiou][bdgklmnprt]$/.test(w)) { forms.add(w + w.slice(-1) + "ing"); forms.add(w + w.slice(-1) + "ed"); }
+        if (/ie$/.test(w)) forms.add(w.slice(0, -2) + "ying");
+        const alt = [...forms].sort((a, b) => b.length - a.length).map(esc).join("|");
+        return new RegExp(`(?<![A-Za-z'])(${alt})(?![A-Za-z])`, "i");
+    }
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=265").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=266").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=45").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=46").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1557,7 +1569,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=279").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=280").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6593,7 +6605,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 381;
+        const EAR_VERSION = 382;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6825,7 +6837,7 @@
                 title.className = "ex-title";
                 title.textContent = list.length > 1 ? "Exemplos" : "Exemplo";
                 exEl.append(title);
-                const hit = new RegExp(`(?<![A-Za-z'])(${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![A-Za-z])`, "i");
+                const hit = wordFormsRegex(word);
                 for (const [sense, sentence, translation] of list) {
                     const item = document.createElement("div");
                     item.className = "ex-item";

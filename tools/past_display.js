@@ -11,6 +11,14 @@ const het = f => fs.readFileSync(repo + "/tools/" + f, "utf8").split("\n").filte
 const HB = Object.fromEntries(het("heteronyms.tsv").map(r => [r[0], r[3] + ", " + r[6]]));
 const HS = {}; for (const r of het("heteronyms_split.tsv")) HS[r[0] + "|" + r[1]] = r[4];
 const bare = t => t.replace(/\s*\([^)]*\)/g, "").trim();
+// Each base word's own meanings, to carry their context to the past: "fazer (criar, preparar)" → "fez (criar, preparar)".
+const baseShown = {};
+for (const f of fs.readdirSync(repo + "/ear").filter(f => /^\d+\.json$/.test(f)).sort()) {
+  for (const [w, pt] of JSON.parse(fs.readFileSync(repo + "/ear/" + f)).words) {
+    if (!String(pt).startsWith("passado de ") && !String(pt).startsWith("plural de ") && !(w in baseShown)) baseShown[w] = String(pt);
+  }
+}
+const IPA = /[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ]/;
 const out = {}; let changed = 0;
 for (const dir of ["ear", "ear_pt"]) {
   for (const f of fs.readdirSync(repo + "/" + dir).filter(f => /^\d+\.json$/.test(f)).sort()) {
@@ -27,6 +35,12 @@ for (const dir of ["ear", "ear_pt"]) {
       if (!say) continue;
       // Keep the context of a meaning: "tomar (refeição)" → "tomou (refeição)".
       const ctx = {};
+      const base = head.slice("passado de ".length).trim();
+      for (const v of String(baseShown[base] || "").split(" · ")) {
+        const m = v.match(/\(([^)]*)\)/); if (!m || IPA.test(m[1])) continue;
+        const b = bare(v);
+        for (const k of [c(b, false), c(b, true)]) if (k && !ctx[k]) ctx[k] = m[0];
+      }
       for (const v of items) { const m = v.match(/\(([^)]*)\)/); const b = bare(v); const k = c(b, pp) || b; if (m && !/[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ]/.test(m[1])) ctx[k] = m[0]; }
       const shown = say.split(", ").map(x => ctx[x] ? `${x} ${ctx[x]}` : x);
       const next = [head, ...shown].join(" · ");
