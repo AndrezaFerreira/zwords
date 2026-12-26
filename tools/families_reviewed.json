@@ -79713,7 +79713,7 @@
    "adj": [
     [
      "buoyant",
-     "flutuante · animado"
+     "flutuante (que boia)"
     ]
    ],
    "adv": [],
@@ -80196,6 +80196,10 @@
    ],
    "subst": [
     [
+     "fasten",
+     "apertar (cinto)"
+    ],
+    [
      "fastener",
      "fecho"
     ]
@@ -80261,7 +80265,7 @@
  {
   "id": 2188,
   "head": "sass",
-  "pt": "insolência",
+  "pt": "atrevimento",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -80293,7 +80297,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "sassed: 'retrucou' less ambiguous than 'respondeu'"
+  "notes": "sassed: 'retrucou' less ambiguous than 'respondeu'",
+  "sub": "retrucar (responder com atrevimento)"
  },
  {
   "id": 2189,
