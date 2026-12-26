@@ -1,16 +1,16 @@
-was	era · foi (permanente) · estava
-were	era · foi (permanente) · estava
+was	era (permanente) · foi (permanente) · estava (temporário)
+were	era (permanente) · foi (permanente) · estava (temporário)
 been	sido (permanente) · estado (temporário)
-had	teve (posse) · tinha · tomou (refeição)
-could	poderia · podia · conseguiu (capacidade)
+had	teve (posse) · tinha (posse) · tomou (refeição)
+could	poderia (permissão) · podia (permissão) · conseguiu (capacidade)
 liked	gostou de (apreciar) · curtiu (rede social)
 upped	aumentou (subir)
 did	fez
 done	feito · pronto
 timed	cronometrou (medir o tempo)
-got	pegou (buscar) · conseguiu (obter) · chegou (a um lugar) · ficou (tornou-se)
-gotten	pegado (buscar) · conseguido (obter) · chegado (a um lugar) · ficado (tornado)
-knew	sabia · conhecia
+got	pegou (buscar) · conseguiu (obter) · chegou (a um lugar) · ficou (tornar-se)
+gotten	pegado (buscar) · conseguido (obter) · chegado (a um lugar) · ficado (tornar-se)
+knew	sabia (informação) · conhecia (pessoa ou lugar)
 known	conhecido (pessoa ou lugar)
 saw	viu (enxergar) · entendeu (compreender) · serra (ferramenta)
 seen	visto (enxergar) · entendido (compreender)
@@ -20,7 +20,7 @@ backed	apoiou (dar apoio)
 wanted	queria · quis
 went	foi
 gone	ido
-might	poderia
+might	poderia (talvez)
 worked	trabalhou (no emprego) · funcionou (operar)
 took	pegou (com a mão) · levou (a um lugar) · tomou (remédio)
 taken	pegado (com a mão) · levado (a um lugar) · ocupado
@@ -51,7 +51,7 @@ kept	manteve (conservar) · mantido (conservar) · guardou (armazenar) · contin
 freed	libertou (soltar)
 seconded	apoiou (proposta)
 numbered	numerou (pôr números)
-named	chamou (deu o nome) · nomeou (cargo)
+named	chamou (dar nome) · nomeou (cargo)
 played	jogou (jogo) · brincou (diversão) · tocou (instrumento)
 grouped	agrupou (juntar)
 topped	superou (fazer melhor)
@@ -78,7 +78,7 @@ opened	abriu (ação)
 thanked	agradeceu
 blacked	enegreceu
 faced	enfrentou (encarar)
-hoped	esperou (teve esperança)
+hoped	esperou (ter esperança)
 booked	reservou (mesa, hotel)
 posted	postou (internet)
 talked	conversou (bater papo)
@@ -254,7 +254,7 @@ tracked	rastreou (acompanhar)
 allowed	permitiu · permitido
 beaten	batido (golpear, pulsar) · vencido (ganhar de)
 doubled	dobrou (multiplicar por dois)
-expected	esperava · esperado (contar com) · previsto
+expected	esperava (contar com) · esperado (contar com) · previsto
 pressured	pressionou (forçar alguém)
 stationed	posicionou (pôr num posto)
 texted	mandou mensagem (pelo celular)
@@ -553,7 +553,7 @@ indexed	indexou (organizar)
 messed	bagunçou
 preferred	preferiu
 shifted	mudou (transferir)
-tended	costumava · cuidou de (zelar)
+tended	costumava (hábito) · cuidou de (zelar)
 countered	rebateu (argumento)
 crowned	coroou (dar a coroa)
 described	descreveu
@@ -729,7 +729,7 @@ stripped	tirou a roupa
 discounted	descontou (preço) · descartou (ideia) · com desconto
 exited	saiu (deixar um lugar)
 expanded	expandiu
-fancied	gostou de (atração) · estava a fim de
+fancied	gostou de (atração) · estava a fim de (vontade)
 indicated	indicou (apontar) · deu seta (no carro)
 knocked	bateu (na porta)
 robbed	assaltou
@@ -1839,14 +1839,14 @@ stashed	escondeu (guardar)
 strolled	passeou (caminhar devagar)
 asphalted	asfaltou (cobrir com asfalto)
 brawled	brigou
-conformed	adaptou-se (à sociedade) · estava de acordo com
+conformed	adaptou-se (à sociedade) · estava de acordo com (normas)
 disposed	descartou · disposto
 evacuated	evacuou
 flourished	floresceu
 hoaxed	enganou
 maddened	enlouqueceu
 numbed	entorpeceu
-overlooked	deixou passar (não notar) · tinha vista para
+overlooked	deixou passar (não notar) · tinha vista para (paisagem)
 pawned	penhorou (objeto)
 persisted	persistiu (durar) · insistiu (não desistir)
 plastered	rebocou (parede)

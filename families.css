@@ -246,3 +246,6 @@ html, body {
 .search-results .r-empty { color: var(--text-3); padding: 16px 4px; }
 .word.found, .head-word.found { animation: found 1.6s ease-out 1; border-radius: 8px; }
 @keyframes found { 0%, 60% { background: var(--accent-soft); } 100% { background: transparent; } }
+
+.ctx { font-size: 0.62em; font-weight: 400; color: var(--text-3); white-space: nowrap; }
+.head-word .ctx { font-size: 0.5em; letter-spacing: 0; text-transform: none; }
