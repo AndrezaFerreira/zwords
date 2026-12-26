@@ -36,7 +36,7 @@ tourism	turismo
 earnings	ganhos (salário, renda) · lucros (empresa)
 stunning	deslumbrante (lindo) · impressionante (surpreendente)
 anime	anime
-exam	exame (médico) · prova (escola)
+exam	prova (escola) · exame (médico)
 fiscal	fiscal
 homeless	sem-teto
 knee-deep	até os joelhos (água) · atolado (de trabalho)
@@ -92,7 +92,7 @@ piss	mijar (urinar) · urina (xixi)
 trophy	troféu
 tweet	tuíte · tuitar
 halloween	Halloween
-legislature	legislativo · legislatura
+legislature	poder legislativo · legislatura
 manhattan	Manhattan
 marathon	maratona
 premiere	estreia (filme) · estrear (lançar)
@@ -139,7 +139,7 @@ closure	encerramento · fechamento
 molecular	molecular
 palestinian	palestino
 pathetic	patético
-rage	raiva · fúria
+rage	fúria · raiva
 selfish	egoísta
 thy	teu · tua
 voter	eleitor
@@ -182,7 +182,7 @@ penny	centavo
 petty	insignificante (sem importância) · mesquinho (pessoa)
 scan	escanear (documento) · digitalizar (documento) · exame (médico) · passar os olhos (ler rápido)
 span	período (de tempo) · intervalo (de tempo) · abranger (cobrir)
-submission	submissão (obediência) · envio (de documento)
+submission	envio (de documento) · submissão (obediência)
 ashamed	envergonhado
 cheer	torcer (por time) · animar (alegrar) · aclamar (aplaudir)
 expertise	especialização · perícia
@@ -255,7 +255,7 @@ clause	cláusula
 denial	negação (não aceitar) · recusa (de pedido)
 entrepreneur	empreendedor
 fossil	fóssil
-inappropriate	inadequado · impróprio
+inappropriate	inapropriado · impróprio
 interstate	interestadual
 probe	sonda (aparelho) · investigação (inquérito) · investigar (apurar)
 remix	remix (versão) · remixar (música)
@@ -344,7 +344,7 @@ pierce	perfurar · furar
 reunion	reencontro · reunião
 revival	renascimento · retomada
 sanctuary	santuário (lugar sagrado, reserva) · refúgio (proteção)
-satisfying	satisfatório (resultado) · gratificante (sensação)
+satisfying	gratificante (sensação) · satisfatório (resultado)
 sonic	sônico
 soundtrack	trilha sonora
 tenure	mandato (período no cargo) · estabilidade (emprego) · posse (propriedade)
@@ -431,7 +431,7 @@ psychiatric	psiquiátrico
 renaissance	renascimento
 repeal	revogar (anular) · revogação (anulação)
 saga	saga
-zip	zíper (fecho) · fechar o zíper (roupa) · compactar (arquivo)
+zip	fechar o zíper (roupa) · zíper (fecho) · compactar (arquivo)
 coral	coral (do mar)
 granite	granito
 hardy	robusto · resistente
@@ -746,7 +746,7 @@ crisp	crocante (textura) · nítido (imagem) · batata chips (salgadinho)
 crust	crosta (camada dura) · casca (pão)
 cutter	cortador
 emission	emissão
-gaze	olhar fixo (o olhar) · fitar (olhar fixamente)
+gaze	fitar (olhar fixamente) · olhar fixo (o olhar)
 highland	planalto · terras altas
 hustle	agitação · correria
 juicy	suculento (fruta) · picante (fofoca)
@@ -924,7 +924,7 @@ polymer	polímero
 pup	filhote
 quarantine	quarentena (isolamento) · isolar (pôr em quarentena)
 query	consulta (banco de dados) · pergunta (dúvida) · questionar (pôr em dúvida)
-restraint	restrição (limite) · contenção (limite) · autocontrole (moderação)
+restraint	contenção (limite) · restrição (limite) · autocontrole (moderação)
 rift	fenda (abertura) · rachadura (abertura) · ruptura (desavença)
 sewer	esgoto
 supremacy	supremacia
@@ -1021,7 +1021,7 @@ willy	pinto · pênis
 world-weary	desiludido · cansado da vida
 wwii	Segunda Guerra Mundial
 adulthood	idade adulta · vida adulta
-backstage	bastidores · nos bastidores
+backstage	nos bastidores · bastidores
 benchmark	referência · parâmetro
 binge	farra (bebedeira) · maratona (séries, filmes) · exagero (comida)
 bourbon	bourbon · uísque americano
@@ -1061,7 +1061,7 @@ buff	fã (de um assunto) · entusiasta (de um assunto) · musculoso (corpo forte
 chamberlain	camareiro · chambelão
 cis	cis · cisgênero
 crusade	cruzada
-fundraiser	arrecadação de fundos · evento beneficente
+fundraiser	evento beneficente · arrecadação de fundos
 gaga	gagá (senil) · maluco (encantado)
 garment	peça de roupa · vestuário
 gracious	gentil · cortês
@@ -1253,7 +1253,7 @@ kaiser	imperador (alemão) · cáiser
 lax	frouxo · negligente
 lest	para que não · com medo de que
 methane	metano
-mitigate	mitigar · atenuar
+mitigate	atenuar · mitigar
 neurological	neurológico
 optimum	ideal · ótimo
 pastoral	campestre (rural) · bucólico (rural) · pastoral (religioso)
@@ -1499,7 +1499,7 @@ immersion	imersão
 intrinsic	intrínseco
 landslide	deslizamento de terra (encosta) · vitória esmagadora (votação)
 lcd	LCD
-leash	coleira · guia
+leash	guia · coleira
 makeover	transformação (visual) · reforma (casa)
 memorandum	memorando
 moroccan	marroquino
@@ -2118,7 +2118,7 @@ anon	em breve · logo
 bullpen	área de aquecimento (beisebol) · bullpen
 causal	causal
 dashboard	painel (carro) · painel de controle (sistema)
-deterrent	dissuasão · impedimento
+deterrent	fator de dissuasão · impedimento
 disdain	desdém (sentimento) · desprezar (rejeitar)
 doggy	cachorrinho
 dole	seguro-desemprego
@@ -2895,7 +2895,7 @@ enclave	enclave
 entourage	comitiva · séquito
 femme	mulher · feminina
 fielder	defensor de campo
-foggy	nebuloso · enevoado
+foggy	enevoado · nebuloso
 gentry	pequena nobreza
 germanic	germânico
 gimmick	truque · artifício
@@ -3009,7 +3009,7 @@ deflect	desviar
 disarmament	desarmamento
 divergence	divergência
 doughnut	rosquinha · donut
-embody	incorporar (incluir) · encarnar (representar)
+embody	personificar · encarnar (representar)
 envision	imaginar · vislumbrar
 felon	criminoso
 footnote	nota de rodapé
@@ -3062,7 +3062,7 @@ dynamo	dínamo
 endgame	fase final
 eyeliner	delineador
 firewood	lenha
-foresight	previsão · visão de futuro
+foresight	visão de futuro · previsão
 gabby	tagarela
 hamstring	tendão · isquiotibial
 kennel	canil (hospedagem) · casinha de cachorro (abrigo)
@@ -3364,7 +3364,7 @@ perm	permanente (cabelo)
 philanthropist	filantropo
 piedmont	sopé
 pinto	cavalo malhado (animal) · feijão-carioca (grão)
-resolute	resoluto · determinado
+resolute	determinado · resoluto
 retainer	adiantamento (honorários) · aparelho ortodôntico (dentes)
 salient	relevante · notável
 sentient	senciente
@@ -3454,7 +3454,7 @@ tolerable	tolerável
 topper	cobertura
 trespass	invadir (propriedade) · invasão (de propriedade)
 tuxedo	smoking
-undeveloped	subdesenvolvido (região) · não desenvolvido (ideia, talento)
+undeveloped	não desenvolvido (ideia, talento) · subdesenvolvido (região)
 vibrator	vibrador
 whisk	batedor (de cozinha) · bater (ovos, creme)
 wishful	esperançoso · desejoso
@@ -3497,7 +3497,7 @@ heathen	pagão
 hijacking	sequestro (de veículo)
 horoscope	horóscopo
 humanoid	humanoide
-impeach	acusar (formalmente) · fazer o impeachment de
+impeach	fazer o impeachment de · acusar (formalmente)
 improvisation	improvisação
 irc	IRC · bate-papo
 jerky	charque (carne seca) · brusco (movimento)
@@ -3567,7 +3567,7 @@ bafta	BAFTA
 benefactor	benfeitor
 bollocks	besteira
 boyhood	infância · meninice
-campsite	camping · área de acampamento
+campsite	área de camping
 cursor	cursor
 dispensary	farmácia (de hospital) · dispensário
 flemish	flamengo
@@ -3999,7 +3999,7 @@ tenacious	tenaz
 toothed	dentado
 trove	tesouro · coleção
 undated	sem data
-unpack	desempacotar (caixas) · desfazer a mala (viagem)
+unpack	desfazer a mala (viagem) · desempacotar (caixas)
 westerly	do oeste · ocidental
 winch	guincho (máquina de içar)
 aftermarket	mercado de reposição · pós-venda
@@ -4082,7 +4082,7 @@ toon	desenho animado
 toot	buzinada (som) · buzinar (tocar a buzina)
 trusty	confiável
 twig	graveto · galho
-undetected	despercebido · não detectado
+undetected	não detectado · despercebido
 uniformity	uniformidade
 untrained	destreinado · sem treino
 ute	picape
@@ -4344,7 +4344,7 @@ hippocampus	hipocampo
 hoot	pio (coruja) · gargalhada (risada)
 humanism	humanismo
 incarnate	encarnado
-informer	informante · delator
+informer	delator · informante
 ingestion	ingestão
 jap	japonês
 largo	largo
@@ -22328,7 +22328,7 @@ stockings	meia-calça
 nightstand	criado-mudo (mesa de cabeceira)
 nightie	camisola
 craving	desejo · vontade (de comer)
-disagreement	desentendimento · discordância
+disagreement	discordância · desentendimento
 negativity	negatividade
 electrical	elétrico
 damned	maldito
@@ -22567,7 +22567,7 @@ toaster	torradeira
 conveyor	esteira (transportadora)
 housewarming	festa de casa nova
 insanity	loucura
-encouragement	incentivo · encorajamento
+encouragement	encorajamento · incentivo
 fondness	carinho (afeição) · gosto (preferência)
 eagerness	entusiasmo (vontade)
 unwillingness	relutância · má vontade
@@ -22820,7 +22820,7 @@ sugar-coat	suavizar (dourar a pílula)
 masturbation	masturbação
 sexting	sexting (mensagens sexuais)
 effectiveness	eficácia
-stimulation	estímulo
+stimulation	estimulação
 driveway	entrada da garagem
 infestation	infestação
 grouping	agrupamento
@@ -22849,7 +22849,7 @@ breaker	disjuntor
 fitting	prova (de roupa) · adequado (apropriado)
 playbook	manual de jogadas (estratégia)
 stand-off	impasse
-depiction	representação (retrato)
+depiction	retrato (representação)
 recap	resumo (recapitulação) · resumir (recapitular)
 perpetuity	perpetuidade
 hallucination	alucinação
@@ -22912,7 +22912,7 @@ amazingly	incrivelmente · surpreendentemente
 annually	anualmente (todo ano) · por ano (quantia)
 anxiously	ansiosamente
 apparently	aparentemente · pelo jeito
-appropriately	adequadamente · apropriadamente
+appropriately	apropriadamente · adequadamente
 approximately	aproximadamente · cerca de
 artificially	artificialmente
 automatically	automaticamente
@@ -22961,7 +22961,7 @@ definitely	com certeza · definitivamente
 deliberately	de propósito · deliberadamente
 densely	densamente
 desperately	desesperadamente (com desespero) · muito (intensidade)
-differently	de outro jeito (mudança) · diferente (comparação)
+differently	de forma diferente · diferente (comparação)
 widely	amplamente (por muita gente) · muito (em muitos lugares)
 directly	diretamente · direto
 dishonestly	desonestamente
@@ -22976,12 +22976,12 @@ emotionally	emocionalmente
 entirely	totalmente · inteiramente
 environmentally	ambientalmente
 equally	igualmente (no mesmo grau) · por igual (em partes iguais)
-essentially	basicamente · essencialmente
+essentially	essencialmente · basicamente
 eventually	finalmente · no final
 evidently	evidentemente (claramente) · pelo visto (aparentemente)
 exactly	exatamente
 exceptionally	excepcionalmente
-excitedly	animadamente · com empolgação
+excitedly	com empolgação · animadamente
 exclusively	exclusivamente
 extraordinarily	extraordinariamente
 extremely	extremamente
@@ -23006,7 +23006,7 @@ generally	geralmente (normalmente) · em geral (no conjunto)
 generously	generosamente
 gently	delicadamente · com cuidado
 genuinely	sinceramente (de coração) · realmente (de fato)
-globally	mundialmente · globalmente
+globally	globalmente · mundialmente
 gradually	gradualmente · aos poucos
 greatly	muito · bastante
 happily	alegremente (com alegria) · felizes (casados e felizes) · com prazer (de bom grado)
@@ -23025,7 +23025,7 @@ immediately	imediatamente · logo
 immensely	imensamente · muito
 impatiently	impacientemente · com impaciência
 importantly	principalmente · o mais importante
-inappropriately	de forma inadequada
+inappropriately	de forma inapropriada
 incidentally	aliás · por falar nisso
 increasingly	cada vez mais
 incredibly	incrivelmente
@@ -23087,7 +23087,7 @@ particularly	principalmente (sobretudo) · especialmente (muito) · particularme
 partly	em parte · parcialmente
 passionately	apaixonadamente · com paixão
 patiently	pacientemente · com paciência
-peacefully	tranquilamente (com calma) · pacificamente (sem violência)
+peacefully	pacificamente (sem violência) · tranquilamente (com calma)
 perfectly	perfeitamente (sem falhas) · totalmente (completamente)
 permanently	permanentemente · para sempre
 personally	pessoalmente (na minha opinião) · pessoalmente (em pessoa)
@@ -23101,7 +23101,7 @@ possibly	possivelmente · talvez
 potentially	potencialmente
 powerfully	com força (intensidade) · poderosamente (impacto)
 practically	praticamente (quase) · na prática (de fato)
-precisely	exatamente · precisamente
+precisely	precisamente · exatamente
 predominantly	predominantemente · principalmente
 preferably	de preferência · preferencialmente
 presently	atualmente (no momento) · daqui a pouco (em breve)
@@ -23124,7 +23124,7 @@ rarely	raramente · quase nunca
 reasonably	razoavelmente (moderadamente) · com bom senso (sensatamente)
 recently	recentemente (há pouco) · ultimamente (nos últimos tempos)
 regularly	regularmente · com frequência
-relentlessly	sem parar (continuamente) · incansavelmente (com esforço)
+relentlessly	implacavelmente · incansavelmente (com esforço)
 reluctantly	de má vontade · relutantemente
 repeatedly	repetidamente · várias vezes
 respectfully	respeitosamente · com respeito
@@ -23221,7 +23221,7 @@ alarming	alarmante · preocupante
 amusing	divertido · engraçado
 annoying	irritante · chato
 appalling	terrível · horrível
-astonishing	surpreendente · impressionante
+astonishing	espantoso · impressionante
 working	de trabalho (condições) · que trabalha (pessoa)
 bad-tempered	mal-humorado (temperamento) · de mau humor (no momento)
 willing	disposto
@@ -23246,9 +23246,9 @@ disgusting	nojento · repugnante
 dissatisfied	insatisfeito
 distressing	angustiante · perturbador
 disturbing	perturbador (que choca) · preocupante (que alarma)
-encouraging	animador · encorajador
+encouraging	encorajador · animador
 entertaining	divertido
-exhausting	exaustivo · cansativo
+exhausting	cansativo · exaustivo
 existing	existente · atual
 fascinating	fascinante
 freezing	muito frio · gelado
@@ -23305,7 +23305,7 @@ thriving	próspero
 time-consuming	demorado
 tiring	cansativo
 unbiased	imparcial
-underlying	de fundo · por trás
+underlying	subjacente · por trás
 understanding	compreensão (entendimento) · compreensivo (tolerante)
 uninhabited	desabitado
 uninteresting	desinteressante
@@ -23346,7 +23346,7 @@ bombing	bombardeio (guerra) · atentado (bomba)
 booking	reserva
 bookshop	livraria
 boxing	boxe
-camping	acampamento · camping
+camping	camping · acampamento
 carelessness	descuido · desatenção
 cashpoint	caixa eletrônico
 catering	bufê
@@ -23357,7 +23357,7 @@ climbing	escalada
 clothes	roupas
 coaching	treinamento (esporte) · aulas de reforço (escola)
 coldness	frieza · frio
-comparatively	relativamente
+comparatively	comparativamente
 concerning	sobre (assunto) · a respeito de (assunto) · preocupante (que preocupa)
 considering	considerando · levando em conta
 constitutional	constitucional
