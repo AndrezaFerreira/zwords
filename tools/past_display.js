@@ -19,6 +19,19 @@ for (const f of fs.readdirSync(repo + "/ear").filter(f => /^\d+\.json$/.test(f))
   }
 }
 const IPA = /[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ]/;
+// Imperfect and conditional forms ("estar" → estava, estaria), so "was = estava" gets "(temporário)" too.
+const IRREG_IMPF = { ser: ["era"], ter: ["tinha"], vir: ["vinha"], "pôr": ["punha"], por: ["punha"] };
+function otherForms(v) {
+  const [verb, ...rest] = v.split(" "); const tail = rest.length ? " " + rest.join(" ") : "";
+  const refl = verb.endsWith("-se"); const inf = refl ? verb.slice(0, -3) : verb; const r = refl ? "-se" : "";
+  const out = [...(IRREG_IMPF[inf] || [])];
+  const m = inf.match(/^(.*)(ar|er|ir|or)$/); if (!m) return out.map(x => x + r + tail);
+  const [, st, end] = m;
+  if (end === "ar") out.push(st + "ava"); else if (end !== "or") out.push(st + "ia");
+  out.push(inf + "ia");                                     // conditional: estaria, poderia
+  const irrCond = { fazer: "faria", dizer: "diria", trazer: "traria" }; if (irrCond[inf]) out.push(irrCond[inf]);
+  return out.map(x => x + r + tail);
+}
 const out = {}; let changed = 0;
 for (const dir of ["ear", "ear_pt"]) {
   for (const f of fs.readdirSync(repo + "/" + dir).filter(f => /^\d+\.json$/.test(f)).sort()) {
@@ -39,9 +52,10 @@ for (const dir of ["ear", "ear_pt"]) {
       for (const v of String(baseShown[base] || "").split(" · ")) {
         const m = v.match(/\(([^)]*)\)/); if (!m || IPA.test(m[1])) continue;
         const b = bare(v);
-        for (const k of [c(b, false), c(b, true)]) if (k && !ctx[k]) ctx[k] = m[0];
+        for (const k of [c(b, false), c(b, true), ...otherForms(b)]) if (k && !ctx[k]) ctx[k] = m[0];
       }
-      for (const v of items) { const m = v.match(/\(([^)]*)\)/); const b = bare(v); const k = c(b, pp) || b; if (m && !/[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ]/.test(m[1])) ctx[k] = m[0]; }
+      // The past's own context counts only where the base meaning has none.
+      for (const v of items) { const m = v.match(/\(([^)]*)\)/); const b = bare(v); const k = c(b, pp) || b; if (m && !IPA.test(m[1]) && !ctx[k]) ctx[k] = m[0]; }
       const shown = say.split(", ").map(x => ctx[x] ? `${x} ${ctx[x]}` : x);
       const next = [head, ...shown].join(" · ");
       out[w] = shown.join(" · ");

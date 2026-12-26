@@ -4,8 +4,8 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 78;
-    const EAR_VERSION = 382;
+    const DATA_VERSION = 79;
+    const EAR_VERSION = 383;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
         conj: "Verbo",
@@ -35,17 +35,25 @@
         return state.onlyStudy ? families.filter(f => state.marks[f.h] === "study") : families;
     }
 
+    /** "fez (criar, preparar) · feito" -> the context smaller and grey, like the word list. */
+    function withCtx(text) {
+        return String(text).split(" · ").map(part => {
+            const m = part.match(/^(.*?)\s*(\([^)]*\))$/);
+            return m ? `${escapeHtml(m[1])} <span class="ctx">${escapeHtml(m[2])}</span>` : escapeHtml(part);
+        }).join(" · ");
+    }
+
     function face(fam, side) {
         const pt = side === "back";
         const head = `<div class="head">
-            <span class="head-word pos-${fam.pos}" data-w="-1">${escapeHtml(pt ? fam.pt : fam.h)}</span>
-            ${pt && fam.s ? `<span class="head-sub">${escapeHtml(fam.s)}</span>` : ""}
+            <span class="head-word pos-${fam.pos}" data-w="-1">${pt ? withCtx(fam.pt) : escapeHtml(fam.h)}</span>
+            ${pt && fam.s ? `<span class="head-sub">${withCtx(fam.s)}</span>` : ""}
         </div>`;
         let n = 0;
         const groups = fam.g.map(([g, words]) => `
             <div class="group g-${g}">
                 <h3>${GROUP_NAMES[g]}</h3>
-                ${words.map(w => `<button type="button" class="word" data-w="${n++}">${escapeHtml(pt ? w[1] : w[0])}</button>`).join("")}
+                ${words.map(w => `<button type="button" class="word" data-w="${n++}">${pt ? withCtx(w[1]) : escapeHtml(w[0])}</button>`).join("")}
             </div>`).join("");
         return head + `<div class="groups">${groups}</div>`;
     }

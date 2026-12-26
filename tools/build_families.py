@@ -95,6 +95,87 @@ for f in fams:
         fam["s"] = f["sub"]           # another meaning of the title, in grey under it (Portuguese side)
     out.append(fam)
 
+# Context of each meaning follows the word list (reviewed words only): "ser" -> "ser (permanente)".
+import re as _re
+_ipa = _re.compile("[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ]")
+_bare = lambda t: _re.sub(r"\s*\([^)]*\)", "", t).strip()
+try:
+    _upto = int(open(os.path.join(repo, "tools", "reviewed_upto.txt")).read().strip())
+except Exception:
+    _upto = 0
+_lab = {}
+_n = 0
+for _f in sorted(glob.glob(os.path.join(repo, "ear", "[0-9]*.json"))):
+    for _r in json.load(open(_f))["words"]:
+        _n += 1
+        if _n > _upto:
+            break
+        _lab.setdefault(_r[0], _r[1])
+def _senses(t):
+    t = _re.sub(r"^(passado|plural) de [^·]*· ?", "", t)
+    d = {}
+    for v in t.split(" · "):
+        m = _re.search(r"\(([^)]*)\)", v)
+        d.setdefault(_bare(v), "" if (not m or _ipa.search(m.group(1))) else m.group(0))
+    return d
+def _align(word, pt):
+    if word not in _lab or not pt:
+        return pt
+    S = _senses(_lab[word])
+    parts = []
+    for v in pt.split(" · "):
+        b = _bare(v)
+        parts.append(f"{b} {S[b]}" if b in S and S[b] else (b if b in S else v))
+    return " · ".join(parts)
+# Verb forms in the Verbo group take the context of the head verb's meaning they come from
+# ("faz" <- "fazer (criar, preparar)", "está" <- "estar (temporário)").
+_IRR = {
+    "ser": "sou é são somos era eram foi foram sido sendo fui seja".split(),
+    "estar": "estou está estão estamos estava estavam esteve estiveram estado estando".split(),
+    "ir": "vou vai vão vamos ia iam foi foram ido indo".split(),
+    "ter": "tenho tem têm temos tinha tinham teve tiveram tido tendo".split(),
+    "fazer": "faço faz fazem fez fizeram feito fazendo".split(),
+    "dizer": "digo diz dizem disse disseram dito dizendo".split(),
+    "ver": "vejo vê veem viu viram visto vendo".split(),
+    "vir": "venho vem vêm veio vieram vindo".split(),
+    "poder": "posso pode podem pôde puderam podido podendo".split(),
+    "saber": "sei sabe sabem soube souberam sabido sabendo".split(),
+    "pôr": "ponho põe põem pôs puseram posto pondo".split(),
+    "dar": "dou dá dão deu deram dado dando".split(),
+    "trazer": "trago traz trazem trouxe trouxeram trazido trazendo".split(),
+    "querer": "quero quer querem quis quiseram querido querendo".split(),
+}
+def _verb_ctx(part, head_senses):
+    first = part.split(" ")[0].replace("-se", "")
+    best, blen = None, 0
+    for inf, ctx in head_senses.items():
+        if not ctx:
+            continue
+        v = inf.split(" ")[0].replace("-se", "")
+        if first in _IRR.get(v, []):
+            return ctx
+        m = _re.match(r"^(.*?)(ar|er|ir|or)$", v)
+        if m and len(m.group(1)) >= 2 and first.startswith(m.group(1)) and len(m.group(1)) > blen and v not in _IRR:
+            best, blen = ctx, len(m.group(1))
+    return best
+def _align_conj(word, pt, head):
+    pt = _align(word, pt)
+    hs = _senses(_lab[head]) if head in _lab else {}
+    out_parts = []
+    for v in pt.split(" · "):
+        if "(" in v or not hs:
+            out_parts.append(v); continue
+        c = _verb_ctx(_bare(v), hs)
+        out_parts.append(f"{_bare(v)} {c}" if c else v)
+    return " · ".join(out_parts)
+_aligned = 0
+for fam in out:
+    new = _align(fam["h"], fam["pt"]); _aligned += new != fam["pt"]; fam["pt"] = new
+    for g in fam["g"]:
+        for w in g[1]:
+            new = _align_conj(w[0], w[1], fam["h"]) if g[0] == "conj" else _align(w[0], w[1])
+            _aligned += new != w[1]; w[1] = new
+print("context aligned with the list", _aligned)
 json.dump(out, open(os.path.join(repo, "data", "families.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 # word -> its family head, for the family button on the Ouvir word card
 fidx = {}

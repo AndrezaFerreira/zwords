@@ -181,3 +181,5 @@ Para cada palavra, antes das outras regras:
 - Palavras salvas (rádio, vídeo, microfone, livros): guardam só a frase ouvida e a tradução da frase. O sentido da palavra naquela frase não é salvo: é calculado na hora, com o dicionário atual, ao abrir a ficha ou a revisão.
 - Passados: cada forma mostra o mesmo contexto do sentido da base ("fazer (criar, preparar)" → "fez (criar, preparar)"). O contexto próprio do passado, se houver, tem prioridade. Só na tela; o áudio não fala contexto.
 - Exemplos: a palavra fica destacada também nas formas regulares (makes, making, tries, stopped).
+- Contexto alinhado na família inteira: o contexto de um sentido é o mesmo em todas as palavras da família (base, passados, formas do Verbo e derivadas). A lista é a referência; build_families alinha sozinho as famílias até a última palavra revisada (tools/reviewed_upto.txt). Formas do Verbo que não estão na lista (faz, sabe, está) herdam o contexto do sentido do verbo principal.
+- Se um passado traz um verbo que a base não tem (blacked = enegreceu, base "preto"), é desalinhamento: a base precisa ganhar o verbo, ou o passado sai.
