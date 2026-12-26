@@ -172,3 +172,4 @@ Para cada palavra, antes das outras regras:
 - Família fala só inglês ao tocar.
 - Vale para as palavras já revisadas; a cada rodada, `tools/sync_families.py REPO INÍCIO FIM` roda junto (já está no passo de cada rodada).
 - Rótulo de família nunca mostra pronúncia: "casa (haʊs)" fica "casa". O áudio de cada sentido continua certo (house substantivo /haʊs/, verbo /haʊz/).
+- Harmonia nas famílias: o português do título e das derivadas usa a mesma raiz quando existe um sinônimo de mesmo sentido (similar = semelhante → similarity = semelhança; aware = consciente → awareness = consciência). Nunca troca por outro sentido (please = por favor fica). Se o título é a palavra muito mais comum (win = ganhar), ajusta a derivada (winner = ganhador). Quando a palavra já foi revisada na lista, a troca vale na lista também (tela, áudio, exemplo, bloco).
