@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "488";
+    const APP_VERSION = "489";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "321";
+    const DICT_VERSION = "322";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=228").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=229").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,19 +1492,19 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=250").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=251").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=260").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=261").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=40").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=41").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1550,7 +1550,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=274").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=275").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -2152,17 +2152,8 @@
                     const context = record?.contexts.find(c => c.sentence === sentence);
                     if (!context) return;
                     if (!context.translation && translation) context.translation = translation;
-                    if (!context.gloss && !context.definition && meaning && (meaning.gloss || meaning.definition)) {
-                        Object.assign(context, {
-                            ...(meaning.collocation ? { coll: meaning.collocation } : {}),
-                            gloss: meaning.gloss,
-                            definition: meaning.definition,
-                            pos: meaning.pos,
-                            senseId: meaning.senseId,
-                            net: Boolean(meaning.viaNetwork),
-                            mv: meaning.gloss ? MEANING_VERSION : 0
-                        });
-                    }
+                    // The meaning in this sentence is not saved: it is worked out each
+                    // time the word is shown, with the current dictionary (liveMeaning).
                     await Store.put(record);
                     refreshOpenViews(target.key);
                 }).catch(error => console.error("save failed", error));
@@ -2228,8 +2219,7 @@
             const latest = await Store.get(key);
             if (!latest) return false;
             latest.extra = { v: EXTRA_VERSION, senses: extras };
-            // Contexts that had no definition may now find one that fits.
-            if (extras.length) {
+            if (false) {
                 const base = latest.phrase ? (latest.senses || []) : ((await Dict.entry(latest.key))?.[1] || []);
                 latest.contexts.forEach(context => {
                     if (context.definition) return;
@@ -2266,6 +2256,7 @@
 
     /** Re-checks words saved with an older meaning logic (see MEANING_VERSION). */
     async function refreshOutdated() {
+        return;                               // meanings are no longer saved (see liveMeaning)
         if (refreshing || !navigator.onLine) return;
         refreshing = true;
         let changed = false;
@@ -2347,7 +2338,7 @@
 
     async function pendingCount() {
         const all = await Store.all();
-        return all.reduce((sum, r) => sum + r.contexts.filter(c => !c.gloss).length, 0);
+        return all.reduce((sum, r) => sum + r.contexts.filter(c => !c.translation).length, 0);
     }
 
     /** While anything is still waiting for a translation, try again every 3 minutes. */
@@ -2365,6 +2356,50 @@
         note.textContent = pending
             ? `${pending} tradução(ões) aguardando o tradutor. O site tenta de novo sozinho a cada poucos minutos.`
             : "";
+    }
+
+    /**
+     * The meaning of a saved word in its sentence, worked out now with the current
+     * dictionary and never stored, so every review of the word list shows up here too.
+     */
+    const liveMemo = new Map();
+    async function liveMeaning(record, context) {
+        const id = record.key + "\u0001" + context.sentence;
+        if (liveMemo.has(id)) return liveMemo.get(id);
+        const job = (async () => {
+            const tokens = tokenize(context.sentence);
+            let target;
+            if (context.sel) {
+                target = await selectionTarget(tokens, context.tap, context.tap + context.sel - 1);
+            } else {
+                const first = normalizeWord(String(context.form).split(" ")[0]);
+                const index = Number.isInteger(context.tap) && tokens[context.tap]?.w
+                    ? context.tap : tokens.findIndex(t => t.w === first);
+                if (index < 0) return {};
+                target = await resolveTarget(tokens, index);
+            }
+            return await explainTarget(target, context.translation || "", { network: Translate.available() });
+        })().catch(() => ({}));
+        liveMemo.set(id, job);
+        const meaning = await job;
+        if (!meaning.gloss) liveMemo.delete(id);           // offline or translator down: try again next time
+        return meaning;
+    }
+
+    function liveBlock(record, context) {
+        return `<div class="context-live" data-live="${escapeHtml(context.sentence)}"><p class="context-definition">Buscando a tradução neste contexto…</p></div>`;
+    }
+
+    async function fillLive(root, record) {
+        for (const box of root.querySelectorAll("[data-live]")) {
+            const context = record.contexts.find(c => c.sentence === box.dataset.live);
+            if (!context) continue;
+            const m = await liveMeaning(record, context);
+            if (!box.isConnected) continue;
+            box.innerHTML = `${m.gloss ? `<p class="context-gloss"><span class="context-label">neste contexto</span> ${escapeHtml(cleanGloss(m.gloss))}</p>` : ""}`
+                + `${m.definition ? `<p class="context-definition">${escapeHtml(cleanDefinition(m.definition))}</p>` : ""}`
+                + `${m.collocation ? `<p class="context-coll"><span class="context-label">collocation</span> <strong>${escapeHtml(m.collocation.phrase)}</strong> · ${escapeHtml(m.collocation.translation)}</p>` : ""}`;
+        }
     }
 
     async function refreshContext(key, sentence, network = true) {
@@ -4573,11 +4608,7 @@
             <p class="section-label">${contexts.length === 1 ? "Onde você encontrou" : `${contexts.length} contextos reais`}</p>
             ${contexts.map(c => `
                 <article class="context">
-                    ${c.gloss
-                        ? `<p class="context-gloss"><span class="context-label">neste contexto</span> ${escapeHtml(cleanGloss(c.gloss))}</p>`
-                        : `<p class="context-definition">Buscando a tradução neste contexto…</p>`}
-                    ${c.definition ? `<p class="context-definition">${escapeHtml(cleanDefinition(c.definition))}</p>` : ""}
-                    ${c.coll ? `<p class="context-coll"><span class="context-label">collocation</span> <strong>${escapeHtml(c.coll.phrase)}</strong> · ${escapeHtml(c.coll.translation)}</p>` : ""}
+                    ${liveBlock(record, c)}
                     <p class="context-sentence">${highlightForm(c.sentence, c.form)}</p>
                     <p class="context-translation">${escapeHtml(c.translation || "Tradução da frase pendente (precisa de internet).")}</p>
                     <div class="context-meta">
@@ -4596,6 +4627,7 @@
                 : (record.extra ? "" : `<p class="source-note">Buscando todos os sentidos…</p>`)}
         `;
         openSheet(els.detail);
+        fillLive(els.detail, record);
     }
 
     els.detailBody.addEventListener("click", async event => {
@@ -4761,9 +4793,7 @@
                 ${revealed ? `
                     <div class="card-answer">
                         ${profile.summary ? `<p class="card-top">${escapeHtml(profile.summary)}</p>` : ""}
-                        ${context.gloss ? `<p class="context-gloss"><span class="context-label">neste contexto</span> ${escapeHtml(cleanGloss(context.gloss))}</p>` : ""}
-                        ${context.definition ? `<p class="context-definition">${escapeHtml(cleanDefinition(context.definition))}</p>` : ""}
-                        ${context.coll ? `<p class="context-coll"><span class="context-label">collocation</span> <strong>${escapeHtml(context.coll.phrase)}</strong> · ${escapeHtml(context.coll.translation)}</p>` : ""}
+                        ${liveBlock(record, context)}
                         <p class="context-translation">${escapeHtml(context.translation || "")}</p>
                     </div>` : ""}
             </div>
@@ -4773,6 +4803,7 @@
                        <button type="button" class="good" data-answer="good">Lembrei</button>`
                     : `<button type="button" data-answer="reveal">Mostrar significado</button>`}
             </div>`;
+        if (revealed) fillLive(els.reviewBody, record);
     }
 
     els.reviewBody.addEventListener("click", async event => {
@@ -6555,7 +6586,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 376;
+        const EAR_VERSION = 377;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -8064,7 +8095,23 @@
         els.earButton.click();
     }
     syncTabs();
-    loadSavedForms().then(enrichPending).then(refreshOutdated);
+    // Saved words used to keep the meaning found for each sentence; it is now shown live.
+    async function dropSavedMeanings() {
+        if (localStorage.getItem("zwl_live_meaning_v1")) return;
+        try {
+            for (const record of await Store.all()) {
+                let changed = false;
+                for (const c of record.contexts) {
+                    for (const k of ["gloss", "definition", "pos", "senseId", "net", "mv", "coll", "tries"]) {
+                        if (k in c) { delete c[k]; changed = true; }
+                    }
+                }
+                if (changed) await Store.put(record);
+            }
+            localStorage.setItem("zwl_live_meaning_v1", "1");
+        } catch (error) { console.error("cleanup failed", error); }
+    }
+    dropSavedMeanings().then(loadSavedForms).then(enrichPending).then(refreshOutdated);
     window.addEventListener("online", () => enrichPending().then(refreshOutdated));
 
     if ("serviceWorker" in navigator) {

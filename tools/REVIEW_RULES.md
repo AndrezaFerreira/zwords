@@ -178,3 +178,4 @@ Para cada palavra, antes das outras regras:
 - Em toda rodada de revisão das palavras, os revisores conferem também a família de cada palavra (harmonia, membros, grupos, título e linha cinza, grupo Verbo), palavra por palavra.
 - Toda troca vale para o app inteiro: lista, áudio, exemplos, blocos do jogo, Falar, dicionário do balão e famílias.
 - Auditoria completa das 2.549 famílias feita em 26/12 (2 revisores + juiz): 438 famílias corrigidas; as trocas de tradução das palavras já revisadas foram levadas para a lista (190 palavras).
+- Palavras salvas (rádio, vídeo, microfone, livros): guardam só a frase ouvida e a tradução da frase. O sentido da palavra naquela frase não é salvo: é calculado na hora, com o dicionário atual, ao abrir a ficha ou a revisão.
