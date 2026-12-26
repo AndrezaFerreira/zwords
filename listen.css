@@ -2391,3 +2391,53 @@ button {
     text-decoration: none;
 }
 .ear-lines .line.current .fam-btn svg { width: 20px; height: 20px; fill: var(--accent); }
+
+/* ---------- Palavras: the word's family inside the card (em, shrunk with the card) ---------- */
+.ear-lines .line.current .pt.fam-sec {
+    display: none;
+    align-self: stretch;
+    margin: 0.9em 0 0;
+    padding: 0.55em 0.6em 0.65em;
+    border: 1px solid var(--line);
+    border-radius: 1em;
+    background: var(--surface);
+    text-align: left;
+    font-size: 1em;
+}
+.ear-lines .line.current.shown .pt.fam-sec,
+.pt-all .ear-lines .line.current .pt.fam-sec { display: block; }
+.ear-lines .fam-top {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    width: 100%;
+    margin: 0;
+    padding: 0.1em 0.15em 0.45em;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95em;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ear-lines .fam-top svg { width: 1.2em; height: 1.2em; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.ear-lines .fam-top span { flex: 1; text-align: left; }
+.ear-lines .fam-top i { width: 0.5em; height: 0.5em; border-right: 2px solid var(--text-3, #9a96a1); border-bottom: 2px solid var(--text-3, #9a96a1); transform: rotate(-135deg); margin: 0.25em 0.3em 0 0; }
+.ear-lines .fam-sec.closed .fam-top { padding-bottom: 0.1em; }
+.ear-lines .fam-sec.closed .fam-top i { transform: rotate(45deg); margin-top: -0.2em; }
+.ear-lines .fam-sec.closed .fam-grid { display: none; }
+.ear-lines .fam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em; }
+.ear-lines .fam-g { --c: var(--accent); margin: 0; padding: 0.4em 0.55em 0.45em; border-radius: 0.8em; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.ear-lines .fg-conj { --c: #1f9d55; }
+.ear-lines .fg-subst { --c: #2b7fe0; }
+.ear-lines .fg-adj { --c: #e5762b; }
+.ear-lines .fg-adv { --c: #c2399a; }
+.ear-lines .fam-gn { margin: 0 0 0.2em; color: var(--c); font-size: 0.78em; font-weight: 700; }
+.ear-lines .fam-it { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4em; margin: 0; font-size: 0.85em; line-height: 1.45; }
+.ear-lines .fam-en { color: var(--text); font-weight: 600; white-space: nowrap; }
+.ear-lines .fam-pt { color: var(--text-2); font-size: 0.86em; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ear-lines .fam-it.me .fam-en { color: var(--c); }
+@media (prefers-color-scheme: dark) {
+    .ear-lines .fg-conj { --c: #3fcf7f; } .ear-lines .fg-subst { --c: #5aa2ff; } .ear-lines .fg-adj { --c: #ff9a52; } .ear-lines .fg-adv { --c: #f06ac8; }
+}
