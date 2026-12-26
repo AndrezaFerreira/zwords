@@ -59265,7 +59265,8 @@
     ]
    ]
   },
-  "notes": "removed mutable, mutability (from Latin mutare 'change', false relatives); added unmute (not in vocab) to keep 3 words; head pt simplified"
+  "notes": "removed mutable, mutability (from Latin mutare 'change', false relatives); added unmute (not in vocab) to keep 3 words; head pt simplified",
+  "sub": "calado (em silêncio)"
  },
  {
   "id": 1573,
@@ -66950,7 +66951,7 @@
   "id": 1796,
   "head": "quake",
   "pt": "tremor (de terra)",
-  "pos": "s",
+  "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
@@ -66981,7 +66982,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed Quaker (religious name); added earthquake (in list)"
+  "notes": "removed Quaker (religious name); added earthquake (in list)",
+  "sub": "tremer (estremecer)"
  },
  {
   "id": 1797,
