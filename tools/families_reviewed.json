@@ -40191,10 +40191,6 @@
   "groups": {
    "conj": [
     [
-     "lean",
-     "inclinar"
-    ],
-    [
      "leans|s",
      "inclina-se"
     ],
@@ -49475,10 +49471,6 @@
   "groups": {
    "conj": [
     [
-     "paste",
-     "colar"
-    ],
-    [
      "pastes|s",
      "cola"
     ],
@@ -50789,10 +50781,6 @@
   "drop": false,
   "groups": {
    "conj": [
-    [
-     "regulate",
-     "regular"
-    ],
     [
      "regulates|s",
      "regula"
@@ -56138,10 +56126,6 @@
   "drop": false,
   "groups": {
    "conj": [
-    [
-     "shrink",
-     "encolher"
-    ],
     [
      "shrinks|s",
      "encolhe"
@@ -63504,7 +63488,7 @@
     ],
     [
      "iced|past",
-     "gelou · gelado"
+     "gelou"
     ]
    ],
    "subst": [
@@ -66541,10 +66525,6 @@
   "groups": {
    "conj": [
     [
-     "crave",
-     "desejar intensamente"
-    ],
-    [
      "craves|s",
      "deseja intensamente"
     ],
@@ -67221,7 +67201,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "steward",
+     "administrador (de propriedade)"
+    ]
+   ],
    "subst": [
     [
      "steward",
@@ -69881,10 +69866,6 @@
   "drop": false,
   "groups": {
    "conj": [
-    [
-     "discredit",
-     "desacreditar"
-    ],
     [
      "discredits|s",
      "desacredita"
