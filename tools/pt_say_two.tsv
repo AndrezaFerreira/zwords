@@ -150,7 +150,6 @@ tired	cansado, cansou
 retired	aposentado, aposentou-se
 satisfied	satisfeito, satisfez
 buck	dólar, cervo
-mob	multidão, máfia
 bored	entediado, entediou
 delighted	encantado, muito contente, encantou
 impressed	impressionado, impressionou
@@ -212,8 +211,6 @@ disturbed	perturbou, perturbado
 discouraged	desencorajou, desanimado
 offended	ofendido, ofendeu
 fulfilled	cumpriu, realizado
-quarry	pedreira, presa
-buff	fã, musculoso
 bun	pãozinho, coque
 be	ser, estar
 been	sido, estado
@@ -595,7 +592,6 @@ camp	acampamento, acampar
 correct	correto, corrigir
 function	função, funcionar
 influence	influência, influenciar
-drawn|past	desenhado, empatado
 balance	equilíbrio, saldo, equilibrar
 map	mapa, mapear
 request	pedido, pedir
@@ -1374,7 +1370,6 @@ chat	conversar, bate-papo
 chemical	químico, produto químico
 fruit	fruta, fruto
 lane	pista, viela
-mess	bagunça
 ultimately	no fim
 parent	pai ou mãe, pais
 representative	representante, deputado
@@ -1718,7 +1713,6 @@ hurry	apressar, apressar-se, pressa
 hurried|past	apressou, apressou-se, apressado
 lean	inclinar, apoiar-se, magro
 lecture	palestra, aula, sermão
-pepper	pimenta, pimentão
 encouraging	encorajador
 rod	vara, haste
 sweat	suar, suor
@@ -1872,7 +1866,6 @@ design	projeto, projetar
 tv	televisão
 ground	chão, terreno, deixar de castigo
 source	fonte, origem
-evidence	prova
 follow	seguir, entender
 rate	taxa, índice, avaliar
 stuff	coisas, encher, rechear
@@ -1924,7 +1917,6 @@ plus	mais, além disso, vantagem
 sports	esportes, esportivo
 hurt	machucar, doer, magoar
 reach	alcançar, chegar a, contatar
-reached|past	alcançou, chegou, contatou
 dance	dançar, dança, baile
 standing	em pé, posição
 direction	direção, indicações
@@ -1996,7 +1988,6 @@ duty	dever, imposto, plantão
 vice	vício
 crowd	multidão, galera, lotar
 dick	pau, babaca
-suited|past	combinou, conveio, adequado
 cutting	corte, recorte, cortante
 ray	raio, arraia
 offering	oferta, oferenda
@@ -2323,14 +2314,12 @@ strain	pressão, forçar, coar
 strained|past	forçou, coou, tenso
 accent	sotaque, acento, ênfase
 beam	raio, viga, sorrir
-blank	em branco, lacuna
 corrupted|past	corrompeu, corrompido
 inventory	inventário, estoque
 mason	pedreiro, maçom
 patrol	patrulha, patrulhar
 peered|past	espiou
 pile	pilha, empilhar
-plug	plugue, tampa
 provision	fornecimento, provisão, disposição
 scream	gritar, grito
 tattooed|past	tatuou, tatuado
@@ -2365,7 +2354,6 @@ facial	facial, limpeza de pele
 import	importar, importação
 imported|past	importou, importado
 severely	gravemente
-pine	pinheiro, pinho
 pour	despejar, servir, chover forte
 poured|past	despejou, serviu, choveu forte
 advise	aconselhar, avisar
@@ -2394,7 +2382,6 @@ vacuum	vácuo, aspirador, aspirar
 basin	bacia, pia
 breed	raça, criar, reproduzir-se
 bred|past	criou, criado, reproduziu-se
-bud	broto, botão
 cartoon	desenho animado, cartum
 console	consolar
 contractor	empreiteiro, prestador de serviço
@@ -2409,7 +2396,6 @@ lodge	alojar, chalé, registrar
 lodged|past	alojou, registrou
 merit	mérito, merecer
 micro	pequeno
-pale	pálido, claro
 gently	delicadamente
 permanently	permanentemente
 separately	separadamente
@@ -2424,7 +2410,6 @@ underneath	por baixo, debaixo de
 adjust	ajustar, adaptar-se, ajeitar
 adjusted|past	ajustou, adaptou-se, ajeitou
 altogether	completamente, no total, no geral
-blanket	cobertor
 concentrate	concentrar, concentrar-se, concentrado
 concentrated|past	concentrou, concentrou-se, concentrado
 curse	maldição, xingar, amaldiçoar
@@ -2491,8 +2476,6 @@ hacked|past	hackeou, cortou
 lamp	luminária
 frankly	francamente
 freezing	muito frio
-slim	magro, mínimo
-spam	lixo eletrônico
 stack	pilha, empilhar
 static	estático, chiado
 tablet	comprimido
@@ -2522,11 +2505,9 @@ cannabis	maconha
 cloth	pano, tecido
 container	recipiente
 differ	ser diferente, discordar
-differed|past	diferiu, discordou
 eager	ansioso, ávido
 elect	eleger, escolher
 elected|past	elegeu, escolheu
-fork	garfo, bifurcação
 fur	pelo, pele
 harvest	colheita, colher
 hype	badalação, badalar
@@ -2677,7 +2658,6 @@ continuously	continuamente
 randomly	aleatoriamente
 rub	esfregar, massagear
 rubbed|past	esfregou, massageou
-scout	escoteiro, olheiro
 slap	tapa, dar um tapa
 slapped|past	deu um tapa
 superintendent	superintendente, zelador
@@ -2718,7 +2698,6 @@ hiked|past	fez trilha
 hollow	oco, vazio
 lame	manco, fraco, sem graça
 plea	apelo, alegação
-purse	bolsa, carteira
 terrifying	aterrorizante
 reservation	reserva, ressalva
 secular	laico
@@ -2775,7 +2754,6 @@ sustain	sustentar, sofrer
 sustained|past	sustentou, sofreu
 tenure	mandato, estabilidade
 countryside	campo
-crane	guindaste, grou
 debris	destroços
 delegation	delegação
 demographic	demográfico, público-alvo
@@ -2787,7 +2765,6 @@ imposed|past	impôs, incomodou
 indicator	indicador, seta
 lent|past	emprestou, emprestado
 lounge	sala de estar, sala de espera, relaxar
-mint	menta, bala de menta
 outline	esboço, traçar, contornar
 outlined|past	traçou, contornou
 luckily	por sorte
@@ -2819,20 +2796,17 @@ chorus	coral, refrão
 discretion	discrição, critério
 ditch	vala, largar
 ditched|past	largou
-dope	droga, idiota
 esteem	estima, estimar
 hospitality	hospitalidade, hotelaria
 rebuilt|past	reconstruiu, reconstruído
 scrap	sucata, pedaço, descartar
 sensation	sensação, sentimento
 shaft	haste, poço
-shuttle	transporte, ônibus espacial
 slope	encosta, rampa, inclinação
 cleaner	produto de limpeza, lavanderia, faxineiro
 elevation	altitude, elevação
 individually	individualmente
 snack	lanche, beliscar
-spotlight	holofote, destaque
 stern	severo, popa
 stiff	rígido, dolorido, forçado
 striker	atacante, grevista
@@ -2870,7 +2844,6 @@ metric	métrico, métrica
 opener	abridor, abertura
 critically	criticamente, gravemente
 qualification	qualificação, classificação
-sour	azedo, rabugento
 whistle	apito, assobiar
 abusive	abusivo, ofensivo
 bully	valentão, intimidar
@@ -2888,7 +2861,6 @@ wooed|past	cortejou, atraiu
 zip	fechar o zíper, zíper, compactar
 zipped|past	fechou o zíper, compactou
 antique	antiguidade, antigo
-breeze	brisa, moleza
 cooperative	cooperativa, cooperativo
 fade	desbotar, sumir aos poucos
 faded|past	desbotou, sumiu aos poucos, desbotado
@@ -3186,7 +3158,6 @@ choked|past	engasgou, sufocou, estrangulou
 disguise	disfarçar, disfarce
 downstairs	lá embaixo, de baixo
 grease	gordura, graxa, untar
-lust	luxúria, desejo
 razor	barbeador, navalha
 specimen	amostra, espécime
 striven|past	esforçado
@@ -3200,7 +3171,6 @@ ample	amplo, de sobra
 boiler	caldeira, aquecedor
 boulder	pedra grande
 calf	panturrilha, bezerro
-cork	cortiça, rolha
 disruption	interrupção
 downward	para baixo, descendente
 friction	atrito
@@ -3208,7 +3178,6 @@ funk	desânimo
 hopeless	sem esperança, péssimo
 induction	indução, integração
 litter	lixo, ninhada, sujar
-lump	caroço, pedaço
 municipality	município, prefeitura
 salute	bater continência, saudar
 saluted|past	bateu continência, saudou
@@ -3448,7 +3417,6 @@ knockout	nocaute, mata-mata
 linen	linho, roupa de cama
 moonlight	luz da lua, fazer bico
 pavement	calçada
-plateau	planalto, platô
 precinct	delegacia
 premiership	mandato
 pudding	pudim, sobremesa
@@ -3653,7 +3621,6 @@ insurer	seguradora
 lite	light, leve
 marrow	medula, tutano
 mono	mono, mononucleose
-numb	dormente, entorpecido
 overlook	deixar passar, ter vista para
 overlooked|past	deixou passar, tinha vista para
 pastry	massa, doce
@@ -3741,7 +3708,6 @@ modular	modular
 outlaw	fora da lei, proibir
 oversee	supervisionar
 pageant	concurso de beleza, desfile
-parachute	paraquedas
 perennial	perene, recorrente
 persistence	persistência
 postage	postagem
@@ -3842,9 +3808,7 @@ gradient	gradiente, inclinação
 hysterical	histérico, hilário
 injunction	liminar
 notwithstanding	apesar de
-paw	pata
 psych	psicologia
-punt	chute, apostar
 retrospective	retrospectivo, retrospectiva
 shutter	veneziana, obturador
 sparrow	pardal
@@ -3967,13 +3931,11 @@ stout	robusto, cerveja preta
 stripper	dançarina de striptease, removedor de tinta
 stump	toco, confundir
 stumped|past	confundiu, perplexo
-subordinate	subordinado, inferior
 tentative	provisório, hesitante
 uneasy	preocupado, desconfortável
 unfold	desdobrar, desenrolar-se
 unfolded|past	desdobrou, desenrolou-se
 bead	conta, gota
-berth	beliche, ancoradouro
 blackmail	chantagem, chantagear
 cafeteria	refeitório
 cardio	aeróbico
@@ -4020,7 +3982,6 @@ discreet	discreto
 enact	promulgar, encenar
 enacted|past	promulgou, encenou
 fiddle	violino, mexer, fraude
-grit	areia grossa, garra
 hostel	albergue
 hound	cão de caça, perseguir
 interception	interceptação
@@ -4038,7 +3999,6 @@ rumbled|past	retumbou, roncou
 saloon	bar, sedã
 sanction	sanção, sancionar
 homelessness	situação de rua
-sire	senhor, pai
 stereotype	estereótipo, estereotipar
 sterile	estéril
 stride	passo, caminhar
@@ -4056,7 +4016,6 @@ filler	enchimento
 haze	névoa
 hitch	contratempo, engatar, pegar carona
 hitched|past	engatou, pegou carona
-lavish	luxuoso, generoso
 medic	paramédico, médico
 misguided	equivocado
 muster	reunir, convocar
@@ -4095,7 +4054,6 @@ obituary	obituário
 qualifier	eliminatória
 confidently	com confiança
 tremendously	enormemente
-ripple	ondulação, onda
 spacious	espaçoso
 substantive	substancial
 trojan	cavalo de troia
@@ -4136,7 +4094,6 @@ sly	astuto, malicioso
 smiley	carinha sorridente, sorridente
 snoop	bisbilhotar, enxerido
 stylist	estilista, cabeleireiro
-barrage	bombardeio, enxurrada
 brilliance	brilho, genialidade
 classified|past	classificou, sigiloso, confidencial
 counterfeit	falsificado, falsificar, falsificação
@@ -4355,7 +4312,6 @@ afloat	flutuando, à tona
 canine	canino
 dashboard	painel, painel de controle
 disdain	desdém, desprezar
-disdained|past	desdenhou
 disgraceful	vergonhoso
 eerie	sinistro
 fling	arremessar, caso
@@ -4407,7 +4363,6 @@ gunmen	atiradores
 hinge	dobradiça
 manic	frenético, maníaco
 manifold	múltiplo
-mellow	suave, sereno
 miscarriage	aborto espontâneo
 mojo	pique
 nip	beliscar, dar um pulo, gole
@@ -4587,7 +4542,6 @@ impulsive	impulsivo
 injure	machucar
 invoice	fatura, faturar
 literate	alfabetizado, letrado
-mutiny	motim
 outweigh	superar
 parsley	salsinha
 picket	piquete, estaca
@@ -4716,7 +4670,6 @@ thumbnail	miniatura, unha do polegar
 unmarked	sem identificação
 volley	voleio, rajada
 waive	dispensar, renunciar a
-waived|past	dispensou, renunciou
 wavy	ondulado
 whirlwind	redemoinho, turbilhão, relâmpago
 arsenic	arsênico
@@ -4880,7 +4833,6 @@ moulding	moldagem, moldura
 nutty	maluco, com sabor de nozes
 perverse	perverso
 plume	pena, coluna
-plump	rechonchudo, carnudo
 raffle	rifa, rifar
 recoil	recuo, recuar
 resonate	ressoar, tocar
@@ -4935,7 +4887,6 @@ unbeatable	imbatível
 bouncy	saltitante, elástico
 canteen	cantina, cantil
 cavalier	displicente, cavaleiro
-chauffeur	motorista particular
 circulate	circular, distribuir
 circulated|past	circulou, distribuiu
 croft	sítio
@@ -4998,7 +4949,6 @@ bombshell	bomba, mulher estonteante
 chore	tarefa
 circumvent	contornar
 curvy	curvilíneo, sinuoso
-drizzle	garoa, chuviscar, regar
 drizzled|past	garoou, regou
 embankment	aterro, dique
 entice	atrair
@@ -5085,7 +5035,6 @@ allotment	cota, horta comunitária
 astray	desencaminhado, perdido
 blacklist	lista negra, colocar na lista negra
 blacklisted|past	colocou na lista negra, na lista negra
-blunder	gafe, erro grave
 chaser	perseguidor, bebida de acompanhamento
 commotion	alvoroço
 concierge	porteiro
@@ -5166,7 +5115,6 @@ exhaled|past	expirou
 fives	cincos
 flurry	rajada, agitação
 galore	em abundância
-glimmer	brilho fraco, lampejo
 gully	ravina
 handball	handebol, mão na bola
 hijack	sequestrar, sequestro
@@ -5222,7 +5170,6 @@ plunder	saquear
 rebuke	repreender, repreensão
 reliever	alívio, analgésico
 rouse	acordar, despertar, incitar
-roused|past	despertou, provocou, estimulou
 sampler	amostra
 slowdown	desaceleração, operação tartaruga
 snitch	dedo-duro, delatar
@@ -5294,7 +5241,6 @@ huddle	aglomerar-se, reunião rápida
 huddled|past	aglomerou-se
 irritate	irritar
 jive	papo furado
-lull	ninar, pausa
 lullaby	canção de ninar
 pry	bisbilhotar, forçar
 pried|past	bisbilhotou, forçou
@@ -5331,7 +5277,6 @@ planar	plano
 purposeful	determinado, intencional
 rascal	patife, danado
 shank	canela, haste
-sledge	trenó, marreta
 squeaky	rangente, esganiçado
 steamship	navio a vapor
 telecast|past	transmitiu, transmitido
@@ -5345,7 +5290,6 @@ virgo	Virgem
 yawn	bocejar, bocejo
 aloe	babosa
 aquarius	Aquário
-brim	borda, aba
 clipper	cortador, veleiro
 corral	curral, encurralar
 deliberation	deliberação, reflexão
@@ -5398,7 +5342,6 @@ flax	linho, linhaça
 fractional	fracionário, mínimo
 hiss	sibilar, chiado
 impediment	obstáculo, distúrbio
-masquerade	baile de máscaras, disfarce
 minion	lacaio
 morn	manhã
 overcast|past	nublado
@@ -5488,7 +5431,6 @@ ticker	painel de cotações, faixa de notícias
 toil	labuta, labutar
 toot	buzinada, buzinar
 tasteless	sem sabor, de mau gosto
-twig	graveto
 undetected	não detectado
 varnish	envernizar, verniz
 antagonistic	hostil
@@ -5618,7 +5560,6 @@ foregone|past	renunciado, previsível
 frontage	fachada
 goof	bobo, gafe, errar
 grandad	vovô
-hoot	pio, gargalhada
 infrequent	infrequente
 juggernaut	gigante, jamanta
 pointed|past	apontou, pontudo
@@ -5965,15 +5906,11 @@ bereaved	enlutado
 misconceived	equivocado, mal concebido, concebeu mal
 known|past	conhecido
 completed|past	completou, completado
-graded|past	avaliou
-circled|past	rodeou, rodeado
-patched|past	remendou
 abstracted|past	abstraiu
 peppered|past	apimentou
 pitied|past	teve pena de
 lounged|past	relaxou
 blunted|past	atenuou
-spotlit|past	iluminado
 breezed|past	passou com facilidade
 persuaded|past	persuadiu, persuadido
 modified|past	modificou, modificado
@@ -5981,7 +5918,6 @@ notified|past	notificou, notificado
 greased|past	untou, untado
 lumped|past	agrupou
 chronicled|past	relatou
-crusted|past	formou crosta
 hustled|past	apressou
 idled|past	ficou parado
 freelanced|past	trabalhou como freelancer
@@ -6053,3 +5989,276 @@ sass	atrevimento, retrucar
 sassed|past	retrucou
 senatorial	do Senado
 shimmer	cintilar, brilho
+evidence	prova, evidenciar
+reached|past	alcançou, chegou a, contatou
+drawn|past	desenhado, puxado, empatado
+graded|past	classificou, avaliou
+suited|past	combinou com, conveio, adequado
+mess	bagunça, bagunçar
+circled|past	circulou
+patched|past	consertou
+blank	em branco, lacuna, dar branco
+cowed|past	intimidado
+pepper	pimenta, pimentão, apimentar
+plug	plugue, tampa, conectar
+thunder	trovão, trovejar
+sandwiched|past	espremido
+rap	rap, cantar rap
+rapped|past	cantou rap
+rage	fúria, enfurecer-se
+pine	pinheiro, pinho, sentir saudade
+pined|past	sentiu saudade
+riot	tumulto, amotinar-se
+bud	broto, botão, brotar
+pale	pálido, claro, empalidecer
+blanket	cobertor, cobrir
+ink	tinta, assinar
+nest	ninho, fazer ninho
+nested|past	fez ninho
+compacted|past	compactado
+pulse	pulso, pulsar
+streaked|past	riscado
+fouled|past	cometeu falta
+savage	selvagem, atacar
+slim	magro, mínimo, emagrecer
+spam	lixo eletrônico, enviar spam
+collared|past	com colarinho
+differed|past	foi diferente, discordou
+fork	garfo, bifurcação, bifurcar
+headline	manchete, encabeçar
+laddered|past	desfiado
+mob	multidão, máfia, cercar
+orbit	órbita, orbitar
+void	vazio, anular
+floured|past	enfarinhado
+needle	agulha, provocar
+scout	escoteiro, olheiro, explorar
+pirate	pirata, piratear
+pirated|past	pirateou, pirateado
+skirt	saia, contornar
+trek	caminhada, caminhar
+triumph	triunfo, triunfar
+pencilled|past	escrito a lápis
+purse	bolsa, carteira, franzir
+bundled|past	incluído
+crane	guindaste, grou, esticar
+mint	menta, bala de menta, cunhar
+balloon	balão, inflar
+dope	droga, idiota, drogar
+doped|past	drogou, drogado
+fog	névoa, embaçar
+gesture	gesto, gesticular
+racked|past	atormentado
+shepherd	pastor, guiar
+shuttle	transporte, ônibus espacial, transportar
+snacked|past	beliscou
+spotlight	holofote, destaque, destacar
+spotlit|past	iluminado
+vault	cofre, saltar
+broker	corretor, negociar
+sour	azedo, rabugento, azedar
+spoon	colher, colocar com colher
+spooned|past	colocou com colher
+breeze	brisa, moleza, passar com facilidade
+curtained|past	com cortinas
+referee	árbitro, apitar
+bait	isca, provocar
+baited|past	provocou
+rimmed|past	com aro
+spiral	espiral, disparar
+spiralled|past	disparou
+bracketed|past	entre parênteses
+elbow	cotovelo, acotovelar
+elbowed|past	acotovelou
+gel	gel, entrosar-se
+gelled|past	entrosou-se
+heeled|past	de salto
+cube	cubo, cortar em cubos
+remedied|past	corrigiu
+glimpse	vislumbre, avistar
+glimpsed|past	avistou
+tempered|past	moderou, temperado
+awed|past	maravilhado
+crow	corvo, cantar
+backpack	mochila, viajar de mochila
+foam	espuma, espumar
+parody	paródia, parodiar
+herd	rebanho, conduzir
+herded|past	conduziu
+twitched|past	tremeu
+dwarf	anão, ofuscar
+dwarfed|past	ofuscou
+mesh	malha, combinar
+meshed|past	combinou
+perfumed|past	perfumado
+grooved|past	com ranhuras
+bankrupt	falido, levar à falência
+bankrupted|past	levou à falência
+hose	mangueira, molhar com mangueira
+hosed|past	molhou com mangueira
+resembled|past	pareceu-se com
+caption	legenda, legendar
+knot	nó, dar um nó
+knotted|past	deu um nó
+lust	luxúria, desejo, cobiçar
+cork	cortiça, rolha, tampar
+corked|past	tampou
+lump	caroço, pedaço, agrupar
+chronicle	crônica, relatar
+crusted|past	incrustado
+hustle	agitação, apressar
+idle	ocioso, ficar parado
+feathered|past	emplumado
+troop	tropa, marchar
+wallpaper	papel de parede, forrar
+freelance	freelancer, trabalhar como freelancer
+honeymoon	lua de mel, passar a lua de mel
+honeymooned|past	passou a lua de mel
+crested|past	com crista
+duel	duelo, duelar
+graffitied|past	pichado
+cache	esconderijo, armazenar em cache
+cached|past	armazenou em cache
+fax	fax, enviar por fax
+barbecued|past	fez churrasco, assado na churrasqueira
+plateau	planalto, platô, estabilizar-se
+benchmark	referência, comparar
+climax	clímax, culminar
+muddied|past	enlameado
+quarry	pedreira, presa, extrair
+availed|past	valeu-se
+buff	fã, musculoso, polir
+lumber	madeira, andar pesadamente
+ribbed|past	canelado
+sponge	esponja, limpar com esponja
+orphan	órfão, deixar órfão
+prostitute	prostituta, prostituir
+shampoo	xampu, lavar com xampu
+trumpet	trompete, proclamar
+cloaked|past	envolto
+cratered|past	cheio de crateras
+waterproofed|past	impermeabilizado
+pooed|past	fez cocô
+brawl	briga, brigar
+numb	dormente, entorpecido, entorpecer
+robed|past	vestido de toga
+parachute	paraquedas, saltar de paraquedas
+shovelled|past	tirou com pá
+fingerprint	impressão digital, coletar impressões
+parrot	papagaio, repetir
+paw	pata, arranhar
+pawed|past	arranhou
+punt	chute, chutar, apostar
+punted|past	chutou, apostou
+shuttered|past	fechado
+cascaded|past	caiu em cascata
+leash	guia, prender
+garland	grinalda, guirlanda
+martyr	mártir, martirizar
+subordinate	subordinado, inferior, subordinar
+berth	beliche, ancoradouro, atracar
+timetabled|past	programado
+torpedo	torpedo, torpedear
+grit	areia grossa, garra, ranger
+sire	senhor, pai, gerar
+cosplay	cosplay, fantasiar-se
+lavish	luxuoso, generoso, cobrir de
+lavished|past	cobriu de
+ripple	ondulação, onda, ondular
+gorged|past	devorou
+barrage	bombardeio, enxurrada, bombardear
+waltz	valsa, valsar
+contoured|past	anatômico
+fleece	lã, extorquir
+masterminded|past	arquitetou
+conjectured|past	supôs
+libel	difamação, difamar
+disdained|past	desprezou
+dabbed|past	tocou de leve
+mellow	suave, sereno, acalmar-se
+mellowed|past	acalmou-se
+silhouetted|past	recortado
+slug	lesma, socar
+incurred|past	incorreu em
+zippered|past	com zíper
+upscale	sofisticado, ampliar
+mutiny	motim, amotinar-se
+brooded|past	remoeu
+hoe	enxada, capinar
+leached|past	infiltrou-se
+snare	armadilha, prender
+blight	praga, arruinar
+blighted|past	arruinou, degradado
+bulged|past	estufou
+kayak	caiaque, remar
+waived|past	dispensou, renunciou a
+budged|past	moveu-se, cedeu
+compost	composto orgânico, fazer compostagem
+composted|past	fez compostagem
+fended|past	virou-se
+skateboard	skate, andar de skate
+detour	desvio, desviar
+caricature	caricatura, caricaturar
+plumed|past	emplumado
+plump	rechonchudo, carnudo, afofar
+plumped|past	afofou
+raffled|past	rifou
+slanted|past	inclinado, tendencioso
+snowball	bola de neve, crescer
+snowballed|past	cresceu
+chauffeur	motorista particular, levar
+chauffeured|past	levou
+desolated|past	desolado
+hamstrung|past	de mãos atadas
+drizzle	garoa, garoar, regar
+putt	tacada leve, dar tacada leve
+jinxed|past	deu azar
+blunder	gafe, erro grave, errar feio
+blundered|past	errou feio
+grubbed|past	cavou
+glimmer	brilho fraco, lampejo, cintilar
+glimmered|past	cintilou
+revelled|past	deleitou-se, festejou
+rutted|past	esburacado
+shipwrecked|past	náufrago
+burrowed|past	cavou
+clasped|past	apertou
+gust	rajada, soprar
+roused|past	acordou, despertou, incitou
+remitted|past	enviou
+cocooned|past	envolto
+lull	ninar, pausa, acalmar
+lulled|past	ninou, acalmou
+bootlegged|past	pirateado, contrabandeado
+brined|past	em salmoura
+holster	coldre, guardar
+holstered|past	guardou
+hunch	palpite, curvar
+hunched|past	curvado, curvou
+sledge	trenó, marreta, andar de trenó
+sledged|past	andou de trenó
+brim	borda, aba, transbordar
+hoofed|past	com cascos
+asterisked|past	com asterisco
+masquerade	baile de máscaras, disfarce, fingir ser
+masqueraded|past	fingiu ser
+bookmarked|past	salvou nos favoritos
+ebbed|past	diminuiu
+scrabbled|past	vasculhou
+stalemated|past	em impasse
+winch	guincho, içar
+winched|past	içou
+blot	mancha, manchar
+precluded|past	impossibilitou
+snookered|past	encurralado
+twig	graveto, perceber
+twigged|past	percebeu
+blistered|past	com bolhas
+bugger	droga, desgraçado
+buggered|past	quebrado, exausto
+buoy	boia, animar
+hoot	pio, gargalhada, piar
+hooted|past	piou, buzinou
+incarnate	encarnado, encarnar
+mushed|past	amassado
+lob	lançar

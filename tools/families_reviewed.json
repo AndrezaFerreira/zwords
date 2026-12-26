@@ -25752,7 +25752,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "participle added; added messing|ing (messing around)"
+  "notes": "participle added; added messing|ing (messing around)",
+  "sub": "bagunçar (desarrumar)"
  },
  {
   "id": 639,
@@ -38697,7 +38698,7 @@
     ],
     [
      "suited|past",
-     "combinou · combinado"
+     "combinou com"
     ]
    ],
    "subst": [
@@ -40237,7 +40238,7 @@
    "pref": []
   },
   "notes": "peppered pt apimentou",
-  "sub": "pimentão (legume)"
+  "sub": "pimentão (legume) · apimentar (temperar)"
  },
  {
   "id": 1034,
@@ -40303,7 +40304,7 @@
    ]
   },
   "notes": "participle added",
-  "sub": "tampa (ralo)"
+  "sub": "tampa (ralo) · conectar (na tomada)"
  },
  {
   "id": 1036,
@@ -40416,7 +40417,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed thundery (rare); added thunderstorm (in list)"
+  "notes": "removed thundery (rare); added thunderstorm (in list)",
+  "sub": "trovejar (tempestade)"
  },
  {
   "id": 1039,
@@ -41220,7 +41222,8 @@
     ]
    ]
   },
-  "notes": "removed outrage/outrageous (false relatives: from Latin ultra, not rage); added enraged"
+  "notes": "removed outrage/outrageous (false relatives: from Latin ultra, not rage); added enraged",
+  "sub": "enfurecer-se (ficar furioso)"
  },
  {
   "id": 1063,
@@ -41887,7 +41890,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed riotous (rare)"
+  "notes": "removed riotous (rare)",
+  "sub": "amotinar-se (fazer tumulto)"
  },
  {
   "id": 1082,
@@ -42648,7 +42652,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "assinar (contrato)"
  },
  {
   "id": 1103,
@@ -43096,7 +43101,7 @@
     ],
     [
      "streaked|past",
-     "riscou"
+     "riscado"
     ]
    ],
    "subst": [],
@@ -43594,6 +43599,10 @@
     ]
    ],
    "subst": [
+    [
+     "savage",
+     "atacar (com violência)"
+    ],
     [
      "savagery",
      "selvageria"
@@ -44109,7 +44118,7 @@
     ],
     [
      "differed|past",
-     "diferiu"
+     "foi diferente"
     ]
    ],
    "subst": [
@@ -44297,7 +44306,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "encabeçar (show)"
  },
  {
   "id": 1148,
@@ -44439,7 +44449,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "moved orbital to adj"
+  "notes": "moved orbital to adj",
+  "sub": "orbitar (girar em volta)"
  },
  {
   "id": 1152,
@@ -47101,7 +47112,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed piratical (rare); added piracy (in list)"
+  "notes": "removed piratical (rare); added piracy (in list)",
+  "sub": "piratear (copiar ilegalmente)"
  },
  {
   "id": 1226,
@@ -47181,7 +47193,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed underskirt (rare); added miniskirt (in vocab)"
+  "notes": "removed underskirt (rare); added miniskirt (in vocab)",
+  "sub": "contornar (dar a volta)"
  },
  {
   "id": 1228,
@@ -47331,7 +47344,8 @@
    ],
    "pref": []
   },
-  "notes": "head pt triunfo; added triumphantly"
+  "notes": "head pt triunfo; added triumphantly",
+  "sub": "triunfar (vencer)"
  },
  {
   "id": 1232,
@@ -49090,7 +49104,7 @@
    "pref": []
   },
   "notes": "removed minted (coin sense, different word); minty moved to adj; added peppermint",
-  "sub": "bala de menta (doce)"
+  "sub": "bala de menta (doce) · cunhar (moedas)"
  },
  {
   "id": 1283,
@@ -49430,7 +49444,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "inflar (aumentar muito)"
  },
  {
   "id": 1293,
@@ -49585,7 +49600,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "embaçar (vidro, óculos)"
  },
  {
   "id": 1297,
@@ -49747,7 +49763,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "guiar (conduzir pessoas)"
  },
  {
   "id": 1301,
@@ -49784,7 +49801,7 @@
    "pref": []
   },
   "notes": "spotlit pt: iluminou · iluminado (literal sense, distinct from spotlighted)",
-  "sub": "destaque (atenção)"
+  "sub": "destaque (atenção) · destacar (pôr em evidência)"
  },
  {
   "id": 1302,
@@ -49897,6 +49914,10 @@
     ]
    ],
    "subst": [
+    [
+     "broker",
+     "negociar (acordo)"
+    ],
     [
      "brokerage",
      "corretora (empresa)"
@@ -50374,7 +50395,12 @@
      "azedou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "sour",
+     "azedar (estragar, piorar)"
+    ]
+   ],
    "adj": [],
    "adv": [
     [
@@ -50833,7 +50859,7 @@
    "pref": []
   },
   "notes": "removed breeziness (rare); breezed pt fixed to its real use (breeze through)",
-  "sub": "moleza (algo fácil)"
+  "sub": "moleza (algo fácil) · passar com facilidade (sem esforço)"
  },
  {
   "id": 1332,
@@ -52613,7 +52639,7 @@
     ],
     [
      "remedied|past",
-     "remediou"
+     "corrigiu"
     ]
    ],
    "subst": [],
@@ -53057,7 +53083,7 @@
     ],
     [
      "tempered|past",
-     "temperou"
+     "moderou"
     ]
    ],
    "subst": [
@@ -53188,7 +53214,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed crew|past (archaic; crew = tripulação is a different word); added crowbar (in vocab, crow + bar)"
+  "notes": "removed crew|past (archaic; crew = tripulação is a different word); added crowbar (in vocab, crow + bar)",
+  "sub": "cantar (galo)"
  },
  {
   "id": 1400,
@@ -53898,7 +53925,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "viajar de mochila (viagem)"
  },
  {
   "id": 1420,
@@ -54125,7 +54153,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "espumar (fazer espuma)"
  },
  {
   "id": 1426,
@@ -54573,7 +54602,7 @@
     ],
     [
      "herded|past",
-     "pastoreou"
+     "conduziu"
     ]
    ],
    "subst": [
@@ -54586,7 +54615,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "conduzir (em grupo)"
  },
  {
   "id": 1439,
@@ -55887,7 +55917,7 @@
     ],
     [
      "resembled|past",
-     "pareceu-se"
+     "pareceu-se com"
     ]
    ],
    "subst": [
@@ -56389,7 +56419,7 @@
     ],
     [
      "knotted|past",
-     "amarrou"
+     "deu um nó"
     ]
    ],
    "subst": [],
@@ -56402,7 +56432,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "dar um nó (em corda)"
  },
  {
   "id": 1493,
@@ -56440,7 +56471,7 @@
    "pref": []
   },
   "notes": "removed lusty and lustily (rare, different sense)",
-  "sub": "desejo (ânsia)"
+  "sub": "desejo (ânsia) · cobiçar (desejar muito)"
  },
  {
   "id": 1494,
@@ -56721,7 +56752,7 @@
     ],
     [
      "corked|past",
-     "arrolhou · arrolhado"
+     "tampou"
     ]
    ],
    "subst": [
@@ -56740,7 +56771,7 @@
    ]
   },
   "notes": "added corkscrew (in list); head pt gives both everyday meanings",
-  "sub": "rolha (garrafa)"
+  "sub": "rolha (garrafa) · tampar (com rolha)"
  },
  {
   "id": 1503,
@@ -56928,7 +56959,7 @@
    "pref": []
   },
   "notes": "lumped = lump together (agrupou); lumpy = with lumps",
-  "sub": "pedaço (bloco)"
+  "sub": "pedaço (bloco) · agrupar (juntar)"
  },
  {
   "id": 1508,
@@ -57258,7 +57289,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "chronicled = relatou (registrou)"
+  "notes": "chronicled = relatou (registrou)",
+  "sub": "relatar (narrar fatos)"
  },
  {
   "id": 1517,
@@ -57475,7 +57507,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "hustled = apressou (main sense), not empurrou"
+  "notes": "hustled = apressou (main sense), not empurrou",
+  "sub": "apressar (levar às pressas)"
  },
  {
   "id": 1523,
@@ -57502,7 +57535,12 @@
      "ficou parado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "idle",
+     "ficar parado (motor ligado)"
+    ]
+   ],
    "adj": [],
    "adv": [
     [
@@ -57741,7 +57779,7 @@
     ],
     [
      "feathered|past",
-     "emplumou"
+     "emplumado"
     ]
    ],
    "subst": [],
@@ -57972,7 +58010,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed troopship (rare); added trooper"
+  "notes": "removed troopship (rare); added trooper",
+  "sub": "marchar (ir em grupo)"
  },
  {
   "id": 1537,
@@ -58115,6 +58154,10 @@
     ]
    ],
    "subst": [
+    [
+     "freelance",
+     "trabalhar como freelancer (por conta própria)"
+    ],
     [
      "freelancer",
      "autônomo"
@@ -61279,7 +61322,7 @@
     ],
     [
      "availed|past",
-     "aproveitou"
+     "valeu-se"
     ]
    ],
    "subst": [
@@ -61679,7 +61722,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed sponginess and sponger (rare)"
+  "notes": "removed sponginess and sponger (rare)",
+  "sub": "limpar com esponja (esfregar)"
  },
  {
   "id": 1645,
@@ -61859,7 +61903,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "deixar órfão (perda dos pais)"
  },
  {
   "id": 1650,
@@ -61896,7 +61941,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "prostituir (vender-se)"
  },
  {
   "id": 1651,
@@ -62027,7 +62073,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "proclamar (anunciar com orgulho)"
  },
  {
   "id": 1654,
@@ -65500,7 +65547,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "fingerprinting pt changed to avoid same text as head"
+  "notes": "fingerprinting pt changed to avoid same text as head",
+  "sub": "coletar impressões (polícia)"
  },
  {
   "id": 1753,
@@ -66412,7 +66460,8 @@
     ]
    ]
   },
-  "notes": "clarified leashed pt"
+  "notes": "clarified leashed pt",
+  "sub": "prender (na guia)"
  },
  {
   "id": 1780,
@@ -66553,6 +66602,10 @@
     ]
    ],
    "subst": [
+    [
+     "martyr",
+     "martirizar (matar pela fé)"
+    ],
     [
      "martyrdom",
      "martírio"
@@ -67513,7 +67566,7 @@
    "pref": []
   },
   "notes": "removed grittiness (rare)",
-  "sub": "garra (determinação)"
+  "sub": "garra (determinação) · ranger (os dentes)"
  },
  {
   "id": 1813,
@@ -69783,7 +69836,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "fleeced pt: the verb means overcharge or swindle, not just steal"
+  "notes": "fleeced pt: the verb means overcharge or swindle, not just steal",
+  "sub": "extorquir (cobrar demais)"
  },
  {
   "id": 1878,
@@ -69984,7 +70038,7 @@
     ],
     [
      "conjectured|past",
-     "conjeturou"
+     "supôs"
     ]
    ],
    "subst": [],
@@ -70492,7 +70546,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "past gets participle"
+  "notes": "past gets participle",
+  "sub": "difamar (publicar mentiras)"
  },
  {
   "id": 1898,
@@ -71466,7 +71521,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt covers both senses (slugged/slugger from slug = hit); added sluggish (in vocab)"
+  "notes": "head pt covers both senses (slugged/slugger from slug = hit); added sluggish (in vocab)",
+  "sub": "socar (golpear)"
  },
  {
   "id": 1928,
@@ -73150,7 +73206,8 @@
     ]
    ]
   },
-  "notes": "unchanged; pt refined"
+  "notes": "unchanged; pt refined",
+  "sub": "prender (em armadilha)"
  },
  {
   "id": 1978,
@@ -74073,7 +74130,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added skateboarder (not in vocab); skater is used elsewhere"
+  "notes": "added skateboarder (not in vocab); skater is used elsewhere",
+  "sub": "andar de skate (esporte)"
  },
  {
   "id": 2005,
@@ -74485,7 +74543,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "caricaturar (exagerar)"
  },
  {
   "id": 2017,
@@ -75678,7 +75737,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "pt tidied"
+  "notes": "pt tidied",
+  "sub": "garoar (chover fino)"
  },
  {
   "id": 2053,
@@ -75822,7 +75882,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "pt tidied"
+  "notes": "pt tidied",
+  "sub": "dar tacada leve (golfe)"
  },
  {
   "id": 2057,
@@ -76430,7 +76491,7 @@
     ],
     [
      "grubbed|past",
-     "escavou"
+     "cavou"
     ]
    ],
    "subst": [],
@@ -76949,7 +77010,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": ""
+  "notes": "",
+  "sub": "soprar (em rajadas)"
  },
  {
   "id": 2089,
@@ -77545,7 +77607,7 @@
     ],
     [
      "remitted|past",
-     "remeteu · remetido"
+     "enviou"
     ]
    ],
    "subst": [
@@ -78177,7 +78239,7 @@
    "pref": []
   },
   "notes": "added brimming (brimming with, common); brimmed pt fixed",
-  "sub": "aba (chapéu)"
+  "sub": "aba (chapéu) · transbordar (estar cheio)"
  },
  {
   "id": 2127,
@@ -78952,7 +79014,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt gives noun and verb; added participle"
+  "notes": "head pt gives noun and verb; added participle",
+  "sub": "manchar (sujar)"
  },
  {
   "id": 2150,
@@ -79719,7 +79782,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "buoyed means lifted/encouraged, not boiou"
+  "notes": "buoyed means lifted/encouraged, not boiou",
+  "sub": "animar (dar ânimo)"
  },
  {
   "id": 2173,
@@ -80009,6 +80073,10 @@
    ],
    "subst": [
     [
+     "incarnate",
+     "encarnar (personificar)"
+    ],
+    [
      "incarnation",
      "encarnação"
     ]
@@ -80213,7 +80281,8 @@
     ]
    ]
   },
-  "notes": "head pt was wrong ('determinar'); added unfasten"
+  "notes": "head pt was wrong ('determinar'); added unfasten",
+  "sub": "apertar (cinto)"
  },
  {
   "id": 2187,
@@ -80297,8 +80366,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "sassed: 'retrucou' less ambiguous than 'respondeu'",
-  "sub": "retrucar (responder com atrevimento)"
+  "notes": "sassed: 'retrucou' less ambiguous than 'respondeu'"
  },
  {
   "id": 2189,
@@ -88526,7 +88594,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added participle"
+  "notes": "added participle",
+  "sub": "materializar-se (aparecer)"
  },
  {
   "id": 2432,
