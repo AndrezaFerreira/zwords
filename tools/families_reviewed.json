@@ -19090,7 +19090,7 @@
     ],
     [
      "ringtone",
-     "toque (celular)"
+     "toque de celular"
     ]
    ],
    "adj": [],
@@ -35413,7 +35413,7 @@
     ],
     [
      "maturation",
-     "maturação"
+     "amadurecimento"
     ]
    ],
    "adj": [
@@ -46576,7 +46576,7 @@
    "adj": [
     [
      "precautionary",
-     "preventivo"
+     "de precaução"
     ],
     [
      "cautionary",
@@ -57885,7 +57885,7 @@
     ],
     [
      "retriever",
-     "retriever (cão)"
+     "cão de caça"
     ]
    ],
    "adj": [
@@ -88489,7 +88489,7 @@
  {
   "id": 2431,
   "head": "materialise",
-  "pt": "materializar-se",
+  "pt": "concretizar-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -88504,10 +88504,14 @@
     ],
     [
      "materialised|past",
-     "materializou · materializado"
+     "concretizou-se"
     ]
    ],
    "subst": [
+    [
+     "materialise",
+     "materializar-se (aparecer)"
+    ],
     [
      "materialisation",
      "materialização"
@@ -91190,7 +91194,7 @@
    "subst": [
     [
      "ailment",
-     "doença · mal"
+     "doença"
     ]
    ],
    "adj": [
