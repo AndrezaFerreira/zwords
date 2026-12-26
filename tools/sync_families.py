@@ -58,9 +58,26 @@ def clean_family(f):
     for g in f["groups"].values():
         for e in g: e[1] = clean(e[1])
 for f in fams: clean_family(f)
+# decisions from the family audit that the list must not undo (harmony, grey line, removed or moved entries)
+OVP = os.path.join(R, "tools", "family_overrides.json")
+OV = json.load(open(OVP)) if os.path.exists(OVP) else {}
+def apply_ov(f, o):
+    if "pt" in o: f["pt"] = o["pt"]
+    if "sub" in o:
+        if o["sub"]: f["sub"] = o["sub"]
+        else: f.pop("sub", None)
+    gone = {tuple(x) for x in o.get("removed", [])}
+    for g in f["groups"]:
+        f["groups"][g] = [e for e in f["groups"][g] if (g, e[0]) not in gone]
+    for key, lab in o.get("members", {}).items():
+        g, w = key.split(":", 1)
+        for e in f["groups"].get(g, []):
+            if e[0] == w: e[1] = lab
 for f in fams:
     if f.get("drop"): continue
     h = f["head"]
+    o = OV.get(h, {})
+    locked = {k.split(":", 1)[1] for k in o.get("members", {})}
     if h in row and senses(h):
         S = senses(h)
         main = S[0][0]
@@ -89,7 +106,7 @@ for f in fams:
     for g, entries in f["groups"].items():
         for e in entries:
             w = e[0].split("|")[0]
-            if w not in row or (w == h and g != "pref"): continue
+            if w not in row or (w == h and g != "pref") or e[0] in locked: continue
             if g == "conj":
                 if "|" in e[0] and e[0].split("|")[1] in ("s", "ing"): continue
                 v = verb_item(w)
@@ -104,6 +121,7 @@ for f in fams:
             pick = S[0][0] if want is None else next((l for l, c in S if c == want), None)
             if pick and bare(pick) != bare(e[1]):
                 log.append((h, g + " " + w, e[1], pick)); e[1] = pick
+    if o: apply_ov(f, o)
 if not DRY: json.dump(fams, open(SRC, "w"), ensure_ascii=False, indent=1)
 for x in log: print(" | ".join(x))
 print("families sync changes", len(log))

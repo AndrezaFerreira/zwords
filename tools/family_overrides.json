@@ -1,0 +1,2707 @@
+{
+ "get": {
+  "removed": [
+   [
+    "conj",
+    "gotten|past"
+   ]
+  ]
+ },
+ "good": {
+  "removed": [
+   [
+    "adv",
+    "good"
+   ]
+  ]
+ },
+ "know": {
+  "members": {
+   "conj:known|past": "conhecido"
+  }
+ },
+ "think": {
+  "members": {
+   "subst:thought": "pensamento"
+  }
+ },
+ "need": {
+  "members": {
+   "adj:needless": "desnecessário"
+  }
+ },
+ "right": {
+  "members": {
+   "subst:right": "direito"
+  }
+ },
+ "take": {
+  "removed": [
+   [
+    "subst",
+    "taker"
+   ]
+  ]
+ },
+ "long": {
+  "removed": [
+   [
+    "conj",
+    "longed|past"
+   ],
+   [
+    "subst",
+    "long"
+   ]
+  ],
+  "members": {
+   "conj:lengthened|past": "alongou · alongado"
+  }
+ },
+ "state": {
+  "removed": [
+   [
+    "adj",
+    "state"
+   ]
+  ],
+  "sub": "estado (unidade política)"
+ },
+ "game": {
+  "removed": [
+   [
+    "adj",
+    "game"
+   ]
+  ],
+  "sub": "partida (disputa)"
+ },
+ "sure": {
+  "pt": "certo",
+  "sub": "claro (resposta)"
+ },
+ "second": {
+  "sub": "",
+  "members": {
+   "subst:second": "segundo (tempo)"
+  }
+ },
+ "public": {
+  "members": {
+   "subst:publicity": "publicidade",
+   "conj:publicise": "divulgar",
+   "conj:publicises|s": "divulga",
+   "conj:publicising|ing": "divulgando",
+   "conj:publicised|past": "divulgou · divulgado"
+  }
+ },
+ "change": {
+  "members": {
+   "subst:change": "mudança"
+  }
+ },
+ "mean": {
+  "members": {
+   "adj:meaningless": "sem sentido"
+  }
+ },
+ "black": {
+  "removed": [
+   [
+    "conj",
+    "blacked|past"
+   ]
+  ],
+  "members": {
+   "conj:blackened|past": "escureceu · escurecido"
+  }
+ },
+ "health": {
+  "members": {
+   "subst:healthcare": "assistência médica"
+  }
+ },
+ "able": {
+  "members": {
+   "subst:ability": "capacidade"
+  }
+ },
+ "court": {
+  "members": {
+   "subst:courtroom": "sala do tribunal"
+  }
+ },
+ "hand": {
+  "removed": [
+   [
+    "pref",
+    "forehand"
+   ]
+  ]
+ },
+ "level": {
+  "removed": [
+   [
+    "subst",
+    "leveller"
+   ]
+  ]
+ },
+ "true": {
+  "sub": ""
+ },
+ "win": {
+  "members": {
+   "subst:winner": "ganhador"
+  }
+ },
+ "matter": {
+  "removed": [
+   [
+    "pref",
+    "antimatter"
+   ]
+  ]
+ },
+ "pretty": {
+  "pt": "bonito"
+ },
+ "close": {
+  "removed": [
+   [
+    "subst",
+    "close"
+   ]
+  ],
+  "members": {
+   "adj:close": "próximo (íntimo)"
+  }
+ },
+ "special": {
+  "members": {
+   "conj:specialised|past": "especializou-se · especializado"
+  }
+ },
+ "short": {
+  "removed": [
+   [
+    "subst",
+    "short"
+   ]
+  ],
+  "sub": "baixo (estatura)"
+ },
+ "report": {
+  "removed": [
+   [
+    "pref",
+    "misreport"
+   ]
+  ]
+ },
+ "check": {
+  "members": {
+   "subst:check": "verificação"
+  }
+ },
+ "form": {
+  "removed": [
+   [
+    "subst",
+    "deformation"
+   ]
+  ]
+ },
+ "art": {
+  "removed": [
+   [
+    "adj",
+    "arty"
+   ]
+  ]
+ },
+ "easy": {
+  "members": {
+   "adj:uneasy": "preocupado"
+  }
+ },
+ "march": {
+  "pt": "marcha",
+  "removed": [
+   [
+    "subst",
+    "march"
+   ]
+  ]
+ },
+ "cut": {
+  "removed": [
+   [
+    "subst",
+    "cutting"
+   ]
+  ]
+ },
+ "lead": {
+  "removed": [
+   [
+    "subst",
+    "lead"
+   ]
+  ]
+ },
+ "likely": {
+  "pt": "provável",
+  "members": {
+   "adv:likely": "provavelmente"
+  }
+ },
+ "interest": {
+  "members": {
+   "adj:interested": "interessado"
+  }
+ },
+ "worth": {
+  "removed": [
+   [
+    "conj",
+    "worth"
+   ],
+   [
+    "conj",
+    "worths|s"
+   ],
+   [
+    "conj",
+    "worthing|ing"
+   ],
+   [
+    "conj",
+    "worthed|past"
+   ]
+  ],
+  "pt": "valor"
+ },
+ "ground": {
+  "members": {
+   "subst:background": "fundo (plano de fundo)"
+  }
+ },
+ "sound": {
+  "members": {
+   "subst:soundtrack": "trilha sonora"
+  }
+ },
+ "complete": {
+  "members": {
+   "conj:completed|past": "completou · completado"
+  }
+ },
+ "stage": {
+  "members": {
+   "adv:backstage": "nos bastidores"
+  }
+ },
+ "enjoy": {
+  "sub": ""
+ },
+ "code": {
+  "removed": [
+   [
+    "conj",
+    "codify"
+   ],
+   [
+    "conj",
+    "codifies|s"
+   ],
+   [
+    "conj",
+    "codifying|ing"
+   ]
+  ]
+ },
+ "legal": {
+  "pt": "legal (permitido por lei)",
+  "sub": "jurídico (do direito)"
+ },
+ "sign": {
+  "removed": [
+   [
+    "conj",
+    "signify"
+   ],
+   [
+    "conj",
+    "signifies|s"
+   ],
+   [
+    "conj",
+    "signifying|ing"
+   ]
+  ]
+ },
+ "die": {
+  "removed": [
+   [
+    "subst",
+    "die"
+   ]
+  ]
+ },
+ "hospital": {
+  "members": {
+   "subst:hospitalisation": "hospitalização"
+  }
+ },
+ "success": {
+  "members": {
+   "conj:succeeded|past": "teve sucesso"
+  }
+ },
+ "pass": {
+  "members": {
+   "subst:password": "senha"
+  }
+ },
+ "dark": {
+  "removed": [
+   [
+    "subst",
+    "dark"
+   ]
+  ],
+  "sub": "sombrio (pesado, triste)"
+ },
+ "straight": {
+  "removed": [
+   [
+    "subst",
+    "straight"
+   ]
+  ],
+  "members": {
+   "adv:straight": "direto (sem desvio)"
+  }
+ },
+ "rock": {
+  "sub": "rock (música)"
+ },
+ "peace": {
+  "members": {
+   "adv:peacefully": "pacificamente"
+  }
+ },
+ "fair": {
+  "removed": [
+   [
+    "subst",
+    "fair"
+   ]
+  ]
+ },
+ "link": {
+  "members": {
+   "conj:link": "conectar"
+  }
+ },
+ "positive": {
+  "removed": [
+   [
+    "subst",
+    "positive"
+   ]
+  ],
+  "sub": "certo (com certeza)"
+ },
+ "agree": {
+  "members": {
+   "subst:disagreement": "discordância"
+  }
+ },
+ "search": {
+  "removed": [
+   [
+    "subst",
+    "researcher"
+   ]
+  ],
+  "members": {
+   "pref:researcher": "pesquisador"
+  }
+ },
+ "claim": {
+  "removed": [
+   [
+    "subst",
+    "disclaimer"
+   ]
+  ],
+  "members": {
+   "pref:disclaimer": "aviso legal",
+   "subst:claim": "afirmação"
+  }
+ },
+ "fit": {
+  "removed": [
+   [
+    "subst",
+    "fit"
+   ]
+  ],
+  "members": {
+   "adj:fit": "em forma"
+  }
+ },
+ "physical": {
+  "removed": [
+   [
+    "subst",
+    "physicality"
+   ]
+  ],
+  "members": {
+   "subst:physics": "física"
+  }
+ },
+ "dance": {
+  "members": {
+   "subst:dancer": "dançarino"
+  }
+ },
+ "secret": {
+  "pt": "secreto",
+  "members": {
+   "subst:secret": "segredo"
+  },
+  "removed": [
+   [
+    "adj",
+    "secret"
+   ]
+  ]
+ },
+ "direct": {
+  "members": {
+   "conj:direct": "dirigir"
+  }
+ },
+ "dream": {
+  "sub": ""
+ },
+ "luck": {
+  "members": {
+   "adv:unluckily": "por azar"
+  }
+ },
+ "sweet": {
+  "sub": "fofo (gracioso)",
+  "members": {
+   "subst:sweet": "doce (bala)"
+  }
+ },
+ "nation": {
+  "members": {
+   "subst:nationalisation": "estatização"
+  }
+ },
+ "sick": {
+  "removed": [
+   [
+    "subst",
+    "sick"
+   ]
+  ],
+  "sub": "enjoado (náusea) · farto (de)"
+ },
+ "coast": {
+  "removed": [
+   [
+    "subst",
+    "coaster"
+   ]
+  ],
+  "members": {
+   "subst:coastline": "litoral"
+  }
+ },
+ "foot": {
+  "removed": [
+   [
+    "adv",
+    "underfoot"
+   ]
+  ]
+ },
+ "heat": {
+  "members": {
+   "conj:heats|s": "aquece",
+   "conj:heating|ing": "aquecendo",
+   "conj:heated|past": "aqueceu · aquecido"
+  }
+ },
+ "accept": {
+  "removed": [
+   [
+    "subst",
+    "acceptability"
+   ]
+  ]
+ },
+ "worry": {
+  "members": {
+   "adj:worried": "preocupado"
+  }
+ },
+ "scale": {
+  "removed": [
+   [
+    "subst",
+    "scalability"
+   ]
+  ]
+ },
+ "score": {
+  "sub": ""
+ },
+ "fund": {
+  "members": {
+   "subst:fundraiser": "evento beneficente"
+  }
+ },
+ "profile": {
+  "removed": [
+   [
+    "subst",
+    "profiling"
+   ]
+  ]
+ },
+ "supply": {
+  "members": {
+   "subst:supply": "fornecimento"
+  }
+ },
+ "waste": {
+  "removed": [
+   [
+    "subst",
+    "wastage"
+   ]
+  ]
+ },
+ "grade": {
+  "members": {
+   "conj:grade": "avaliar (dar nota)",
+   "conj:graded|past": "avaliou"
+  }
+ },
+ "stone": {
+  "members": {
+   "conj:stones|s": "apedreja",
+   "conj:stoning|ing": "apedrejando"
+  }
+ },
+ "wild": {
+  "removed": [
+   [
+    "subst",
+    "wild"
+   ]
+  ],
+  "sub": "louco (agitado)"
+ },
+ "camp": {
+  "members": {
+   "subst:camping": "camping (atividade)",
+   "subst:campsite": "área de camping"
+  }
+ },
+ "correct": {
+  "sub": ""
+ },
+ "aware": {
+  "pt": "consciente"
+ },
+ "require": {
+  "members": {
+   "subst:requirement": "exigência"
+  }
+ },
+ "shut": {
+  "removed": [
+   [
+    "adj",
+    "shut"
+   ]
+  ]
+ },
+ "wood": {
+  "removed": [
+   [
+    "adj",
+    "woody"
+   ]
+  ]
+ },
+ "patient": {
+  "sub": "",
+  "members": {
+   "subst:patient": "paciente (doente)"
+  }
+ },
+ "stick": {
+  "sub": ""
+ },
+ "develop": {
+  "members": {
+   "adj:undeveloped": "não desenvolvido"
+  }
+ },
+ "roll": {
+  "members": {
+   "subst:roller": "rolo (ferramenta)"
+  }
+ },
+ "shoot": {
+  "members": {
+   "subst:shot": "tiro"
+  }
+ },
+ "solid": {
+  "removed": [
+   [
+    "subst",
+    "solid"
+   ]
+  ],
+  "sub": "firme (resistente)"
+ },
+ "stress": {
+  "members": {
+   "adj:stressed": "estressado"
+  }
+ },
+ "rain": {
+  "members": {
+   "subst:rainbow": "arco-íris"
+  }
+ },
+ "appropriate": {
+  "members": {
+   "adj:inappropriate": "inapropriado",
+   "adv:appropriately": "apropriadamente",
+   "adv:inappropriately": "de forma inapropriada"
+  }
+ },
+ "teach": {
+  "removed": [
+   [
+    "adj",
+    "teachable"
+   ]
+  ]
+ },
+ "abuse": {
+  "members": {
+   "conj:abuse": "abusar",
+   "conj:abused|past": "abusou"
+  }
+ },
+ "pack": {
+  "members": {
+   "pref:unpack": "desfazer as malas"
+  }
+ },
+ "advance": {
+  "members": {
+   "adj:advanced": "avançado"
+  }
+ },
+ "cook": {
+  "removed": [
+   [
+    "subst",
+    "cookery"
+   ]
+  ]
+ },
+ "escape": {
+  "removed": [
+   [
+    "adj",
+    "escapist"
+   ]
+  ]
+ },
+ "essential": {
+  "members": {
+   "adv:essentially": "essencialmente"
+  }
+ },
+ "fail": {
+  "members": {
+   "subst:failure": "falha"
+  }
+ },
+ "recommend": {
+  "members": {
+   "subst:recommendation": "recomendação"
+  }
+ },
+ "switch": {
+  "sub": ""
+ },
+ "plot": {
+  "removed": [
+   [
+    "subst",
+    "plotter"
+   ]
+  ]
+ },
+ "diet": {
+  "members": {
+   "conj:dieted|past": "fez dieta"
+  }
+ },
+ "fruit": {
+  "members": {
+   "adj:fruitful": "frutífero (proveitoso)"
+  }
+ },
+ "excuse": {
+  "members": {
+   "adj:inexcusable": "indesculpável"
+  }
+ },
+ "ban": {
+  "members": {
+   "conj:bans|s": "proíbe"
+  }
+ },
+ "circle": {
+  "sub": "roda (grupo)",
+  "members": {
+   "conj:circle": "rodear",
+   "conj:circled|past": "rodeou · rodeado"
+  }
+ },
+ "hide": {
+  "removed": [
+   [
+    "subst",
+    "hide"
+   ]
+  ]
+ },
+ "manage": {
+  "members": {
+   "pref:mismanage": "gerenciar mal"
+  }
+ },
+ "lift": {
+  "sub": "",
+  "members": {
+   "subst:lift": "elevador (prédio)"
+  }
+ },
+ "finger": {
+  "members": {
+   "subst:fingerprint": "impressão digital"
+  }
+ },
+ "sharp": {
+  "removed": [
+   [
+    "subst",
+    "sharp"
+   ]
+  ],
+  "members": {
+   "adv:sharp": "em ponto (hora)"
+  }
+ },
+ "bound": {
+  "removed": [
+   [
+    "conj",
+    "bound"
+   ],
+   [
+    "conj",
+    "bounds|s"
+   ],
+   [
+    "conj",
+    "bounding|ing"
+   ],
+   [
+    "conj",
+    "bounded|past"
+   ]
+  ]
+ },
+ "qualified": {
+  "sub": ""
+ },
+ "compare": {
+  "members": {
+   "adv:comparatively": "comparativamente"
+  }
+ },
+ "custom": {
+  "members": {
+   "adj:customary": "costumeiro"
+  }
+ },
+ "pace": {
+  "sub": ""
+ },
+ "engage": {
+  "members": {
+   "adj:engaged": "noivo"
+  }
+ },
+ "discount": {
+  "removed": [
+   [
+    "subst",
+    "discounter"
+   ]
+  ]
+ },
+ "knock": {
+  "removed": [
+   [
+    "subst",
+    "knocker"
+   ]
+  ]
+ },
+ "rob": {
+  "members": {
+   "subst:robbery": "assalto",
+   "subst:robber": "assaltante"
+  }
+ },
+ "sequence": {
+  "removed": [
+   [
+    "subst",
+    "sequencer"
+   ]
+  ]
+ },
+ "tear": {
+  "removed": [
+   [
+    "subst",
+    "tear"
+   ],
+   [
+    "adj",
+    "tearful"
+   ]
+  ]
+ },
+ "sum": {
+  "removed": [
+   [
+    "conj",
+    "summarising|ing"
+   ]
+  ],
+  "members": {
+   "conj:summarising|ing": "resumindo",
+   "conj:summarised|past": "resumiu · resumido"
+  }
+ },
+ "alert": {
+  "pt": "atento",
+  "members": {
+   "subst:alert": "alerta (aviso)"
+  }
+ },
+ "courage": {
+  "members": {
+   "pref:encourage": "encorajar",
+   "adj:encouraging": "encorajador",
+   "subst:encouragement": "encorajamento",
+   "pref:encouragement": "encorajamento"
+  },
+  "removed": [
+   [
+    "subst",
+    "encouragement"
+   ]
+  ]
+ },
+ "pound": {
+  "pt": "libra (moeda)"
+ },
+ "define": {
+  "members": {
+   "adv:definitely": "com certeza"
+  }
+ },
+ "seal": {
+  "removed": [
+   [
+    "subst",
+    "sealant"
+   ]
+  ]
+ },
+ "slide": {
+  "sub": "",
+  "members": {
+   "subst:slide": "escorregador (brinquedo)"
+  }
+ },
+ "alarm": {
+  "members": {
+   "conj:alarm": "alarmar (assustar)"
+  },
+  "sub": "despertador (relógio)"
+ },
+ "globe": {
+  "members": {
+   "adv:globally": "globalmente"
+  }
+ },
+ "mature": {
+  "removed": [
+   [
+    "subst",
+    "immaturity"
+   ]
+  ],
+  "members": {
+   "pref:immaturity": "imaturidade"
+  }
+ },
+ "slip": {
+  "removed": [
+   [
+    "subst",
+    "slippage"
+   ]
+  ]
+ },
+ "submit": {
+  "members": {
+   "subst:submission": "envio (de documento)"
+  }
+ },
+ "margin": {
+  "pt": "margem (borda)"
+ },
+ "clip": {
+  "pt": "clipe (de papel)"
+ },
+ "instrument": {
+  "pt": "instrumento (musical)"
+ },
+ "vary": {
+  "removed": [
+   [
+    "subst",
+    "variance"
+   ]
+  ]
+ },
+ "deposit": {
+  "removed": [
+   [
+    "subst",
+    "depositor"
+   ]
+  ]
+ },
+ "gather": {
+  "members": {
+   "conj:gathers|s": "reúne"
+  }
+ },
+ "relate": {
+  "members": {
+   "conj:related|past": "relacionou",
+   "adj:related": "relacionado"
+  }
+ },
+ "burden": {
+  "removed": [
+   [
+    "pref",
+    "overburden"
+   ]
+  ]
+ },
+ "climb": {
+  "members": {
+   "subst:climb": "subida"
+  }
+ },
+ "twist": {
+  "members": {
+   "conj:twisted|past": "torceu · torcido"
+  }
+ },
+ "advocate": {
+  "pt": "defender",
+  "sub": "",
+  "members": {
+   "subst:advocate": "defensor"
+  }
+ },
+ "poet": {
+  "removed": [
+   [
+    "subst",
+    "poetess"
+   ]
+  ]
+ },
+ "bug": {
+  "sub": "defeito (erro de programa)"
+ },
+ "loyal": {
+  "pt": "leal",
+  "removed": [
+   [
+    "subst",
+    "disloyalty"
+   ]
+  ],
+  "members": {
+   "pref:disloyalty": "deslealdade"
+  }
+ },
+ "patch": {
+  "members": {
+   "conj:patch": "remendar",
+   "conj:patched|past": "remendou"
+  }
+ },
+ "distant": {
+  "pt": "distante (longe)"
+ },
+ "trace": {
+  "members": {
+   "adj:untraceable": "impossível de rastrear"
+  }
+ },
+ "acknowledge": {
+  "pt": "reconhecer (dar crédito)"
+ },
+ "examine": {
+  "members": {
+   "subst:exam": "prova (escola)",
+   "subst:examination": "exame"
+  }
+ },
+ "partial": {
+  "removed": [
+   [
+    "subst",
+    "impartiality"
+   ]
+  ],
+  "members": {
+   "pref:impartiality": "imparcialidade"
+  }
+ },
+ "resolve": {
+  "members": {
+   "subst:resolution": "resolução"
+  }
+ },
+ "counsel": {
+  "members": {
+   "conj:counselled|past": "aconselhou"
+  }
+ },
+ "exhibit": {
+  "members": {
+   "subst:exhibit": "peça exposta"
+  }
+ },
+ "inform": {
+  "removed": [
+   [
+    "adj",
+    "informational"
+   ]
+  ],
+  "members": {
+   "subst:informer": "delator"
+  }
+ },
+ "abstract": {
+  "sub": "",
+  "members": {
+   "subst:abstract": "resumo (de artigo)",
+   "conj:abstracted|past": "abstraiu"
+  }
+ },
+ "awake": {
+  "removed": [
+   [
+    "conj",
+    "awakening|ing"
+   ]
+  ],
+  "members": {
+   "conj:awakening|ing": "despertando",
+   "conj:awakened|past": "despertou"
+  }
+ },
+ "lean": {
+  "sub": "apoiar-se (encostar)"
+ },
+ "organ": {
+  "pt": "órgão (do corpo)"
+ },
+ "pepper": {
+  "members": {
+   "conj:peppered|past": "apimentou"
+  }
+ },
+ "sweat": {
+  "pt": "suar",
+  "sub": "",
+  "members": {
+   "subst:sweat": "suor"
+  }
+ },
+ "precise": {
+  "members": {
+   "adv:precisely": "precisamente"
+  }
+ },
+ "drum": {
+  "sub": ""
+ },
+ "rage": {
+  "pt": "fúria"
+ },
+ "approve": {
+  "members": {
+   "pref:disapprove": "desaprovar"
+  }
+ },
+ "console": {
+  "removed": [
+   [
+    "subst",
+    "console"
+   ]
+  ]
+ },
+ "freak": {
+  "sub": "fanático (por algo)",
+  "members": {
+   "adj:freak": "incomum"
+  }
+ },
+ "poison": {
+  "sub": ""
+ },
+ "adjust": {
+  "sub": "adaptar-se (acostumar-se)"
+ },
+ "assure": {
+  "members": {
+   "pref:reassure": "tranquilizar"
+  }
+ },
+ "demon": {
+  "members": {
+   "adj:demonic": "demoníaco"
+  }
+ },
+ "accomplish": {
+  "members": {
+   "subst:accomplishment": "realização"
+  }
+ },
+ "alter": {
+  "members": {
+   "subst:alteration": "alteração"
+  }
+ },
+ "detect": {
+  "members": {
+   "adj:undetected": "não detectado"
+  }
+ },
+ "dip": {
+  "removed": [
+   [
+    "subst",
+    "dipper"
+   ]
+  ]
+ },
+ "rhythm": {
+  "members": {
+   "adj:rhythmic": "rítmico"
+  }
+ },
+ "bust": {
+  "removed": [
+   [
+    "subst",
+    "bust"
+   ],
+   [
+    "subst",
+    "buster"
+   ]
+  ],
+  "members": {
+   "adj:bust": "falido (empresa)"
+  }
+ },
+ "sponsor": {
+  "pt": "patrocinar",
+  "sub": "",
+  "members": {
+   "subst:sponsor": "patrocinador"
+  }
+ },
+ "cease": {
+  "members": {
+   "adj:ceaseless": "incessante"
+  }
+ },
+ "differ": {
+  "members": {
+   "adv:differently": "de forma diferente"
+  }
+ },
+ "harvest": {
+  "sub": ""
+ },
+ "tin": {
+  "members": {
+   "conj:tinned|past": "enlatou · enlatado"
+  }
+ },
+ "accommodate": {
+  "members": {
+   "subst:accommodation": "acomodação"
+  }
+ },
+ "anchor": {
+  "members": {
+   "conj:anchor": "ancorar"
+  },
+  "sub": "apresentador (de telejornal)"
+ },
+ "slam": {
+  "removed": [
+   [
+    "subst",
+    "slammer"
+   ]
+  ],
+  "sub": "criticar (duramente)"
+ },
+ "tire": {
+  "members": {
+   "adj:tiresome": "maçante"
+  }
+ },
+ "behave": {
+  "pt": "comportar-se",
+  "sub": "",
+  "members": {
+   "conj:behaved|past": "comportou-se"
+  }
+ },
+ "evident": {
+  "pt": "evidente"
+ },
+ "propose": {
+  "pt": "propor",
+  "members": {
+   "conj:proposed|past": "propôs"
+  }
+ },
+ "hazard": {
+  "pt": "perigo"
+ },
+ "pity": {
+  "members": {
+   "conj:pitied|past": "teve pena de"
+  }
+ },
+ "caution": {
+  "members": {
+   "adj:cautious": "cauteloso"
+  }
+ },
+ "delight": {
+  "members": {
+   "adj:delightful": "encantador"
+  }
+ },
+ "fortune": {
+  "members": {
+   "adj:fortunate": "afortunado"
+  }
+ },
+ "triumph": {
+  "pt": "triunfo"
+ },
+ "distress": {
+  "members": {
+   "conj:distress": "angustiar",
+   "conj:distressed|past": "angustiou"
+  }
+ },
+ "punish": {
+  "members": {
+   "subst:punishment": "punição"
+  }
+ },
+ "tense": {
+  "removed": [
+   [
+    "adj",
+    "tense"
+   ]
+  ],
+  "members": {
+   "subst:tense": "tempo verbal (gramática)"
+  }
+ },
+ "float": {
+  "sub": ""
+ },
+ "lynch": {
+  "members": {
+   "conj:lynching|ing": "linchando",
+   "subst:lynching": "linchamento"
+  }
+ },
+ "dial": {
+  "sub": "",
+  "members": {
+   "subst:dial": "mostrador (relógio)"
+  }
+ },
+ "mentor": {
+  "sub": "",
+  "members": {
+   "conj:mentoring|ing": "orientando"
+  }
+ },
+ "norm": {
+  "pt": "norma"
+ },
+ "occupy": {
+  "members": {
+   "subst:occupation": "ocupação"
+  }
+ },
+ "exceed": {
+  "pt": "exceder",
+  "members": {
+   "conj:exceeds|s": "excede"
+  }
+ },
+ "lounge": {
+  "members": {
+   "conj:lounged|past": "relaxou"
+  }
+ },
+ "polite": {
+  "members": {
+   "adj:impolite": "mal-educado"
+  }
+ },
+ "wax": {
+  "sub": "",
+  "members": {
+   "conj:wax": "encerar"
+  }
+ },
+ "paste": {
+  "sub": "",
+  "members": {
+   "subst:paste": "pasta (massa)"
+  }
+ },
+ "blunt": {
+  "members": {
+   "conj:blunts|s": "atenua",
+   "conj:blunting|ing": "atenuando",
+   "conj:blunted|past": "atenuou"
+  }
+ },
+ "fog": {
+  "members": {
+   "adj:foggy": "enevoado"
+  }
+ },
+ "spotlight": {
+  "members": {
+   "conj:spotlit|past": "iluminado"
+  }
+ },
+ "immense": {
+  "pt": "imenso"
+ },
+ "terrace": {
+  "removed": [
+   [
+    "subst",
+    "terracing"
+   ]
+  ]
+ },
+ "dominate": {
+  "removed": [
+   [
+    "subst",
+    "dominion"
+   ]
+  ]
+ },
+ "roast": {
+  "removed": [
+   [
+    "adj",
+    "roast"
+   ]
+  ],
+  "members": {
+   "subst:roast": "assado (prato)"
+  }
+ },
+ "swallow": {
+  "removed": [
+   [
+    "subst",
+    "swallow"
+   ]
+  ]
+ },
+ "zip": {
+  "pt": "fechar o zíper",
+  "sub": "compactar (arquivo)"
+ },
+ "antique": {
+  "pt": "antiguidade (objeto)",
+  "sub": "",
+  "members": {
+   "adj:antique": "antigo (de época)"
+  }
+ },
+ "breeze": {
+  "members": {
+   "conj:breezed|past": "passou com facilidade"
+  }
+ },
+ "testify": {
+  "members": {
+   "subst:testimony": "testemunho"
+  }
+ },
+ "imply": {
+  "members": {
+   "subst:implication": "implicação"
+  }
+ },
+ "statute": {
+  "removed": [
+   [
+    "adv",
+    "statutorily"
+   ]
+  ]
+ },
+ "deliberate": {
+  "removed": [
+   [
+    "adj",
+    "deliberative"
+   ]
+  ]
+ },
+ "persuade": {
+  "pt": "persuadir",
+  "members": {
+   "conj:persuaded|past": "persuadiu · persuadido"
+  }
+ },
+ "remedy": {
+  "members": {
+   "conj:remedy": "remediar (corrigir)"
+  }
+ },
+ "exhaust": {
+  "members": {
+   "adj:exhausting": "cansativo",
+   "conj:exhausted|past": "esgotou · exausto"
+  }
+ },
+ "reluctant": {
+  "members": {
+   "subst:reluctance": "relutância"
+  }
+ },
+ "sympathy": {
+  "pt": "compaixão (pena)"
+ },
+ "crow": {
+  "members": {
+   "conj:crow": "cantar (galo)"
+  }
+ },
+ "glue": {
+  "sub": ""
+ },
+ "cautious": {
+  "pt": "cauteloso",
+  "members": {
+   "subst:caution": "cautela"
+  }
+ },
+ "modify": {
+  "pt": "modificar",
+  "members": {
+   "conj:modified|past": "modificou · modificado"
+  }
+ },
+ "compensate": {
+  "members": {
+   "subst:compensation": "compensação"
+  }
+ },
+ "crawl": {
+  "removed": [
+   [
+    "subst",
+    "crawler"
+   ]
+  ]
+ },
+ "relieve": {
+  "removed": [
+   [
+    "subst",
+    "reliever"
+   ]
+  ]
+ },
+ "notify": {
+  "pt": "notificar",
+  "members": {
+   "conj:notifies|s": "notifica",
+   "conj:notifying|ing": "notificando",
+   "conj:notified|past": "notificou · notificado"
+  }
+ },
+ "shrink": {
+  "sub": "",
+  "members": {
+   "subst:shrink": "psiquiatra (informal)"
+  }
+ },
+ "troll": {
+  "members": {
+   "subst:troll": "troll (internet)"
+  }
+ },
+ "brace": {
+  "pt": "aparelho (dentes)"
+ },
+ "feasible": {
+  "members": {
+   "adj:infeasible": "inviável"
+  }
+ },
+ "grease": {
+  "members": {
+   "conj:greased|past": "untou · untado"
+  }
+ },
+ "thrill": {
+  "members": {
+   "conj:thrilled|past": "emocionou · emocionado"
+  }
+ },
+ "volatile": {
+  "removed": [
+   [
+    "adj",
+    "nonvolatile"
+   ]
+  ]
+ },
+ "digest": {
+  "removed": [
+   [
+    "subst",
+    "indigestion"
+   ]
+  ],
+  "members": {
+   "pref:indigestion": "indigestão"
+  }
+ },
+ "distract": {
+  "members": {
+   "conj:distracted|past": "distraiu · distraído"
+  }
+ },
+ "lump": {
+  "members": {
+   "conj:lumped|past": "agrupou"
+  }
+ },
+ "apprentice": {
+  "members": {
+   "conj:apprentice": "ser aprendiz"
+  }
+ },
+ "chronicle": {
+  "members": {
+   "conj:chronicled|past": "relatou"
+  }
+ },
+ "crust": {
+  "members": {
+   "conj:crusted|past": "formou crosta"
+  }
+ },
+ "gaze": {
+  "pt": "fitar",
+  "sub": "",
+  "members": {
+   "subst:gaze": "olhar fixo"
+  }
+ },
+ "hustle": {
+  "members": {
+   "conj:hustled|past": "apressou"
+  }
+ },
+ "idle": {
+  "members": {
+   "conj:idled|past": "ficou parado"
+  }
+ },
+ "overlap": {
+  "pt": "sobrepor-se",
+  "sub": "coincidir (horário)",
+  "members": {
+   "conj:overlapped|past": "sobrepôs-se · coincidiu"
+  }
+ },
+ "scrub": {
+  "members": {
+   "subst:scrub": "esfoliante (pele)"
+  }
+ },
+ "freelance": {
+  "members": {
+   "conj:freelanced|past": "trabalhou como freelancer"
+  }
+ },
+ "staple": {
+  "members": {
+   "adj:staple": "básico (essencial)"
+  }
+ },
+ "confuse": {
+  "members": {
+   "conj:confused|past": "confundiu · confuso"
+  }
+ },
+ "disappoint": {
+  "members": {
+   "conj:disappointed|past": "decepcionou · decepcionado"
+  }
+ },
+ "sane": {
+  "removed": [
+   [
+    "subst",
+    "insanity"
+   ]
+  ],
+  "members": {
+   "pref:insanity": "loucura"
+  }
+ },
+ "stimulate": {
+  "members": {
+   "subst:stimulation": "estimulação"
+  }
+ },
+ "mute": {
+  "pt": "mudo",
+  "removed": [
+   [
+    "subst",
+    "mute"
+   ]
+  ]
+ },
+ "oxide": {
+  "removed": [
+   [
+    "subst",
+    "antioxidant"
+   ],
+   [
+    "subst",
+    "dioxide"
+   ]
+  ],
+  "members": {
+   "pref:antioxidant": "antioxidante",
+   "pref:dioxide": "dióxido"
+  }
+ },
+ "dread": {
+  "members": {
+   "conj:dreaded|past": "teve medo de · temido"
+  }
+ },
+ "plausible": {
+  "members": {
+   "adj:implausible": "implausível"
+  }
+ },
+ "comprise": {
+  "members": {
+   "conj:comprised|past": "incluiu · composto"
+  }
+ },
+ "fertile": {
+  "removed": [
+   [
+    "subst",
+    "infertility"
+   ]
+  ],
+  "members": {
+   "pref:infertility": "infertilidade"
+  }
+ },
+ "fuss": {
+  "members": {
+   "conj:fussed|past": "criou caso"
+  }
+ },
+ "humane": {
+  "pt": "humano (compassivo)"
+ },
+ "disgust": {
+  "members": {
+   "conj:disgusted|past": "enojou · enojado"
+  }
+ },
+ "attain": {
+  "members": {
+   "adj:unattainable": "inalcançável"
+  }
+ },
+ "abide": {
+  "members": {
+   "conj:abided|past": "tolerou"
+  }
+ },
+ "browse": {
+  "removed": [
+   [
+    "subst",
+    "browse"
+   ]
+  ],
+  "sub": "navegar (internet)"
+ },
+ "congratulate": {
+  "pt": "parabenizar",
+  "members": {
+   "conj:congratulated|past": "parabenizou",
+   "adj:congratulatory": "de parabéns"
+  }
+ },
+ "orphan": {
+  "members": {
+   "conj:orphan": "deixar órfão",
+   "conj:orphans|s": "deixa órfão",
+   "conj:orphaning|ing": "deixando órfão",
+   "conj:orphaned|past": "deixou órfão"
+  }
+ },
+ "tolerate": {
+  "removed": [
+   [
+    "subst",
+    "intolerance"
+   ]
+  ],
+  "members": {
+   "pref:intolerance": "intolerância"
+  }
+ },
+ "satisfy": {
+  "members": {
+   "adj:satisfying": "gratificante",
+   "pref:dissatisfaction": "insatisfação"
+  },
+  "removed": [
+   [
+    "subst",
+    "dissatisfaction"
+   ]
+  ]
+ },
+ "clap": {
+  "pt": "bater palmas",
+  "sub": "",
+  "members": {
+   "conj:clapped|past": "bateu palmas"
+  }
+ },
+ "mitigate": {
+  "pt": "atenuar",
+  "members": {
+   "conj:mitigated|past": "atenuou"
+  }
+ },
+ "conform": {
+  "pt": "adaptar-se",
+  "sub": "estar de acordo com (regras)",
+  "members": {
+   "conj:conformed|past": "adaptou-se"
+  }
+ },
+ "plaster": {
+  "members": {
+   "subst:plasterer": "gesseiro"
+  }
+ },
+ "vulgar": {
+  "pt": "vulgar"
+ },
+ "flirt": {
+  "sub": "",
+  "members": {
+   "subst:flirt": "paquerador (pessoa)"
+  }
+ },
+ "collaborate": {
+  "pt": "colaborar",
+  "members": {
+   "conj:collaborated|past": "colaborou"
+  }
+ },
+ "derive": {
+  "pt": "derivar",
+  "members": {
+   "conj:derived|past": "derivou · tirou"
+  }
+ },
+ "prohibit": {
+  "members": {
+   "conj:prohibits|s": "proíbe"
+  }
+ },
+ "deter": {
+  "members": {
+   "subst:deterrent": "fator de dissuasão"
+  }
+ },
+ "aspire": {
+  "removed": [
+   [
+    "subst",
+    "aspirant"
+   ]
+  ]
+ },
+ "leash": {
+  "pt": "guia (de cachorro)",
+  "members": {
+   "conj:leashed|past": "prendeu (na guia)",
+   "pref:unleash": "desencadear (liberar)"
+  }
+ },
+ "annoy": {
+  "members": {
+   "subst:annoyance": "irritação"
+  }
+ },
+ "compose": {
+  "pt": "compor",
+  "sub": "escrever (texto)",
+  "members": {
+   "conj:composes|s": "compõe",
+   "conj:composed|past": "compôs · escreveu"
+  }
+ },
+ "stalk": {
+  "removed": [
+   [
+    "subst",
+    "stalk"
+   ]
+  ]
+ },
+ "stink": {
+  "sub": "",
+  "members": {
+   "subst:stink": "fedor (mau cheiro)"
+  }
+ },
+ "mould": {
+  "pt": "molde"
+ },
+ "quake": {
+  "pt": "tremor (de terra)"
+ },
+ "steward": {
+  "removed": [
+   [
+    "conj",
+    "steward"
+   ],
+   [
+    "subst",
+    "steward"
+   ]
+  ],
+  "sub": "administrador (de propriedade)",
+  "members": {
+   "subst:stewardess": "comissária de bordo"
+  }
+ },
+ "sturdy": {
+  "pt": "robusto",
+  "sub": "",
+  "members": {
+   "adv:sturdily": "de forma robusta"
+  }
+ },
+ "divert": {
+  "members": {
+   "subst:diversion": "desvio"
+  }
+ },
+ "depict": {
+  "members": {
+   "subst:depiction": "retrato (representação)"
+  }
+ },
+ "prudent": {
+  "pt": "prudente"
+ },
+ "sow": {
+  "removed": [
+   [
+    "subst",
+    "sow"
+   ]
+  ]
+ },
+ "discredit": {
+  "sub": "",
+  "members": {
+   "subst:discredit": "descrédito"
+  }
+ },
+ "fleece": {
+  "members": {
+   "conj:fleeced|past": "extorquiu"
+  }
+ },
+ "palate": {
+  "removed": [
+   [
+    "conj",
+    "palate"
+   ],
+   [
+    "conj",
+    "palates|s"
+   ],
+   [
+    "conj",
+    "palating|ing"
+   ],
+   [
+    "conj",
+    "palated|past"
+   ]
+  ],
+  "sub": "paladar (gosto)"
+ },
+ "loom": {
+  "sub": ""
+ },
+ "slander": {
+  "pt": "caluniar"
+ },
+ "disdain": {
+  "members": {
+   "conj:disdain": "desdenhar",
+   "conj:disdained|past": "desdenhou"
+  }
+ },
+ "inhabit": {
+  "members": {
+   "subst:inhabitant": "habitante"
+  }
+ },
+ "nip": {
+  "members": {
+   "subst:nip": "beliscão"
+  }
+ },
+ "pious": {
+  "pt": "piedoso"
+ },
+ "reassure": {
+  "members": {
+   "subst:reassurance": "conforto (palavras de apoio)"
+  }
+ },
+ "starch": {
+  "members": {
+   "adj:starchy": "rico em amido"
+  }
+ },
+ "excite": {
+  "members": {
+   "adj:excited": "empolgado",
+   "adv:excitedly": "com empolgação"
+  }
+ },
+ "compel": {
+  "pt": "obrigar",
+  "members": {
+   "conj:compelled|past": "obrigou · obrigado"
+  }
+ },
+ "shabby": {
+  "members": {
+   "adv:shabbily": "de forma desleixada"
+  }
+ },
+ "flatter": {
+  "sub": "favorecer (aparência)"
+ },
+ "fret": {
+  "removed": [
+   [
+    "subst",
+    "fret"
+   ]
+  ]
+ },
+ "restrain": {
+  "members": {
+   "subst:restraint": "contenção (autocontrole)"
+  }
+ },
+ "feeble": {
+  "members": {
+   "adv:feebly": "fracamente"
+  }
+ },
+ "tramp": {
+  "members": {
+   "conj:tramped|past": "caminhou"
+  }
+ },
+ "trot": {
+  "members": {
+   "conj:trotted|past": "andou a trote",
+   "subst:trotter": "pé de porco"
+  }
+ },
+ "defer": {
+  "sub": "acatar (ceder a alguém)"
+ },
+ "fluff": {
+  "members": {
+   "conj:fluffed|past": "afofou"
+  }
+ },
+ "redo": {
+  "removed": [
+   [
+    "conj",
+    "re-does|s"
+   ]
+  ],
+  "members": {
+   "conj:redoes|s": "refaz"
+  }
+ },
+ "foresee": {
+  "members": {
+   "subst:foresight": "visão de futuro"
+  }
+ },
+ "circulate": {
+  "removed": [
+   [
+    "conj",
+    "circulate"
+   ]
+  ],
+  "sub": "distribuir (documento)"
+ },
+ "embody": {
+  "pt": "personificar",
+  "sub": "incorporar (incluir)",
+  "members": {
+   "conj:embodied|past": "personificou"
+  }
+ },
+ "grate": {
+  "removed": [
+   [
+    "subst",
+    "grate"
+   ]
+  ]
+ },
+ "drizzle": {
+  "members": {
+   "conj:drizzle": "garoar (chover fino)",
+   "conj:drizzled|past": "garoou"
+  }
+ },
+ "putt": {
+  "members": {
+   "conj:putted|past": "deu tacada leve"
+  }
+ },
+ "pluck": {
+  "pt": "arrancar",
+  "members": {
+   "conj:plucked|past": "arrancou"
+  }
+ },
+ "disapprove": {
+  "members": {
+   "subst:disapproval": "desaprovação"
+  }
+ },
+ "resolute": {
+  "pt": "determinado",
+  "members": {
+   "adv:resolutely": "com determinação"
+  }
+ },
+ "impeach": {
+  "pt": "fazer o impeachment de",
+  "members": {
+   "conj:impeached|past": "fez o impeachment de"
+  }
+ },
+ "deduct": {
+  "pt": "deduzir",
+  "members": {
+   "conj:deducted|past": "deduziu · deduzido"
+  }
+ },
+ "irritate": {
+  "sub": ""
+ },
+ "mime": {
+  "members": {
+   "conj:mimed|past": "fez mímica"
+  },
+  "removed": [
+   [
+    "conj",
+    "mimicing|ing"
+   ]
+  ]
+ },
+ "solicit": {
+  "pt": "solicitar",
+  "members": {
+   "conj:solicited|past": "solicitou"
+  }
+ },
+ "alienate": {
+  "pt": "alienar",
+  "members": {
+   "conj:alienated|past": "alienou"
+  }
+ },
+ "disseminate": {
+  "pt": "disseminar",
+  "members": {
+   "conj:disseminated|past": "disseminou"
+  }
+ },
+ "jailbreak": {
+  "members": {
+   "conj:jailbroke|past": "desbloqueou (celular)"
+  }
+ },
+ "retract": {
+  "members": {
+   "conj:retracted|past": "retraiu · retraído"
+  }
+ },
+ "graze": {
+  "members": {
+   "conj:grazed|past": "pastou · ralado"
+  }
+ },
+ "juggle": {
+  "members": {
+   "conj:juggled|past": "fez malabarismo"
+  }
+ },
+ "inflate": {
+  "pt": "inflar",
+  "sub": "",
+  "members": {
+   "conj:inflated|past": "inflou · inflado"
+  }
+ },
+ "legislate": {
+  "members": {
+   "subst:legislature": "poder legislativo"
+  }
+ },
+ "buoy": {
+  "members": {
+   "conj:buoyed|past": "animou"
+  }
+ },
+ "fluctuate": {
+  "members": {
+   "conj:fluctuates|s": "oscila"
+  }
+ },
+ "forgo": {
+  "removed": [
+   [
+    "conj",
+    "foregoing|ing"
+   ],
+   [
+    "conj",
+    "foregone|past"
+   ]
+  ]
+ },
+ "negate": {
+  "members": {
+   "conj:negated|past": "anulou · anulado"
+  }
+ },
+ "sunburn": {
+  "removed": [
+   [
+    "adj",
+    "sunburned"
+   ]
+  ]
+ },
+ "congregate": {
+  "members": {
+   "conj:congregates|s": "reúne-se"
+  }
+ },
+ "nourish": {
+  "members": {
+   "subst:nourishment": "nutrição"
+  }
+ },
+ "squeak": {
+  "members": {
+   "subst:squeak": "chiado"
+  }
+ },
+ "panhandle": {
+  "members": {
+   "conj:panhandled|past": "pediu esmola"
+  }
+ },
+ "prison": {
+  "removed": [
+   [
+    "conj",
+    "prison"
+   ],
+   [
+    "conj",
+    "prisons|s"
+   ],
+   [
+    "conj",
+    "prisoning|ing"
+   ],
+   [
+    "conj",
+    "imprisoned|past"
+   ]
+  ],
+  "members": {
+   "pref:imprisoned|past": "aprisionou · aprisionado"
+  }
+ },
+ "indict": {
+  "members": {
+   "subst:indictment": "indiciamento"
+  }
+ },
+ "expedient": {
+  "removed": [
+   [
+    "subst",
+    "expedience"
+   ]
+  ]
+ },
+ "gaudy": {
+  "pt": "espalhafatoso"
+ },
+ "canvass": {
+  "members": {
+   "conj:canvassed|past": "abordou pessoas"
+  }
+ },
+ "allot": {
+  "members": {
+   "conj:allotted|past": "repartiu · repartido"
+  }
+ },
+ "scoot": {
+  "members": {
+   "conj:scooted|past": "correu"
+  }
+ },
+ "beseech": {
+  "members": {
+   "conj:besought|past": "implorou · implorado",
+   "conj:beseeched|past": "implorou · implorado"
+  }
+ },
+ "peruse": {
+  "members": {
+   "conj:perused|past": "leu com atenção"
+  }
+ },
+ "baffle": {
+  "pt": "deixar perplexo",
+  "members": {
+   "conj:baffled|past": "deixou perplexo · perplexo"
+  }
+ },
+ "outdo": {
+  "pt": "superar"
+ },
+ "interconnect": {
+  "members": {
+   "conj:interconnected|past": "interconectou · interconectado"
+  }
+ },
+ "recollect": {
+  "members": {
+   "conj:recollected|past": "lembrou-se",
+   "subst:recollection": "lembrança"
+  }
+ },
+ "tardy": {
+  "pt": "atrasado",
+  "members": {
+   "adv:tardily": "com atraso"
+  }
+ },
+ "espouse": {
+  "members": {
+   "conj:espoused|past": "defendeu",
+   "subst:espousal": "defesa (de causa)"
+  }
+ },
+ "grope": {
+  "members": {
+   "conj:groped|past": "apalpou"
+  },
+  "sub": "tatear"
+ },
+ "haughty": {
+  "members": {
+   "adv:haughtily": "com arrogância"
+  }
+ },
+ "poach": {
+  "members": {
+   "subst:poacher": "caçador ilegal"
+  },
+  "sub": "fazer pochê (ovo)"
+ },
+ "throb": {
+  "pt": "latejar",
+  "members": {
+   "conj:throbbed|past": "latejou"
+  }
+ },
+ "underlie": {
+  "members": {
+   "adj:underlying": "subjacente"
+  }
+ },
+ "swindle": {
+  "pt": "trapacear"
+ },
+ "affable": {
+  "members": {
+   "subst:affability": "gentileza",
+   "adv:affably": "gentilmente"
+  }
+ },
+ "recur": {
+  "pt": "repetir-se"
+ },
+ "wrangle": {
+  "members": {
+   "subst:wrangle": "discussão"
+  }
+ },
+ "fidget": {
+  "members": {
+   "conj:fidgeted|past": "mexeu-se"
+  }
+ },
+ "vindicate": {
+  "pt": "justificar",
+  "members": {
+   "conj:vindicates|s": "justifica",
+   "conj:vindicating|ing": "justificando"
+  }
+ },
+ "relent": {
+  "members": {
+   "adv:relentlessly": "implacavelmente"
+  }
+ },
+ "protrude": {
+  "members": {
+   "conj:protruded|past": "projetou-se · projetado"
+  }
+ },
+ "medicate": {
+  "members": {
+   "subst:medication": "medicação"
+  }
+ },
+ "astonish": {
+  "members": {
+   "adj:astonishing": "espantoso"
+  }
+ },
+ "conscript": {
+  "pt": "recrutar",
+  "members": {
+   "conj:conscripted|past": "recrutou · recrutado"
+  }
+ },
+ "combust": {
+  "members": {
+   "conj:combusted|past": "entrou em combustão"
+  }
+ },
+ "litigate": {
+  "members": {
+   "conj:litigated|past": "processou · processado"
+  }
+ },
+ "frizz": {
+  "members": {
+   "conj:frizz": "encrespar",
+   "conj:frizzed|past": "encrespou · encrespado"
+  }
+ },
+ "gawk": {
+  "pt": "encarar",
+  "members": {
+   "conj:gawks|s": "encara"
+  }
+ },
+ "wheeze": {
+  "members": {
+   "adj:wheezy": "com chiado"
+  }
+ },
+ "dismember": {
+  "members": {
+   "subst:dismemberment": "desmembramento"
+  }
+ },
+ "constrict": {
+  "members": {
+   "subst:constriction": "aperto"
+  }
+ },
+ "gratify": {
+  "members": {
+   "subst:gratification": "gratificação"
+  }
+ },
+ "condescend": {
+  "members": {
+   "conj:condescended|past": "tratou com superioridade"
+  }
+ },
+ "comment": {
+  "members": {
+   "conj:comments|s": "comenta"
+  }
+ },
+ "television": {
+  "members": {
+   "conj:televise": "televisionar",
+   "conj:televised|past": "televisionou · televisionado"
+  }
+ },
+ "decant": {
+  "members": {
+   "subst:decanter": "decantador"
+  }
+ },
+ "entangle": {
+  "pt": "emaranhar"
+ },
+ "contrive": {
+  "members": {
+   "conj:contrived|past": "engendrou · forçado"
+  }
+ },
+ "sleepwalk": {
+  "members": {
+   "conj:sleepwalked|past": "andou sonâmbulo"
+  }
+ },
+ "distil": {
+  "removed": [
+   [
+    "conj",
+    "distills|s"
+   ]
+  ],
+  "members": {
+   "conj:distils|s": "destila"
+  }
+ },
+ "perspire": {
+  "members": {
+   "subst:perspiration": "transpiração"
+  }
+ },
+ "cohabit": {
+  "members": {
+   "subst:cohabitation": "coabitação"
+  }
+ },
+ "adjoin": {
+  "members": {
+   "conj:adjoined|past": "foi contíguo",
+   "adj:adjoining": "contíguo"
+  }
+ },
+ "castigate": {
+  "members": {
+   "subst:castigation": "crítica severa"
+  }
+ },
+ "perjure": {
+  "members": {
+   "conj:perjured|past": "perjurou"
+  }
+ },
+ "sterile": {
+  "sub": ""
+ },
+ "steamroll": {
+  "sub": ""
+ },
+ "striate": {
+  "members": {
+   "conj:striated|past": "estriou · estriado"
+  }
+ },
+ "toddle": {
+  "members": {
+   "conj:toddled|past": "andou cambaleando"
+  }
+ },
+ "retrench": {
+  "members": {
+   "conj:retrenched|past": "cortou gastos"
+  }
+ },
+ "exult": {
+  "members": {
+   "subst:exultation": "exultação"
+  }
+ },
+ "emend": {
+  "members": {
+   "subst:emendation": "emenda (de texto)"
+  }
+ },
+ "vocal": {
+  "removed": [
+   [
+    "subst",
+    "vocal"
+   ]
+  ],
+  "sub": "franco (opinião)"
+ },
+ "burgeon": {
+  "members": {
+   "adj:burgeoning": "crescente"
+  }
+ },
+ "exculpate": {
+  "members": {
+   "conj:exculpated|past": "exculpou"
+  }
+ },
+ "excoriate": {
+  "members": {
+   "conj:excoriated|past": "escoriou"
+  }
+ },
+ "skive": {
+  "members": {
+   "conj:skived|past": "matou aula"
+  }
+ },
+ "accrete": {
+  "members": {
+   "conj:accreted|past": "acresceu"
+  }
+ },
+ "bushwhack": {
+  "members": {
+   "subst:bushwhacker": "emboscador"
+  }
+ },
+ "ligate": {
+  "members": {
+   "conj:ligated|past": "fez ligadura"
+  }
+ }
+}

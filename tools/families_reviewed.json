@@ -223,10 +223,6 @@
     [
      "got|past",
      "pegou"
-    ],
-    [
-     "gotten|past",
-     "pegado"
     ]
    ],
    "subst": [],
@@ -256,12 +252,7 @@
     ]
    ],
    "adj": [],
-   "adv": [
-    [
-     "good",
-     "bem (estar bem)"
-    ]
-   ],
+   "adv": [],
    "pref": []
   },
   "notes": "removed goodish (rare); added goods"
@@ -288,7 +279,7 @@
     ],
     [
      "known|past",
-     "sabido"
+     "conhecido"
     ]
    ],
    "subst": [
@@ -411,6 +402,10 @@
     [
      "thinker",
      "pensador"
+    ],
+    [
+     "thought",
+     "pensamento"
     ]
    ],
    "adj": [
@@ -620,7 +615,7 @@
     ],
     [
      "needless",
-     "inútil"
+     "desnecessário"
     ]
    ],
    "adv": [],
@@ -639,7 +634,7 @@
    "subst": [
     [
      "right",
-     "direita (lado)"
+     "direito"
     ]
    ],
    "adj": [
@@ -746,10 +741,6 @@
     [
      "undertaking",
      "empreendimento"
-    ],
-    [
-     "taker",
-     "interessado (quem aceita)"
     ]
    ],
    "adj": [
@@ -1082,15 +1073,11 @@
      "alongando"
     ],
     [
-     "longed|past",
-     "ansiou"
+     "lengthened|past",
+     "alongou · alongado"
     ]
    ],
    "subst": [
-    [
-     "long",
-     "muito tempo (demora)"
-    ],
     [
      "length",
      "comprimento"
@@ -1384,10 +1371,6 @@
    ],
    "adj": [
     [
-     "state",
-     "estado (unidade política)"
-    ],
-    [
      "upstate",
      "interior do estado"
     ]
@@ -1408,7 +1391,8 @@
     ]
    ]
   },
-  "notes": "removed statehood, stateless, stative; upstate to adj; added statesman"
+  "notes": "removed statehood, stateless, stative; upstate to adj; added statesman",
+  "sub": "estado (unidade política)"
  },
  {
   "id": 33,
@@ -1603,16 +1587,12 @@
      "jogador (videogame)"
     ]
    ],
-   "adj": [
-    [
-     "game",
-     "partida (disputa)"
-    ]
-   ],
+   "adj": [],
    "adv": [],
    "pref": []
   },
-  "notes": "removed gamely (rare, different sense); added gamer"
+  "notes": "removed gamely (rare, different sense); added gamer",
+  "sub": "partida (disputa)"
  },
  {
   "id": 38,
@@ -1965,7 +1945,7 @@
  {
   "id": 46,
   "head": "sure",
-  "pt": "claro (resposta)",
+  "pt": "certo",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -1986,7 +1966,7 @@
    "pref": []
   },
   "notes": "removed surly, surliness (false relatives); ensure/assure used elsewhere",
-  "sub": "certo (convicto)"
+  "sub": "claro (resposta)"
  },
  {
   "id": 47,
@@ -2169,8 +2149,7 @@
    ],
    "pref": []
   },
-  "notes": "removed seconded, seconder (other meaning, rare), secondarily; added second-hand",
-  "sub": "segundo (tempo)"
+  "notes": "removed seconded, seconder (other meaning, rare), secondarily; added second-hand"
  },
  {
   "id": 51,
@@ -2498,25 +2477,25 @@
    "conj": [
     [
      "publicise",
-     "fazer propaganda de"
+     "divulgar"
     ],
     [
      "publicises|s",
-     "faz propaganda de"
+     "divulga"
     ],
     [
      "publicising|ing",
-     "fazendo propaganda de"
+     "divulgando"
     ],
     [
      "publicised|past",
-     "fez propaganda de · feito propaganda de"
+     "divulgou · divulgado"
     ]
    ],
    "subst": [
     [
      "publicity",
-     "propaganda"
+     "publicidade"
     ]
    ],
    "adj": [],
@@ -2762,7 +2741,7 @@
    "subst": [
     [
      "change",
-     "troco (dinheiro)"
+     "mudança"
     ]
    ],
    "adj": [
@@ -3015,7 +2994,7 @@
     ],
     [
      "meaningless",
-     "insignificante (sem importância)"
+     "sem sentido"
     ]
    ],
    "adv": [],
@@ -3946,8 +3925,8 @@
      "escurecendo"
     ],
     [
-     "blacked|past",
-     "enegreceu"
+     "blackened|past",
+     "escureceu · escurecido"
     ]
    ],
    "subst": [
@@ -4100,7 +4079,7 @@
    "subst": [
     [
      "healthcare",
-     "saúde"
+     "assistência médica"
     ]
    ],
    "adj": [
@@ -4214,7 +4193,7 @@
    "subst": [
     [
      "ability",
-     "habilidade (capacidade)"
+     "capacidade"
     ]
    ],
    "adj": [
@@ -4453,7 +4432,7 @@
    "subst": [
     [
      "courtroom",
-     "tribunal"
+     "sala do tribunal"
     ],
     [
      "courtyard",
@@ -4518,12 +4497,7 @@
      "de antemão"
     ]
    ],
-   "pref": [
-    [
-     "forehand",
-     "forehand (tênis)"
-    ]
-   ]
+   "pref": []
   },
   "notes": "removed underhand, overhand, unhand (rare); added handful, handwriting, handmade, beforehand"
  },
@@ -4552,12 +4526,7 @@
      "nivelou"
     ]
    ],
-   "subst": [
-    [
-     "leveller",
-     "nivelador"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -4824,8 +4793,7 @@
    ],
    "pref": []
   },
-  "notes": "untrue moved to adj (prefixed adjective); added truth, truthful",
-  "sub": "verdade (fato)"
+  "notes": "untrue moved to adj (prefixed adjective); added truth, truthful"
  },
  {
   "id": 109,
@@ -4915,7 +4883,7 @@
    "subst": [
     [
      "winner",
-     "vencedor"
+     "ganhador"
     ]
    ],
    "adj": [],
@@ -5024,19 +4992,14 @@
    ],
    "adj": [],
    "adv": [],
-   "pref": [
-    [
-     "antimatter",
-     "antimatéria"
-    ]
-   ]
+   "pref": []
   },
   "notes": "unchanged"
  },
  {
   "id": 115,
   "head": "pretty",
-  "pt": "bonita",
+  "pt": "bonito",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -5308,10 +5271,6 @@
    ],
    "subst": [
     [
-     "close",
-     "próximo (íntimo)"
-    ],
-    [
      "closure",
      "encerramento"
     ],
@@ -5324,7 +5283,12 @@
      "recinto"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "close",
+     "próximo (íntimo)"
+    ]
+   ],
    "adv": [
     [
      "close",
@@ -5780,7 +5744,7 @@
     ],
     [
      "specialised|past",
-     "especializou-se · especializado-se"
+     "especializou-se · especializado"
     ]
    ],
    "subst": [
@@ -5962,10 +5926,6 @@
    ],
    "subst": [
     [
-     "short",
-     "baixo (estatura)"
-    ],
-    [
      "shortage",
      "falta"
     ],
@@ -5991,7 +5951,8 @@
    ],
    "pref": []
   },
-  "notes": "removed foreshorten (rare); added shortage, shortcut, shorts"
+  "notes": "removed foreshorten (rare); added shortage, shortcut, shorts",
+  "sub": "baixo (estatura)"
  },
  {
   "id": 138,
@@ -6254,12 +6215,7 @@
      "segundo consta"
     ]
    ],
-   "pref": [
-    [
-     "misreport",
-     "relatar erroneamente"
-    ]
-   ]
+   "pref": []
   },
   "notes": "moved misreport from adv to pref; removed reportage (rare, same as reporting); added reportedly (vocab)",
   "sub": "reportagem (jornalismo)"
@@ -6331,7 +6287,7 @@
    "subst": [
     [
      "check",
-     "conta (restaurante)"
+     "verificação"
     ],
     [
      "checkout",
@@ -6393,10 +6349,6 @@
     [
      "transformer",
      "transformador"
-    ],
-    [
-     "deformation",
-     "deformação"
     ]
    ],
    "adj": [],
@@ -6644,10 +6596,6 @@
     [
      "artistic",
      "artístico"
-    ],
-    [
-     "arty",
-     "artístico"
     ]
    ],
    "adv": [
@@ -6672,7 +6620,7 @@
    "adj": [
     [
      "uneasy",
-     "preocupado (pessoa)"
+     "preocupado"
     ]
    ],
    "adv": [
@@ -7058,7 +7006,7 @@
  {
   "id": 164,
   "head": "march",
-  "pt": "março",
+  "pt": "marcha",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -7081,10 +7029,6 @@
     ]
    ],
    "subst": [
-    [
-     "march",
-     "marcha"
-    ],
     [
      "marcher",
      "manifestante"
@@ -7345,10 +7289,6 @@
     [
      "cut",
      "corte"
-    ],
-    [
-     "cutting",
-     "corte (ato de cortar)"
     ],
     [
      "cutter",
@@ -8218,10 +8158,6 @@
    ],
    "subst": [
     [
-     "lead",
-     "chumbo (led)"
-    ],
-    [
      "leader",
      "líder"
     ],
@@ -8254,7 +8190,7 @@
  {
   "id": 193,
   "head": "likely",
-  "pt": "provável (adj.)",
+  "pt": "provável",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -8274,7 +8210,7 @@
    "adv": [
     [
      "likely",
-     "provavelmente (adv.)"
+     "provavelmente"
     ]
    ],
    "pref": []
@@ -9180,6 +9116,10 @@
     [
      "uninterested",
      "desinteressado"
+    ],
+    [
+     "interested",
+     "interessado"
     ]
    ],
    "adv": [
@@ -9487,28 +9427,11 @@
  {
   "id": 223,
   "head": "worth",
-  "pt": "vale",
+  "pt": "valor",
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "worth",
-     "valer a pena (compensar)"
-    ],
-    [
-     "worths|s",
-     "vale a pena"
-    ],
-    [
-     "worthing|ing",
-     "valendo a pena"
-    ],
-    [
-     "worthed|past",
-     "valeu a pena · valido a pena"
-    ]
-   ],
+   "conj": [],
    "subst": [],
    "adj": [
     [
@@ -9609,7 +9532,12 @@
      "deixou de castigo"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "background",
+     "fundo (plano de fundo)"
+    ]
+   ],
    "adj": [
     [
      "underground",
@@ -9688,7 +9616,12 @@
      "soou · pareceu"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "soundtrack",
+     "trilha sonora"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": [
@@ -10831,7 +10764,7 @@
     ],
     [
      "completed|past",
-     "completou · concluído"
+     "completou · completado"
     ]
    ],
    "subst": [
@@ -10976,7 +10909,7 @@
    "adv": [
     [
      "backstage",
-     "bastidores"
+     "nos bastidores"
     ]
    ],
    "pref": [
@@ -11153,8 +11086,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "family correct; added gerund pt",
-  "sub": "aproveitar (desfrutar)"
+  "notes": "family correct; added gerund pt"
  },
  {
   "id": 264,
@@ -11275,20 +11207,12 @@
      "codifica"
     ],
     [
-     "codifying|ing",
+     "coding|ing",
      "codificando"
     ],
     [
      "coded|past",
      "codificou · codificado"
-    ],
-    [
-     "codify",
-     "codificar (leis)"
-    ],
-    [
-     "codifies|s",
-     "codifica"
     ]
    ],
    "subst": [
@@ -11485,7 +11409,7 @@
  {
   "id": 272,
   "head": "legal",
-  "pt": "jurídico",
+  "pt": "legal (permitido por lei)",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -11539,7 +11463,8 @@
    ],
    "pref": []
   },
-  "notes": "family correct"
+  "notes": "family correct",
+  "sub": "jurídico (do direito)"
  },
  {
   "id": 273,
@@ -11718,20 +11643,12 @@
      "assina"
     ],
     [
-     "signifying|ing",
-     "significando"
+     "signing|ing",
+     "assinando"
     ],
     [
      "signed|past",
      "assinou · assinado"
-    ],
-    [
-     "signify",
-     "significar"
-    ],
-    [
-     "signifies|s",
-     "significa"
     ]
    ],
    "subst": [
@@ -11812,10 +11729,6 @@
    ],
    "subst": [
     [
-     "die",
-     "dado (jogo)"
-    ],
-    [
      "death",
      "morte"
     ]
@@ -11854,7 +11767,7 @@
    "subst": [
     [
      "hospitalisation",
-     "internação"
+     "hospitalização"
     ]
    ],
    "adj": [],
@@ -12124,7 +12037,7 @@
     ],
     [
      "succeeded|past",
-     "teve sucesso · tido sucesso"
+     "teve sucesso"
     ]
    ],
    "subst": [],
@@ -12369,6 +12282,10 @@
     [
      "passing",
      "passagem (do tempo)"
+    ],
+    [
+     "password",
+     "senha"
     ]
    ],
    "adj": [],
@@ -12596,10 +12513,6 @@
    ],
    "subst": [
     [
-     "dark",
-     "sombrio (pesado, triste)"
-    ],
-    [
      "darkness",
      "escuridão"
     ]
@@ -12608,7 +12521,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "sombrio (pesado, triste)"
  },
  {
   "id": 298,
@@ -12689,10 +12603,6 @@
    ],
    "subst": [
     [
-     "straight",
-     "direto (sem desvio)"
-    ],
-    [
      "straightener",
      "alisador (cabelo)"
     ]
@@ -12703,7 +12613,12 @@
      "simples (direto)"
     ]
    ],
-   "adv": [],
+   "adv": [
+    [
+     "straight",
+     "direto (sem desvio)"
+    ]
+   ],
    "pref": []
   },
   "notes": "removed straightness (rare); added straightforward",
@@ -12933,7 +12848,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "rock (música)"
  },
  {
   "id": 306,
@@ -13291,7 +13207,7 @@
    "adv": [
     [
      "peacefully",
-     "tranquilamente (com calma)"
+     "pacificamente"
     ]
    ],
    "pref": []
@@ -14056,10 +13972,6 @@
    "conj": [],
    "subst": [
     [
-     "fair",
-     "feira (evento)"
-    ],
-    [
      "fairness",
      "justiça (imparcialidade)"
     ]
@@ -14094,7 +14006,7 @@
    "conj": [
     [
      "link",
-     "ligar (unir)"
+     "conectar"
     ],
     [
      "links|s",
@@ -14131,10 +14043,6 @@
    "conj": [],
    "subst": [
     [
-     "positive",
-     "certo (com certeza)"
-    ],
-    [
      "positivity",
      "positividade"
     ]
@@ -14148,7 +14056,8 @@
    ],
    "pref": []
   },
-  "notes": "removed positivism (philosophy, not same meaning); added positivity"
+  "notes": "removed positivism (philosophy, not same meaning); added positivity",
+  "sub": "certo (com certeza)"
  },
  {
   "id": 336,
@@ -14317,7 +14226,7 @@
     ],
     [
      "disagreement",
-     "desentendimento"
+     "discordância"
     ]
    ],
    "adj": [
@@ -14530,10 +14439,6 @@
     [
      "search",
      "busca"
-    ],
-    [
-     "researcher",
-     "pesquisador"
     ]
    ],
    "adj": [],
@@ -14542,6 +14447,10 @@
     [
      "research",
      "pesquisa (estudo)"
+    ],
+    [
+     "researcher",
+     "pesquisador"
     ]
    ]
   },
@@ -14677,12 +14586,12 @@
    ],
    "subst": [
     [
-     "disclaimer",
-     "aviso legal"
-    ],
-    [
      "claimant",
      "requerente"
+    ],
+    [
+     "claim",
+     "afirmação"
     ]
    ],
    "adj": [],
@@ -14691,6 +14600,10 @@
     [
      "reclaim",
      "recuperar (pegar de volta)"
+    ],
+    [
+     "disclaimer",
+     "aviso legal"
     ]
    ]
   },
@@ -14761,10 +14674,6 @@
    ],
    "subst": [
     [
-     "fit",
-     "em forma"
-    ],
-    [
      "fitness",
      "condicionamento físico"
     ],
@@ -14777,6 +14686,10 @@
     [
      "unfit",
      "inapto (inadequado)"
+    ],
+    [
+     "fit",
+     "em forma"
     ]
    ],
    "adv": [],
@@ -15098,8 +15011,8 @@
    "conj": [],
    "subst": [
     [
-     "physicality",
-     "fisicalidade"
+     "physics",
+     "física"
     ]
    ],
    "adj": [],
@@ -15343,7 +15256,7 @@
     ],
     [
      "dancer",
-     "dançarina"
+     "dançarino"
     ]
    ],
    "adj": [],
@@ -15703,7 +15616,7 @@
  {
   "id": 376,
   "head": "secret",
-  "pt": "segredo",
+  "pt": "secreto",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -15711,19 +15624,14 @@
    "subst": [
     [
      "secret",
-     "secreto (escondido)"
+     "segredo"
     ],
     [
      "secrecy",
      "sigilo"
     ]
    ],
-   "adj": [
-    [
-     "secret",
-     "secreto"
-    ]
-   ],
+   "adj": [],
    "adv": [
     [
      "secretly",
@@ -15946,7 +15854,7 @@
    "conj": [
     [
      "direct",
-     "indicar (caminho)"
+     "dirigir"
     ],
     [
      "directs|s",
@@ -16049,8 +15957,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed dreaminess, dreamless, dreamily (rare); added dreamer",
-  "sub": "sonhar"
+  "notes": "removed dreaminess, dreamless, dreamily (rare); added dreamer"
  },
  {
   "id": 384,
@@ -16111,7 +16018,7 @@
     ],
     [
      "unluckily",
-     "infelizmente"
+     "por azar"
     ]
    ],
    "pref": []
@@ -16201,7 +16108,7 @@
    "subst": [
     [
      "sweet",
-     "fofo (gracioso)"
+     "doce (bala)"
     ],
     [
      "sweetheart",
@@ -16226,7 +16133,7 @@
    "pref": []
   },
   "notes": "removed sweetish (rare); added sweetheart, sweetie, sweetly; sweeten used elsewhere",
-  "sub": "doce (bala)"
+  "sub": "fofo (gracioso)"
  },
  {
   "id": 389,
@@ -16916,7 +16823,7 @@
     ],
     [
      "nationalisation",
-     "nacionalização"
+     "estatização"
     ]
    ],
    "adj": [
@@ -17075,10 +16982,6 @@
    ],
    "subst": [
     [
-     "sick",
-     "farto (de)"
-    ],
-    [
      "sickness",
      "doença (enfermidade)"
     ]
@@ -17088,7 +16991,7 @@
    "pref": []
   },
   "notes": "unchanged",
-  "sub": "enjoado (náusea)"
+  "sub": "enjoado (náusea) · farto (de)"
  },
  {
   "id": 410,
@@ -17172,8 +17075,8 @@
    "conj": [],
    "subst": [
     [
-     "coaster",
-     "descanso de copo (mesa)"
+     "coastline",
+     "litoral"
     ]
    ],
    "adj": [
@@ -17293,12 +17196,7 @@
      "descalço"
     ]
    ],
-   "adv": [
-    [
-     "underfoot",
-     "sob os pés"
-    ]
-   ],
+   "adv": [],
    "pref": []
   },
   "notes": "removed footed (rare 'pagou'), footage (meaning not recognisable), forefoot (rare); added barefoot",
@@ -17398,15 +17296,15 @@
     ],
     [
      "heats|s",
-     "aquece · acalora"
+     "aquece"
     ],
     [
      "heating|ing",
-     "aquecendo · acalorando"
+     "aquecendo"
     ],
     [
      "heated|past",
-     "aqueceu · acalorado"
+     "aqueceu · aquecido"
     ]
    ],
    "subst": [
@@ -17459,10 +17357,6 @@
     [
      "acceptance",
      "aceitação"
-    ],
-    [
-     "acceptability",
-     "aceitabilidade"
     ]
    ],
    "adj": [
@@ -18087,6 +17981,10 @@
     [
      "worrying",
      "preocupante"
+    ],
+    [
+     "worried",
+     "preocupado"
     ]
    ],
    "adv": [
@@ -18309,12 +18207,7 @@
      "escalou"
     ]
    ],
-   "subst": [
-    [
-     "scalability",
-     "escalabilidade"
-    ]
-   ],
+   "subst": [],
    "adj": [
     [
      "scalable",
@@ -18375,8 +18268,7 @@
     ]
    ]
   },
-  "notes": "pos s to match noun pt; filled scoring pt; added scoreboard",
-  "sub": "marcar (ponto)"
+  "notes": "pos s to match noun pt; filled scoring pt; added scoreboard"
  },
  {
   "id": 442,
@@ -18731,7 +18623,7 @@
     ],
     [
      "fundraiser",
-     "arrecadação de fundos"
+     "evento beneficente"
     ]
    ],
    "adj": [],
@@ -18799,12 +18691,7 @@
      "traçou o perfil"
     ]
    ],
-   "subst": [
-    [
-     "profiling",
-     "perfilamento"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -19350,7 +19237,7 @@
    "subst": [
     [
      "supply",
-     "oferta (mercado)"
+     "fornecimento"
     ],
     [
      "supplier",
@@ -19388,10 +19275,6 @@
     [
      "waste",
      "desperdício"
-    ],
-    [
-     "wastage",
-     "desperdício"
     ]
    ],
    "adj": [
@@ -19415,7 +19298,7 @@
    "conj": [
     [
      "grade",
-     "classificar (separar)"
+     "avaliar (dar nota)"
     ],
     [
      "grades|s",
@@ -19427,7 +19310,7 @@
     ],
     [
      "graded|past",
-     "classificou"
+     "avaliou"
     ]
    ],
    "subst": [],
@@ -19503,11 +19386,11 @@
     ],
     [
      "stones|s",
-     "apedreja · chapa"
+     "apedreja"
     ],
     [
      "stoning|ing",
-     "apedrejando · chapando"
+     "apedrejando"
     ],
     [
      "stoned|past",
@@ -19537,10 +19420,6 @@
    "conj": [],
    "subst": [
     [
-     "wild",
-     "louco (agitado)"
-    ],
-    [
      "wildlife",
      "vida selvagem"
     ],
@@ -19562,7 +19441,8 @@
    ],
    "pref": []
   },
-  "notes": "added wildlife, wilderness"
+  "notes": "added wildlife, wilderness",
+  "sub": "louco (agitado)"
  },
  {
   "id": 472,
@@ -19625,7 +19505,7 @@
    "subst": [
     [
      "camping",
-     "acampamento"
+     "camping (atividade)"
     ],
     [
      "camper",
@@ -19633,7 +19513,7 @@
     ],
     [
      "campsite",
-     "camping"
+     "área de camping"
     ],
     [
      "campfire",
@@ -19707,8 +19587,7 @@
    ],
    "pref": []
   },
-  "notes": "removed incorrectness (rare); added incorrectly, correctness",
-  "sub": "corrigir (consertar erro)"
+  "notes": "removed incorrectness (rare); added incorrectly, correctness"
  },
  {
   "id": 475,
@@ -19879,7 +19758,7 @@
  {
   "id": 480,
   "head": "aware",
-  "pt": "ciente",
+  "pt": "consciente",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -20133,7 +20012,7 @@
    "subst": [
     [
      "requirement",
-     "requisito"
+     "exigência"
     ]
    ],
    "adj": [],
@@ -20173,12 +20052,7 @@
      "veneziana (janela)"
     ]
    ],
-   "adj": [
-    [
-     "shut",
-     "fechado (estado)"
-    ]
-   ],
+   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -20202,10 +20076,6 @@
     [
      "wooden",
      "de madeira"
-    ],
-    [
-     "woody",
-     "arborizado"
     ]
    ],
    "adv": [],
@@ -20381,8 +20251,7 @@
    ],
    "pref": []
   },
-  "notes": "head pt set to adjective sense",
-  "sub": "paciente (calmo)"
+  "notes": "head pt set to adjective sense"
  },
  {
   "id": 494,
@@ -20658,8 +20527,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added sticky; stuck pt adds participle 'preso'; head pt gives noun and verb",
-  "sub": "colar (fixar)"
+  "notes": "added sticky; stuck pt adds participle 'preso'; head pt gives noun and verb"
  },
  {
   "id": 501,
@@ -20776,7 +20644,7 @@
     ],
     [
      "undeveloped",
-     "subdesenvolvido (região)"
+     "não desenvolvido"
     ],
     [
      "developmental",
@@ -21021,7 +20889,7 @@
     ],
     [
      "roller",
-     "rolo"
+     "rolo (ferramenta)"
     ]
    ],
    "adj": [
@@ -21516,6 +21384,10 @@
     [
      "shooter",
      "atirador"
+    ],
+    [
+     "shot",
+     "tiro"
     ]
    ],
    "adj": [],
@@ -21557,10 +21429,6 @@
    ],
    "subst": [
     [
-     "solid",
-     "firme (resistente)"
-    ],
-    [
      "solidity",
      "solidez"
     ]
@@ -21574,7 +21442,8 @@
    ],
    "pref": []
   },
-  "notes": "added solidly (common adverb)"
+  "notes": "added solidly (common adverb)",
+  "sub": "firme (resistente)"
  },
  {
   "id": 526,
@@ -21606,6 +21475,10 @@
     [
      "stressful",
      "estressante"
+    ],
+    [
+     "stressed",
+     "estressado"
     ]
    ],
    "adv": [],
@@ -22089,7 +21962,12 @@
      "choveu"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "rainbow",
+     "arco-íris"
+    ]
+   ],
    "adj": [
     [
      "rainy",
@@ -22783,17 +22661,17 @@
    "adj": [
     [
      "inappropriate",
-     "inadequado"
+     "inapropriado"
     ]
    ],
    "adv": [
     [
      "appropriately",
-     "adequadamente"
+     "apropriadamente"
     ],
     [
      "inappropriately",
-     "de forma inadequada"
+     "de forma inapropriada"
     ]
    ],
    "pref": []
@@ -22991,12 +22869,7 @@
      "ensino"
     ]
    ],
-   "adj": [
-    [
-     "teachable",
-     "que aprende fácil"
-    ]
-   ],
+   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -23013,7 +22886,7 @@
    "conj": [
     [
      "abuse",
-     "maltratar"
+     "abusar"
     ],
     [
      "abuses|s",
@@ -23025,7 +22898,7 @@
     ],
     [
      "abused|past",
-     "maltratou"
+     "abusou"
     ]
    ],
    "subst": [
@@ -23205,7 +23078,7 @@
    "pref": [
     [
      "unpack",
-     "desempacotar (caixas)"
+     "desfazer as malas"
     ]
    ]
   },
@@ -23374,7 +23247,12 @@
      "progresso"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "advanced",
+     "avançado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -23413,10 +23291,6 @@
     [
      "cooker",
      "fogão"
-    ],
-    [
-     "cookery",
-     "culinária"
     ]
    ],
    "adj": [
@@ -23684,10 +23558,6 @@
     [
      "inescapable",
      "inevitável"
-    ],
-    [
-     "escapist",
-     "escapista"
     ]
    ],
    "adv": [],
@@ -24586,7 +24456,7 @@
    "adv": [
     [
      "essentially",
-     "basicamente"
+     "essencialmente"
     ]
    ],
    "pref": []
@@ -24617,7 +24487,7 @@
    "subst": [
     [
      "failure",
-     "fracasso (insucesso)"
+     "falha"
     ]
    ],
    "adj": [],
@@ -24691,7 +24561,12 @@
      "recomendou · recomendado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "recommendation",
+     "recomendação"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -25039,8 +24914,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled -ing pt",
-  "sub": "mudar (passar para outro)"
+  "notes": "filled -ing pt"
  },
  {
   "id": 616,
@@ -25489,12 +25363,7 @@
      "conspirou"
     ]
    ],
-   "subst": [
-    [
-     "plotter",
-     "plotadora"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -25798,7 +25667,7 @@
     ],
     [
      "dieted|past",
-     "fez dieta · feito dieta"
+     "fez dieta"
     ]
    ],
    "subst": [
@@ -25831,7 +25700,7 @@
    "adj": [
     [
      "fruitful",
-     "produtivo (proveitoso)"
+     "frutífero (proveitoso)"
     ],
     [
      "fruity",
@@ -26215,7 +26084,7 @@
    "adj": [
     [
      "inexcusable",
-     "imperdoável"
+     "indesculpável"
     ],
     [
      "excusable",
@@ -26642,7 +26511,7 @@
    "conj": [
     [
      "bans|s",
-     "proibe"
+     "proíbe"
     ],
     [
      "banning|ing",
@@ -26738,7 +26607,7 @@
    "conj": [
     [
      "circle",
-     "rodear · circundar"
+     "rodear"
     ],
     [
      "circles|s",
@@ -26750,7 +26619,7 @@
     ],
     [
      "circled|past",
-     "circulou"
+     "rodeou · rodeado"
     ]
    ],
    "subst": [],
@@ -26773,7 +26642,7 @@
    ]
   },
   "notes": "circled pt fixed (circulou = circulated); added circular (in list)",
-  "sub": "roda (grupo) · circular (rodear)"
+  "sub": "roda (grupo)"
  },
  {
   "id": 662,
@@ -27096,12 +26965,7 @@
      "escondido"
     ]
    ],
-   "subst": [
-    [
-     "hide",
-     "couro (pele de animal)"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -27153,7 +27017,7 @@
     ],
     [
      "mismanage",
-     "gerir mal"
+     "gerenciar mal"
     ]
    ]
   },
@@ -28353,7 +28217,7 @@
    "subst": [
     [
      "lift",
-     "carona (carro)"
+     "elevador (prédio)"
     ]
    ],
    "adj": [],
@@ -28365,8 +28229,7 @@
     ]
    ]
   },
-  "notes": "filled -ing pt; added uplift (in list)",
-  "sub": "elevador (prédio)"
+  "notes": "filled -ing pt; added uplift (in list)"
  },
  {
   "id": 702,
@@ -28869,7 +28732,12 @@
      "tocou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "fingerprint",
+     "impressão digital"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": [
@@ -29013,10 +28881,6 @@
    ],
    "subst": [
     [
-     "sharp",
-     "em ponto (hora)"
-    ],
-    [
      "sharpener",
      "apontador"
     ]
@@ -29026,6 +28890,10 @@
     [
      "sharply",
      "bruscamente (de repente)"
+    ],
+    [
+     "sharp",
+     "em ponto (hora)"
     ]
    ],
    "pref": []
@@ -29383,24 +29251,7 @@
   "pos": "a",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "bound",
-     "saltar (pular)"
-    ],
-    [
-     "bounds|s",
-     "salta"
-    ],
-    [
-     "bounding|ing",
-     "saltando"
-    ],
-    [
-     "bounded|past",
-     "saltou · saltado"
-    ]
-   ],
+   "conj": [],
    "subst": [
     [
      "boundary",
@@ -29619,8 +29470,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged (qualify belongs to another family)",
-  "sub": "habilitado"
+  "notes": "unchanged (qualify belongs to another family)"
  },
  {
   "id": 735,
@@ -29861,7 +29711,7 @@
    "adv": [
     [
      "comparatively",
-     "relativamente"
+     "comparativamente"
     ]
    ],
    "pref": []
@@ -30529,7 +30379,7 @@
     ],
     [
      "customary",
-     "usual"
+     "costumeiro"
     ]
    ],
    "adv": [],
@@ -32551,8 +32401,7 @@
     ]
    ]
   },
-  "notes": "unchanged",
-  "sub": "andar de um lado para o outro (inquieto)"
+  "notes": "unchanged"
  },
  {
   "id": 819,
@@ -33229,7 +33078,12 @@
      "compromisso (agenda)"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "engaged",
+     "noivo"
+    ]
+   ],
    "adv": [],
    "pref": [
     [
@@ -33366,12 +33220,7 @@
      "descontou · descartou"
     ]
    ],
-   "subst": [
-    [
-     "discounter",
-     "loja de descontos"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -33550,10 +33399,6 @@
     [
      "knockout",
      "nocaute"
-    ],
-    [
-     "knocker",
-     "aldrava"
     ]
    ],
    "adj": [],
@@ -33611,11 +33456,11 @@
    "subst": [
     [
      "robbery",
-     "roubo"
+     "assalto"
     ],
     [
      "robber",
-     "ladrão"
+     "assaltante"
     ]
    ],
    "adj": [],
@@ -33636,10 +33481,6 @@
     [
      "sequencing",
      "sequenciamento"
-    ],
-    [
-     "sequencer",
-     "sequenciador"
     ]
    ],
    "adj": [
@@ -33721,18 +33562,8 @@
      "rasgado"
     ]
    ],
-   "subst": [
-    [
-     "tear",
-     "lágrima"
-    ]
-   ],
-   "adj": [
-    [
-     "tearful",
-     "choroso"
-    ]
-   ],
+   "subst": [],
+   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -33969,12 +33800,16 @@
      "soma"
     ],
     [
-     "summarising|ing",
-     "resumindo"
+     "summing|ing",
+     "somando"
     ],
     [
      "summed|past",
      "somou"
+    ],
+    [
+     "summarised|past",
+     "resumiu · resumido"
     ],
     [
      "summarise",
@@ -34049,7 +33884,7 @@
  {
   "id": 860,
   "head": "alert",
-  "pt": "alerta",
+  "pt": "atento",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -34074,7 +33909,7 @@
    "subst": [
     [
      "alert",
-     "atento (vigilante)"
+     "alerta (aviso)"
     ],
     [
      "alertness",
@@ -34305,12 +34140,7 @@
   "drop": false,
   "groups": {
    "conj": [],
-   "subst": [
-    [
-     "encouragement",
-     "incentivo"
-    ]
-   ],
+   "subst": [],
    "adj": [
     [
      "courageous",
@@ -34318,18 +34148,22 @@
     ],
     [
      "encouraging",
-     "animador"
+     "encorajador"
     ]
    ],
    "adv": [],
    "pref": [
     [
      "encourage",
-     "incentivar"
+     "encorajar"
     ],
     [
      "discourage",
      "desencorajar"
+    ],
+    [
+     "encouragement",
+     "encorajamento"
     ]
    ]
   },
@@ -34400,7 +34234,7 @@
  {
   "id": 870,
   "head": "pound",
-  "pt": "libra",
+  "pt": "libra (moeda)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -34572,7 +34406,12 @@
      "definitivo"
     ]
    ],
-   "adv": [],
+   "adv": [
+    [
+     "definitely",
+     "com certeza"
+    ]
+   ],
    "pref": [
     [
      "redefine",
@@ -35058,12 +34897,7 @@
      "selou · selado"
     ]
    ],
-   "subst": [
-    [
-     "sealant",
-     "selante"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -35100,14 +34934,17 @@
     [
      "landslide",
      "deslizamento de terra"
+    ],
+    [
+     "slide",
+     "escorregador (brinquedo)"
     ]
    ],
    "adj": [],
    "adv": [],
    "pref": []
   },
-  "notes": "added landslide (in vocab); filled gerund",
-  "sub": "escorregador (brinquedo)"
+  "notes": "added landslide (in vocab); filled gerund"
  },
  {
   "id": 889,
@@ -35418,7 +35255,7 @@
    "conj": [
     [
      "alarm",
-     "despertador (relógio)"
+     "alarmar (assustar)"
     ],
     [
      "alarms|s",
@@ -35453,7 +35290,8 @@
    ],
    "pref": []
   },
-  "notes": "added alarmingly (common adverb, not in vocab); head pt covers noun and verb"
+  "notes": "added alarmingly (common adverb, not in vocab); head pt covers noun and verb",
+  "sub": "despertador (relógio)"
  },
  {
   "id": 898,
@@ -35503,7 +35341,7 @@
    "adv": [
     [
      "globally",
-     "mundialmente"
+     "globalmente"
     ]
    ],
    "pref": []
@@ -35576,10 +35414,6 @@
     [
      "maturation",
      "maturação"
-    ],
-    [
-     "immaturity",
-     "imaturidade"
     ]
    ],
    "adj": [
@@ -35589,7 +35423,12 @@
     ]
    ],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "immaturity",
+     "imaturidade"
+    ]
+   ]
   },
   "notes": "unchanged"
  },
@@ -35622,10 +35461,6 @@
     [
      "slipper",
      "chinelo"
-    ],
-    [
-     "slippage",
-     "deslize"
     ]
    ],
    "adj": [
@@ -35664,7 +35499,7 @@
    "subst": [
     [
      "submission",
-     "submissão (obediência)"
+     "envio (de documento)"
     ]
    ],
    "adj": [
@@ -35770,7 +35605,7 @@
  {
   "id": 907,
   "head": "margin",
-  "pt": "margem",
+  "pt": "margem (borda)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -35966,7 +35801,7 @@
  {
   "id": 912,
   "head": "clip",
-  "pt": "clipe",
+  "pt": "clipe (de papel)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -36037,7 +35872,7 @@
  {
   "id": 914,
   "head": "instrument",
-  "pt": "instrumento",
+  "pt": "instrumento (musical)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -36455,10 +36290,6 @@
      "variante"
     ],
     [
-     "variance",
-     "variação"
-    ],
-    [
      "variability",
      "variabilidade"
     ]
@@ -36553,12 +36384,7 @@
      "depositou · depositado"
     ]
    ],
-   "subst": [
-    [
-     "depositor",
-     "depositante"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -36678,7 +36504,7 @@
    "conj": [
     [
      "gathers|s",
-     "reune"
+     "reúne"
     ],
     [
      "gathering|ing",
@@ -36776,7 +36602,7 @@
     ],
     [
      "related|past",
-     "identificou-se"
+     "relacionou"
     ]
    ],
    "subst": [
@@ -36797,6 +36623,10 @@
     [
      "relatable",
      "fácil de se identificar"
+    ],
+    [
+     "related",
+     "relacionado"
     ]
    ],
    "adv": [],
@@ -36876,10 +36706,6 @@
    "adj": [],
    "adv": [],
    "pref": [
-    [
-     "overburden",
-     "sobrecarregar"
-    ],
     [
      "unburden",
      "desabafar"
@@ -37060,7 +36886,7 @@
    "subst": [
     [
      "climb",
-     "escalada (subida)"
+     "subida"
     ],
     [
      "climbing",
@@ -37358,7 +37184,7 @@
     ],
     [
      "twisted|past",
-     "torceu · doentio"
+     "torceu · torcido"
     ]
    ],
    "subst": [
@@ -37380,7 +37206,7 @@
  {
   "id": 952,
   "head": "advocate",
-  "pt": "defensor",
+  "pt": "defender",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -37408,8 +37234,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt shows verb and noun; added advocacy (in list)",
-  "sub": "defender"
+  "notes": "head pt shows verb and noun; added advocacy (in list)"
  },
  {
   "id": 953,
@@ -37505,10 +37330,6 @@
     [
      "poetry",
      "poesia"
-    ],
-    [
-     "poetess",
-     "poetisa"
     ]
    ],
    "adj": [
@@ -37793,7 +37614,7 @@
    ]
   },
   "notes": "buggy moved to adj with sense 'with bugs'; added debug",
-  "sub": "defeito (erro de programa) · incomodar (irritar)"
+  "sub": "defeito (erro de programa)"
  },
  {
   "id": 963,
@@ -38053,7 +37874,7 @@
  {
   "id": 969,
   "head": "loyal",
-  "pt": "fiel",
+  "pt": "leal",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -38066,10 +37887,6 @@
     [
      "loyalist",
      "legalista"
-    ],
-    [
-     "disloyalty",
-     "deslealdade"
     ]
    ],
    "adj": [
@@ -38079,7 +37896,12 @@
     ]
    ],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "disloyalty",
+     "deslealdade"
+    ]
+   ]
   },
   "notes": "added disloyal, disloyalty (noun, in subst)"
  },
@@ -38093,7 +37915,7 @@
    "conj": [
     [
      "patch",
-     "consertar (remendar)"
+     "remendar"
     ],
     [
      "patches|s",
@@ -38105,7 +37927,7 @@
     ],
     [
      "patched|past",
-     "consertou"
+     "remendou"
     ]
    ],
    "subst": [
@@ -38310,7 +38132,7 @@
  {
   "id": 976,
   "head": "distant",
-  "pt": "distante",
+  "pt": "distante (longe)",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -38529,7 +38351,7 @@
     ],
     [
      "untraceable",
-     "irrastreável"
+     "impossível de rastrear"
     ]
    ],
    "adv": [],
@@ -38541,7 +38363,7 @@
  {
   "id": 982,
   "head": "acknowledge",
-  "pt": "reconhecer (admitir)",
+  "pt": "reconhecer (dar crédito)",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -38750,11 +38572,11 @@
    "subst": [
     [
      "exam",
-     "exame (médico)"
+     "prova (escola)"
     ],
     [
      "examination",
-     "prova (escola)"
+     "exame"
     ],
     [
      "examiner",
@@ -39018,10 +38840,6 @@
    "conj": [],
    "subst": [
     [
-     "impartiality",
-     "imparcialidade"
-    ],
-    [
      "partiality",
      "parcialidade"
     ]
@@ -39038,7 +38856,12 @@
      "parcialmente"
     ]
    ],
-   "pref": []
+   "pref": [
+    [
+     "impartiality",
+     "imparcialidade"
+    ]
+   ]
   },
   "notes": "unchanged"
  },
@@ -39067,6 +38890,10 @@
     [
      "resolve",
      "determinação (firmeza)"
+    ],
+    [
+     "resolution",
+     "resolução"
     ]
    ],
    "adj": [
@@ -39216,6 +39043,10 @@
     [
      "counselling|ing",
      "aconselhando"
+    ],
+    [
+     "counselled|past",
+     "aconselhou"
     ]
    ],
    "subst": [
@@ -39288,7 +39119,7 @@
    "subst": [
     [
      "exhibit",
-     "exposição (mostra)"
+     "peça exposta"
     ],
     [
      "exhibition",
@@ -39731,7 +39562,7 @@
     ],
     [
      "informer",
-     "informante"
+     "delator"
     ]
    ],
    "adj": [
@@ -39742,10 +39573,6 @@
     [
      "uninformed",
      "desinformado"
-    ],
-    [
-     "informational",
-     "informativo"
     ]
    ],
    "adv": [],
@@ -39907,21 +39734,24 @@
     ],
     [
      "abstracted|past",
-     "resumiu"
+     "abstraiu"
     ]
    ],
    "subst": [
     [
      "abstraction",
      "abstração"
+    ],
+    [
+     "abstract",
+     "resumo (de artigo)"
     ]
    ],
    "adj": [],
    "adv": [],
    "pref": []
   },
-  "notes": "head pos s -> a; abstracted pt fixed (not 'resumiu')",
-  "sub": "resumo (de artigo)"
+  "notes": "head pos s -> a; abstracted pt fixed (not 'resumiu')"
  },
  {
   "id": 1022,
@@ -39940,8 +39770,8 @@
      "acorda"
     ],
     [
-     "awakening|ing",
-     "despertando"
+     "awaking|ing",
+     "acordando"
     ],
     [
      "awoke|past",
@@ -39950,6 +39780,10 @@
     [
      "awoken|past",
      "acordado"
+    ],
+    [
+     "awakened|past",
+     "despertou"
     ],
     [
      "awaken",
@@ -40191,6 +40025,10 @@
   "groups": {
    "conj": [
     [
+     "lean",
+     "inclinar"
+    ],
+    [
      "leans|s",
      "inclina-se"
     ],
@@ -40218,7 +40056,7 @@
    "pref": []
   },
   "notes": "removed leanness (rare); added leaning|ing; pos v",
-  "sub": "apoiar-se (encostar) · magro (sem gordura)"
+  "sub": "apoiar-se (encostar)"
  },
  {
   "id": 1029,
@@ -40290,7 +40128,7 @@
  {
   "id": 1031,
   "head": "organ",
-  "pt": "órgão",
+  "pt": "órgão (do corpo)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -40385,7 +40223,7 @@
     ],
     [
      "peppered|past",
-     "temperou"
+     "apimentou"
     ]
    ],
    "subst": [],
@@ -40503,7 +40341,7 @@
  {
   "id": 1037,
   "head": "sweat",
-  "pt": "suor",
+  "pt": "suar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -40536,8 +40374,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added sweaty (in list); filled -ing pt",
-  "sub": "suar (transpirar)"
+  "notes": "added sweaty (in list); filled -ing pt"
  },
  {
   "id": 1038,
@@ -40806,7 +40643,7 @@
    "adv": [
     [
      "precisely",
-     "exatamente"
+     "precisamente"
     ]
    ],
    "pref": []
@@ -41194,8 +41031,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "pos s (main use noun); filled drumming; added drumstick (in list)",
-  "sub": "tamborilar (bater os dedos)"
+  "notes": "pos s (main use noun); filled drumming; added drumstick (in list)"
  },
  {
   "id": 1058,
@@ -41347,7 +41183,7 @@
  {
   "id": 1062,
   "head": "rage",
-  "pt": "raiva",
+  "pt": "fúria",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -42111,7 +41947,12 @@
    ],
    "adj": [],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "disapprove",
+     "desaprovar"
+    ]
+   ]
   },
   "notes": "filled approving pt; disapprove/disapproval used elsewhere"
  },
@@ -42178,10 +42019,6 @@
     ]
    ],
    "subst": [
-    [
-     "console",
-     "console"
-    ],
     [
      "consolation",
      "consolo"
@@ -42304,7 +42141,7 @@
    "adj": [
     [
      "freak",
-     "fanático (por algo)"
+     "incomum"
     ],
     [
      "freaky",
@@ -42319,7 +42156,7 @@
    "pref": []
   },
   "notes": "added freaky",
-  "sub": "esquisito (incomum)"
+  "sub": "fanático (por algo)"
  },
  {
   "id": 1089,
@@ -42453,8 +42290,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed poisoner (rare); added poisoning (food poisoning)",
-  "sub": "tóxico (venenoso)"
+  "notes": "removed poisoner (rare); added poisoning (food poisoning)"
  },
  {
   "id": 1093,
@@ -42638,7 +42474,7 @@
    ]
   },
   "notes": "removed adjustor (rare); added adjustable; filled adjusting pt",
-  "sub": "adaptar-se (acostumar-se) · ajeitar (arrumar)"
+  "sub": "adaptar-se (acostumar-se)"
  },
  {
   "id": 1098,
@@ -42923,7 +42759,12 @@
    ],
    "adj": [],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "reassure",
+     "tranquilizar"
+    ]
+   ]
   },
   "notes": "removed assuring (rare); participle added"
  },
@@ -43066,7 +42907,7 @@
    "adj": [
     [
      "demonic",
-     "diabólico"
+     "demoníaco"
     ]
    ],
    "adv": [],
@@ -43295,7 +43136,7 @@
    "subst": [
     [
      "accomplishment",
-     "feito"
+     "realização"
     ]
    ],
    "adj": [],
@@ -43329,7 +43170,7 @@
    "subst": [
     [
      "alteration",
-     "mudança"
+     "alteração"
     ]
    ],
    "adj": [
@@ -43486,7 +43327,7 @@
    "adj": [
     [
      "undetected",
-     "despercebido"
+     "não detectado"
     ]
    ],
    "adv": [],
@@ -43519,10 +43360,6 @@
     [
      "dip",
      "molho (para petiscos)"
-    ],
-    [
-     "dipper",
-     "concha"
     ]
    ],
    "adj": [],
@@ -43718,7 +43555,7 @@
    "adj": [
     [
      "rhythmic",
-     "ritmado"
+     "rítmico"
     ]
    ],
    "adv": [
@@ -43924,17 +43761,13 @@
      "quebrou · flagrou"
     ]
    ],
-   "subst": [
+   "subst": [],
+   "adj": [
     [
      "bust",
      "falido (empresa)"
-    ],
-    [
-     "buster",
-     "destruidor"
     ]
    ],
-   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -44182,7 +44015,7 @@
  {
   "id": 1141,
   "head": "sponsor",
-  "pt": "patrocinador",
+  "pt": "patrocinar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -44203,7 +44036,7 @@
    "subst": [
     [
      "sponsor",
-     "padrinho (apoio pessoal)"
+     "patrocinador"
     ],
     [
      "sponsorship",
@@ -44214,8 +44047,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pt matched verb pos; filled -ing",
-  "sub": "patrocinar (financiar)"
+  "notes": "head pt matched verb pos; filled -ing"
  },
  {
   "id": 1142,
@@ -44247,7 +44079,7 @@
    "adj": [
     [
      "ceaseless",
-     "contínuo"
+     "incessante"
     ]
    ],
    "adv": [],
@@ -44303,7 +44135,7 @@
    "adv": [
     [
      "differently",
-     "de outro jeito"
+     "de forma diferente"
     ]
    ],
    "pref": []
@@ -44428,8 +44260,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged",
-  "sub": "colher (plantação)"
+  "notes": "unchanged"
  },
  {
   "id": 1147,
@@ -44752,7 +44583,7 @@
     ],
     [
      "tinned|past",
-     "enlatado"
+     "enlatou · enlatado"
     ]
    ],
    "subst": [],
@@ -44826,7 +44657,7 @@
    "subst": [
     [
      "accommodation",
-     "hospedagem"
+     "acomodação"
     ]
    ],
    "adj": [
@@ -44851,7 +44682,7 @@
    "conj": [
     [
      "anchor",
-     "apresentador (de telejornal)"
+     "ancorar"
     ],
     [
      "anchors|s",
@@ -44876,7 +44707,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "apresentador (de telejornal)"
  },
  {
   "id": 1160,
@@ -45114,18 +44946,13 @@
      "bateu · fechou com força"
     ]
    ],
-   "subst": [
-    [
-     "slammer",
-     "cadeia (gíria)"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
   },
   "notes": "removed slamming|ing (not common)",
-  "sub": "fechar com força (porta) · criticar (duramente)"
+  "sub": "criticar (duramente)"
  },
  {
   "id": 1166,
@@ -45212,7 +45039,7 @@
     ],
     [
      "tiresome",
-     "cansativo"
+     "maçante"
     ]
    ],
    "adv": [],
@@ -45527,7 +45354,7 @@
  {
   "id": 1176,
   "head": "behave",
-  "pt": "agir",
+  "pt": "comportar-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -45542,7 +45369,7 @@
     ],
     [
      "behaved|past",
-     "agiu"
+     "comportou-se"
     ]
    ],
    "subst": [
@@ -45573,8 +45400,7 @@
     ]
    ]
   },
-  "notes": "head pt simplified; added behaviour, behavioural, misbehaviour, well-behaved; filled behaving",
-  "sub": "comportar-se (bons modos)"
+  "notes": "head pt simplified; added behaviour, behavioural, misbehaviour, well-behaved; filled behaving"
  },
  {
   "id": 1177,
@@ -45828,7 +45654,7 @@
  {
   "id": 1185,
   "head": "evident",
-  "pt": "óbvio",
+  "pt": "evidente",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -46031,7 +45857,7 @@
  {
   "id": 1191,
   "head": "propose",
-  "pt": "sugerir",
+  "pt": "propor",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -46046,7 +45872,7 @@
     ],
     [
      "proposed|past",
-     "sugeriu"
+     "propôs"
     ]
    ],
    "subst": [
@@ -46467,7 +46293,7 @@
  {
   "id": 1203,
   "head": "hazard",
-  "pt": "risco (perigo)",
+  "pt": "perigo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -46560,7 +46386,7 @@
     ],
     [
      "pitied|past",
-     "compadeceu-se"
+     "teve pena de"
     ]
    ],
    "subst": [],
@@ -46755,6 +46581,10 @@
     [
      "cautionary",
      "de advertência"
+    ],
+    [
+     "cautious",
+     "cauteloso"
     ]
    ],
    "adv": [],
@@ -46821,7 +46651,7 @@
    "adj": [
     [
      "delightful",
-     "maravilhoso"
+     "encantador"
     ]
    ],
    "adv": [],
@@ -46841,7 +46671,7 @@
    "adj": [
     [
      "fortunate",
-     "sortudo"
+     "afortunado"
     ],
     [
      "unfortunate",
@@ -47464,7 +47294,7 @@
  {
   "id": 1231,
   "head": "triumph",
-  "pt": "vitória",
+  "pt": "triunfo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -47685,7 +47515,7 @@
    "conj": [
     [
      "distress",
-     "afligir (verbo)"
+     "angustiar"
     ],
     [
      "distresses|s",
@@ -47697,7 +47527,7 @@
     ],
     [
      "distressed|past",
-     "afligiu"
+     "angustiou"
     ]
    ],
    "subst": [],
@@ -47927,7 +47757,7 @@
    "subst": [
     [
      "punishment",
-     "castigo"
+     "punição"
     ]
    ],
    "adj": [
@@ -48036,14 +47866,13 @@
     [
      "tension",
      "tensão"
-    ]
-   ],
-   "adj": [
+    ],
     [
      "tense",
      "tempo verbal (gramática)"
     ]
    ],
+   "adj": [],
    "adv": [
     [
      "tensely",
@@ -48170,8 +47999,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed floaty and floater (rare/odd); added afloat (in vocab); filled -ing",
-  "sub": "boiar (na água)"
+  "notes": "removed floaty and floater (rare/odd); added afloat (in vocab); filled -ing"
  },
  {
   "id": 1252,
@@ -48284,14 +48112,19 @@
     ],
     [
      "lynching|ing",
-     "linchando · linchamento"
+     "linchando"
     ],
     [
      "lynched|past",
      "linchou · linchado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "lynching",
+     "linchamento"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -48506,13 +48339,17 @@
      "discou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "dial",
+     "mostrador (relógio)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
   },
-  "notes": "British spelling dialling for -ing",
-  "sub": "mostrador (relógio)"
+  "notes": "British spelling dialling for -ing"
  },
  {
   "id": 1263,
@@ -48658,7 +48495,7 @@
     ],
     [
      "mentoring|ing",
-     "mentoria"
+     "orientando"
     ],
     [
      "mentored|past",
@@ -48675,8 +48512,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head pos noun; added mentorship (in vocab); filled -ing",
-  "sub": "orientar (ser mentor de)"
+  "notes": "head pos noun; added mentorship (in vocab); filled -ing"
  },
  {
   "id": 1267,
@@ -48705,7 +48541,7 @@
  {
   "id": 1268,
   "head": "norm",
-  "pt": "padrão",
+  "pt": "norma",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -48781,7 +48617,7 @@
    "subst": [
     [
      "occupation",
-     "profissão"
+     "ocupação"
     ],
     [
      "occupant",
@@ -49080,14 +48916,14 @@
  {
   "id": 1278,
   "head": "exceed",
-  "pt": "superar",
+  "pt": "exceder",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "exceeds|s",
-     "supera"
+     "excede"
     ],
     [
      "exceeding|ing",
@@ -49214,7 +49050,7 @@
     ],
     [
      "lounged|past",
-     "repousou"
+     "relaxou"
     ]
    ],
    "subst": [
@@ -49273,7 +49109,7 @@
    "adj": [
     [
      "impolite",
-     "indelicado"
+     "mal-educado"
     ]
    ],
    "adv": [
@@ -49338,7 +49174,7 @@
    "conj": [
     [
      "wax",
-     "depilar (com cera)"
+     "encerar"
     ],
     [
      "waxes|s",
@@ -49363,8 +49199,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed waxen (rare)",
-  "sub": "encerar (carro, chão)"
+  "notes": "removed waxen (rare)"
  },
  {
   "id": 1286,
@@ -49471,6 +49306,10 @@
   "groups": {
    "conj": [
     [
+     "paste",
+     "colar"
+    ],
+    [
      "pastes|s",
      "cola"
     ],
@@ -49483,7 +49322,12 @@
      "colou · colado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "paste",
+     "pasta (massa)"
+    ]
+   ],
    "adj": [
     [
      "pasty",
@@ -49493,8 +49337,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head is mainly verb now; pt gives both",
-  "sub": "pasta (massa)"
+  "notes": "head is mainly verb now; pt gives both"
  },
  {
   "id": 1290,
@@ -49603,15 +49446,15 @@
     ],
     [
      "blunts|s",
-     "embota"
+     "atenua"
     ],
     [
      "blunting|ing",
-     "embotando"
+     "atenuando"
     ],
     [
      "blunted|past",
-     "embotou"
+     "atenuou"
     ]
    ],
    "subst": [
@@ -49736,7 +49579,7 @@
    "adj": [
     [
      "foggy",
-     "nebuloso"
+     "enevoado"
     ]
    ],
    "adv": [],
@@ -49932,7 +49775,7 @@
     ],
     [
      "spotlit|past",
-     "destacou"
+     "iluminado"
     ]
    ],
    "subst": [],
@@ -50451,7 +50294,7 @@
  {
   "id": 1316,
   "head": "immense",
-  "pt": "enorme",
+  "pt": "imenso",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -50552,12 +50395,7 @@
   "drop": false,
   "groups": {
    "conj": [],
-   "subst": [
-    [
-     "terracing",
-     "terraceamento"
-    ]
-   ],
+   "subst": [],
    "adj": [
     [
      "terraced",
@@ -50756,10 +50594,6 @@
     [
      "domination",
      "dominação"
-    ],
-    [
-     "dominion",
-     "domínio"
     ]
    ],
    "adj": [
@@ -50781,6 +50615,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "regulate",
+     "regular"
+    ],
     [
      "regulates|s",
      "regula"
@@ -50855,13 +50693,13 @@
      "assou · assado"
     ]
    ],
-   "subst": [],
-   "adj": [
+   "subst": [
     [
      "roast",
      "assado (prato)"
     ]
    ],
+   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -50888,12 +50726,7 @@
      "engoliu · engolido"
     ]
    ],
-   "subst": [
-    [
-     "swallow",
-     "andorinha (pássaro)"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -50903,7 +50736,7 @@
  {
   "id": 1329,
   "head": "zip",
-  "pt": "zíper",
+  "pt": "fechar o zíper",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -50937,12 +50770,12 @@
    ]
   },
   "notes": "head pt verb-first since pos v; added unzip",
-  "sub": "fechar o zíper (roupa) · compactar (arquivo)"
+  "sub": "compactar (arquivo)"
  },
  {
   "id": 1330,
   "head": "antique",
-  "pt": "antigo",
+  "pt": "antiguidade (objeto)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -50962,8 +50795,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed antiqued (rare verb use); added antiquated (in vocab)",
-  "sub": "antiguidade (objeto)"
+  "notes": "removed antiqued (rare verb use); added antiquated (in vocab)"
  },
  {
   "id": 1331,
@@ -50987,7 +50819,7 @@
     ],
     [
      "breezed|past",
-     "deslizou"
+     "passou com facilidade"
     ]
    ],
    "subst": [],
@@ -51948,7 +51780,7 @@
    "subst": [
     [
      "testimony",
-     "depoimento"
+     "testemunho"
     ]
    ],
    "adj": [],
@@ -52174,7 +52006,12 @@
      "insinuou · implicou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "implication",
+     "implicação"
+    ]
+   ],
    "adj": [
     [
      "implicit",
@@ -52337,12 +52174,7 @@
      "legal (previsto em lei)"
     ]
    ],
-   "adv": [
-    [
-     "statutorily",
-     "por lei"
-    ]
-   ],
+   "adv": [],
    "pref": []
   },
   "notes": "removed nonstatutory (rare)"
@@ -52461,12 +52293,7 @@
      "deliberação"
     ]
    ],
-   "adj": [
-    [
-     "deliberative",
-     "deliberativo"
-    ]
-   ],
+   "adj": [],
    "adv": [
     [
      "deliberately",
@@ -52729,7 +52556,7 @@
  {
   "id": 1382,
   "head": "persuade",
-  "pt": "convencer",
+  "pt": "persuadir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -52744,7 +52571,7 @@
     ],
     [
      "persuaded|past",
-     "convenceu · convencido"
+     "persuadiu · persuadido"
     ]
    ],
    "subst": [
@@ -52774,7 +52601,7 @@
    "conj": [
     [
      "remedy",
-     "corrigir (resolver)"
+     "remediar (corrigir)"
     ],
     [
      "remedies|s",
@@ -52992,7 +52819,7 @@
     ],
     [
      "exhausted|past",
-     "esgotou"
+     "esgotou · exausto"
     ]
    ],
    "subst": [
@@ -53004,7 +52831,7 @@
    "adj": [
     [
      "exhausting",
-     "exaustivo"
+     "cansativo"
     ],
     [
      "exhaustive",
@@ -53121,7 +52948,7 @@
    "subst": [
     [
      "reluctance",
-     "hesitação"
+     "relutância"
     ]
    ],
    "adj": [],
@@ -53181,7 +53008,7 @@
  {
   "id": 1395,
   "head": "sympathy",
-  "pt": "compaixão (solidariedade)",
+  "pt": "compaixão (pena)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -53336,7 +53163,7 @@
    "conj": [
     [
      "crow",
-     "cantar"
+     "cantar (galo)"
     ],
     [
      "crows|s",
@@ -53499,8 +53326,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added participle to glued; gluey is rare-ish but kept so the family has 3 words",
-  "sub": "colar (grudar)"
+  "notes": "added participle to glued; gluey is rare-ish but kept so the family has 3 words"
  },
  {
   "id": 1404,
@@ -53681,12 +53507,17 @@
  {
   "id": 1409,
   "head": "cautious",
-  "pt": "prudente",
+  "pt": "cauteloso",
   "pos": "a",
   "drop": false,
   "groups": {
    "conj": [],
-   "subst": [],
+   "subst": [
+    [
+     "caution",
+     "cautela"
+    ]
+   ],
    "adj": [
     [
      "overcautious",
@@ -53893,7 +53724,7 @@
  {
   "id": 1415,
   "head": "modify",
-  "pt": "alterar",
+  "pt": "modificar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -53908,7 +53739,7 @@
     ],
     [
      "modified|past",
-     "alterou"
+     "modificou · modificado"
     ]
    ],
    "subst": [
@@ -54093,7 +53924,7 @@
    "subst": [
     [
      "compensation",
-     "indenização (por dano)"
+     "compensação"
     ]
    ],
    "adj": [],
@@ -54635,12 +54466,7 @@
      "rastejou · engatinhou"
     ]
    ],
-   "subst": [
-    [
-     "crawler",
-     "rastejante"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -54845,10 +54671,6 @@
     [
      "relief",
      "alívio"
-    ],
-    [
-     "reliever",
-     "alívio (o que alivia)"
     ]
    ],
    "adj": [],
@@ -55936,22 +55758,22 @@
  {
   "id": 1474,
   "head": "notify",
-  "pt": "avisar",
+  "pt": "notificar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "notifies|s",
-     "avisa"
+     "notifica"
     ],
     [
      "notifying|ing",
-     "avisando"
+     "notificando"
     ],
     [
      "notified|past",
-     "avisou · avisado"
+     "notificou · notificado"
     ]
    ],
    "subst": [
@@ -56127,6 +55949,10 @@
   "groups": {
    "conj": [
     [
+     "shrink",
+     "encolher"
+    ],
+    [
      "shrinks|s",
      "encolhe"
     ],
@@ -56147,6 +55973,10 @@
     [
      "shrinkage",
      "encolhimento"
+    ],
+    [
+     "shrink",
+     "psiquiatra (informal)"
     ]
    ],
    "adj": [
@@ -56158,8 +55988,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "pos s->v; shrunken moved to adj (adjective use)",
-  "sub": "psiquiatra (terapeuta)"
+  "notes": "pos s->v; shrunken moved to adj (adjective use)"
  },
  {
   "id": 1480,
@@ -56240,7 +56069,12 @@
      "provocou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "troll",
+     "troll (internet)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -56335,7 +56169,7 @@
  {
   "id": 1486,
   "head": "brace",
-  "pt": "aparelho",
+  "pt": "aparelho (dentes)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -56449,7 +56283,7 @@
    "adj": [
     [
      "infeasible",
-     "impraticável"
+     "inviável"
     ]
    ],
    "adv": [],
@@ -56479,7 +56313,7 @@
     ],
     [
      "greased|past",
-     "lubrificou"
+     "untou · untado"
     ]
    ],
    "subst": [],
@@ -56726,7 +56560,7 @@
     ],
     [
      "thrilled|past",
-     "emocionou"
+     "emocionou · emocionado"
     ]
    ],
    "subst": [
@@ -56826,12 +56660,7 @@
      "volatilidade"
     ]
    ],
-   "adj": [
-    [
-     "nonvolatile",
-     "não volátil"
-    ]
-   ],
+   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -56938,10 +56767,6 @@
     [
      "digestion",
      "digestão"
-    ],
-    [
-     "indigestion",
-     "indigestão"
     ]
    ],
    "adj": [
@@ -56959,7 +56784,12 @@
     ]
    ],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "indigestion",
+     "indigestão"
+    ]
+   ]
   },
   "notes": "removed digester (rare technical); added indigestion, indigestible (in list); participle added"
  },
@@ -57005,7 +56835,7 @@
     ],
     [
      "distracted|past",
-     "distraiu"
+     "distraiu · distraído"
     ]
    ],
    "subst": [
@@ -57084,7 +56914,7 @@
     ],
     [
      "lumped|past",
-     "amontoou"
+     "agrupou"
     ]
    ],
    "subst": [],
@@ -57366,7 +57196,7 @@
    "conj": [
     [
      "apprentice",
-     "ir aprendiz"
+     "ser aprendiz"
     ],
     [
      "apprentices|s",
@@ -57415,7 +57245,7 @@
     ],
     [
      "chronicled|past",
-     "narrou"
+     "relatou"
     ]
    ],
    "subst": [
@@ -57495,7 +57325,7 @@
     ],
     [
      "crusted|past",
-     "incrustou"
+     "formou crosta"
     ]
    ],
    "subst": [],
@@ -57585,7 +57415,7 @@
  {
   "id": 1521,
   "head": "gaze",
-  "pt": "olhar fixo",
+  "pt": "fitar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -57608,8 +57438,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head is verb: pt gives verb and noun; filled gazing pt",
-  "sub": "fitar (olhar fixamente)"
+  "notes": "head is verb: pt gives verb and noun; filled gazing pt"
  },
  {
   "id": 1522,
@@ -57633,7 +57462,7 @@
     ],
     [
      "hustled|past",
-     "empurrou"
+     "apressou"
     ]
    ],
    "subst": [
@@ -57670,7 +57499,7 @@
     ],
     [
      "idled|past",
-     "ficou ocioso"
+     "ficou parado"
     ]
    ],
    "subst": [],
@@ -57688,7 +57517,7 @@
  {
   "id": 1524,
   "head": "overlap",
-  "pt": "coincidir",
+  "pt": "sobrepor-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -57703,7 +57532,7 @@
     ],
     [
      "overlapped|past",
-     "coincidiu"
+     "sobrepôs-se · coincidiu"
     ]
    ],
    "subst": [
@@ -57717,7 +57546,7 @@
    "pref": []
   },
   "notes": "main meaning first; filled overlapping pt",
-  "sub": "sobrepor-se (posição)"
+  "sub": "coincidir (horário)"
  },
  {
   "id": 1525,
@@ -58095,7 +57924,7 @@
    "subst": [
     [
      "scrub",
-     "arbusto (vegetação)"
+     "esfoliante (pele)"
     ],
     [
      "scrubber",
@@ -58282,7 +58111,7 @@
     ],
     [
      "freelanced|past",
-     "autonomou-se"
+     "trabalhou como freelancer"
     ]
    ],
    "subst": [
@@ -58540,7 +58369,7 @@
    "adj": [
     [
      "staple",
-     "alimento básico (essencial)"
+     "básico (essencial)"
     ]
    ],
    "adv": [],
@@ -58640,7 +58469,7 @@
     ],
     [
      "confused|past",
-     "confundiu"
+     "confundiu · confuso"
     ]
    ],
    "subst": [
@@ -58711,7 +58540,7 @@
     ],
     [
      "disappointed|past",
-     "decepcionou"
+     "decepcionou · decepcionado"
     ]
    ],
    "subst": [
@@ -58946,10 +58775,6 @@
     [
      "sanity",
      "sanidade"
-    ],
-    [
-     "insanity",
-     "loucura"
     ]
    ],
    "adj": [
@@ -58959,7 +58784,12 @@
     ]
    ],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "insanity",
+     "loucura"
+    ]
+   ]
   },
   "notes": "head pt disambiguated (são = santo/são)"
  },
@@ -59024,7 +58854,7 @@
     ],
     [
      "stimulation",
-     "estímulo"
+     "estimulação"
     ],
     [
      "stimulant",
@@ -59403,7 +59233,7 @@
  {
   "id": 1572,
   "head": "mute",
-  "pt": "calado",
+  "pt": "mudo",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -59425,12 +59255,7 @@
      "silenciou · silenciado"
     ]
    ],
-   "subst": [
-    [
-     "mute",
-     "mudo (sem fala)"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": [
@@ -59469,21 +59294,22 @@
    ],
    "subst": [
     [
-     "dioxide",
-     "dióxido"
-    ],
-    [
      "oxidation",
      "oxidação"
-    ],
-    [
-     "antioxidant",
-     "antioxidante"
     ]
    ],
    "adj": [],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "antioxidant",
+     "antioxidante"
+    ],
+    [
+     "dioxide",
+     "dióxido"
+    ]
+   ]
   },
   "notes": "added dioxide and antioxidant (both in vocab)"
  },
@@ -60210,7 +60036,7 @@
     ],
     [
      "dreaded|past",
-     "teve medo de"
+     "teve medo de · temido"
     ]
    ],
    "subst": [],
@@ -60272,7 +60098,7 @@
    "adj": [
     [
      "implausible",
-     "inverossímil"
+     "implausível"
     ]
    ],
    "adv": [
@@ -60658,7 +60484,7 @@
     ],
     [
      "comprised|past",
-     "consistiu em · composto"
+     "incluiu · composto"
     ]
    ],
    "subst": [],
@@ -60745,10 +60571,6 @@
      "fertilizante"
     ],
     [
-     "infertility",
-     "infertilidade"
-    ],
-    [
      "fertilisation",
      "fertilização"
     ]
@@ -60760,7 +60582,12 @@
     ]
    ],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "infertility",
+     "infertilidade"
+    ]
+   ]
   },
   "notes": "removed fertilization (US duplicate); added infertility; infertile pt infértil"
  },
@@ -60829,7 +60656,7 @@
     ],
     [
      "fussed|past",
-     "preocupou-se"
+     "criou caso"
     ]
    ],
    "subst": [],
@@ -60847,7 +60674,7 @@
  {
   "id": 1614,
   "head": "humane",
-  "pt": "humanitário",
+  "pt": "humano (compassivo)",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -60944,7 +60771,7 @@
     ],
     [
      "disgusted|past",
-     "enojou"
+     "enojou · enojado"
     ]
    ],
    "subst": [],
@@ -61152,7 +60979,7 @@
     ],
     [
      "unattainable",
-     "inatingível"
+     "inalcançável"
     ]
    ],
    "adv": [],
@@ -61409,7 +61236,7 @@
     ],
     [
      "abided|past",
-     "suportou"
+     "tolerou"
     ]
    ],
    "subst": [
@@ -61498,10 +61325,6 @@
    ],
    "subst": [
     [
-     "browse",
-     "navegar (internet)"
-    ],
-    [
      "browser",
      "navegador"
     ]
@@ -61510,7 +61333,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled -ing translation"
+  "notes": "filled -ing translation",
+  "sub": "navegar (internet)"
  },
  {
   "id": 1634,
@@ -61563,7 +61387,7 @@
  {
   "id": 1636,
   "head": "congratulate",
-  "pt": "felicitar",
+  "pt": "parabenizar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -61578,7 +61402,7 @@
     ],
     [
      "congratulated|past",
-     "felicitou"
+     "parabenizou"
     ]
    ],
    "subst": [
@@ -61590,7 +61414,7 @@
    "adj": [
     [
      "congratulatory",
-     "de congratulações"
+     "de parabéns"
     ]
    ],
    "adv": [],
@@ -62009,19 +61833,19 @@
    "conj": [
     [
      "orphan",
-     "ficar órfão"
+     "deixar órfão"
     ],
     [
      "orphans|s",
-     "fica órfão"
+     "deixa órfão"
     ],
     [
      "orphaning|ing",
-     "ficando órfão"
+     "deixando órfão"
     ],
     [
      "orphaned|past",
-     "ficou órfão"
+     "deixou órfão"
     ]
    ],
    "subst": [
@@ -62137,10 +61961,6 @@
     [
      "tolerance",
      "tolerância"
-    ],
-    [
-     "intolerance",
-     "intolerância"
     ]
    ],
    "adj": [
@@ -62162,7 +61982,12 @@
     ]
    ],
    "adv": [],
-   "pref": []
+   "pref": [
+    [
+     "intolerance",
+     "intolerância"
+    ]
+   ]
   },
   "notes": "head changed to base verb tolerate (draft head tolerant moved to adj); added tolerated, tolerable, intolerable (in list, unused)"
  },
@@ -62476,16 +62301,12 @@
     [
      "satisfaction",
      "satisfação"
-    ],
-    [
-     "dissatisfaction",
-     "insatisfação"
     ]
    ],
    "adj": [
     [
      "satisfying",
-     "satisfatório (resultado)"
+     "gratificante"
     ],
     [
      "satisfactory",
@@ -62506,7 +62327,12 @@
      "satisfatoriamente"
     ]
    ],
-   "pref": []
+   "pref": [
+    [
+     "dissatisfaction",
+     "insatisfação"
+    ]
+   ]
   },
   "notes": "head changed to satisfy; added satisfied, satisfying, satisfaction, dissatisfaction, dissatisfied (in list); unsatisfied left out (same pt as dissatisfied)"
  },
@@ -63374,7 +63200,7 @@
  {
   "id": 1686,
   "head": "clap",
-  "pt": "aplaudir",
+  "pt": "bater palmas",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -63389,7 +63215,7 @@
     ],
     [
      "clapped|past",
-     "aplaudiu"
+     "bateu palmas"
     ]
    ],
    "subst": [],
@@ -63397,8 +63223,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed clapper (rare)",
-  "sub": "bater palmas (mãos)"
+  "notes": "removed clapper (rare)"
  },
  {
   "id": 1687,
@@ -63562,7 +63387,7 @@
  {
   "id": 1691,
   "head": "mitigate",
-  "pt": "mitigar",
+  "pt": "atenuar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -63577,7 +63402,7 @@
     ],
     [
      "mitigated|past",
-     "mitigou"
+     "atenuou"
     ]
    ],
    "subst": [
@@ -63669,7 +63494,7 @@
  {
   "id": 1694,
   "head": "conform",
-  "pt": "estar de acordo com",
+  "pt": "adaptar-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -63684,7 +63509,7 @@
     ],
     [
      "conformed|past",
-     "estava de acordo com"
+     "adaptou-se"
     ]
    ],
    "subst": [
@@ -63698,7 +63523,7 @@
    "pref": []
   },
   "notes": "removed conformation, conformance, conformable (rare/technical) and conforming; added conformity (in list)",
-  "sub": "adaptar-se (à sociedade)"
+  "sub": "estar de acordo com (regras)"
  },
  {
   "id": 1695,
@@ -63936,7 +63761,7 @@
    "subst": [
     [
      "plasterer",
-     "rebocador"
+     "gesseiro"
     ]
    ],
    "adj": [],
@@ -64174,7 +63999,7 @@
  {
   "id": 1709,
   "head": "vulgar",
-  "pt": "grosseiro",
+  "pt": "vulgar",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -64451,6 +64276,10 @@
     [
      "flirtation",
      "flerte"
+    ],
+    [
+     "flirt",
+     "paquerador (pessoa)"
     ]
    ],
    "adj": [
@@ -64466,8 +64295,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled pt for flirting; added flirty, flirtatious (in list)",
-  "sub": "paquerador (pessoa)"
+  "notes": "filled pt for flirting; added flirty, flirtatious (in list)"
  },
  {
   "id": 1717,
@@ -64787,7 +64615,7 @@
  {
   "id": 1728,
   "head": "collaborate",
-  "pt": "trabalhar junto",
+  "pt": "colaborar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -64802,7 +64630,7 @@
     ],
     [
      "collaborated|past",
-     "trabalhou junto"
+     "colaborou"
     ]
    ],
    "subst": [
@@ -64862,7 +64690,7 @@
  {
   "id": 1730,
   "head": "derive",
-  "pt": "vir de (origem)",
+  "pt": "derivar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -64877,7 +64705,7 @@
     ],
     [
      "derived|past",
-     "veio de · tirou"
+     "derivou · tirou"
     ]
    ],
    "subst": [
@@ -65020,7 +64848,7 @@
    "conj": [
     [
      "prohibits|s",
-     "proibe"
+     "proíbe"
     ],
     [
      "prohibiting|ing",
@@ -66071,7 +65899,7 @@
    "subst": [
     [
      "deterrent",
-     "dissuasão"
+     "fator de dissuasão"
     ],
     [
      "deterrence",
@@ -66433,12 +66261,7 @@
      "aspirou"
     ]
    ],
-   "subst": [
-    [
-     "aspirant",
-     "pretendente"
-    ]
-   ],
+   "subst": [],
    "adj": [
     [
      "aspiring",
@@ -66525,6 +66348,10 @@
   "groups": {
    "conj": [
     [
+     "crave",
+     "desejar intensamente"
+    ],
+    [
      "craves|s",
      "deseja intensamente"
     ],
@@ -66552,7 +66379,7 @@
  {
   "id": 1779,
   "head": "leash",
-  "pt": "coleira",
+  "pt": "guia (de cachorro)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -66571,7 +66398,7 @@
     ],
     [
      "leashed|past",
-     "prendeu (na coleira)"
+     "prendeu (na guia)"
     ]
    ],
    "subst": [],
@@ -66580,7 +66407,7 @@
    "pref": [
     [
      "unleash",
-     "soltar (da coleira)"
+     "desencadear (liberar)"
     ]
    ]
   },
@@ -66610,7 +66437,7 @@
    "subst": [
     [
      "annoyance",
-     "aborrecimento"
+     "irritação"
     ]
    ],
    "adj": [
@@ -66632,14 +66459,14 @@
  {
   "id": 1781,
   "head": "compose",
-  "pt": "escrever",
+  "pt": "compor",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "composes|s",
-     "compõe (música"
+     "compõe"
     ],
     [
      "composing|ing",
@@ -66647,7 +66474,7 @@
     ],
     [
      "composed|past",
-     "escreveu"
+     "compôs · escreveu"
     ]
    ],
    "subst": [
@@ -66669,7 +66496,7 @@
    "pref": []
   },
   "notes": "head pt to compor; filled -ing pt",
-  "sub": "compor (música)"
+  "sub": "escrever (texto)"
  },
  {
   "id": 1782,
@@ -66892,10 +66719,6 @@
    ],
    "subst": [
     [
-     "stalk",
-     "talo (de planta)"
-    ],
-    [
      "stalker",
      "perseguidor"
     ]
@@ -66935,6 +66758,10 @@
     [
      "stinker",
      "safado"
+    ],
+    [
+     "stink",
+     "fedor (mau cheiro)"
     ]
    ],
    "adj": [
@@ -66946,8 +66773,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled -ing pt",
-  "sub": "fedor (mau cheiro)"
+  "notes": "filled -ing pt"
  },
  {
   "id": 1791,
@@ -67080,7 +66906,7 @@
  {
   "id": 1795,
   "head": "mould",
-  "pt": "forma",
+  "pt": "molde",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -67123,7 +66949,7 @@
  {
   "id": 1796,
   "head": "quake",
-  "pt": "terremoto (abalo)",
+  "pt": "tremor (de terra)",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -67201,20 +67027,11 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "steward",
-     "administrador (de propriedade)"
-    ]
-   ],
+   "conj": [],
    "subst": [
     [
-     "steward",
-     "administrador (de propriedade)"
-    ],
-    [
      "stewardess",
-     "aeromoça"
+     "comissária de bordo"
     ],
     [
      "stewardship",
@@ -67225,7 +67042,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "administrador (de propriedade)"
  },
  {
   "id": 1799,
@@ -67528,7 +67346,7 @@
  {
   "id": 1808,
   "head": "sturdy",
-  "pt": "forte",
+  "pt": "robusto",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -67543,13 +67361,12 @@
    "adv": [
     [
      "sturdily",
-     "solidamente"
+     "de forma robusta"
     ]
    ],
    "pref": []
   },
-  "notes": "unchanged members",
-  "sub": "sólido (objeto)"
+  "notes": "unchanged members"
  },
  {
   "id": 1809,
@@ -67959,7 +67776,7 @@
    "subst": [
     [
      "diversion",
-     "distração (atenção)"
+     "desvio"
     ]
    ],
    "adj": [],
@@ -68255,7 +68072,7 @@
    "subst": [
     [
      "depiction",
-     "representação (retrato)"
+     "retrato (representação)"
     ]
    ],
    "adj": [],
@@ -68425,7 +68242,7 @@
  {
   "id": 1834,
   "head": "prudent",
-  "pt": "sensato",
+  "pt": "prudente",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -69328,12 +69145,7 @@
      "semeado"
     ]
    ],
-   "subst": [
-    [
-     "sow",
-     "porca (fêmea do porco)"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -69867,6 +69679,10 @@
   "groups": {
    "conj": [
     [
+     "discredit",
+     "desacreditar"
+    ],
+    [
      "discredits|s",
      "desacredita"
     ],
@@ -69879,7 +69695,12 @@
      "desacreditou · desacreditado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "discredit",
+     "descrédito"
+    ]
+   ],
    "adj": [
     [
      "discreditable",
@@ -69889,8 +69710,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head is mainly a verb: pos v, pt gives verb and noun; past gets participle",
-  "sub": "descrédito (perda de credibilidade)"
+  "notes": "head is mainly a verb: pos v, pt gives verb and noun; past gets participle"
  },
  {
   "id": 1876,
@@ -69948,7 +69768,7 @@
     ],
     [
      "fleeced|past",
-     "roubou"
+     "extorquiu"
     ]
    ],
    "subst": [],
@@ -70364,7 +70184,7 @@
   "head": "moor",
   "pt": "charneca",
   "pos": "s",
-  "drop": false,
+  "drop": true,
   "groups": {
    "conj": [
     [
@@ -70407,24 +70227,7 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "palate",
-     "paladar (gosto)"
-    ],
-    [
-     "palates|s",
-     "palada"
-    ],
-    [
-     "palating|ing",
-     "paladando"
-    ],
-    [
-     "palated|past",
-     "paladou · paladado"
-    ]
-   ],
+   "conj": [],
    "subst": [],
    "adj": [
     [
@@ -70439,7 +70242,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "removed palatal (technical); added unpalatable (not in vocab); head pt shortened"
+  "notes": "removed palatal (technical); added unpalatable (not in vocab); head pt shortened",
+  "sub": "paladar (gosto)"
  },
  {
   "id": 1891,
@@ -70729,8 +70533,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled in the looming pt (common, mostly used as 'iminente')",
-  "sub": "tear (de tecer)"
+  "notes": "filled in the looming pt (common, mostly used as 'iminente')"
  },
  {
   "id": 1900,
@@ -70778,7 +70581,7 @@
  {
   "id": 1901,
   "head": "slander",
-  "pt": "difamar (falar mal)",
+  "pt": "caluniar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -70865,7 +70668,7 @@
    "conj": [
     [
      "disdain",
-     "desprezar"
+     "desdenhar"
     ],
     [
      "disdains|s",
@@ -70877,7 +70680,7 @@
     ],
     [
      "disdained|past",
-     "desprezou"
+     "desdenhou"
     ]
    ],
    "subst": [],
@@ -70998,7 +70801,7 @@
    "subst": [
     [
      "inhabitant",
-     "morador"
+     "habitante"
     ]
    ],
    "adj": [
@@ -71228,7 +71031,7 @@
    "subst": [
     [
      "nip",
-     "gole (bebida)"
+     "beliscão"
     ]
    ],
    "adj": [
@@ -71599,7 +71402,7 @@
  {
   "id": 1926,
   "head": "pious",
-  "pt": "religioso",
+  "pt": "piedoso",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -71935,7 +71738,7 @@
    "subst": [
     [
      "reassurance",
-     "conforto (tranquilizar)"
+     "conforto (palavras de apoio)"
     ]
    ],
    "adj": [
@@ -71979,7 +71782,7 @@
    "adj": [
     [
      "starchy",
-     "amiláceo"
+     "rico em amido"
     ]
    ],
    "adv": [],
@@ -72142,7 +71945,7 @@
    "adj": [
     [
      "excited",
-     "animado"
+     "empolgado"
     ],
     [
      "exciting",
@@ -72156,7 +71959,7 @@
    "adv": [
     [
      "excitedly",
-     "animadamente"
+     "com empolgação"
     ]
    ],
    "pref": []
@@ -72264,7 +72067,7 @@
  {
   "id": 1947,
   "head": "compel",
-  "pt": "forçar",
+  "pt": "obrigar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -72279,7 +72082,7 @@
     ],
     [
      "compelled|past",
-     "forçou · forçado"
+     "obrigou · obrigado"
     ]
    ],
    "subst": [
@@ -72528,7 +72331,7 @@
    "adv": [
     [
      "shabbily",
-     "miseravelmente"
+     "de forma desleixada"
     ]
    ],
    "pref": []
@@ -72706,7 +72509,7 @@
    "pref": []
   },
   "notes": "flattering moved from -ing to adj (main use); added unflattering (in vocab)",
-  "sub": "bajular (por interesse) · favorecer (aparência)"
+  "sub": "favorecer (aparência)"
  },
  {
   "id": 1960,
@@ -72729,12 +72532,7 @@
      "preocupou-se"
     ]
    ],
-   "subst": [
-    [
-     "fret",
-     "traste (violão)"
-    ]
-   ],
+   "subst": [],
    "adj": [
     [
      "fretful",
@@ -72836,7 +72634,7 @@
    "subst": [
     [
      "restraint",
-     "restrição (limite)"
+     "contenção (autocontrole)"
     ]
    ],
    "adj": [],
@@ -72949,7 +72747,7 @@
   "head": "excise",
   "pt": "imposto",
   "pos": "s",
-  "drop": false,
+  "drop": true,
   "groups": {
    "conj": [
     [
@@ -74136,7 +73934,7 @@
    "adv": [
     [
      "feebly",
-     "debilmente"
+     "fracamente"
     ]
    ],
    "pref": []
@@ -74297,7 +74095,7 @@
     ],
     [
      "tramped|past",
-     "andou pesadamente"
+     "caminhou"
     ],
     [
      "trample",
@@ -74333,13 +74131,13 @@
     ],
     [
      "trotted|past",
-     "trotou"
+     "andou a trote"
     ]
    ],
    "subst": [
     [
      "trotter",
-     "trotador"
+     "pé de porco"
     ]
    ],
    "adj": [],
@@ -74500,7 +74298,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added participle to deferred"
+  "notes": "added participle to deferred",
+  "sub": "acatar (ceder a alguém)"
  },
  {
   "id": 2012,
@@ -74557,7 +74356,7 @@
     ],
     [
      "fluffed|past",
-     "fofou"
+     "afofou"
     ]
    ],
    "subst": [],
@@ -74885,6 +74684,10 @@
     [
      "redone|past",
      "refeito"
+    ],
+    [
+     "redoes|s",
+     "refaz"
     ]
    ],
    "subst": [],
@@ -75106,7 +74909,7 @@
    "subst": [
     [
      "foresight",
-     "previsão"
+     "visão de futuro"
     ]
    ],
    "adj": [
@@ -75286,7 +75089,7 @@
    "conj": [
     [
      "circulate",
-     "distribuir (documento)"
+     "circular"
     ],
     [
      "circulates|s",
@@ -75316,7 +75119,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "pos fixed to v; past pt fixed; added circulatory (in vocab; circular is used elsewhere)"
+  "notes": "pos fixed to v; past pt fixed; added circulatory (in vocab; circular is used elsewhere)",
+  "sub": "distribuir (documento)"
  },
  {
   "id": 2036,
@@ -75392,7 +75196,7 @@
  {
   "id": 2038,
   "head": "embody",
-  "pt": "incorporar",
+  "pt": "personificar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -75407,7 +75211,7 @@
     ],
     [
      "embodied|past",
-     "incorporou"
+     "personificou"
     ]
    ],
    "subst": [
@@ -75421,7 +75225,7 @@
    "pref": []
   },
   "notes": "pt adjusted to main sense",
-  "sub": "encarnar (representar)"
+  "sub": "incorporar (incluir)"
  },
  {
   "id": 2039,
@@ -75445,10 +75249,6 @@
     ]
    ],
    "subst": [
-    [
-     "grate",
-     "grelha (lareira)"
-    ],
     [
      "grater",
      "ralador"
@@ -75851,7 +75651,7 @@
    "conj": [
     [
      "drizzle",
-     "chuviscar (chover fino)"
+     "garoar (chover fino)"
     ],
     [
      "drizzles|s",
@@ -75863,7 +75663,7 @@
     ],
     [
      "drizzled|past",
-     "chuviscou"
+     "garoou"
     ]
    ],
    "subst": [],
@@ -75953,7 +75753,7 @@
   "head": "ply",
   "pt": "camada (folha)",
   "pos": "s",
-  "drop": false,
+  "drop": true,
   "groups": {
    "conj": [
     [
@@ -76007,7 +75807,7 @@
     ],
     [
      "putted|past",
-     "tacou"
+     "deu tacada leve"
     ]
    ],
    "subst": [
@@ -76323,7 +76123,7 @@
  {
   "id": 2065,
   "head": "pluck",
-  "pt": "tirar",
+  "pt": "arrancar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -76338,7 +76138,7 @@
     ],
     [
      "plucked|past",
-     "tirou"
+     "arrancou"
     ]
    ],
    "subst": [],
@@ -76525,7 +76325,7 @@
    "subst": [
     [
      "disapproval",
-     "reprovação"
+     "desaprovação"
     ]
    ],
    "adj": [
@@ -76755,7 +76555,7 @@
  {
   "id": 2077,
   "head": "resolute",
-  "pt": "resoluto",
+  "pt": "determinado",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -76770,7 +76570,7 @@
    "adv": [
     [
      "resolutely",
-     "resolutamente"
+     "com determinação"
     ]
    ],
    "pref": []
@@ -77189,7 +76989,7 @@
  {
   "id": 2090,
   "head": "impeach",
-  "pt": "acusar",
+  "pt": "fazer o impeachment de",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -77204,7 +77004,7 @@
     ],
     [
      "impeached|past",
-     "acusou"
+     "fez o impeachment de"
     ]
    ],
    "subst": [
@@ -77567,7 +77367,7 @@
  {
   "id": 2101,
   "head": "deduct",
-  "pt": "descontar",
+  "pt": "deduzir",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -77582,7 +77382,7 @@
     ],
     [
      "deducted|past",
-     "descontou · descontado"
+     "deduziu · deduzido"
     ]
    ],
    "subst": [
@@ -78062,8 +77862,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "added irritating (in list); irritable and irritability moved here from dropped family 2102; irritation pt shortened",
-  "sub": "irritar (pele)"
+  "notes": "added irritating (in list); irritable and irritability moved here from dropped family 2102; irritation pt shortened"
  },
  {
   "id": 2116,
@@ -78457,12 +78256,12 @@
      "faz mímica"
     ],
     [
-     "mimicing|ing",
-     "imitando"
+     "miming|ing",
+     "fazendo mímica"
     ],
     [
      "mimed|past",
-     "mimou"
+     "fez mímica"
     ],
     [
      "mimic",
@@ -78574,7 +78373,7 @@
  {
   "id": 2133,
   "head": "solicit",
-  "pt": "pedir",
+  "pt": "solicitar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -78589,7 +78388,7 @@
     ],
     [
      "solicited|past",
-     "pediu"
+     "solicitou"
     ]
    ],
    "subst": [
@@ -79053,7 +78852,7 @@
  {
   "id": 2147,
   "head": "alienate",
-  "pt": "afastar",
+  "pt": "alienar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -79068,7 +78867,7 @@
     ],
     [
      "alienated|past",
-     "afastou"
+     "alienou"
     ]
    ],
    "subst": [
@@ -79194,7 +78993,7 @@
  {
   "id": 2151,
   "head": "disseminate",
-  "pt": "espalhar",
+  "pt": "disseminar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -79209,7 +79008,7 @@
     ],
     [
      "disseminated|past",
-     "espalhou"
+     "disseminou"
     ]
    ],
    "subst": [
@@ -79293,7 +79092,7 @@
     ],
     [
      "jailbroke|past",
-     "fugiu (da prisão)"
+     "desbloqueou (celular)"
     ],
     [
      "jailbroken|past",
@@ -79363,7 +79162,7 @@
     ],
     [
      "retracted|past",
-     "retraiu · retirado"
+     "retraiu · retraído"
     ]
    ],
    "subst": [
@@ -79478,7 +79277,7 @@
     ],
     [
      "grazed|past",
-     "pastou · arranhado"
+     "pastou · ralado"
     ]
    ],
    "subst": [
@@ -79545,7 +79344,7 @@
     ],
     [
      "juggled|past",
-     "malabarizou"
+     "fez malabarismo"
     ]
    ],
    "subst": [
@@ -79717,7 +79516,7 @@
  {
   "id": 2167,
   "head": "inflate",
-  "pt": "encher",
+  "pt": "inflar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -79732,7 +79531,7 @@
     ],
     [
      "inflated|past",
-     "encheu"
+     "inflou · inflado"
     ]
    ],
    "subst": [
@@ -79759,8 +79558,7 @@
     ]
    ]
   },
-  "notes": "fixed broken head pt and pos (verb); added deflate (in list)",
-  "sub": "inflar (exagerar)"
+  "notes": "fixed broken head pt and pos (verb); added deflate (in list)"
  },
  {
   "id": 2168,
@@ -79790,7 +79588,7 @@
     ],
     [
      "legislature",
-     "legislativo"
+     "poder legislativo"
     ],
     [
      "legislator",
@@ -79901,7 +79699,7 @@
     ],
     [
      "buoyed|past",
-     "boiou"
+     "animou"
     ]
    ],
    "subst": [
@@ -80050,7 +79848,7 @@
    "conj": [
     [
      "fluctuates|s",
-     "flutua"
+     "oscila"
     ],
     [
      "fluctuating|ing",
@@ -80091,10 +79889,6 @@
     ],
     [
      "forgone|past",
-     "renunciado"
-    ],
-    [
-     "foregone|past",
      "renunciado"
     ]
    ],
@@ -80433,7 +80227,7 @@
     ],
     [
      "negated|past",
-     "negou · negado"
+     "anulou · anulado"
     ]
    ],
    "subst": [
@@ -81014,10 +80808,6 @@
     [
      "sunburnt",
      "queimado de sol"
-    ],
-    [
-     "sunburned",
-     "queimado de sol"
     ]
    ],
    "adv": [],
@@ -81438,7 +81228,7 @@
    "conj": [
     [
      "congregates|s",
-     "reune-se"
+     "reúne-se"
     ],
     [
      "congregating|ing",
@@ -81875,7 +81665,7 @@
    "subst": [
     [
      "nourishment",
-     "alimento"
+     "nutrição"
     ]
    ],
    "adj": [
@@ -81988,7 +81778,7 @@
    "subst": [
     [
      "squeak",
-     "guincho"
+     "chiado"
     ]
    ],
    "adj": [
@@ -82189,7 +81979,7 @@
     ],
     [
      "panhandled|past",
-     "mendigou"
+     "pediu esmola"
     ]
    ],
    "subst": [
@@ -82352,24 +82142,7 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "prison",
-     "aprisionar"
-    ],
-    [
-     "prisons|s",
-     "aprisiona"
-    ],
-    [
-     "prisoning|ing",
-     "aprisionando"
-    ],
-    [
-     "imprisoned|past",
-     "aprisionou · aprisionado"
-    ]
-   ],
+   "conj": [],
    "subst": [
     [
      "prisoner",
@@ -82386,6 +82159,10 @@
     [
      "imprison",
      "aprisionar"
+    ],
+    [
+     "imprisoned|past",
+     "aprisionou · aprisionado"
     ]
    ]
   },
@@ -82945,7 +82722,7 @@
    "subst": [
     [
      "indictment",
-     "acusação"
+     "indiciamento"
     ]
    ],
    "adj": [
@@ -83278,10 +83055,6 @@
     [
      "expediency",
      "conveniência"
-    ],
-    [
-     "expedience",
-     "conveniência"
     ]
    ],
    "adj": [],
@@ -83326,7 +83099,7 @@
  {
   "id": 2270,
   "head": "gaudy",
-  "pt": "berrante",
+  "pt": "espalhafatoso",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -83610,7 +83383,7 @@
     ],
     [
      "canvassed|past",
-     "angariou"
+     "abordou pessoas"
     ]
    ],
    "subst": [
@@ -84071,7 +83844,7 @@
     ],
     [
      "allotted|past",
-     "atribuiu · atribuído"
+     "repartiu · repartido"
     ]
    ],
    "subst": [
@@ -84342,7 +84115,7 @@
     ],
     [
      "scooted|past",
-     "correu · deslizou"
+     "correu"
     ]
    ],
    "subst": [
@@ -85234,11 +85007,11 @@
     ],
     [
      "besought|past",
-     "suplicou · suplicado"
+     "implorou · implorado"
     ],
     [
      "beseeched|past",
-     "suplicou · suplicado"
+     "implorou · implorado"
     ]
    ],
    "subst": [],
@@ -85439,7 +85212,7 @@
     ],
     [
      "perused|past",
-     "examinou · examinado"
+     "leu com atenção"
     ]
    ],
    "subst": [
@@ -85625,7 +85398,7 @@
  {
   "id": 2338,
   "head": "baffle",
-  "pt": "desconcertar",
+  "pt": "deixar perplexo",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -85640,7 +85413,7 @@
     ],
     [
      "baffled|past",
-     "confundiu · perplexo"
+     "deixou perplexo · perplexo"
     ]
    ],
    "subst": [
@@ -85732,7 +85505,7 @@
  {
   "id": 2341,
   "head": "outdo",
-  "pt": "ser melhor que",
+  "pt": "superar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -85989,7 +85762,7 @@
     ],
     [
      "interconnected|past",
-     "interligou · interligado"
+     "interconectou · interconectado"
     ]
    ],
    "subst": [
@@ -86088,13 +85861,13 @@
     ],
     [
      "recollected|past",
-     "recordou"
+     "lembrou-se"
     ]
    ],
    "subst": [
     [
      "recollection",
-     "memória"
+     "lembrança"
     ]
    ],
    "adj": [],
@@ -86139,7 +85912,7 @@
  {
   "id": 2353,
   "head": "tardy",
-  "pt": "tardio",
+  "pt": "atrasado",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -86154,7 +85927,7 @@
    "adv": [
     [
      "tardily",
-     "tardiamente"
+     "com atraso"
     ]
    ],
    "pref": []
@@ -86179,13 +85952,13 @@
     ],
     [
      "espoused|past",
-     "adotou"
+     "defendeu"
     ]
    ],
    "subst": [
     [
      "espousal",
-     "adoção"
+     "defesa (de causa)"
     ]
    ],
    "adj": [],
@@ -86212,7 +85985,7 @@
     ],
     [
      "groped|past",
-     "tateou"
+     "apalpou"
     ]
    ],
    "subst": [],
@@ -86220,7 +85993,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filled pt for groping"
+  "notes": "filled pt for groping",
+  "sub": "tatear"
  },
  {
   "id": 2356,
@@ -86240,7 +86014,7 @@
    "adv": [
     [
      "haughtily",
-     "altivamente"
+     "com arrogância"
     ]
    ],
    "pref": []
@@ -86271,14 +86045,15 @@
    "subst": [
     [
      "poacher",
-     "caçador furtivo"
+     "caçador ilegal"
     ]
    ],
    "adj": [],
    "adv": [],
    "pref": []
   },
-  "notes": "pos fixed d -> v"
+  "notes": "pos fixed d -> v",
+  "sub": "fazer pochê (ovo)"
  },
  {
   "id": 2358,
@@ -86361,7 +86136,7 @@
  {
   "id": 2360,
   "head": "throb",
-  "pt": "pulsar",
+  "pt": "latejar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -86376,7 +86151,7 @@
     ],
     [
      "throbbed|past",
-     "pulsou"
+     "latejou"
     ]
    ],
    "subst": [],
@@ -86415,7 +86190,7 @@
    "adj": [
     [
      "underlying",
-     "de fundo"
+     "subjacente"
     ]
    ],
    "adv": [],
@@ -86459,7 +86234,7 @@
  {
   "id": 2363,
   "head": "swindle",
-  "pt": "defraudar",
+  "pt": "trapacear",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -86533,14 +86308,14 @@
    "subst": [
     [
      "affability",
-     "afabilidade"
+     "gentileza"
     ]
    ],
    "adj": [],
    "adv": [
     [
      "affably",
-     "afavelmente"
+     "gentilmente"
     ]
    ],
    "pref": []
@@ -86657,7 +86432,7 @@
  {
   "id": 2369,
   "head": "recur",
-  "pt": "acontecer de novo",
+  "pt": "repetir-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -87440,7 +87215,7 @@
    "subst": [
     [
      "wrangle",
-     "disputa"
+     "discussão"
     ],
     [
      "wrangler",
@@ -87471,7 +87246,7 @@
     ],
     [
      "fidgeted|past",
-     "remexeu-se"
+     "mexeu-se"
     ]
    ],
    "subst": [],
@@ -88110,18 +87885,18 @@
  {
   "id": 2413,
   "head": "vindicate",
-  "pt": "inocentar",
+  "pt": "justificar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "vindicates|s",
-     "inocenta"
+     "justifica"
     ],
     [
      "vindicating|ing",
-     "inocentando"
+     "justificando"
     ],
     [
      "vindicated|past",
@@ -88328,7 +88103,7 @@
    "adv": [
     [
      "relentlessly",
-     "sem parar"
+     "implacavelmente"
     ]
    ],
    "pref": []
@@ -88760,7 +88535,7 @@
     ],
     [
      "protruded|past",
-     "sobressaiu · sobressaído"
+     "projetou-se · projetado"
     ]
    ],
    "subst": [
@@ -88898,7 +88673,7 @@
    "subst": [
     [
      "medication",
-     "remédio"
+     "medicação"
     ]
    ],
    "adj": [],
@@ -89003,7 +88778,7 @@
    "adj": [
     [
      "astonishing",
-     "surpreendente"
+     "espantoso"
     ]
    ],
    "adv": [
@@ -89019,7 +88794,7 @@
  {
   "id": 2440,
   "head": "conscript",
-  "pt": "convocar",
+  "pt": "recrutar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -89034,7 +88809,7 @@
     ],
     [
      "conscripted|past",
-     "convocou · convocado"
+     "recrutou · recrutado"
     ]
    ],
    "subst": [
@@ -89329,7 +89104,7 @@
     ],
     [
      "combusted|past",
-     "queimou · queimado"
+     "entrou em combustão"
     ]
    ],
    "subst": [
@@ -89640,7 +89415,7 @@
     ],
     [
      "litigated|past",
-     "litigou · litigado"
+     "processou · processado"
     ]
    ],
    "subst": [
@@ -89976,7 +89751,7 @@
    "conj": [
     [
      "frizz",
-     "frisar"
+     "encrespar"
     ],
     [
      "frizzes|s",
@@ -89988,7 +89763,7 @@
     ],
     [
      "frizzed|past",
-     "frisou · frisado"
+     "encrespou · encrespado"
     ]
    ],
    "subst": [],
@@ -90006,14 +89781,14 @@
  {
   "id": 2469,
   "head": "gawk",
-  "pt": "embasbacar-se",
+  "pt": "encarar",
   "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
     [
      "gawks|s",
-     "embasbaca-se"
+     "encara"
     ],
     [
      "gawking|ing",
@@ -90061,7 +89836,7 @@
    "adj": [
     [
      "wheezy",
-     "ofegante"
+     "com chiado"
     ]
    ],
    "adv": [],
@@ -90125,7 +89900,7 @@
    "subst": [
     [
      "dismemberment",
-     "esquartejamento"
+     "desmembramento"
     ]
    ],
    "adj": [],
@@ -90628,7 +90403,7 @@
    "subst": [
     [
      "constriction",
-     "constrição · aperto"
+     "aperto"
     ]
    ],
    "adj": [],
@@ -91222,7 +90997,7 @@
    "subst": [
     [
      "gratification",
-     "satisfação"
+     "gratificação"
     ]
    ],
    "adj": [
@@ -91479,7 +91254,7 @@
     ],
     [
      "condescended|past",
-     "condescendeu"
+     "tratou com superioridade"
     ]
    ],
    "subst": [
@@ -91697,7 +91472,7 @@
     ],
     [
      "comments|s",
-     "narra · comenta"
+     "comenta"
     ],
     [
      "commentating|ing",
@@ -91828,7 +91603,7 @@
    "conj": [
     [
      "televise",
-     "televisionar · transmitir"
+     "televisionar"
     ],
     [
      "televises|s",
@@ -91840,7 +91615,7 @@
     ],
     [
      "televised|past",
-     "transmitiu · televisionado"
+     "televisionou · televisionado"
     ]
    ],
    "subst": [],
@@ -91907,7 +91682,7 @@
    "subst": [
     [
      "decanter",
-     "garrafa (de vinho) · decantador"
+     "decantador"
     ]
    ],
    "adj": [],
@@ -91993,7 +91768,7 @@
  {
   "id": 2527,
   "head": "entangle",
-  "pt": "envolver",
+  "pt": "emaranhar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -92137,7 +91912,7 @@
     ],
     [
      "contrived|past",
-     "idealizou · forçado"
+     "engendrou · forçado"
     ]
    ],
    "subst": [
@@ -92781,7 +92556,7 @@
     ],
     [
      "sleepwalked|past",
-     "sonambulou"
+     "andou sonâmbulo"
     ]
    ],
    "subst": [
@@ -93040,6 +92815,10 @@
     [
      "distilled|past",
      "destilou · destilado"
+    ],
+    [
+     "distils|s",
+     "destila"
     ]
    ],
    "subst": [
@@ -93326,7 +93105,7 @@
    "subst": [
     [
      "perspiration",
-     "suor"
+     "transpiração"
     ]
    ],
    "adj": [],
@@ -93517,7 +93296,7 @@
    "subst": [
     [
      "cohabitation",
-     "morar junto (coabitação)"
+     "coabitação"
     ]
    ],
    "adj": [],
@@ -93544,14 +93323,14 @@
     ],
     [
      "adjoined|past",
-     "confinou"
+     "foi contíguo"
     ]
    ],
    "subst": [],
    "adj": [
     [
      "adjoining",
-     "vizinho (contíguo)"
+     "contíguo"
     ]
    ],
    "adv": [],
@@ -93846,7 +93625,7 @@
    "subst": [
     [
      "castigation",
-     "repreensão severa"
+     "crítica severa"
     ]
    ],
    "adj": [],
@@ -93906,7 +93685,7 @@
     ],
     [
      "perjured|past",
-     "jurou falso"
+     "perjurou"
     ]
    ],
    "subst": [
@@ -93964,8 +93743,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head changed to base word sterile (in list, not used elsewhere); sterilise moved to conj; added sterility",
-  "sub": "estéril (infértil)"
+  "notes": "head changed to base word sterile (in list, not used elsewhere); sterilise moved to conj; added sterility"
  },
  {
   "id": 2586,
@@ -94177,8 +93955,7 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged",
-  "sub": "passar por cima"
+  "notes": "unchanged"
  },
  {
   "id": 2592,
@@ -94198,7 +93975,7 @@
     ],
     [
      "striated|past",
-     "estriado"
+     "estriou · estriado"
     ]
    ],
    "subst": [
@@ -94231,7 +94008,7 @@
     ],
     [
      "toddled|past",
-     "cambaleou"
+     "andou cambaleando"
     ]
    ],
    "subst": [
@@ -94689,7 +94466,7 @@
     ],
     [
      "retrenched|past",
-     "cortou gastos · reduzido"
+     "cortou gastos"
     ]
    ],
    "subst": [
@@ -94799,7 +94576,7 @@
    "subst": [
     [
      "exultation",
-     "júbilo"
+     "exultação"
     ]
    ],
    "adj": [
@@ -94837,7 +94614,7 @@
    "subst": [
     [
      "emendation",
-     "correção (de texto)"
+     "emenda (de texto)"
     ]
    ],
    "adj": [],
@@ -95027,10 +94804,6 @@
    ],
    "subst": [
     [
-     "vocal",
-     "franco (opinião)"
-    ],
-    [
      "vocalist",
      "vocalista"
     ],
@@ -95043,7 +94816,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head changed to base word vocal (vocalise = vocal + -ise); added vocalist; vocal and vocalist in list, not used elsewhere"
+  "notes": "head changed to base word vocal (vocalise = vocal + -ise); added vocalist; vocal and vocalist in list, not used elsewhere",
+  "sub": "franco (opinião)"
  },
  {
   "id": 2616,
@@ -95601,7 +95375,12 @@
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "burgeoning",
+     "crescente"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -95625,7 +95404,7 @@
     ],
     [
      "exculpated|past",
-     "inocentou"
+     "exculpou"
     ]
    ],
    "subst": [],
@@ -95878,7 +95657,7 @@
     ],
     [
      "excoriated|past",
-     "criticou"
+     "escoriou"
     ]
    ],
    "subst": [
@@ -95976,7 +95755,7 @@
     ],
     [
      "skived|past",
-     "faltou"
+     "matou aula"
     ]
    ],
    "subst": [
@@ -96475,7 +96254,7 @@
     ],
     [
      "accreted|past",
-     "acumulou"
+     "acresceu"
     ]
    ],
    "subst": [
@@ -96974,7 +96753,7 @@
    "subst": [
     [
      "bushwhacker",
-     "guerrilheiro"
+     "emboscador"
     ]
    ],
    "adj": [],
@@ -97224,7 +97003,7 @@
     ],
     [
      "ligated|past",
-     "ligou · ligado (cirurgia)"
+     "fez ligadura"
     ]
    ],
    "subst": [
