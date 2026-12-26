@@ -4,8 +4,8 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 74;
-    const EAR_VERSION = 378;
+    const DATA_VERSION = 75;
+    const EAR_VERSION = 379;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
         conj: "Verbo",
@@ -339,6 +339,17 @@
 
     fetch(`data/families.json?v=${DATA_VERSION}`)
         .then(r => r.json())
-        .then(list => { families = list; render(); })
+        .then(list => {
+            families = list; render();
+            // families.html?w=word (from the Ouvir word card): open that word's family.
+            const w = new URLSearchParams(location.search).get("w");
+            if (w) {
+                buildIndex();
+                const f = fold(w);
+                const hit = index.find(e => e.fen === f && e.w < 0) || index.find(e => e.fen === f);
+                if (hit) openFamily(hit);
+                history.replaceState(null, "", location.pathname);
+            }
+        })
         .catch(() => { els.front.innerHTML = `<p class="empty">Não consegui carregar as famílias. Verifique a internet e tente de novo.</p>`; });
 })();

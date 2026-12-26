@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "490";
+    const APP_VERSION = "491";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "323";
+    const DICT_VERSION = "324";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=230").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=231").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,19 +1492,26 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=252").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=253").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
+    // word -> family head, for the family button on the word card
+    let familyIndex = null;
+    function loadFamilyIndex() {
+        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=2").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
+        return familyIndex;
+    }
+    const FAMILY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 1 1 4.79V10h4a2 2 0 0 1 2 2v2.21a2.5 2.5 0 1 1-2 0V12h-4v2.21a2.5 2.5 0 1 1-2 0V12H7v2.21a2.5 2.5 0 1 1-2 0V12a2 2 0 0 1 2-2h4V7.79A2.5 2.5 0 0 1 12 3z"/></svg>';
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=262").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=263").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=42").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=43").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1550,7 +1557,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=276").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=277").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6586,7 +6593,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 378;
+        const EAR_VERSION = 379;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6836,6 +6843,20 @@
                     exEl.append(item);
                 }
                 if (el.classList.contains("current")) fitCard();
+            });
+            loadFamilyIndex().then(table => {
+                const head = table[String(word).toLowerCase()];
+                if (!head) return;
+                const link = document.createElement("a");
+                link.className = "fam-btn";
+                link.href = `families.html?w=${encodeURIComponent(word)}`;
+                link.setAttribute("aria-label", `Ver a família de ${head}`);
+                link.title = `Família ${head}`;
+                link.innerHTML = FAMILY_ICON;
+                link.addEventListener("click", event => event.stopPropagation());
+                link.addEventListener("pointerdown", event => event.stopPropagation());
+                link.addEventListener("touchstart", event => event.stopPropagation(), { passive: true });
+                el.prepend(link);
             });
             loadHomophones().then(table => {
                 const text = soundsLike(table[rowKey]);

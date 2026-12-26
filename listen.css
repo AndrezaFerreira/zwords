@@ -2379,3 +2379,15 @@ button {
     vertical-align: middle;
     background: rgba(140, 140, 150, 0.2);
 }
+
+/* family button: top-left corner of the word card */
+.ear-lines .line { position: relative; }
+.ear-lines .line:not(.current) .fam-btn { display: none; }
+.ear-lines .line.current .fam-btn {
+    position: absolute; top: 12px; left: 12px;
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent-soft, rgba(110, 79, 224, 0.12));
+    text-decoration: none;
+}
+.ear-lines .line.current .fam-btn svg { width: 20px; height: 20px; fill: var(--accent); }
