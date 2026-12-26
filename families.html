@@ -13,7 +13,7 @@
     <link rel="manifest" href="listen.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="families.css?v=5">
+    <link rel="stylesheet" href="families.css?v=6">
 </head>
 
 <body>
@@ -26,6 +26,9 @@
                 <strong>Famílias de palavras</strong>
                 <button type="button" class="count" id="countLabel" aria-label="Ir para a família número…">…</button>
             </div>
+            <button type="button" class="round" id="searchBtn" aria-label="Pesquisar uma palavra">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+            </button>
             <button type="button" class="round" id="filterBtn" aria-pressed="false" aria-label="Mostrar só as famílias para estudar">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v15.2a.8.8 0 0 1-1.25.66L12 17l-5.75 3.86A.8.8 0 0 1 5 20.2V5a2 2 0 0 1 2-2z"/></svg>
             </button>
@@ -48,7 +51,17 @@
 
     </main>
 
-    <script src="families.js?v=75"></script>
+    <div class="search" id="search" hidden>
+        <div class="search-panel">
+            <div class="search-row">
+                <input type="search" id="searchInput" placeholder="Pesquisar em inglês ou português" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+                <button type="button" class="search-close" id="searchClose">Fechar</button>
+            </div>
+            <ul class="search-results" id="searchResults"></ul>
+        </div>
+    </div>
+
+    <script src="families.js?v=77"></script>
 </body>
 
 </html>

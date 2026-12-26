@@ -4,8 +4,8 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 73;
-    const EAR_VERSION = 377;
+    const DATA_VERSION = 74;
+    const EAR_VERSION = 378;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
         conj: "Verbo",
@@ -18,7 +18,9 @@
     const els = {
         card: $("card"), front: $("front"), back: $("back"), count: $("countLabel"),
         prev: $("prevBtn"), next: $("nextBtn"), study: $("studyBtn"), know: $("knowBtn"),
-        filter: $("filterBtn"), hint: $("hint")
+        filter: $("filterBtn"), hint: $("hint"),
+        searchBtn: $("searchBtn"), search: $("search"), searchInput: $("searchInput"),
+        searchResults: $("searchResults"), searchClose: $("searchClose")
     };
 
     let families = [];
@@ -230,6 +232,7 @@
         render();
     });
     addEventListener("keydown", event => {
+        if (!els.search.hidden) return;
         if (event.key === "ArrowRight") go(1);
         if (event.key === "ArrowLeft") go(-1);
     });
@@ -250,6 +253,88 @@
             event.preventDefault();
             go(dx < 0 ? 1 : -1);
         }
+    });
+
+    // Search a word (English or Portuguese) and open its family.
+    const fold = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s*\([^)]*\)/g, "").trim();
+    let index = null;
+    function buildIndex() {
+        index = [];
+        families.forEach((fam, fi) => {
+            index.push({ en: fam.h, pt: fam.pt, fi, w: -1 });
+            if (fam.s) index.push({ en: fam.h, pt: fam.s, fi, w: -1 });
+            let n = 0;
+            fam.g.forEach(([, words]) => words.forEach(w => index.push({ en: w[0], pt: w[1], fi, w: n++ })));
+        });
+        index.forEach(e => { e.fen = fold(e.en); e.fpt = fold(e.pt); });
+    }
+    function search(q) {
+        const f = fold(q);
+        if (!f) return [];
+        const scored = [];
+        for (const e of index) {
+            let s = -1;
+            if (e.fen === f) s = 0; else if (e.fpt === f) s = 1;
+            else if (e.fen.startsWith(f)) s = 2; else if (e.fpt.split(/[ ·,]+/).some(x => x.startsWith(f))) s = 3;
+            else if (f.length > 2 && (e.fen.includes(f) || e.fpt.includes(f))) s = 4;
+            if (s >= 0) scored.push([s, e.w < 0 ? 0 : 1, e.en.length, e]);
+        }
+        scored.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+        const seen = new Set(); const out = [];
+        for (const [, , , e] of scored) {
+            const k = e.en + "|" + e.fi;
+            if (seen.has(k)) continue;
+            seen.add(k); out.push(e);
+            if (out.length >= 40) break;
+        }
+        return out;
+    }
+    function showResults() {
+        const q = els.searchInput.value;
+        const res = search(q);
+        els.searchResults.innerHTML = !q.trim() ? ""
+            : res.length ? res.map((e, i) => {
+                const fam = families[e.fi];
+                return `<li><button type="button" data-r="${i}">
+                    <span class="r-word">${escapeHtml(e.en)} <span class="r-pt">· ${escapeHtml(e.pt)}</span></span>
+                    <span class="r-fam">${e.w < 0 ? "título da família" : `família ${escapeHtml(fam.h)} (${escapeHtml(fam.pt)})`}</span>
+                </button></li>`;
+            }).join("")
+            : `<li class="r-empty">Nenhuma família tem essa palavra.</li>`;
+        els.searchResults._res = res;
+    }
+    function openSearch() {
+        if (!families.length) return;
+        if (!index) buildIndex();
+        els.search.hidden = false;
+        els.searchInput.value = "";
+        showResults();
+        setTimeout(() => els.searchInput.focus(), 30);
+    }
+    function closeSearch() { els.search.hidden = true; els.searchInput.blur(); }
+    function openFamily(e) {
+        const fam = families[e.fi];
+        if (state.onlyStudy && state.marks[fam.h] !== "study") state.onlyStudy = false;
+        const list = visible();
+        const target = list.indexOf(fam);
+        const dir = target > state.index ? "next" : target < state.index ? "prev" : "";
+        state.index = target;
+        closeSearch();
+        render(dir);
+        const el = els.front.querySelector(`[data-w="${e.w}"]`);
+        if (el) el.classList.add("found");
+    }
+    els.searchBtn.addEventListener("click", openSearch);
+    els.searchClose.addEventListener("click", closeSearch);
+    els.search.addEventListener("click", event => { if (event.target === els.search) closeSearch(); });
+    els.searchInput.addEventListener("input", showResults);
+    els.searchInput.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeSearch();
+        if (event.key === "Enter" && els.searchResults._res?.length) openFamily(els.searchResults._res[0]);
+    });
+    els.searchResults.addEventListener("click", event => {
+        const b = event.target.closest("[data-r]");
+        if (b) openFamily(els.searchResults._res[Number(b.dataset.r)]);
     });
 
     fetch(`data/families.json?v=${DATA_VERSION}`)
