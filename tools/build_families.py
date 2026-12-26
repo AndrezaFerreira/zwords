@@ -96,6 +96,15 @@ for f in fams:
     out.append(fam)
 
 json.dump(out, open(os.path.join(repo, "data", "families.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+# word -> its family head, for the family button on the Ouvir word card
+fidx = {}
+for f in out:
+    fidx.setdefault(f["h"].lower(), f["h"])
+for f in out:
+    for _, ws in f["g"]:
+        for w in ws:
+            fidx.setdefault(str(w[0]).lower(), f["h"])
+json.dump(fidx, open(os.path.join(repo, "data", "family_index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 os.makedirs(os.path.join(repo, "media", "families"), exist_ok=True)
 open(os.path.join(repo, "media", "families", "needed.txt"), "w").write("\n".join(sorted(needed)) + "\n")
 open(os.path.join(repo, "media", "families", "phonemes.tsv"), "w").write("".join(f"{k}\t{v}\n" for k, v in sorted(phonemes.items())))
