@@ -205,3 +205,44 @@ html, body {
 .mark.know.on { border-color: var(--pos-v); color: var(--pos-v); }
 
 .empty { text-align: center; color: var(--text-2); padding: 30px 10px; line-height: 1.5; }
+
+.top .round + .round { margin-left: -4px; }
+
+/* search a word and open its family */
+.search {
+    position: fixed; inset: 0; z-index: 20;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex; justify-content: center;
+}
+.search[hidden] { display: none; }
+.search-panel {
+    width: 100%; max-width: 560px; height: 100%;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 10px);
+}
+.search-row { display: flex; gap: 10px; align-items: center; }
+.search-row input {
+    flex: 1; min-width: 0; font: inherit; font-size: 1.05rem;
+    padding: 11px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    -webkit-user-select: text; user-select: text;
+}
+.search-row input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.search-close {
+    font: inherit; font-weight: 600; color: var(--accent);
+    background: none; border: 0; padding: 8px 2px; cursor: pointer;
+}
+.search-results { list-style: none; margin: 12px 0 0; padding: 0; overflow-y: auto; flex: 1; }
+.search-results li { border-bottom: 1px solid var(--line); }
+.search-results button {
+    width: 100%; text-align: left; font: inherit; color: var(--text);
+    background: none; border: 0; padding: 12px 4px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 2px;
+}
+.search-results .r-word { font-size: 1.05rem; font-weight: 600; }
+.search-results .r-pt { color: var(--text-2); font-weight: 400; }
+.search-results .r-fam { font-size: 0.85rem; color: var(--text-3); }
+.search-results .r-empty { color: var(--text-3); padding: 16px 4px; }
+.word.found, .head-word.found { animation: found 1.6s ease-out 1; border-radius: 8px; }
+@keyframes found { 0%, 60% { background: var(--accent-soft); } 100% { background: transparent; } }
