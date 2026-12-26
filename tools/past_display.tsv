@@ -173,7 +173,7 @@ cooled	esfriou (ficar frio)
 provided	forneceu · desde que
 sounded	soou (emitir som) · pareceu (impressão)
 valued	valorizou (dar importância)
-evidenced	evidenciou
+evidenced	evidenciou (demonstrar)
 followed	seguiu (ir atrás)
 rated	avaliou (dar nota)
 rounded	arredondou (número)
@@ -287,7 +287,7 @@ fitted	coube · serviu (tamanho) · sob medida
 judged	julgou (avaliar)
 battled	lutou (combater)
 contracted	contraiu
-reached	alcançou (atingir) · chegou · contatou (falar com)
+reached	alcançou (atingir) · chegou a (lugar) · contatou (falar com)
 ruled	governou (país)
 approached	aproximou-se (chegar perto)
 danced	dançou (mexer o corpo)
@@ -384,8 +384,8 @@ pushed	empurrou (mover) · apertou (botão) · pressionou (insistir)
 seated	sentou (acomodar) · sentado (acomodar)
 targeted	visou (direcionar)
 applied	aplicou (passar) · candidatou-se (vaga) · valeu (para)
-drew	desenhou (imagem) · puxou (cortina) · empatou
-drawn	desenhado (imagem) · empatado
+drew	desenhou (imagem) · puxou (cortina) · empatou (jogo)
+drawn	desenhado (imagem) · puxado (cortina) · empatado (jogo)
 entered	entrou (lugar) · inseriu (dados) · inscreveu-se (concurso)
 gained	ganhou (acréscimo)
 primed	preparou (superfície)
@@ -395,7 +395,7 @@ risen	subido (elevar-se) · nascido (sol)
 rose	subiu (elevar-se) · nasceu (sol) · levantou-se (ficar de pé)
 supplied	forneceu (abastecer)
 wasted	desperdiçou (gastar à toa) · desperdiçado (gastar à toa)
-graded	avaliou
+graded	classificou (separar) · avaliou (dar nota)
 instituted	instituiu (criar)
 bagged	ensacou (pôr em saco)
 camped	acampou (ficar em barraca)
@@ -461,7 +461,7 @@ bordered	fez fronteira (limitar)
 commanded	comandou (liderar)
 ensured	garantiu
 limited	limitou (restringir) · limitado (restringir)
-suited	combinou · conveio (ser conveniente) · adequado
+suited	combinou com (ficar bem) · conveio (ser conveniente) · adequado
 chaired	presidiu (reunião)
 jumped	pulou (dar um pulo)
 launched	lançou (produto)
@@ -550,7 +550,7 @@ assumed	supôs (achar) · assumiu (cargo, controle)
 bottled	engarrafou (pôr em garrafa) · engarrafado (pôr em garrafa)
 chatted	conversou (bater papo)
 indexed	indexou (organizar)
-messed	bagunçou
+messed	bagunçou (desarrumar)
 preferred	preferiu
 shifted	mudou (transferir)
 tended	costumava (hábito) · cuidou de (zelar)
@@ -564,7 +564,7 @@ promoted	promoveu (cargo) · divulgou (publicidade)
 arrested	prendeu (polícia)
 attended	frequentou (escola, curso) · compareceu (evento)
 banned	proibiu (não permitir)
-circled	rodeou · rodeado
+circled	circulou
 crashed	bateu (veículo) · travou (computador)
 delivered	entregou
 plated	banhou (com metal)
@@ -856,7 +856,7 @@ demonstrated	demonstrou (provar) · protestou (manifestação)
 depended	dependeu (condição) · contou com (confiar)
 flipped	virou (girar) · jogou (moeda)
 implemented	implementou
-patched	remendou
+patched	consertou (remendar)
 resisted	resistiu
 wrapped	embrulhou (presente) · envolveu (em volta)
 adopted	adotou · adotado
@@ -900,7 +900,7 @@ cropped	cortou (foto)
 eliminated	eliminou
 informed	informou · informado
 souped	turbinou
-staked	apostou
+staked	apostou (dinheiro)
 strained	forçou (olhos, músculos) · coou (líquido) · tenso
 tackled	enfrentou (problema) · derrubou (agarrar alguém)
 tortured	torturou (fisicamente) · atormentou (emocionalmente)
@@ -908,28 +908,28 @@ abstracted	abstraiu
 awoke	acordou (despertar)
 awoken	acordado (despertar)
 beamed	sorriu (radiante)
-blanked	deu branco
+blanked	deu branco (esquecer)
 buffaloed	intimidou
 corrupted	corrompeu (tornar desonesto) · corrompido (tornar desonesto)
-cowed	intimidou
+cowed	intimidado
 hurried	apressou (alguém) · apressou-se (ir rápido) · apressado (alguém)
 installed	instalou
 inventoried	inventariou
 justified	justificou
 leaned	inclinou (curvar) · apoiou-se (encostar)
 leant	inclinou (curvar) · apoiou-se (encostar)
-lectured	deu palestra
+lectured	deu palestra (evento)
 patrolled	patrulhou (vigiar)
 pearled	perolou
 peered	espiou (olhar com atenção)
-peppered	apimentou
+peppered	apimentou (temperar)
 pigged	empanturrou-se
 piled	empilhou (amontoar)
-plugged	conectou
+plugged	conectou (na tomada)
 screamed	gritou (berrar)
 sweated	suou (transpirar)
 tattooed	tatuou (desenhar na pele) · tatuado (desenhar na pele)
-thundered	trovejou
+thundered	trovejou (tempestade)
 acquired	adquiriu
 bent	dobrou (flexionar) · dobrado (flexionar)
 breached	rompeu (barreira)
@@ -939,7 +939,7 @@ helicoptered	transportou de helicóptero
 owed	deveu
 prospected	prospectou
 retreated	recuou (voltar atrás)
-sandwiched	espremeu
+sandwiched	espremido
 charmed	encantou (conquistar)
 dived	mergulhou (na água)
 dove	mergulhou (na água)
@@ -947,7 +947,7 @@ divided	dividiu (em partes) · separou (afastar)
 hammed	exagerou
 healed	curou (doença) · cicatrizou (ferida)
 interfaced	interagiu
-rapped	bateu
+rapped	cantou rap (música)
 resumed	retomou
 aced	arrasou (ir muito bem)
 alternated	alternou (revezar)
@@ -957,14 +957,14 @@ froze	congelou (frio) · travou (computador)
 frozen	congelado (frio) · travado (computador)
 gripped	agarrou (com força)
 pottered	vagueou
-raged	enfureceu-se
+raged	enfureceu-se (ficar furioso)
 stamped	carimbou (documento)
 urged	insistiu (pedir)
 arrayed	dispôs
 bellied	inchou
 hungered	teve fome
 imported	importou · importado
-pined	ansiou
+pined	sentiu saudade (de alguém, de algo)
 posed	posou (para foto) · representou (risco)
 poured	despejou (líquido) · serviu (bebida) · choveu forte (tempo)
 published	publicou
@@ -976,7 +976,7 @@ forecasted	previu (antecipar)
 hugged	abraçou (ação)
 intended	pretendeu · destinado
 leaked	vazou (água, informação)
-rioted	amotinou-se
+rioted	amotinou-se (fazer tumulto)
 slotted	encaixou (pôr no lugar)
 smashed	quebrou (despedaçar) · esmagou (amassar)
 surrendered	rendeu-se (desistir)
@@ -984,14 +984,14 @@ tendered	apresentou (demissão)
 vacuumed	aspirou (limpar)
 approved	aprovou
 bred	criou (animais) · criado (animais) · reproduziu-se (procriar)
-budded	brotou
+budded	brotou (planta)
 consoled	consolou
 dumped	despejou (jogar) · terminou com (namoro)
 folded	dobrou (roupa, papel) · cruzou (braços)
 freaked	pirou
 lodged	alojou (hospedar) · registrou (queixa)
 merited	valeu (ser digno)
-paled	empalideceu
+paled	empalideceu (rosto)
 poisoned	envenenou (dar veneno)
 predicted	previu
 rebelled	rebelou-se (revoltar-se)
@@ -999,14 +999,14 @@ tolled	dobrou
 warehoused	armazenou
 adjusted	ajustou (regular) · adaptou-se (acostumar-se) · ajeitou (arrumar)
 assessed	avaliou
-blanketed	cobriu
+blanketed	cobriu (neve, neblina)
 bucketed	choveu forte
 concentrated	concentrou (reunir) · concentrou-se (prestar atenção) · concentrado (reunir)
 cursed	xingou (falar palavrão) · amaldiçoou (rogar praga) · amaldiçoado (rogar praga)
 flamed	ardeu (pegar fogo)
 hinted	insinuou (dar a entender)
-inked	assinou
-nested	aninhou
+inked	assinou (contrato)
+nested	fez ninho (pássaro)
 reigned	reinou (governar)
 scanned	escaneou (documento) · passou os olhos (ler rápido)
 spanned	abrangeu (cobrir)
@@ -1015,30 +1015,30 @@ assured	garantiu · seguro
 balloted	votou
 cheated	enganou (lograr) · trapaceou (no jogo) · traiu (parceiro)
 cheered	torceu (por time) · animou (alegrar) · aclamou (aplaudir)
-compacted	compactou
+compacted	compactado
 demoed	demonstrou (mostrar)
 dolled	arrumou-se
 elaborated	elaborou · detalhou
 hulled	descascou
 intimated	insinuou
 observed	observou (olhar) · cumpriu (regra)
-pulsed	pulsou
+pulsed	pulsou (bater em ritmo)
 roped	amarrou
 shouted	gritou (falar alto)
-streaked	riscou
+streaked	riscado
 altered	alterou (modificar) · ajustou (roupa)
 begged	implorou (suplicar) · pediu esmolas (na rua)
 buzzed	zumbiu (inseto) · vibrou (celular)
 declared	declarou
 detected	detectou
 dipped	mergulhou (pôr no líquido) · caiu (preço)
-fouled	sujou
+fouled	cometeu falta (esporte)
 graphed	representou graficamente
 hacked	hackeou (invadir sistema) · cortou (com golpes)
 interacted	interagiu
-savaged	atacou
-slimmed	emagreceu
-spammed	enviou spam
+savaged	atacou (com violência)
+slimmed	emagreceu (perder peso)
+spammed	enviou spam (mensagens indesejadas)
 stacked	empilhou (pôr um sobre o outro)
 tented	acampou
 tided	superou
@@ -1047,7 +1047,7 @@ withdrawn	retirado (tirar de volta) · sacado (dinheiro) · reservado
 audited	auditou (revisar contas)
 bolted	fugiu (sair correndo) · trancou (porta)
 busted	quebrou (estragar) · flagrou (pegar) · pego
-collared	agarrou
+collared	com colarinho
 complied	cumpriu
 coped	lidou
 donated	doou
@@ -1058,17 +1058,17 @@ sponsored	patrocinou (financiar)
 strengthened	fortaleceu
 transformed	transformou
 ceased	cessou
-differed	diferiu · discordou (ter outra opinião)
+differed	foi diferente (não ser igual) · discordou (ter outra opinião)
 elected	elegeu (por voto) · escolheu (optar)
-forked	bifurcou
+forked	bifurcou (estrada)
 harvested	colheu
-headlined	encabeçou
+headlined	encabeçou (show)
 hyped	badalou (promover)
 insisted	insistiu
-laddered	escalou
+laddered	desfiado
 lobbied	pressionou (fazer lobby)
-mobbed	cercou
-orbited	orbitou
+mobbed	cercou (em multidão)
+orbited	orbitou (girar em volta)
 pilled	fez bolinha
 ranched	pastoreou
 rejected	rejeitou
@@ -1095,7 +1095,7 @@ massaged	massageou (fazer massagem)
 sailed	velejou (esporte) · navegou (navio)
 sheered	desviou
 thumbed	folheou
-voided	anulou
+voided	anulou (invalidar)
 whipped	bateu (creme) · chicoteou (açoitar) · batido (creme)
 wiped	limpou (passar pano)
 arranged	organizou (evento) · arrumou (dispor) · combinou (marcar)
@@ -1105,7 +1105,7 @@ chinned	fez barra
 dashed	correu (ir depressa)
 droned	zumbiu
 escorted	escoltou (acompanhar)
-floured	enfarinhou
+floured	enfarinhado
 inspired	inspirou · inspirado
 jerked	puxou (com força)
 paused	pausou (parar um momento)
@@ -1140,7 +1140,7 @@ harboured	abrigou (dar refúgio)
 hazarded	arriscou (palpite)
 jawed	tagarelou
 manufactured	fabricou
-needled	provocou
+needled	provocou (irritar)
 organised	organizou · organizado
 pitied	teve pena de (alguém)
 preyed	atacou
@@ -1153,7 +1153,7 @@ grasped	agarrou (segurar) · compreendeu (entender)
 mandated	exigiu (por lei)
 resigned	demitiu-se (emprego) · renunciou (cargo) · resignado
 rubbed	esfregou (friccionar) · massageou (músculos)
-scouted	explorou
+scouted	explorou (reconhecer o terreno)
 slapped	deu um tapa (bater)
 swept	varreu
 employed	empregou (dar trabalho) · usou (método) · empregado (dar trabalho)
@@ -1161,15 +1161,15 @@ enforced	fez cumprir
 melted	derreteu · derretido
 peed	fez xixi (urinar)
 pillowed	apoiou
-pirated	pirateou
+pirated	pirateou (copiar ilegalmente) · pirateado (copiar ilegalmente)
 previewed	pré-visualizou
-skirted	contornou
+skirted	contornou (dar a volta)
 spiked	disparou (aumentar de repente)
 sprinted	correu (em disparada)
 stirred	mexeu
 toasted	torrou (pão) · brindou (comemoração) · torrado (pão)
-trekked	caminhou
-triumphed	triunfou
+trekked	caminhou (longa distância)
+triumphed	triunfou (vencer)
 wrecked	destruiu (arruinar)
 bargained	negociou (barganhar)
 blended	misturou (combinar)
@@ -1180,9 +1180,9 @@ heralded	anunciou
 hiked	fez trilha (caminhar)
 hollowed	escavou
 lamed	aleijou
-pencilled	escreveu a lápis
+pencilled	escrito a lápis
 punished	puniu
-pursed	franziu
+pursed	franziu (lábios)
 quarterbacked	liderou
 sighed	suspirou (soltar o ar)
 tensed	tensionou (músculos)
@@ -1209,7 +1209,7 @@ threatened	ameaçou
 arose	surgiu
 arisen	surgido
 bloomed	floresceu (planta)
-bundled	embrulhou
+bundled	incluído
 clowned	fez palhaçada
 dialled	discou (telefone)
 discharged	descarregou · deu alta
@@ -1223,12 +1223,12 @@ occupied	ocupou · ocupado
 pierced	perfurou · furado
 sustained	sustentou (ritmo, esforço) · sofreu (lesão)
 translated	traduziu
-craned	esticou
+craned	esticou (o pescoço)
 hailed	saudou (aclamar) · chamou (táxi)
 imposed	impôs (obrigar) · incomodou (abusar da boa vontade)
 lent	emprestou · emprestado
 lounged	relaxou (ficar à toa)
-minted	cunhou
+minted	cunhou (moedas)
 outlined	traçou (plano) · contornou (desenho)
 booed	vaiou · vaiado
 showcased	exibiu (mostrar)
@@ -1246,28 +1246,28 @@ pioneered	foi pioneiro (em algo)
 sacked	demitiu (do emprego)
 stared	encarou
 tossed	jogou
-ballooned	inflou
+ballooned	inflou (aumentar muito)
 blunted	atenuou (enfraquecer)
 chorused	cantou em coro
 concluded	concluiu
 ditched	largou (abandonar)
-doped	drogou
-fogged	embaçou
-gestured	gesticulou
+doped	drogou (dopar) · drogado (dopar)
+fogged	embaçou (vidro, óculos)
+gestured	gesticulou (com as mãos)
 opted	optou
-racked	torturou
+racked	atormentado
 rebuilt	reconstruiu · reconstruído
 scrapped	descartou (abandonar)
-shepherded	guiou
-shuttled	transportou
-snacked	lanchou
-spotlighted	destacou
+shepherded	guiou (conduzir pessoas)
+shuttled	transportou (levar e trazer)
+snacked	beliscou (comer entre refeições)
+spotlighted	destacou (pôr em evidência)
 spotlit	iluminado
 united	uniu · unido
 unlocked	destrancou (porta) · desbloqueou (celular) · destrancado (porta)
-vaulted	saltou
+vaulted	saltou (pular com apoio)
 vetted	verificou (antecedentes)
-brokered	negociou
+brokered	negociou (acordo)
 buried	enterrou
 disliked	não gostou
 emerged	surgiu
@@ -1281,8 +1281,8 @@ gossiped	fofocou (falar dos outros)
 hauled	arrastou (com esforço)
 interfered	interferiu
 leveraged	alavancou (aproveitar)
-soured	azedou
-spooned	serviu com colher
+soured	azedou (estragar, piorar)
+spooned	colocou com colher (cozinha)
 verified	verificou
 whistled	assobiou (com a boca)
 bullied	intimidou (ameaçar)
@@ -1297,21 +1297,21 @@ swallowed	engoliu (comida)
 wooed	cortejou (namoro) · atraiu (clientes, eleitores)
 zipped	fechou o zíper (roupa) · compactou (arquivo)
 antiqued	envelheceu
-breezed	passou com facilidade
-curtained	cobriu com cortina
+breezed	passou com facilidade (sem esforço)
+curtained	com cortinas
 faded	desbotou (cor) · sumiu aos poucos (som, luz) · desbotado (cor)
 limed	caiou
 prompted	provocou (causar)
-refereed	apitou
+refereed	apitou (arbitrar)
 relaid	recolocou
-relayed	retransmitiu
+relayed	retransmitiu (passar adiante)
 rigged	fraudou (manipular)
 scrolled	rolou (a tela)
 stunted	atrofiou (impedir o crescimento)
 surfed	surfou (nas ondas) · navegou (na internet)
 synced	sincronizou (dados)
 whored	prostituiu-se
-baited	iscou
+baited	provocou (atiçar)
 barked	latiu (cão)
 clarified	esclareceu
 constituted	constituiu
@@ -1321,22 +1321,22 @@ incorporated	incorporou
 levied	cobrou (imposto)
 mocked	zombou (caçoar)
 obscured	obscureceu (encobrir)
-rimmed	contornou
-spiraled	espiralou
+rimmed	com aro
+spiralled	disparou (preços, custos)
 spat	cuspiu · cuspido
 splashed	respingou (espirrar líquido)
 uttered	pronunciou (dizer)
 yelled	berrou
-bracketed	agrupou
+bracketed	entre parênteses
 crept	rastejou (no chão) · andou de mansinho (sem ruído)
 disclosed	revelou
-elbowed	cotovelou
+elbowed	acotovelou (dar cotovelada)
 envied	invejou (ter inveja)
 exiled	exilou (expulsar do país)
-gelled	gelificou
+gelled	entrosou-se (grupo)
 goosed	cutucou
 grilled	grelhou (cozinhar) · grelhado (cozinhar) · interrogou (fazer perguntas)
-heeled	seguiu
+heeled	de salto
 slaughtered	abateu (animais) · massacrou (arrasar)
 spilled	derramou (líquido)
 spilt	derramou (líquido)
@@ -1362,7 +1362,7 @@ shaven	barbeado (rosto)
 zoomed	deu zoom (imagem) · passou voando (rápido)
 confessed	confessou
 coordinated	coordenou
-cubed	cortou em cubos
+cubed	cortou em cubos (culinária)
 decreed	decretou (ordenar)
 deliberated	deliberou
 despaired	desesperou-se (perder a esperança)
@@ -1375,7 +1375,7 @@ napped	cochilou (dormir pouco)
 pardoned	desculpou (pedir licença) · perdoou (um crime)
 persuaded	persuadiu · persuadido
 quizzed	questionou (interrogar)
-remedied	remediou
+remedied	corrigiu (resolver)
 replayed	repetiu (tocar de novo)
 slated	programou (agendar)
 surged	disparou (subir rápido)
@@ -1387,18 +1387,18 @@ bashed	bateu (com força) · criticou (falar mal)
 boycotted	boicotou (recusar)
 eclipsed	ofuscou (superar)
 fled	fugiu · fugido
-glimpsed	vislumbrou
+glimpsed	avistou (de relance)
 hawked	vendeu
 interpreted	interpretou (entender) · traduziu (oralmente)
 spoiled	estragou (arruinar) · mimou (criança) · estragado (arruinar)
 spoilt	estragou (arruinar) · mimou (criança) · mimado (criança)
-tempered	temperou
+tempered	moderou (atenuar) · temperado
 underwent	passou por
 undergone	passado por
-awed	impressionou
+awed	maravilhado
 confronted	enfrentou (problema) · confrontou (pessoa)
-crowed	cantou
-crew	cantou
+crowed	cantou (galo)
+crew	cantou (galo)
 evolved	evoluiu
 exploded	explodiu
 flushed	deu descarga (vaso sanitário) · corou (rosto) · vermelho
@@ -1424,16 +1424,16 @@ rehabbed	reabilitou
 stalled	enguiçou (motor) · enrolou (ganhar tempo)
 strapped	amarrou (prender)
 surrounded	cercou
-backpacked	viajou de mochila
+backpacked	viajou de mochila (viagem)
 buffered	amorteceu
 compensated	compensou (equilibrar) · indenizou (pagar por dano)
 excluded	excluiu
 exempted	isentou (dispensar)
 fainted	desmaiou (perder os sentidos)
-foamed	espumou
+foamed	espumou (fazer espuma)
 forged	forjou (metal) · falsificou (assinatura) · falsificado (assinatura)
 notched	entalhou
-parodied	parodiou
+parodied	parodiou (imitar com humor)
 queued	fez fila (esperar)
 rendered	tornou (deixar) · prestou (serviço) · renderizou (imagem)
 specified	especificou
@@ -1444,7 +1444,7 @@ chopped	picou (em pedaços) · cortou (lenha, árvore) · picado (em pedaços)
 complemented	complementou (combinar bem)
 conquered	conquistou (dominar) · superou (medo, problema)
 crawled	rastejou (cobra, soldado) · engatinhou (bebê)
-herded	pastoreou
+herded	conduziu (em grupo)
 licked	lambeu
 molded	moldou
 peached	delatou
@@ -1463,22 +1463,22 @@ pinched	beliscou (com os dedos)
 queered	estragou
 reckoned	achou (opinião) · calculou (estimar)
 transplanted	transplantou (mudar de lugar)
-twitched	contraiu-se
+twitched	tremeu (sem querer)
 attached	anexou (arquivo) · prendeu (fixar) · anexo
 bound	amarrou (prender) · destinado · obrigado
 butchered	abateu (animal) · massacrou (pessoas)
 cued	sinalizou
-dwarfed	ofuscou
+dwarfed	ofuscou (fazer parecer pequeno)
 gored	feriu
 merged	fundiu
-meshed	engrenou
-perfumed	perfumou
+meshed	combinou (harmonizar)
+perfumed	perfumado
 telescoped	encurtou
 utilised	utilizou
 violated	violou
 brooked	tolerou
 compassed	cercou
-grooved	sulcou
+grooved	com ranhuras
 hedged	protegeu-se (contra riscos) · esquivou-se (evitar responder)
 initiated	iniciou
 nodded	acenou com a cabeça
@@ -1488,17 +1488,17 @@ strayed	afastou-se (desviar)
 torched	incendiou (pôr fogo)
 whispered	sussurrou (falar baixinho)
 anticipated	previu · aguardado
-bankrupted	faliu
+bankrupted	levou à falência (arruinar)
 blinked	piscou
 coiled	enrolou (dar voltas)
 disgraced	desonrou (manchar o nome) · desonrado (manchar o nome) · caído em desgraça
 excelled	destacou-se
 flexed	flexionou (dobrar)
 greeted	cumprimentou
-hosed	regou
+hosed	molhou com mangueira (jato d'água)
 notified	notificou · notificado
 renewed	renovou
-resembled	pareceu-se
+resembled	pareceu-se com
 revolted	revoltou-se (rebelar-se)
 saddled	selou (pôr a sela)
 shrank	encolheu (diminuir)
@@ -1512,14 +1512,14 @@ undertook	realizou (tarefa) · comprometeu-se (a fazer)
 undertaken	realizado (tarefa) · comprometido (a fazer)
 bled	sangrou · sangrado
 braced	preparou-se (para algo)
-captioned	legendou
+captioned	legendou (pôr legenda)
 choked	engasgou (com comida) · sufocou (sem ar) · estrangulou (pescoço)
 condemned	condenou
 disguised	disfarçou (esconder) · disfarçado (esconder)
 greased	untou (forma) · untado (forma)
 integrated	integrou
-knotted	amarrou
-lusted	cobiçou
+knotted	deu um nó (em corda)
+lusted	cobiçou (desejar muito)
 perceived	percebeu
 razored	barbeou
 steered	dirigiu
@@ -1530,11 +1530,11 @@ tiled	ladrilhou (pôr azulejo) · azulejado · de ladrilhos
 towed	rebocou
 accused	acusou · acusado
 convoyed	escoltou
-corked	arrolhou
+corked	tampou (com rolha)
 digested	digeriu
 illustrated	ilustrou
 littered	sujou (jogar lixo)
-lumped	agrupou
+lumped	agrupou (juntar)
 mugged	assaltou (roubar)
 saluted	bateu continência (militar) · saudou (homenagear)
 slacked	relaxou (fazer corpo mole)
@@ -1542,18 +1542,18 @@ slicked	alisou
 adored	adorou
 appointed	nomeou
 apprenticed	foi aprendiz
-chronicled	relatou
+chronicled	relatou (narrar fatos)
 comprehended	compreendeu
 crisped	tostou
-crusted	formou crosta
+crusted	incrustado
 delegated	delegou
 deployed	implantou (sistema) · mobilizou (tropas)
 finned	pôs barbatanas
 fractured	fraturou (quebrar) · fraturado (quebrar)
 gazed	fitou (olhar fixamente)
 graveled	cobriu de cascalho
-hustled	apressou
-idled	ficou parado
+hustled	apressou (levar às pressas)
+idled	ficou parado (motor ligado)
 overlapped	sobrepôs-se (posição) · coincidiu (horário)
 peeked	espiou (olhar escondido)
 pranked	pregou uma peça (em alguém)
@@ -1565,7 +1565,7 @@ trenched	cavou
 blazed	ardeu (queimar)
 chalked	riscou
 emphasised	enfatizou
-feathered	emplumou
+feathered	emplumado
 flocked	aglomerou-se (ir em massa)
 inconvenienced	incomodou (atrapalhar)
 manipulated	manipulou
@@ -1575,15 +1575,15 @@ scooped	pegou com colher (verbo)
 scrubbed	esfregou (limpar)
 shinned	escalou
 squirreled	guardou
-trooped	marchou
+trooped	marchou (ir em grupo)
 underestimated	subestimou
-wallpapered	forrou
+wallpapered	forrou (com papel de parede)
 cloned	clonou (copiar)
 defected	desertou (trocar de lado)
 drowned	afogou (alguém) · afogou-se (morrer afogado)
-freelanced	trabalhou como freelancer
+freelanced	trabalhou como freelancer (por conta própria)
 ginned	descaroçou
-honeymooned	passou lua de mel
+honeymooned	passou a lua de mel (viajar)
 manifested	manifestou
 navigated	navegou (internet, barco) · lidou com (situação difícil)
 pulped	triturou
@@ -1640,10 +1640,10 @@ tilted	inclinou (pender)
 veiled	encobriu (esconder) · velado · disfarçado
 boozed	bebeu
 chorded	harmonizou
-crested	coroou
-dueled	duelou
+crested	com crista
+dueled	duelou (disputar)
 fetched	trouxe (até alguém) · buscou (ir pegar)
-graffitied	pichou
+graffitied	pichado
 intervened	interveio
 obsoleted	tornou obsoleto
 postured	posou
@@ -1676,11 +1676,11 @@ wigged	surtou
 aligned	alinhou
 amnestied	anistiou
 awaited	esperou
-cached	armazenou
+cached	armazenou em cache (memória)
 criticised	criticou
 disrespected	desrespeitou (tratar sem respeito)
 endorsed	endossou
-faxed	enviou por fax
+faxed	enviou por fax (documento)
 flicked	apertou (interruptor)
 gagged	teve ânsia (de vômito) · amordaçou (tapar a boca)
 groomed	escovou (animal) · preparou (para um cargo)
@@ -1697,7 +1697,7 @@ reproduced	reproduziu
 squashed	esmagou (amassar)
 warped	deformou (forma) · distorceu (figurado) · deformado (forma)
 asserted	afirmou (declarar) · impôs (autoridade)
-barbecued	assou
+barbecued	fez churrasco (cozinhar) · assado na churrasqueira
 blossomed	floresceu (planta)
 comprised	incluiu (ser formado por) · composto (formar as partes) · compôs (formar as partes)
 damped	umedeceu
@@ -1721,26 +1721,26 @@ invaded	invadiu
 moonlighted	fez bico (trabalho extra)
 overthrew	derrubou
 overthrown	derrubado
-plateaued	estabilizou-se
+plateaued	estabilizou-se (parar de crescer)
 socked	socou
 stinted	economizou
 tailored	adaptou (sob medida) · sob medida
 wearied	cansou
 attained	alcançou
-benchmarked	comparou
+benchmarked	comparou (com um padrão)
 chanted	entoou (cantar em coro)
-climaxed	culminou
+climaxed	culminou (chegar ao auge)
 haled	arrastou
 mounded	amontoou
-muddied	enlameou
+muddied	enlameado
 poked	cutucou (com o dedo)
 pricked	furou (com ponta)
-quarried	extraiu
+quarried	extraiu (pedra)
 sapped	esgotou (energia)
 abided	tolerou
-availed	aproveitou
+availed	valeu-se (aproveitar)
 browsed	deu uma olhada (lojas) · navegou (internet)
-buffed	poliu
+buffed	poliu (dar brilho)
 clawed	arranhou (com as unhas)
 commenced	começou
 congratulated	parabenizou
@@ -1750,11 +1750,11 @@ duplicated	duplicou (copiar)
 farted	peidou (soltar gases)
 grinned	sorriu (abrir um sorriso)
 hummed	zumbiu (fazer zumbido) · cantarolou (de boca fechada)
-lumbered	andou pesadamente
+lumbered	andou pesadamente (passos lentos)
 mused	refletiu (pensar)
 overhauled	revisou (reformar)
-ribbed	zombou
-sponged	limpou com esponja
+ribbed	canelado
+sponged	limpou com esponja (esfregar)
 teased	provocou
 bluffed	blefou (enganar)
 caucused	reuniu-se
@@ -1763,19 +1763,19 @@ cladded	revestiu
 cushioned	amorteceu (impacto) · acolchoado
 dictated	ditou (em voz alta) · determinou (impor)
 dripped	pingou (cair em gotas)
-orphaned	deixou órfão · órfão
-prostituted	prostituiu
+orphaned	deixou órfão (perda dos pais) · órfão
+prostituted	prostituiu (vender-se)
 rotated	girou (dar voltas) · alternou (revezar)
-shampooed	lavou com xampu
+shampooed	lavou com xampu (cabelo)
 swiped	deslizou (na tela) · furtou (roubar) · passou (cartão)
 tangoed	dançou tango
-trumpeted	proclamou
+trumpeted	proclamou (anunciar com orgulho)
 adhered	aderiu (grudar) · seguiu (regras)
 autopsied	fez autópsia
 blitzed	atacou
 blockaded	bloqueou (impedir a passagem)
 cashiered	expulsou
-cloaked	encobriu
+cloaked	envolto
 discouraged	desencorajou (dissuadir) · desanimou (tirar o ânimo) · desanimado (tirar o ânimo)
 dwelled	morou
 dwelt	morou
@@ -1808,7 +1808,7 @@ amended	alterou
 blurred	borrou (imagem) · embaçou (visão) · embaçado (visão)
 boogied	dançou (animado)
 catered	forneceu (comida) · atendeu (necessidades)
-cratered	abriu cratera
+cratered	cheio de crateras
 fragmented	fragmentou (dividir) · fragmentado (dividir)
 fulfilled	cumpriu (promessa) · realizou (sonho) · realizado (sonho)
 garnered	conquistou
@@ -1821,7 +1821,7 @@ replicated	replicou
 safeguarded	salvaguardou (proteger)
 summoned	convocou (chamar) · reuniu (coragem)
 tucked	enfiou (colocar dentro) · dobrou (as pernas)
-waterproofed	impermeabilizou
+waterproofed	impermeabilizado
 administered	administrou (gerir) · aplicou (remédio, prova)
 articulated	articulou (expressar)
 buffeted	golpeou
@@ -1832,20 +1832,20 @@ indulged	permitiu-se (um prazer) · mimou (alguém) · satisfez (desejo)
 menaced	ameaçou (pôr em perigo)
 misused	usou mal (de forma errada) · abusou (de poder)
 mitigated	atenuou
-pooed	defecou
+pooed	fez cocô (evacuar)
 prosecuted	processou (na justiça)
 rebooted	reiniciou (aparelho)
 stashed	escondeu (guardar)
 strolled	passeou (caminhar devagar)
 asphalted	asfaltou (cobrir com asfalto)
-brawled	brigou
+brawled	brigou (luta física)
 conformed	adaptou-se (à sociedade) · estava de acordo com (normas)
 disposed	descartou · disposto
 evacuated	evacuou
 flourished	floresceu
 hoaxed	enganou
 maddened	enlouqueceu
-numbed	entorpeceu
+numbed	entorpeceu (tirar a sensação)
 overlooked	deixou passar (não notar) · tinha vista para (paisagem)
 pawned	penhorou (objeto)
 persisted	persistiu (durar) · insistiu (não desistir)
@@ -1871,7 +1871,7 @@ flirted	flertou (paquerar)
 hardened	endureceu · endurecido
 inherited	herdou · herdado
 raved	delirou (falar sem sentido)
-robed	vestiu
+robed	vestido de toga
 recreated	recriou
 starved	passou fome (sem comida) · morreu de fome (morrer) · faminto
 trod	pisou (pôr o pé) · andou (com cuidado)
@@ -1890,7 +1890,7 @@ lofted	lançou
 outlawed	proibiu (por lei)
 oversaw	supervisionou
 overseen	supervisionado
-parachuted	saltou de paraquedas
+parachuted	saltou de paraquedas (pular do avião)
 prohibited	proibiu · proibido
 tightened	apertou
 ushered	conduziu (levar alguém)
@@ -1909,7 +1909,7 @@ overloaded	sobrecarregou (pôr peso demais) · sobrecarregado (pôr peso demais)
 pivoted	girou (sobre um eixo)
 provoked	provocou
 reconciled	reconciliou (fazer as pazes) · conciliou (tornar compatível)
-shoveled	cavou
+shovelled	tirou com pá (neve, terra)
 tugged	puxou (dar um puxão)
 winked	piscou (o olho)
 autographed	autografou (assinar)
@@ -1919,7 +1919,7 @@ coincided	coincidiu (ao mesmo tempo) · combinou (corresponder)
 commemorated	comemorou
 dined	jantou
 dissolved	dissolveu (em líquido)
-fingerprinted	coletou impressões
+fingerprinted	coletou impressões (polícia)
 flapped	bateu (asas)
 homesteaded	colonizou
 interchanged	trocou (permutar)
@@ -1927,7 +1927,7 @@ lapsed	expirou (prazo) · recaiu (voltar a hábito)
 loafed	vadiou
 looted	saqueou (roubar)
 paddled	remou (barco)
-parroted	repetiu
+parroted	repetiu (sem pensar)
 pegged	prendeu (fixar)
 plunged	mergulhou (na água) · despencou (preços)
 shuffled	embaralhou (cartas) · arrastou os pés (andar)
@@ -1943,13 +1943,13 @@ deterred	dissuadiu
 implanted	implantou
 keynoted	discursou
 kidnapped	sequestrou
-pawed	pisou
+pawed	arranhou (com a pata)
 postponed	adiou
-punted	chutou
+punted	chutou (bola) · apostou (dinheiro)
 revised	revisou
 rinsed	enxaguou
 scalped	escalpou
-shuttered	fechou
+shuttered	fechado
 speculated	especulou
 squatted	agachou-se (abaixar o corpo)
 stewed	cozinhou (em fogo baixo) · cozido
@@ -1958,7 +1958,7 @@ uncovered	descobriu
 wrestled	lutou
 analysed	analisou
 aspired	aspirou (desejar)
-cascaded	caiu
+cascaded	caiu em cascata (descer)
 charred	carbonizou · carbonizado
 cleansed	limpou
 consolidated	consolidou
@@ -1968,7 +1968,7 @@ funneled	canalizou (direcionar)
 glossed	lustrou
 grafted	enxertou (transplantar)
 hushed	calou (fazer silêncio) · em voz baixa · baixo
-leashed	prendeu
+leashed	prendeu (na guia)
 rewrote	reescreveu
 rewritten	reescrito
 slit	cortou
@@ -1979,7 +1979,7 @@ composed	compôs (música) · escreveu (texto) · sereno
 diminished	diminuiu
 disconnected	desconectou (desligar)
 garlanded	coroou
-martyred	martirizou
+martyred	martirizou (matar pela fé)
 pecked	bicou (pássaro)
 planked	pranchou
 plighted	prometeu
@@ -2005,9 +2005,9 @@ quaked	tremeu (estremecer)
 sewed	costurou
 sewn	costurado
 stumped	confundiu (deixar sem resposta) · perplexo
-subordinated	subordinou
+subordinated	subordinou (pôr em segundo plano)
 unfolded	desdobrou (abrir) · desenrolou-se (acontecer)
-berthed	atracou
+berthed	atracou (embarcação)
 blackmailed	chantageou (ameaçar)
 enchanted	encantou · encantado
 injected	injetou
@@ -2020,14 +2020,14 @@ seamed	costurou
 simulated	simulou
 sniffed	cheirou (sentir o cheiro) · fungou (choro, resfriado)
 swarmed	aglomerou-se (multidão)
-timetabled	programou
-torpedoed	torpedeou
+timetabled	programado
+torpedoed	torpedeou (arruinar plano)
 ached	doeu (sentir dor)
 chowed	comeu
 dizzied	tonteou
 enacted	promulgou (lei) · encenou (cena)
 fiddled	mexeu (com as mãos)
-gritted	rangeu
+gritted	rangeu (os dentes)
 hounded	perseguiu (importunar)
 limped	mancou (andar)
 migrated	migrou
@@ -2036,20 +2036,20 @@ pimped	explorou
 rumbled	retumbou (trovão) · roncou (barriga)
 sanctioned	sancionou (aprovar)
 shacked	morou
-sired	gerou
+sired	gerou (ser pai de)
 stereotyped	estereotipou (rotular)
 strode	caminhou (a passos largos)
 wagered	apostou (arriscar dinheiro)
 whacked	bateu (com força)
 betrayed	traiu
 camouflaged	camuflou (esconder)
-cosplayed	fantasiou-se
+cosplayed	fantasiou-se (de personagem)
 cultivated	cultivou
 defied	desafiou
 diverted	desviou
 hazed	embaçou
 hitched	engatou (prender) · pegou carona (viagem)
-lavished	esbanjou
+lavished	cobriu de (presentes, elogios)
 mustered	reuniu (coragem, forças) · convocou (tropas)
 overrode	anulou (decisão) · substituiu (configuração) · prevaleceu (ter prioridade)
 overridden	anulado (decisão) · substituído (configuração)
@@ -2063,14 +2063,14 @@ diagnosed	diagnosticou
 emulated	imitou
 hooped	cercou
 hurdled	saltou
-rippled	ondulou
+rippled	ondulou (mexer em ondas)
 tumbled	caiu (rolando)
 unleashed	soltou (da coleira) · desencadeou (provocar)
 conceived	concebeu (ideia) · engravidou (ter filho)
 cuddled	abraçou (com carinho)
 distrusted	desconfiou (não confiar)
 embarked	embarcou
-gorged	empanturrou-se
+gorged	devorou (comer muito)
 harped	insistiu
 insured	fez seguro
 rampaged	devastou (sair destruindo)
@@ -2081,7 +2081,7 @@ shorn	tosado (ovelhas) · cortado (com tesoura)
 snooped	bisbilhotou (xeretar)
 traversed	atravessou
 validated	validou
-barraged	bombardeou
+barraged	bombardeou (com perguntas, mensagens)
 classified	classificou · sigiloso · confidencial
 counterfeited	falsificou (copiar)
 effed	xingou
@@ -2117,9 +2117,9 @@ sowed	semeou (plantar)
 sown	semeado (plantar)
 sparkled	brilhou (cintilar)
 spawned	criou
-waltzed	valsou
+waltzed	valsou (dançar)
 conserved	conservou (preservar) · economizou (poupar)
-contoured	contornou
+contoured	anatômico
 designated	designou · designado
 discarded	descartou
 enlisted	alistou-se (exército) · recrutou (pedir ajuda)
@@ -2142,13 +2142,13 @@ censored	censurou
 decorated	decorou (enfeitar) · condecorou (medalha) · decorado (enfeitar)
 discredited	desacreditou (tirar a credibilidade)
 exerted	exerceu (pressão) · esforçou-se (fazer esforço)
-fleeced	extorquiu
+fleeced	extorquiu (cobrar demais)
 fumbled	atrapalhou-se (sem jeito) · tateou (procurar)
 glared	fuzilou (com o olhar)
 humped	carregou
 infected	infectou (doença) · infectado (doença) · infeccionado
 itched	coçou (sentir coceira)
-masterminded	planejou
+masterminded	arquitetou (planejar)
 overrun	invadido
 overran	invadiu
 pastured	pastou
@@ -2158,7 +2158,7 @@ suctioned	sugou
 tormented	atormentou (fazer sofrer) · atormentado (fazer sofrer)
 awakened	acordou (do sono) · despertou (sentimento, interesse)
 catfished	enganou (com perfil falso)
-conjectured	conjeturou
+conjectured	supôs (achar)
 contradicted	contradisse
 escalated	intensificou (conflito) · aumentou (preços)
 giggled	riu (dar risadinhas)
@@ -2185,7 +2185,7 @@ deemed	considerou
 inflicted	infligiu
 inhibited	inibiu
 latched	trancou
-libelled	difamou
+libelled	difamou (publicar mentiras)
 loomed	pairou (ameaça)
 ridiculed	ridicularizou (zombar de)
 slandered	caluniou
@@ -2194,7 +2194,7 @@ slung	jogou (atirar) · jogado (atirar)
 subpoenaed	intimou (convocar)
 anted	apostou
 degenerated	degenerou
-disdained	desdenhou
+disdained	desprezou (rejeitar)
 doled	distribuiu
 flung	arremessou (jogar com força) · arremessado (jogar com força)
 fudged	maquiou (números)
@@ -2207,10 +2207,10 @@ optimized	otimizou
 spaded	cavou
 welded	soldou
 characterised	caracterizou
-dabbed	tocou
+dabbed	tocou de leve (com batidinhas)
 fagged	cansou
 forfeited	perdeu (por penalidade) · renunciou (abrir mão)
-mellowed	amadureceu
+mellowed	acalmou-se (com o tempo)
 nipped	beliscou (apertar) · deu um pulo (ir rapidinho)
 ornamented	enfeitou (decorar)
 perished	morreu
@@ -2233,14 +2233,14 @@ nurtured	nutriu (cuidar) · cultivou (desenvolver)
 prioritised	priorizou
 quarrelled	brigou (discutir)
 rebated	abateu
-silhouetted	delineou
-slugged	socou
+silhouetted	recortado
+slugged	socou (golpear)
 communed	comungou
 cooed	arrulhou (pombo) · falou com doçura (com bebê)
 dispersed	dispersou
 enriched	enriqueceu
 illuminated	iluminou
-incurred	incorreu
+incurred	incorreu em
 jogged	correu (exercício) · refrescou (a memória)
 jugged	cozinhou
 overtook	ultrapassou
@@ -2249,7 +2249,7 @@ reassured	tranquilizou (acalmar) · garantiu (afirmar)
 shrugged	deu de ombros
 tapered	diminuiu (aos poucos) · afinou (ficar mais fino)
 waffled	enrolou (falar demais)
-zippered	fechou
+zippered	com zíper
 ascertained	apurou
 clinched	fechou (acordo) · garantiu (vitória)
 collided	colidiu
@@ -2265,7 +2265,7 @@ nuked	bombardeou (com arma nuclear)
 occulted	ocultou
 perched	empoleirou-se (pousar no alto)
 trussed	amarrou
-upscaled	ampliou
+upscaled	ampliou (resolução)
 assayed	ensaiou
 compelled	obrigou · obrigado
 degraded	degradou (deteriorar) · rebaixou (humilhar)
@@ -2296,7 +2296,7 @@ evoked	evocou
 flattered	lisonjeou (elogiar) · bajulou (por interesse) · lisonjeado (elogiar)
 fretted	preocupou-se (afligir-se)
 invoiced	faturou (emitir fatura)
-mutinied	amotinou-se
+mutinied	amotinou-se (rebelar-se)
 outweighed	superou
 picketed	fez piquete
 proclaimed	proclamou
@@ -2324,19 +2324,19 @@ wiggled	mexeu
 attested	atestou
 avenged	vingou
 brightened	iluminou (luz) · alegrou (ânimo)
-brooded	chocou
+brooded	remoeu (pensar)
 commended	elogiou (louvar) · recomendou (indicar)
 crocheted	fez crochê (tecer)
 emitted	emitiu
 fathomed	compreendeu
-hoed	capinou
+hoed	capinou (com enxada)
 infiltrated	infiltrou-se
 inhaled	inalou
 lamented	lamentou (sentir pesar) · queixou-se (reclamar)
-leached	lixiviou
+leached	infiltrou-se (no solo)
 prodded	cutucou (com o dedo) · incentivou (estimular)
 sagged	cedeu
-snared	prendeu
+snared	prendeu (em armadilha)
 sodded	gramou
 stomped	pisou com força
 trickled	gotejou (gota a gota) · escorreu (em filete)
@@ -2344,13 +2344,13 @@ widened	alargou (deixar mais largo) · ampliou (aumentar o alcance) · arregalou
 yelped	ganiu (cão)
 ascended	subiu (escada, montanha) · elevou-se (no ar)
 bandaged	enfaixou (com atadura)
-blighted	arruinou
+blighted	arruinou (prejudicar) · degradado
 braided	trançou (verbo) · trançado (verbo)
-bulged	inchou
+bulged	estufou (ficar cheio)
 denounced	denunciou (acusar) · condenou (criticar)
 dismantled	desmontou
 hemmed	fez a bainha (costurar)
-kayaked	remou
+kayaked	remou (de caiaque)
 kneeled	ajoelhou-se
 knelt	ajoelhou-se · ajoelhado
 liberated	libertou
@@ -2365,8 +2365,8 @@ shunned	evitou (fugir de) · repudiou (rejeitar)
 tickled	fez cócegas
 unloaded	descarregou
 volleyed	rebateu
-waived	dispensou (taxa) · renunciou
-budged	mexeu
+waived	dispensou (taxa) · renunciou a (direito)
+budged	moveu-se (sair do lugar) · cedeu (mudar de opinião)
 clouted	bateu
 converged	convergiu
 discerned	discerniu
@@ -2397,18 +2397,18 @@ tempted	tentou (seduzir) · tentado (seduzir)
 tinted	tingiu (colorir) · fumê · com cor
 whiffed	cheirou
 wilted	murchou · murcho
-composted	compostou
+composted	fez compostagem (restos orgânicos)
 detained	deteve
 disarmed	desarmou
 entailed	implicou
-fended	defendeu-se
+fended	virou-se (se cuidar sozinho)
 flaked	descascou (soltar lascas)
 jingled	tilintou (fazer soar)
 mingled	misturou-se (combinar) · socializou (em festa)
 paved	pavimentou · pavimentado · asfaltado
 prolonged	prolongou · prolongado
 redirected	redirecionou
-skateboarded	andou de skate
+skateboarded	andou de skate (esporte)
 tramped	caminhou (andar muito)
 trotted	andou a trote
 wielded	empunhou (arma, ferramenta) · exerceu (poder)
@@ -2419,7 +2419,7 @@ bespoke	sob medida
 consorted	associou-se
 correlated	correlacionou
 deferred	adiou
-detoured	desviou
+detoured	desviou (mudar o caminho)
 enlarged	ampliou · aumentado
 equated	equiparou
 fluffed	afofou (travesseiro)
@@ -2433,7 +2433,7 @@ swooped	mergulhou (descer voando)
 unveiled	revelou (tornar público) · inaugurou (estátua, placa)
 whooped	gritou (de alegria)
 augmented	aumentou
-caricatured	caricaturou
+caricatured	caricaturou (exagerar)
 conferred	concedeu (título, direito) · consultou (discutir com alguém)
 counteracted	neutralizou
 deepened	aprofundou
@@ -2443,9 +2443,9 @@ intersected	cruzou
 keeled	tombou
 perked	animou
 perpetuated	perpetuou
-plumed	empenachou
-plumped	engordou
-raffled	sorteou
+plumed	emplumado
+plumped	afofou (almofadas)
+raffled	rifou (sortear)
 recoiled	recuou (afastar-se)
 redid	refez
 redone	refeito
@@ -2473,19 +2473,19 @@ mobilised	mobilizou
 nagged	importunou
 panted	ofegou
 renamed	renomeou
-slanted	inclinou
+slanted	inclinado · tendencioso
 slurred	arrastou (a fala)
-snowballed	cresceu
+snowballed	cresceu (rapidamente)
 soothed	acalmou (pessoa)
 streamlined	simplificou
 thawed	descongelou (comida) · derreteu (neve)
 touted	promoveu (exaltar)
 beggared	empobreceu
-chauffeured	conduziu
+chauffeured	levou (de carro)
 circulated	circulou · distribuiu (documento)
 condoned	tolerou
 deflected	desviou
-desolated	devastou
+desolated	desolado
 devoured	devorou
 embodied	personificou · encarnou (representar)
 envisioned	imaginou
@@ -2501,7 +2501,7 @@ twinkled	cintilou (luz)
 valeted	estacionou
 amplified	amplificou
 diversified	diversificou
-hamstrung	paralisou
+hamstrung	de mãos atadas
 inferred	concluiu
 intensified	intensificou
 probated	homologou
@@ -2516,13 +2516,13 @@ allured	atraiu
 bayoneted	apunhalou
 circumvented	contornou (regra, problema)
 deteriorated	deteriorou
-drizzled	garoou · regou (com fio de azeite)
+drizzled	garoou (chover fino) · regou (com fio de azeite)
 enticed	atraiu
 grunted	grunhiu (emitir som)
 misunderstood	entendeu mal · incompreendido
 mooed	mugiu (vaca)
 plied	percorreu (rota)
-putted	deu tacada leve
+putted	deu tacada leve (golfe)
 quadrupled	quadruplicou (aumentar quatro vezes)
 ratcheted	aumentou
 redressed	reparou (corrigir)
@@ -2541,13 +2541,13 @@ delved	aprofundou-se
 furnished	mobiliou (casa) · forneceu (dar) · mobiliado (casa)
 groused	reclamou (resmungar)
 growled	rosnou (cão) · resmungou (pessoa) · roncou (barriga)
-jinxed	azarou
+jinxed	deu azar (agourar)
 refuted	refutou
 stooped	curvou-se (corpo)
 vacated	desocupou
 abode	moradia
 blacklisted	colocou na lista negra (proibir) · na lista negra
-blundered	errou
+blundered	errou feio (cometer erro)
 innovated	inovou
 institutionalised	institucionalizou
 mediated	mediou
@@ -2560,7 +2560,7 @@ disapproved	desaprovou
 foraged	procurou comida (animais)
 grappled	lutou (corpo a corpo) · lidou (com um problema)
 groaned	gemeu (de dor) · resmungou (reclamar)
-grubbed	escavou
+grubbed	cavou (remexer a terra)
 hoisted	içou
 huffed	bufou (de raiva)
 incited	incitou
@@ -2577,12 +2577,12 @@ discontinued	descontinuou
 dispensed	distribuiu
 exhaled	expirou (soltar o ar)
 flurried	agitou
-glimmered	cintilou
+glimmered	cintilou (luz)
 hijacked	sequestrou (veículo)
 loathed	detestou
-reveled	divertiu-se
-rutted	sulcou
-shipwrecked	naufragou
+revelled	deleitou-se (sentir prazer) · festejou (celebrar)
+rutted	esburacado
+shipwrecked	náufrago
 shuddered	estremeceu (de medo)
 smuggled	contrabandeou (pela fronteira) · levou escondido (sem permissão)
 soldered	soldou
@@ -2592,15 +2592,15 @@ sullied	manchou
 trespassed	invadiu (propriedade)
 whisked	bateu (ovos, creme)
 burlesqued	parodiou
-burrowed	escavou
-clasped	agarrou
+burrowed	cavou (buraco)
+clasped	apertou (segurar com força)
 conjured	conjurou (por mágica) · evocou (imagem)
 dispelled	dissipou
 elicited	provocou (reação) · obteve (informação)
 eyeballed	encarou
 flickered	piscou (luz)
 fobbed	impingiu
-gusted	soprou
+gusted	soprou (em rajadas)
 hawed	hesitou
 hemorrhaged	sangrou
 impeached	fez o impeachment de
@@ -2614,7 +2614,7 @@ plundered	saqueou
 rebuked	repreendeu (chamar atenção)
 retaliated	retaliou
 rooked	trapaceou
-roused	despertou (sentimento) · provocou · estimulou
+roused	acordou (alguém) · despertou (sentimento) · incitou (multidão)
 snitched	delatou (dedurar)
 spoofed	parodiou (imitar)
 subtracted	subtraiu
@@ -2630,7 +2630,7 @@ obstructed	obstruiu
 ploughed	arou (lavrar a terra)
 propagated	propagou
 reinstated	reintegrou (ao cargo) · restabeleceu (regra, serviço)
-remitted	remeteu
+remitted	enviou (dinheiro)
 revered	reverenciou
 toggled	alternou (trocar entre dois)
 yoked	jungiu
@@ -2638,13 +2638,13 @@ automated	automatizou
 beset	assolou · assolado
 bleeped	apitou (máquina)
 certified	certificou · certificado
-cocooned	envolveu
+cocooned	envolto
 derailed	descarrilou (trem) · atrapalhou (plano)
 distorted	distorceu
 harrowed	gradou (terra)
 huddled	aglomerou-se (em grupo)
 jived	dançou
-lulled	acalmou
+lulled	ninou (criança) · acalmou (tranquilizar)
 munched	mastigou
 pried	bisbilhotou (intrometer-se) · forçou (abrir)
 scribed	escreveu
@@ -2652,27 +2652,27 @@ spanked	deu palmadas
 stubbed	bateu (o dedo do pé)
 abstained	absteve-se
 banished	baniu
-bootlegged	contrabandeou
-brined	salgou
+bootlegged	pirateado · contrabandeado
+brined	em salmoura
 churned	bateu (manteiga) · revirou (agitar)
 compressed	comprimiu (reduzir)
-holstered	embainhou
-hunched	curvou
+holstered	guardou (arma no coldre)
+hunched	curvado (costas, ombros) · curvou (costas, ombros)
 morphed	transformou
 omitted	omitiu
 paraphrased	parafraseou (dizer com outras palavras)
 shanked	chutou
-sledged	treneou
+sledged	andou de trenó (neve)
 telecast	transmitiu · transmitido
 unified	unificou
 yawned	bocejou (de sono)
 boomeranged	voltou
-brimmed	transbordou
+brimmed	transbordou (estar cheio)
 corralled	encurralou (cercar)
 deviated	desviou
 dribbled	driblou (bola) · babou (saliva) · escorreu (líquido)
 fluttered	esvoaçou (asas) · tremulou (bandeira) · palpitou (coração)
-hoofed	andou a pé
+hoofed	com cascos
 jested	brincou (fazer piada)
 mainlined	injetou
 mimed	fez mímica (gestos)
@@ -2694,45 +2694,45 @@ vibrated	vibrou
 wadded	amassou
 worsened	piorou
 assimilated	assimilou
-asterisked	marcou
+asterisked	com asterisco
 bartered	trocou (sem dinheiro)
 deluged	inundou (sobrecarregar)
 desisted	desistiu
 expedited	agilizou
 glorified	glorificou
 hissed	sibilou (som de cobra)
-masqueraded	disfarçou-se
+masqueraded	fingiu ser (se passar por)
 overcast	nublado
 renovated	reformou
 shivered	tremeu (de frio)
 suffixed	sufixou
-bookmarked	marcou
+bookmarked	salvou nos favoritos (página)
 coexisted	coexistiu
 consummated	consumou (concretizar)
 convened	convocou (reunião) · reuniu-se (encontrar-se)
 decoyed	atraiu (com isca)
 dredged	dragou (rio) · enfarinhou (culinária)
 drooled	babou (soltar saliva)
-ebbed	baixou
+ebbed	diminuiu (enfraquecer)
 extinguished	apagou
 garnished	decorou (prato)
 replenished	reabasteceu
-scrabbled	tateou
+scrabbled	vasculhou
 scrimmaged	treinou
 smirked	sorriu com malícia (ação)
 sniped	atirou de tocaia (franco-atirador) · criticou (alfinetar)
 snuggled	aconchegou-se
-stalemated	empatou
+stalemated	em impasse
 staved	aduelou
 strangled	estrangulou
 symbolised	simbolizou
 trembled	tremeu
 unpacked	desempacotou (caixas) · desfez a mala (viagem)
-winched	guinchou
+winched	içou (com guincho)
 alienated	alienou · alienado
 assented	consentiu (concordar)
 babysat	cuidou de crianças
-blotted	manchou
+blotted	manchou (sujar)
 boded	pressagiou
 configured	configurou
 curated	selecionou (curadoria)
@@ -2744,13 +2744,13 @@ jailbroke	desbloqueou (celular)
 jailbroken	desbloqueado (celular)
 manoeuvred	manobrou (mover com cuidado)
 modernised	modernizou
-precluded	impediu
+precluded	impossibilitou
 retracted	retraiu (puxar para dentro) · retirou (o que disse)
 scaffolded	escorou
-snookered	enganou
+snookered	encurralado
 toiled	labutou (trabalhar duro)
 tooted	buzinou (tocar a buzina)
-twigged	entendeu
+twigged	percebeu (sacar)
 varnished	envernizou (passar verniz)
 wagged	abanou
 apprehended	prendeu (deter)
@@ -2789,9 +2789,9 @@ snorted	bufou
 snowboarded	praticou snowboard (esporte)
 xeroxed	fotocopiou
 alighted	desceu (de um veículo)
-blistered	empolou
-buggered	estragou
-buoyed	animou
+blistered	com bolhas
+buggered	quebrado · exausto
+buoyed	animou (dar ânimo)
 guillotined	guilhotinou
 gulled	enganou
 instilled	incutiu
@@ -2813,10 +2813,10 @@ fluctuated	oscilou
 forgone	renunciado
 foregone	renunciado · previsível
 goofed	errou (fazer besteira)
-hooted	piou
-incarnated	encarnou
+hooted	piou (coruja) · buzinou (carro)
+incarnated	encarnou (personificar)
 materialised	concretizou-se (acontecer) · materializou-se (aparecer)
-mushed	amassou
+mushed	amassado
 nestled	aninhou-se · aninhado
 presided	presidiu
 slivered	laminado
@@ -2834,7 +2834,7 @@ fastened	prendeu (fixar) · apertou (cinto)
 fizzed	borbulhou (soltar gás)
 flattened	achatou (amassar) · nivelou (terreno)
 larded	untou
-lobbed	lançou
+lobbed	lançou (em arco)
 negated	anulou
 outnumbered	superou em número
 parsed	analisou
