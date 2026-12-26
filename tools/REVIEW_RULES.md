@@ -179,3 +179,5 @@ Para cada palavra, antes das outras regras:
 - Toda troca vale para o app inteiro: lista, áudio, exemplos, blocos do jogo, Falar, dicionário do balão e famílias.
 - Auditoria completa das 2.549 famílias feita em 26/12 (2 revisores + juiz): 438 famílias corrigidas; as trocas de tradução das palavras já revisadas foram levadas para a lista (190 palavras).
 - Palavras salvas (rádio, vídeo, microfone, livros): guardam só a frase ouvida e a tradução da frase. O sentido da palavra naquela frase não é salvo: é calculado na hora, com o dicionário atual, ao abrir a ficha ou a revisão.
+- Passados: cada forma mostra o mesmo contexto do sentido da base ("fazer (criar, preparar)" → "fez (criar, preparar)"). O contexto próprio do passado, se houver, tem prioridade. Só na tela; o áudio não fala contexto.
+- Exemplos: a palavra fica destacada também nas formas regulares (makes, making, tries, stopped).
