@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "533";
+    const APP_VERSION = "534";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "366";
+    const DICT_VERSION = "367";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=273").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=274").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,19 +1492,19 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=295").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=296").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // word -> family head, for the family button on the word card
     let familyIndex = null;
     function loadFamilyIndex() {
-        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=44").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
+        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=45").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
         return familyIndex;
     }
     // head -> family (groups of related words), shown inside the word card
     let familiesData = null;
     function loadFamilies() {
-        if (!familiesData) familiesData = fetch("data/families.json?v=38").then(r => r.json()).then(list => {
+        if (!familiesData) familiesData = fetch("data/families.json?v=39").then(r => r.json()).then(list => {
             const map = {};
             for (const f of list) map[f.h] = f;
             return map;
@@ -1514,7 +1514,7 @@
     // word -> word class of its main meaning (v, s, a, d, o), shared with the game
     let posTable = null;
     function loadPosTable() {
-        if (!posTable) posTable = fetch("data/game/pos.json?v=33").then(r => r.json()).catch(() => { posTable = null; return {}; });
+        if (!posTable) posTable = fetch("data/game/pos.json?v=34").then(r => r.json()).catch(() => { posTable = null; return {}; });
         return posTable;
     }
     const POS_GROUP = { v: "conj", s: "subst", a: "adj", d: "adv", o: "other" };
@@ -1537,13 +1537,13 @@
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=305").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=306").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=85").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=86").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1589,7 +1589,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=319").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=320").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6625,7 +6625,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 421;
+        const EAR_VERSION = 422;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6654,7 +6654,7 @@
         let bg = saved().bg || (saved().mix ? "mix" : "");
         if (!/^(alpha|beta|gamma)[12]$|^mix$/.test(bg)) bg = "";
         let mix = bg === "mix";
-        let ptAll = Boolean(saved().ptAll);
+        const ptAll = true;   // the translation is always shown: it is the only way the card is seen
         withPt = Boolean(saved().pt);   // true: every line shows its translation under the English
         const BG_NOTE = {
             mix: "Tocando junto com a música de outros apps. No modo silencioso fica mudo, e para com a tela bloqueada.",
@@ -6746,7 +6746,6 @@
                     </button>
                     <button type="button" class="ear-pos" data-act="goto" aria-label="Ir para a palavra número…"></button>
                     <button type="button" class="ear-ptaudio" data-act="ptaudio" aria-pressed="false" aria-label="Ouvir também a tradução em português">PT</button>
-                    <button type="button" class="ear-ptall" data-act="ptall" aria-pressed="false" aria-label="Mostrar sempre a tradução">${TRANSLATE_ICON}</button>
                     <label class="ear-mix" aria-pressed="false">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
                         <select class="ear-bg" aria-label="Som de fundo">
@@ -6791,7 +6790,6 @@
         }
         function paintPtAll() {
             els.earView.classList.toggle("pt-all", ptAll);
-            els.earView.querySelector(".ear-ptall").setAttribute("aria-pressed", String(ptAll));
         }
 
         const linesEl = () => els.earView.querySelector(".ear-lines");
@@ -7274,13 +7272,6 @@
                 mixNote = setTimeout(() => status(""), 4000);
                 goTo(n).then(() => { save(); if (wasPlaying) play(); })
                     .catch(() => status("Não consegui carregar essa parte."));
-                return;
-            }
-            if (act === "ptall") {
-                ptAll = !ptAll;
-                paintPtAll();
-                fitCard();
-                save();
                 return;
             }
             if (act === "goto") {
