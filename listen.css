@@ -2509,3 +2509,5 @@ button {
     .ear-lines .line.current .en-word.fw-conj { color: #3fcf7f; } .ear-lines .line.current .en-word.fw-subst { color: #5aa2ff; }
     .ear-lines .line.current .en-word.fw-adj { color: #ff9a52; } .ear-lines .line.current .en-word.fw-adv { color: #f06ac8; }
 }
+.ear-lines .line.current .en-word.fw-other { color: #8a8693; }
+@media (prefers-color-scheme: dark) { .ear-lines .line.current .en-word.fw-other { color: #a6a2ae; } }
