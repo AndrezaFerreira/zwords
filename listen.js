@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "501";
+    const APP_VERSION = "502";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "334";
+    const DICT_VERSION = "335";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=241").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=242").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,25 +1492,32 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=263").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=264").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // word -> family head, for the family button on the word card
     let familyIndex = null;
     function loadFamilyIndex() {
-        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=12").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
+        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=13").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
         return familyIndex;
     }
     // head -> family (groups of related words), shown inside the word card
     let familiesData = null;
     function loadFamilies() {
-        if (!familiesData) familiesData = fetch("data/families.json?v=6").then(r => r.json()).then(list => {
+        if (!familiesData) familiesData = fetch("data/families.json?v=7").then(r => r.json()).then(list => {
             const map = {};
             for (const f of list) map[f.h] = f;
             return map;
         }).catch(() => { familiesData = null; return {}; });
         return familiesData;
     }
+    // word -> word class of its main meaning (v, s, a, d, o), shared with the game
+    let posTable = null;
+    function loadPosTable() {
+        if (!posTable) posTable = fetch("data/game/pos.json?v=2").then(r => r.json()).catch(() => { posTable = null; return {}; });
+        return posTable;
+    }
+    const POS_GROUP = { v: "conj", s: "subst", a: "adj", d: "adv", o: "other" };
     const FAMILY_GROUPS = { conj: "Verbo", subst: "Substantivos", adj: "Adjetivos", adv: "Advérbios", pref: "Prefixos" };
     const FAMILY_OPEN_KEY = "zwl_card_family_open";
     const FAMILY_LAYERS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".55"/></svg>';
@@ -1530,13 +1537,13 @@
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=273").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=274").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=53").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=54").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1582,7 +1589,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=287").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=288").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6618,7 +6625,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 389;
+        const EAR_VERSION = 390;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6818,6 +6825,16 @@
             enWord.className = "en-word";   // the word alone is centred; the pronunciation sits beside it
             enWord.append(...en.childNodes);
             en.append(enWord);
+            // The word in the colour of its class: past forms are verbs, plurals nouns, the rest from the game's table.
+            const colourWord = key => {
+                enWord.className = "en-word" + (key ? ` fw-${key}` : "");
+            };
+            if (String(pt).startsWith("passado de ")) colourWord("conj");
+            else if (String(pt).startsWith("plural de ")) colourWord("subst");
+            else loadPosTable().then(table => {
+                const code = table[word] ?? table[String(word).toLowerCase()];
+                if (POS_GROUP[code]) colourWord(POS_GROUP[code]);
+            });
             // "the /ðiː/": the pronunciation after the English word (last item of the row).
             const ipa = words[i][withPt ? 6 : 4];
             if (typeof ipa === "string" && ipa) {
@@ -6916,7 +6933,10 @@
                     }
                     // The card's word takes the colour of its group.
                     const own = groups.find(([key, items]) => FAMILY_GROUPS[key] && items.some(it => it[0].toLowerCase() === me));
-                    if (own) en.querySelector(".en-word")?.classList.add(`fw-${own[0]}`);
+                    const enWordEl = en.querySelector(".en-word");
+                    if (own && enWordEl && !/\bfw-/.test(enWordEl.className)) loadPosTable().then(table => {
+                        if (!POS_GROUP[table[word]] && !/\bfw-/.test(enWordEl.className)) enWordEl.classList.add(`fw-${own[0]}`);
+                    });
                     for (const [key, items] of groups) {
                         if (!FAMILY_GROUPS[key] || !items.length) continue;
                         const g = document.createElement("div");
