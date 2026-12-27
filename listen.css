@@ -2441,3 +2441,38 @@ button {
 @media (prefers-color-scheme: dark) {
     .ear-lines .fg-conj { --c: #3fcf7f; } .ear-lines .fg-subst { --c: #5aa2ff; } .ear-lines .fg-adj { --c: #ff9a52; } .ear-lines .fg-adv { --c: #f06ac8; }
 }
+
+/* ---------- Palavras: one letter size for every card, compact layout ---------- */
+.ear-lines .line.current { padding: 1.1em 1em 1em; }
+.ear-lines .line.current .en {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 0.3em;
+    padding: 0 0.9em;
+}
+.ear-lines .line.current .en .ipa { margin-top: 0; }
+.ear-lines .line.current .pt { margin-top: 0.6em; }
+.ear-lines .line.current .pt.two-col {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0.6em;
+    row-gap: 0.15em;
+    justify-items: center;
+    align-items: baseline;
+}
+.ear-lines .line.current.shown .pt.two-col,
+.pt-all .ear-lines .line.current .pt.two-col { display: grid; }
+.ear-lines .line.current .pt .pt-tag { grid-column: 1 / -1; justify-self: center; }
+.ear-lines .line.current .pt-sense { font-size: 1.1em; line-height: 1.25; }
+.ear-lines .line.current .pt-ctx, .ear-lines .line.current .pt-ipa { margin-left: 0.3em; }
+.ear-lines .line.current .pt.ex { margin-top: 0.7em; padding: 0.55em 0.8em; }
+.ear-lines .line.current .ex-title { display: none; }
+.ear-lines .line.current .ex-item + .ex-item { margin-top: 0.4em; }
+.ear-lines .line.current .ex-en { line-height: 1.3; }
+.ear-lines .line.current .ex-pt { line-height: 1.3; margin-top: 0; }
+.ear-lines .line.current .pt.hm { margin-top: 0.6em; padding-top: 0.45em; }
+.ear-lines .line.current .pt.fam-sec { margin-top: 0.7em; padding: 0.45em 0.55em 0.55em; }
+.ear-lines .line.current .fam-top { padding-bottom: 0.3em; }
+.ear-lines .line.current .fam-it { line-height: 1.35; }
