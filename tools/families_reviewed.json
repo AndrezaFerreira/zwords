@@ -184314,5 +184314,197 @@
    "pref": []
   },
   "notes": "unchanged; tranquil and tranquillity are used elsewhere"
+ },
+ {
+  "id": 9001,
+  "head": "found",
+  "pt": "fundar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "founds|s",
+     "funda"
+    ],
+    [
+     "founding|ing",
+     "fundando"
+    ],
+    [
+     "founded|past",
+     "fundou · fundado"
+    ]
+   ],
+   "subst": [
+    [
+     "founder",
+     "fundador"
+    ],
+    [
+     "foundation",
+     "fundação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "homograph of a past form: own family"
+ },
+ {
+  "id": 9002,
+  "head": "wound",
+  "pt": "ferida",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "wound",
+     "ferir"
+    ],
+    [
+     "wounds|s",
+     "fere"
+    ],
+    [
+     "wounding|ing",
+     "ferindo"
+    ],
+    [
+     "wounded|past",
+     "feriu · ferido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "homograph of a past form: own family"
+ },
+ {
+  "id": 9003,
+  "head": "lay",
+  "pt": "colocar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "lays|s",
+     "coloca"
+    ],
+    [
+     "laying|ing",
+     "colocando"
+    ],
+    [
+     "laid|past",
+     "colocou · colocado"
+    ]
+   ],
+   "subst": [
+    [
+     "layer",
+     "camada"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "homograph of a past form: own family"
+ },
+ {
+  "id": 9004,
+  "head": "bore",
+  "pt": "entediar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bores|s",
+     "entedia"
+    ],
+    [
+     "boring|ing",
+     "entediando"
+    ],
+    [
+     "bored|past",
+     "entediou · entediado"
+    ]
+   ],
+   "subst": [
+    [
+     "boredom",
+     "tédio"
+    ]
+   ],
+   "adj": [
+    [
+     "bored",
+     "entediado"
+    ],
+    [
+     "boring",
+     "chato"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "homograph of a past form: own family"
+ },
+ {
+  "id": 9005,
+  "head": "rose",
+  "pt": "rosa (flor)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "rosy",
+     "rosado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "homograph of a past form: own family"
+ },
+ {
+  "id": 9006,
+  "head": "overlay",
+  "pt": "cobrir",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "overlays|s",
+     "cobre"
+    ],
+    [
+     "overlaying|ing",
+     "cobrindo"
+    ],
+    [
+     "overlaid|past",
+     "sobrepôs · sobreposto"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "homograph of a past form: own family"
  }
 ]

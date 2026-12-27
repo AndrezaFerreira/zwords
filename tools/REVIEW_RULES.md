@@ -184,3 +184,5 @@ Para cada palavra, antes das outras regras:
 - Contexto alinhado na família inteira: o contexto de um sentido é o mesmo em todas as palavras da família (base, passados, formas do Verbo e derivadas). A lista é a referência; build_families alinha sozinho as famílias até a última palavra revisada (tools/reviewed_upto.txt). Formas do Verbo que não estão na lista (faz, sabe, está) herdam o contexto do sentido do verbo principal.
 - Se um passado traz um verbo que a base não tem (blacked = enegreceu, base "preto"), é desalinhamento: a base precisa ganhar o verbo, ou o passado sai.
 - Famílias: uma família vale a partir de 2 palavras (título + 1). Plurais irregulares (men) entram em Substantivos da família do singular.
+
+- Mesma escrita de um passado de outro verbo (found = fundar × found = passado de find) não conta como já ter família: a palavra base ganha a sua própria família.
