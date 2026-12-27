@@ -199,3 +199,6 @@ open(os.path.join(repo, "media", "families", "needed.txt"), "w").write("\n".join
 open(os.path.join(repo, "media", "families", "phonemes.tsv"), "w").write("".join(f"{k}\t{v}\n" for k, v in sorted(phonemes.items())))
 missing = [w for w in needed if not os.path.exists(os.path.join(repo, "media", "families", w + ".mp3"))]
 print("families", len(out), "words", len(out) + sum(len(g[1]) for f in out for g in f["g"]), "clips needed", len(needed), "missing", len(missing))
+# Same spelling is not the same word: warn about base words left without their own family.
+import subprocess
+subprocess.run([sys.executable, os.path.join(repo, "tools", "check_families.py")])

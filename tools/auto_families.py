@@ -155,8 +155,8 @@ def accept(w, b, kind, affix):
 
 parent, link = {}, {}
 for w in words:
-    if w in past_of:
-        continue
+    # A base row is its own word even when the same spelling is also another verb's past
+    # (found = fundar vs found = past of find): it gets its own parent search. Past rows are "w|past".
     cands = []
     for b, suf in bases_by_suffix(w):
         if accept(w, b, "suf", suf):
