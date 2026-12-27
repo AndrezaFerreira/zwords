@@ -98100,5 +98100,4910 @@
    "pref": []
   },
   "notes": "head changed to base word system (in list, not used elsewhere); added systematic, systemic, systematically; systematise as derived verb; removed rare systematised and systematisation"
+ },
+ {
+  "id": 3000,
+  "head": "can",
+  "pt": "poder (permissão)",
+  "pos": "v",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "modal verb: drop per brief"
+ },
+ {
+  "id": 3001,
+  "head": "up",
+  "pt": "para cima (direção)",
+  "pos": "d",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "up",
+     "aumentar"
+    ],
+    [
+     "ups|s",
+     "aumenta"
+    ],
+    [
+     "upping|ing",
+     "aumentando"
+    ],
+    [
+     "upped|past",
+     "aumentou · aumentado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "upper",
+     "superior (de cima)"
+    ]
+   ],
+   "adv": [
+    [
+     "upwards",
+     "para cima"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added upper, upwards (British form)"
+ },
+ {
+  "id": 3002,
+  "head": "new",
+  "pt": "novo",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "newly",
+     "recém"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged; news keeps its own family (3020)"
+ },
+ {
+  "id": 3003,
+  "head": "first",
+  "pt": "primeiro",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "firstly",
+     "em primeiro lugar"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3004,
+  "head": "well",
+  "pt": "bem (de forma boa)",
+  "pos": "d",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "unwell",
+     "com mal-estar"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3005,
+  "head": "may",
+  "pt": "poder (talvez)",
+  "pos": "v",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "modal verb: drop per brief"
+ },
+ {
+  "id": 3006,
+  "head": "day",
+  "pt": "dia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "daily",
+     "diário (de cada dia)"
+    ],
+    [
+     "everyday",
+     "cotidiano"
+    ]
+   ],
+   "adv": [
+    [
+     "today",
+     "hoje"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "daily moved to adj (main use); added today, everyday"
+ },
+ {
+  "id": 3007,
+  "head": "world",
+  "pt": "mundo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "worldwide",
+     "mundial"
+    ]
+   ],
+   "adv": [],
+   "pref": [
+    [
+     "underworld",
+     "submundo"
+    ]
+   ]
+  },
+  "notes": "added worldwide"
+ },
+ {
+  "id": 3008,
+  "head": "man",
+  "pt": "homem (adulto)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "man",
+     "tripular"
+    ],
+    [
+     "mans|s",
+     "tripula"
+    ],
+    [
+     "manning|ing",
+     "tripulando"
+    ],
+    [
+     "manned|past",
+     "tripulou · tripulado"
+    ]
+   ],
+   "subst": [
+    [
+     "men",
+     "homens"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged except participle in pt"
+ },
+ {
+  "id": 3009,
+  "head": "little",
+  "pt": "pequeno (tamanho)",
+  "pos": "a",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed littleness (rare); only head left"
+ },
+ {
+  "id": 3010,
+  "head": "family",
+  "pt": "família",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "familial",
+     "familiar (da família)"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged; familial is a true member and in the list"
+ },
+ {
+  "id": 3011,
+  "head": "night",
+  "pt": "noite",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "midnight",
+     "meia-noite"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "tonight",
+     "hoje à noite"
+    ],
+    [
+     "overnight",
+     "durante a noite"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added tonight, midnight"
+ },
+ {
+  "id": 3012,
+  "head": "set",
+  "pt": "conjunto (grupo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "setting",
+     "configuração (aparelho)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": [
+    [
+     "reset",
+     "reiniciar"
+    ]
+   ]
+  },
+  "notes": "added reset"
+ },
+ {
+  "id": 3013,
+  "head": "week",
+  "pt": "semana",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "weekend",
+     "fim de semana"
+    ],
+    [
+     "weekday",
+     "dia útil"
+    ]
+   ],
+   "adj": [
+    [
+     "weekly",
+     "semanal"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added weekend, weekday"
+ },
+ {
+  "id": 3014,
+  "head": "case",
+  "pt": "caso (situação)",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed encase (rare, from the other sense 'caixa'); only head left"
+ },
+ {
+  "id": 3015,
+  "head": "full",
+  "pt": "cheio (repleto)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "fully",
+     "totalmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3016,
+  "head": "bad",
+  "pt": "ruim (qualidade)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "badly",
+     "mal (de forma ruim)"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3017,
+  "head": "small",
+  "pt": "pequeno",
+  "pos": "a",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed smallish (rare); only head left"
+ },
+ {
+  "id": 3018,
+  "head": "less",
+  "pt": "menos",
+  "pos": "d",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "lesser",
+     "menor"
+    ]
+   ],
+   "adv": [],
+   "pref": [
+    [
+     "unless",
+     "a menos que"
+    ]
+   ]
+  },
+  "notes": "added lesser (lessen used elsewhere)"
+ },
+ {
+  "id": 3019,
+  "head": "whole",
+  "pt": "inteiro",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "wholly",
+     "totalmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3020,
+  "head": "news",
+  "pt": "notícias (informação)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "newspaper",
+     "jornal"
+    ],
+    [
+     "newsletter",
+     "boletim informativo"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed newsy (rare); added newspaper, newsletter"
+ },
+ {
+  "id": 3021,
+  "head": "early",
+  "pt": "cedo",
+  "pos": "d",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed earliness (rare); only head left"
+ },
+ {
+  "id": 3022,
+  "head": "local",
+  "pt": "local (regional)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "locality",
+     "localidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "locally",
+     "localmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added locally"
+ },
+ {
+  "id": 3023,
+  "head": "young",
+  "pt": "jovem",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "youngster",
+     "jovem (pessoa)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed youngish (rare); added youngster"
+ },
+ {
+  "id": 3024,
+  "head": "food",
+  "pt": "comida",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "foodie",
+     "amante da boa comida"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed nonfood (rare); added foodie"
+ },
+ {
+  "id": 3025,
+  "head": "south",
+  "pt": "sul",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "southern",
+     "do sul"
+    ]
+   ],
+   "adv": [
+    [
+     "southward",
+     "para o sul"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added southern"
+ },
+ {
+  "id": 3026,
+  "head": "nice",
+  "pt": "legal (bacana)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "nicely",
+     "bem (direito)"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3027,
+  "head": "woman",
+  "pt": "mulher (pessoa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "women",
+     "mulheres"
+    ],
+    [
+     "womanhood",
+     "condição de mulher"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3028,
+  "head": "north",
+  "pt": "norte",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "northern",
+     "do norte"
+    ]
+   ],
+   "adv": [
+    [
+     "northward",
+     "para o norte"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added northern"
+ },
+ {
+  "id": 3029,
+  "head": "red",
+  "pt": "vermelho (cor)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "redness",
+     "vermelhidão"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3030,
+  "head": "further",
+  "pt": "mais longe (distância)",
+  "pos": "d",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "furthermore",
+     "além disso"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "removed furtherance (rare); added furthermore"
+ },
+ {
+  "id": 3031,
+  "head": "fire",
+  "pt": "fogo (chamas)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "fire",
+     "demitir"
+    ],
+    [
+     "fires|s",
+     "demite"
+    ],
+    [
+     "firing|ing",
+     "demitindo"
+    ],
+    [
+     "fired|past",
+     "demitiu (do emprego)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3032,
+  "head": "major",
+  "pt": "principal (mais importante)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "majority",
+     "maioria"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3033,
+  "head": "media",
+  "pt": "mídia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": [
+    [
+     "multimedia",
+     "multimídia"
+    ]
+   ]
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3034,
+  "head": "political",
+  "pt": "político",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "politically",
+     "politicamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3035,
+  "head": "west",
+  "pt": "oeste",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "western",
+     "ocidental"
+    ]
+   ],
+   "adv": [
+    [
+     "westward",
+     "para o oeste"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added western"
+ },
+ {
+  "id": 3036,
+  "head": "former",
+  "pt": "antigo",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "formerly",
+     "antigamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3037,
+  "head": "experience",
+  "pt": "experiência",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "experienced",
+     "experiente"
+    ],
+    [
+     "inexperienced",
+     "inexperiente"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to base word experience (in list, not used elsewhere); experienced moved to adj"
+ },
+ {
+  "id": 3038,
+  "head": "baby",
+  "pt": "bebê",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed babyhood (rare); babysit/babysitter used elsewhere; only head left"
+ },
+ {
+  "id": 3039,
+  "head": "chance",
+  "pt": "chance (probabilidade)",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed mischance (rare); only head left"
+ },
+ {
+  "id": 3040,
+  "head": "father",
+  "pt": "pai",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "fatherhood",
+     "paternidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3041,
+  "head": "month",
+  "pt": "mês",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "monthly",
+     "mensal"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3042,
+  "head": "main",
+  "pt": "principal",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "mainly",
+     "principalmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3043,
+  "head": "mother",
+  "pt": "mãe",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "motherhood",
+     "maternidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3044,
+  "head": "summer",
+  "pt": "verão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "summery",
+     "de verão"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3045,
+  "head": "wife",
+  "pt": "esposa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "wives",
+     "esposas"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed wifely (rare); added irregular plural wives"
+ },
+ {
+  "id": 3046,
+  "head": "miss",
+  "pt": "sentir falta (saudade)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "misses|s",
+     "sente falta"
+    ],
+    [
+     "missing|ing",
+     "sentindo falta"
+    ],
+    [
+     "missed|past",
+     "sentiu falta (saudade)"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "missing",
+     "desaparecido (faltando)"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added missing"
+ },
+ {
+  "id": 3047,
+  "head": "strong",
+  "pt": "forte (força)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "strongly",
+     "fortemente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged (strength is its own family)"
+ },
+ {
+  "id": 3048,
+  "head": "include",
+  "pt": "incluir",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "includes|s",
+     "inclui"
+    ],
+    [
+     "including|ing",
+     "incluindo"
+    ],
+    [
+     "included|past",
+     "incluiu · incluído"
+    ]
+   ],
+   "subst": [
+    [
+     "inclusion",
+     "inclusão"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added including, inclusion (inclusive used elsewhere)"
+ },
+ {
+  "id": 3049,
+  "head": "period",
+  "pt": "período (tempo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "periodical",
+     "revista"
+    ]
+   ],
+   "adj": [
+    [
+     "periodic",
+     "periódico"
+    ]
+   ],
+   "adv": [
+    [
+     "periodically",
+     "periodicamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added periodic, periodically"
+ },
+ {
+  "id": 3050,
+  "head": "military",
+  "pt": "militar (do exército)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "militarily",
+     "militarmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3051,
+  "head": "hour",
+  "pt": "hora",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "hourly",
+     "de hora em hora"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged (pt shortened)"
+ },
+ {
+  "id": 3052,
+  "head": "member",
+  "pt": "membro (de grupo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "membership",
+     "associação (ser membro)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3053,
+  "head": "middle",
+  "pt": "meio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "middling",
+     "mediano"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "middling kept (zipf 2.8); pt mediano is the closer meaning"
+ },
+ {
+  "id": 3054,
+  "head": "answer",
+  "pt": "resposta (de pergunta)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "answer",
+     "responder"
+    ],
+    [
+     "answers|s",
+     "responde"
+    ],
+    [
+     "answering|ing",
+     "respondendo"
+    ],
+    [
+     "answered|past",
+     "respondeu · respondido"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "unanswered",
+     "sem resposta"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added unanswered (in vocab); past with participle"
+ },
+ {
+  "id": 3055,
+  "head": "boy",
+  "pt": "menino",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "boyfriend",
+     "namorado"
+    ],
+    [
+     "boyhood",
+     "infância"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added boyfriend"
+ },
+ {
+  "id": 3056,
+  "head": "gold",
+  "pt": "ouro (metal)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "golden",
+     "dourado (cor)"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3057,
+  "head": "average",
+  "pt": "média (resultado)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "average",
+     "calcular a média"
+    ],
+    [
+     "averages|s",
+     "calcula a média"
+    ],
+    [
+     "averaging|ing",
+     "calculando a média"
+    ],
+    [
+     "averaged|past",
+     "calculou a média"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (pt shortened)"
+ },
+ {
+  "id": 3058,
+  "head": "east",
+  "pt": "leste",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "eastern",
+     "oriental (do leste)"
+    ]
+   ],
+   "adv": [
+    [
+     "eastward",
+     "para leste"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added eastern (common, in vocab)"
+ },
+ {
+  "id": 3059,
+  "head": "medical",
+  "pt": "médico (da medicina)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "medically",
+     "do ponto de vista médico"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3060,
+  "head": "round",
+  "pt": "redondo (forma)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "round",
+     "arredondar"
+    ],
+    [
+     "rounds|s",
+     "arredonda"
+    ],
+    [
+     "rounding|ing",
+     "arredondando"
+    ],
+    [
+     "rounded|past",
+     "arredondou · arredondado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past with participle"
+ },
+ {
+  "id": 3061,
+  "head": "stuff",
+  "pt": "coisas (objetos)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "stuff",
+     "encher · rechear"
+    ],
+    [
+     "stuffs|s",
+     "enche · recheia"
+    ],
+    [
+     "stuffing|ing",
+     "enchendo · recheando"
+    ],
+    [
+     "stuffed|past",
+     "encheu · recheado"
+    ]
+   ],
+   "subst": [
+    [
+     "stuffing",
+     "recheio"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added stuffing (everyday, not in list)"
+ },
+ {
+  "id": 3062,
+  "head": "amount",
+  "pt": "quantidade (volume)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "amount",
+     "totalizar"
+    ],
+    [
+     "amounts|s",
+     "totaliza"
+    ],
+    [
+     "amounting|ing",
+     "totalizando"
+    ],
+    [
+     "amounted|past",
+     "totalizou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3063,
+  "head": "fast",
+  "pt": "rápido (veloz)",
+  "pos": "a",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed fastness (rare); fasting is the other sense (jejum), not related to 'rápido'; only head left"
+ },
+ {
+  "id": 3064,
+  "head": "green",
+  "pt": "verde",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "greenhouse",
+     "estufa"
+    ],
+    [
+     "greenery",
+     "vegetação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added greenhouse"
+ },
+ {
+  "id": 3065,
+  "head": "picture",
+  "pt": "foto (fotografia)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "picture",
+     "imaginar"
+    ],
+    [
+     "pictures|s",
+     "imagina"
+    ],
+    [
+     "picturing|ing",
+     "imaginando"
+    ],
+    [
+     "pictured|past",
+     "imaginou · imaginado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "picturesque",
+     "pitoresco"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added picturesque"
+ },
+ {
+  "id": 3066,
+  "head": "page",
+  "pt": "página",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "pager",
+     "pager (bipe)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3067,
+  "head": "range",
+  "pt": "faixa (intervalo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "range",
+     "variar"
+    ],
+    [
+     "ranges|s",
+     "varia"
+    ],
+    [
+     "ranging|ing",
+     "variando"
+    ],
+    [
+     "ranged|past",
+     "variou (de… a…)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3068,
+  "head": "brother",
+  "pt": "irmão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "brotherhood",
+     "irmandade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3069,
+  "head": "chief",
+  "pt": "chefe (líder)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "chiefly",
+     "principalmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "removed mischief (meaning unrelated for a learner); added chiefly"
+ },
+ {
+  "id": 3070,
+  "head": "football",
+  "pt": "futebol (Reino Unido)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "footballer",
+     "jogador de futebol"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3071,
+  "head": "attack",
+  "pt": "ataque (agressão)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "attack",
+     "atacar"
+    ],
+    [
+     "attacks|s",
+     "ataca"
+    ],
+    [
+     "attacking|ing",
+     "atacando"
+    ],
+    [
+     "attacked|past",
+     "atacou · atacado"
+    ]
+   ],
+   "subst": [
+    [
+     "attacker",
+     "agressor"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added attacker; past with participle"
+ },
+ {
+  "id": 3072,
+  "head": "entire",
+  "pt": "inteiro",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "entirety",
+     "totalidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "entirely",
+     "totalmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added entirety"
+ },
+ {
+  "id": 3073,
+  "head": "council",
+  "pt": "conselho (órgão)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "councillor",
+     "vereador"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3074,
+  "head": "door",
+  "pt": "porta (entrada)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "doorway",
+     "vão da porta"
+    ]
+   ],
+   "adj": [
+    [
+     "outdoor",
+     "ao ar livre"
+    ],
+    [
+     "indoor",
+     "interno (ambiente fechado)"
+    ]
+   ],
+   "adv": [
+    [
+     "indoors",
+     "dentro de casa"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added indoor, indoors, doorway (outdoors used elsewhere)"
+ },
+ {
+  "id": 3075,
+  "head": "financial",
+  "pt": "financeiro",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "financially",
+     "financeiramente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3076,
+  "head": "simple",
+  "pt": "simples",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "simplicity",
+     "simplicidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "simply",
+     "simplesmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added simplicity (in vocab; simplify used elsewhere)"
+ },
+ {
+  "id": 3077,
+  "head": "union",
+  "pt": "união (junção)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "unionist",
+     "sindicalista"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (reunion used elsewhere)"
+ },
+ {
+  "id": 3078,
+  "head": "career",
+  "pt": "carreira",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed careerist (rare, zipf 1.9); only the head is left, so dropped"
+ },
+ {
+  "id": 3079,
+  "head": "figure",
+  "pt": "figura (imagem)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "figure",
+     "imaginar"
+    ],
+    [
+     "figures|s",
+     "imagina"
+    ],
+    [
+     "figuring|ing",
+     "imaginando"
+    ],
+    [
+     "figured|past",
+     "imaginou (achar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3080,
+  "head": "modern",
+  "pt": "moderno",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "modernity",
+     "modernidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (modernise used elsewhere)"
+ },
+ {
+  "id": 3081,
+  "head": "paper",
+  "pt": "papel (folha)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "paperwork",
+     "papelada"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed papery (rare); added paperwork"
+ },
+ {
+  "id": 3082,
+  "head": "card",
+  "pt": "cartão (crédito, visita)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "cardboard",
+     "papelão"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed discard (unrelated for learners); added cardboard"
+ },
+ {
+  "id": 3083,
+  "head": "recent",
+  "pt": "recente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "recently",
+     "recentemente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3084,
+  "head": "cold",
+  "pt": "frio (temperatura)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "coldness",
+     "frieza"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3085,
+  "head": "eye",
+  "pt": "olho",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "eyebrow",
+     "sobrancelha"
+    ],
+    [
+     "eyelash",
+     "cílio"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed eyelet (rare); added eyebrow, eyelash (eyesight used elsewhere)"
+ },
+ {
+  "id": 3086,
+  "head": "gas",
+  "pt": "gás (substância)",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed gassy (rare); only head left"
+ },
+ {
+  "id": 3087,
+  "head": "island",
+  "pt": "ilha",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "islander",
+     "ilhéu"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3088,
+  "head": "station",
+  "pt": "estação (trem)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "station",
+     "posicionar"
+    ],
+    [
+     "stations|s",
+     "posiciona"
+    ],
+    [
+     "stationing|ing",
+     "posicionando"
+    ],
+    [
+     "stationed|past",
+     "posicionou · posicionado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past with participle"
+ },
+ {
+  "id": 3089,
+  "head": "text",
+  "pt": "texto (escrito)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "text",
+     "mandar mensagem"
+    ],
+    [
+     "texts|s",
+     "manda mensagem"
+    ],
+    [
+     "texting|ing",
+     "mandando mensagem"
+    ],
+    [
+     "texted|past",
+     "mandou mensagem"
+    ]
+   ],
+   "subst": [
+    [
+     "textbook",
+     "livro didático"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added textbook"
+ },
+ {
+  "id": 3090,
+  "head": "campaign",
+  "pt": "campanha (ação organizada)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "campaign",
+     "fazer campanha"
+    ],
+    [
+     "campaigns|s",
+     "faz campanha"
+    ],
+    [
+     "campaigning|ing",
+     "fazendo campanha"
+    ],
+    [
+     "campaigned|past",
+     "fez campanha"
+    ]
+   ],
+   "subst": [
+    [
+     "campaigner",
+     "ativista (de campanha)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added campaigner"
+ },
+ {
+  "id": 3091,
+  "head": "content",
+  "pt": "conteúdo (ˈkɒntent)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "contentment",
+     "contentamento"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": [
+    [
+     "discontent",
+     "descontentamento"
+    ]
+   ]
+  },
+  "notes": "added discontent (in list); contentment/discontent from the 'satisfeito' sense"
+ },
+ {
+  "id": 3092,
+  "head": "previous",
+  "pt": "anterior",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "previously",
+     "anteriormente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3093,
+  "head": "region",
+  "pt": "região",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "regional",
+     "regional"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3094,
+  "head": "section",
+  "pt": "seção (de livro, loja)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "sectional",
+     "seccional"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "pt changed: setorial means sector, sectional is seccional"
+ },
+ {
+  "id": 3095,
+  "head": "sort",
+  "pt": "tipo (espécie)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "sort",
+     "classificar"
+    ],
+    [
+     "sorts|s",
+     "classifica"
+    ],
+    [
+     "sorting|ing",
+     "classificando"
+    ],
+    [
+     "sorted|past",
+     "classificou · classificado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past with participle"
+ },
+ {
+  "id": 3096,
+  "head": "contact",
+  "pt": "contato (comunicação)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "contact",
+     "entrar em contato"
+    ],
+    [
+     "contacts|s",
+     "entra em contato"
+    ],
+    [
+     "contacting|ing",
+     "entrando em contato"
+    ],
+    [
+     "contacted|past",
+     "entrou em contato"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (pt shortened)"
+ },
+ {
+  "id": 3097,
+  "head": "quick",
+  "pt": "rápido",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "quickly",
+     "rapidamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "pos changed from d to a (quick is an adjective)"
+ },
+ {
+  "id": 3098,
+  "head": "episode",
+  "pt": "episódio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "episodic",
+     "episódico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3099,
+  "head": "scene",
+  "pt": "cena (filme)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "scenery",
+     "paisagem (cenário)"
+    ]
+   ],
+   "adj": [
+    [
+     "scenic",
+     "pitoresco (bonito)"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added scenery (in vocab)"
+ },
+ {
+  "id": 3100,
+  "head": "gun",
+  "pt": "arma",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "gunner",
+     "artilheiro (soldado)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3101,
+  "head": "lady",
+  "pt": "senhora (mais velha)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "ladyship",
+     "senhoria"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3102,
+  "head": "sister",
+  "pt": "irmã",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "sisterhood",
+     "irmandade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3103,
+  "head": "unit",
+  "pt": "unidade",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "unitary",
+     "unitário"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (unite/unity used elsewhere)"
+ },
+ {
+  "id": 3104,
+  "head": "annual",
+  "pt": "anual",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "annually",
+     "anualmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "shortened annually pt"
+ },
+ {
+  "id": 3105,
+  "head": "stupid",
+  "pt": "burro",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "stupidity",
+     "estupidez"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "stupidly",
+     "estupidamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added stupidly"
+ },
+ {
+  "id": 3106,
+  "head": "cash",
+  "pt": "dinheiro (notas e moedas)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "cash",
+     "descontar"
+    ],
+    [
+     "cashes|s",
+     "desconta"
+    ],
+    [
+     "cashing|ing",
+     "descontando"
+    ],
+    [
+     "cashed|past",
+     "descontou (cheque)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (cashier used elsewhere)"
+ },
+ {
+  "id": 3107,
+  "head": "effort",
+  "pt": "esforço",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "effortless",
+     "sem esforço"
+    ]
+   ],
+   "adv": [
+    [
+     "effortlessly",
+     "facilmente (sem esforço)"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added effortlessly"
+ },
+ {
+  "id": 3108,
+  "head": "fan",
+  "pt": "fã (admirador)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "fandom",
+     "fãs"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3109,
+  "head": "impact",
+  "pt": "impacto (efeito)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "impact",
+     "impactar"
+    ],
+    [
+     "impacts|s",
+     "impacta"
+    ],
+    [
+     "impacting|ing",
+     "impactando"
+    ],
+    [
+     "impacted|past",
+     "impactou (afetar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3110,
+  "head": "lack",
+  "pt": "falta (ausência)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "lack",
+     "faltar"
+    ],
+    [
+     "lacks|s",
+     "falta"
+    ],
+    [
+     "lacking|ing",
+     "faltando"
+    ],
+    [
+     "lacked|past",
+     "faltou (não ter)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3111,
+  "head": "senior",
+  "pt": "sênior (cargo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "seniority",
+     "senioridade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3112,
+  "head": "rich",
+  "pt": "rico",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "riches",
+     "riquezas"
+    ],
+    [
+     "richness",
+     "riqueza"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added riches (in list); richly not daily-use; enrich used elsewhere"
+ },
+ {
+  "id": 3113,
+  "head": "damage",
+  "pt": "dano (prejuízo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "damage",
+     "danificar"
+    ],
+    [
+     "damages|s",
+     "danifica"
+    ],
+    [
+     "damaging|ing",
+     "danificando"
+    ],
+    [
+     "damaged|past",
+     "danificou · danificado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "undamaged",
+     "intacto"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added undamaged (in list); past with participle"
+ },
+ {
+  "id": 3114,
+  "head": "doctor",
+  "pt": "médico (profissão)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "doctorate",
+     "doutorado"
+    ]
+   ],
+   "adj": [
+    [
+     "doctoral",
+     "de doutorado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added doctorate (in list)"
+ },
+ {
+  "id": 3115,
+  "head": "gay",
+  "pt": "gay",
+  "pos": "a",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "gaily (alegremente) is the old sense, not related to gay as used; only head left"
+ },
+ {
+  "id": 3116,
+  "head": "glad",
+  "pt": "contente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "gladly",
+     "com prazer"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "removed gladden (rare); added gladly"
+ },
+ {
+  "id": 3117,
+  "head": "professor",
+  "pt": "professor (universitário)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "professorship",
+     "cátedra"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3118,
+  "head": "worse",
+  "pt": "pior",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "worsen",
+     "piorar"
+    ],
+    [
+     "worsens|s",
+     "piora"
+    ],
+    [
+     "worsening|ing",
+     "piorando"
+    ],
+    [
+     "worsened|past",
+     "piorou · piorado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "worst",
+     "o pior"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added worst (in list)"
+ },
+ {
+  "id": 3119,
+  "head": "award",
+  "pt": "prêmio (troféu)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "award",
+     "premiar"
+    ],
+    [
+     "awards|s",
+     "premia"
+    ],
+    [
+     "awarding|ing",
+     "premiando"
+    ],
+    [
+     "awarded|past",
+     "premiou (dar prêmio)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3120,
+  "head": "primary",
+  "pt": "primário (escola)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "primarily",
+     "principalmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3121,
+  "head": "mission",
+  "pt": "missão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "missionary",
+     "missionário"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3122,
+  "head": "weather",
+  "pt": "tempo (clima)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "weather",
+     "resistir"
+    ],
+    [
+     "weathers|s",
+     "resiste"
+    ],
+    [
+     "weathering|ing",
+     "resistindo"
+    ],
+    [
+     "weathered|past",
+     "resistiu (aguentar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3123,
+  "head": "complex",
+  "pt": "complexo",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "complexity",
+     "complexidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3124,
+  "head": "interview",
+  "pt": "entrevista (conversa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "interview",
+     "entrevistar"
+    ],
+    [
+     "interviews|s",
+     "entrevista"
+    ],
+    [
+     "interviewing|ing",
+     "entrevistando"
+    ],
+    [
+     "interviewed|past",
+     "entrevistou · entrevistado"
+    ]
+   ],
+   "subst": [
+    [
+     "interviewer",
+     "entrevistador"
+    ],
+    [
+     "interviewee",
+     "entrevistado"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added interviewer and past interviewed"
+ },
+ {
+  "id": 3125,
+  "head": "murder",
+  "pt": "assassinato (crime)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "murder",
+     "assassinar"
+    ],
+    [
+     "murders|s",
+     "assassina"
+    ],
+    [
+     "murdering|ing",
+     "assassinando"
+    ],
+    [
+     "murdered|past",
+     "assassinou · assassinado"
+    ]
+   ],
+   "subst": [
+    [
+     "murderer",
+     "assassino"
+    ]
+   ],
+   "adj": [
+    [
+     "murderous",
+     "homicida"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added murderer and murdered; murderous pt homicida to avoid clash"
+ },
+ {
+  "id": 3126,
+  "head": "queen",
+  "pt": "rainha (monarca)",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "queenly is rare (and an adjective, not adverb); only head left"
+ },
+ {
+  "id": 3127,
+  "head": "attempt",
+  "pt": "tentativa (esforço)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "attempt",
+     "tentar"
+    ],
+    [
+     "attempts|s",
+     "tenta"
+    ],
+    [
+     "attempting|ing",
+     "tentando"
+    ],
+    [
+     "attempted|past",
+     "tentou (procurar fazer)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3128,
+  "head": "fat",
+  "pt": "gordo (corpo)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "fatty",
+     "gorduroso"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (fatten used elsewhere)"
+ },
+ {
+  "id": 3129,
+  "head": "glass",
+  "pt": "copo (para beber)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "glasses",
+     "óculos"
+    ]
+   ],
+   "adj": [
+    [
+     "glassy",
+     "vítreo"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added glasses (in list)"
+ },
+ {
+  "id": 3130,
+  "head": "mobile",
+  "pt": "celular (telefone)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "mobility",
+     "mobilidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3131,
+  "head": "religion",
+  "pt": "religião",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "religious",
+     "religioso"
+    ]
+   ],
+   "adv": [
+    [
+     "religiously",
+     "religiosamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "head changed to base religion (in list); removed irreligious (rare); added religiously"
+ },
+ {
+  "id": 3132,
+  "head": "royal",
+  "pt": "da realeza",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "royalty",
+     "realeza"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "shortened royalty pt"
+ },
+ {
+  "id": 3133,
+  "head": "screen",
+  "pt": "tela (de aparelho)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "screen",
+     "filtrar"
+    ],
+    [
+     "screens|s",
+     "filtra"
+    ],
+    [
+     "screening|ing",
+     "filtrando"
+    ],
+    [
+     "screened|past",
+     "filtrou (selecionar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3134,
+  "head": "traffic",
+  "pt": "trânsito (de veículos)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "traffic",
+     "traficar"
+    ],
+    [
+     "traffics|s",
+     "trafica"
+    ],
+    [
+     "trafficking|ing",
+     "traficando"
+    ],
+    [
+     "trafficked|past",
+     "traficou (comércio ilegal)"
+    ]
+   ],
+   "subst": [
+    [
+     "trafficker",
+     "traficante"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added trafficker (in list)"
+ },
+ {
+  "id": 3135,
+  "head": "bottom",
+  "pt": "fundo (parte baixa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "bottomless",
+     "sem fundo"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3136,
+  "head": "demand",
+  "pt": "demanda (mercado)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "demand",
+     "exigir"
+    ],
+    [
+     "demands|s",
+     "exige"
+    ],
+    [
+     "demanding|ing",
+     "exigindo"
+    ],
+    [
+     "demanded|past",
+     "exigiu (pedir com firmeza)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (demanding/undemanding used elsewhere)"
+ },
+ {
+  "id": 3137,
+  "head": "brand",
+  "pt": "marca (empresa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "brand",
+     "marcar"
+    ],
+    [
+     "brands|s",
+     "marca"
+    ],
+    [
+     "branding|ing",
+     "marcando"
+    ],
+    [
+     "branded|past",
+     "marcou · de marca"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": [
+    [
+     "rebrand",
+     "mudar a marca"
+    ]
+   ]
+  },
+  "notes": "added rebrand (in list); branded participle 'de marca'"
+ },
+ {
+  "id": 3138,
+  "head": "mouth",
+  "pt": "boca (rosto)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "mouth",
+     "articular"
+    ],
+    [
+     "mouths|s",
+     "articula"
+    ],
+    [
+     "mouthing|ing",
+     "articulando"
+    ],
+    [
+     "mouthed|past",
+     "articulou (sem som)"
+    ]
+   ],
+   "subst": [
+    [
+     "mouthful",
+     "bocado"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added mouthful (in list)"
+ },
+ {
+  "id": 3139,
+  "head": "smart",
+  "pt": "inteligente (mente)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": [
+    [
+     "outsmart",
+     "ser mais esperto que"
+    ]
+   ]
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3140,
+  "head": "benefit",
+  "pt": "benefício (ganho)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "benefit",
+     "beneficiar"
+    ],
+    [
+     "benefits|s",
+     "beneficia"
+    ],
+    [
+     "benefiting|ing",
+     "beneficiando"
+    ],
+    [
+     "benefited|past",
+     "beneficiou (favorecer)"
+    ]
+   ],
+   "subst": [
+    [
+     "beneficiary",
+     "beneficiário"
+    ]
+   ],
+   "adj": [
+    [
+     "beneficial",
+     "benéfico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added beneficial and beneficiary (in list)"
+ },
+ {
+  "id": 3141,
+  "head": "metal",
+  "pt": "metal",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "metallic",
+     "metálico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3142,
+  "head": "target",
+  "pt": "alvo (mira)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "target",
+     "visar"
+    ],
+    [
+     "targets|s",
+     "visa"
+    ],
+    [
+     "targeting|ing",
+     "visando"
+    ],
+    [
+     "targeted|past",
+     "visou (direcionar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3143,
+  "head": "agent",
+  "pt": "agente (profissional)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "agency",
+     "agência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed reagent (chemistry, false relative for learners); added agency (in list)"
+ },
+ {
+  "id": 3144,
+  "head": "silver",
+  "pt": "prata (metal)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "silvery",
+     "prateado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3145,
+  "head": "weird",
+  "pt": "estranho (esquisito)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "weirdo",
+     "esquisitão"
+    ],
+    [
+     "weirdness",
+     "esquisitice"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "weirdly",
+     "estranhamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added weirdo (in list) and weirdly"
+ },
+ {
+  "id": 3146,
+  "head": "adult",
+  "pt": "adulto",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "adulthood",
+     "idade adulta"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3147,
+  "head": "chairman",
+  "pt": "presidente (de conselho)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "chairmen",
+     "presidentes"
+    ],
+    [
+     "chairmanship",
+     "presidência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "shortened chairmen pt"
+ },
+ {
+  "id": 3148,
+  "head": "method",
+  "pt": "método",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "methodology",
+     "metodologia"
+    ]
+   ],
+   "adj": [
+    [
+     "methodical",
+     "metódico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added methodology (in list)"
+ },
+ {
+  "id": 3149,
+  "head": "senate",
+  "pt": "senado",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "senator",
+     "senador"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3150,
+  "head": "strength",
+  "pt": "força (física)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "strengthen",
+     "fortalecer"
+    ],
+    [
+     "strengthens|s",
+     "fortalece"
+    ],
+    [
+     "strengthening|ing",
+     "fortalecendo"
+    ],
+    [
+     "strengthened|past",
+     "fortaleceu · fortalecido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added strengthened (in list); strong is head of family 3047"
+ },
+ {
+  "id": 3151,
+  "head": "window",
+  "pt": "janela",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "windowless",
+     "sem janela"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3152,
+  "head": "bag",
+  "pt": "bolsa (sacola)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bag",
+     "ensacar"
+    ],
+    [
+     "bags|s",
+     "ensaca"
+    ],
+    [
+     "bagging|ing",
+     "ensacando"
+    ],
+    [
+     "bagged|past",
+     "ensacou (pôr em saco)"
+    ]
+   ],
+   "subst": [
+    [
+     "baggage",
+     "bagagem"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added baggage"
+ },
+ {
+  "id": 3153,
+  "head": "cast",
+  "pt": "elenco (atores)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": [
+    [
+     "outcast",
+     "excluído"
+    ]
+   ]
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3154,
+  "head": "influence",
+  "pt": "influência (efeito)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "influence",
+     "influenciar"
+    ],
+    [
+     "influences|s",
+     "influencia"
+    ],
+    [
+     "influencing|ing",
+     "influenciando"
+    ],
+    [
+     "influenced|past",
+     "influenciou (afetar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "influential",
+     "influente"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added influential"
+ },
+ {
+  "id": 3155,
+  "head": "proud",
+  "pt": "orgulhoso",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "pride",
+     "orgulho"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "proudly",
+     "com orgulho"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added pride"
+ },
+ {
+  "id": 3156,
+  "head": "journal",
+  "pt": "revista científica (pesquisa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "journalist",
+     "jornalista"
+    ],
+    [
+     "journalism",
+     "jornalismo"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added journalism"
+ },
+ {
+  "id": 3157,
+  "head": "boss",
+  "pt": "chefe",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "bossy",
+     "mandão"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3158,
+  "head": "fellow",
+  "pt": "companheiro (mesmo grupo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "fellowship",
+     "companheirismo (amizade)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3159,
+  "head": "map",
+  "pt": "mapa (desenho)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "map",
+     "mapear"
+    ],
+    [
+     "maps|s",
+     "mapeia"
+    ],
+    [
+     "mapping|ing",
+     "mapeando"
+    ],
+    [
+     "mapped|past",
+     "mapeou (fazer mapa)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3160,
+  "head": "net",
+  "pt": "rede (malha)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "net",
+     "pescar"
+    ],
+    [
+     "nets|s",
+     "pesca"
+    ],
+    [
+     "netting|ing",
+     "pescando"
+    ],
+    [
+     "netted|past",
+     "pescou (com rede)"
+    ]
+   ],
+   "subst": [
+    [
+     "network",
+     "rede (conexões)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added network (net + work, not used elsewhere)"
+ },
+ {
+  "id": 3161,
+  "head": "request",
+  "pt": "pedido (solicitação)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "request",
+     "pedir"
+    ],
+    [
+     "requests|s",
+     "pede"
+    ],
+    [
+     "requesting|ing",
+     "pedindo"
+    ],
+    [
+     "requested|past",
+     "pediu (solicitar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3162,
+  "head": "aid",
+  "pt": "ajuda (apoio)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "aid",
+     "ajudar"
+    ],
+    [
+     "aids|s",
+     "ajuda"
+    ],
+    [
+     "aiding|ing",
+     "ajudando"
+    ],
+    [
+     "aided|past",
+     "ajudou (dar apoio)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3163,
+  "head": "corner",
+  "pt": "esquina (rua)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "corner",
+     "encurralar"
+    ],
+    [
+     "corners|s",
+     "encurrala"
+    ],
+    [
+     "cornering|ing",
+     "encurralando"
+    ],
+    [
+     "cornered|past",
+     "encurralou (cercar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3164,
+  "head": "crime",
+  "pt": "crime",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "criminality",
+     "criminalidade"
+    ]
+   ],
+   "adj": [
+    [
+     "criminal",
+     "criminoso"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed from criminal to its base crime (in list, not used elsewhere); criminal moved to adj"
+ },
+ {
+  "id": 3165,
+  "head": "file",
+  "pt": "arquivo (computador)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "file",
+     "arquivar"
+    ],
+    [
+     "files|s",
+     "arquiva"
+    ],
+    [
+     "filing|ing",
+     "arquivando"
+    ],
+    [
+     "filed|past",
+     "arquivou (guardar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3166,
+  "head": "frank",
+  "pt": "franco (sincero)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "frankly",
+     "francamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3167,
+  "head": "unique",
+  "pt": "único",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "uniqueness",
+     "singularidade (ser único)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3168,
+  "head": "youth",
+  "pt": "juventude (fase da vida)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "youthful",
+     "juvenil"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3169,
+  "head": "iron",
+  "pt": "ferro (metal)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "ironing",
+     "passar roupa (tarefa)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3170,
+  "head": "mad",
+  "pt": "bravo (com raiva)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "madness",
+     "loucura"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "madly",
+     "loucamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "added madly (madly in love)"
+ },
+ {
+  "id": 3171,
+  "head": "parliament",
+  "pt": "parlamento",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "parliamentary",
+     "parlamentar"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3172,
+  "head": "web",
+  "pt": "internet (rede)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "website",
+     "site"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed webbing (rare, unrelated meaning 'tira'); added website (in list, not used elsewhere)"
+ },
+ {
+  "id": 3173,
+  "head": "wine",
+  "pt": "vinho",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "winery",
+     "vinícola"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3174,
+  "head": "guard",
+  "pt": "guarda (pessoa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "guard",
+     "proteger"
+    ],
+    [
+     "guards|s",
+     "protege"
+    ],
+    [
+     "guarding|ing",
+     "protegendo"
+    ],
+    [
+     "guarded|past",
+     "protegeu (vigiar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged (guardian, bodyguard, safeguard already used elsewhere)"
+ },
+ {
+  "id": 3175,
+  "head": "medicine",
+  "pt": "remédio (medicamento)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "medicinal",
+     "medicinal"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged; medical is head of family 3059, medication used elsewhere"
+ },
+ {
+  "id": 3176,
+  "head": "mountain",
+  "pt": "montanha",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "mountainous",
+     "montanhoso"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3177,
+  "head": "sport",
+  "pt": "esporte",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "sporty",
+     "esportivo"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3178,
+  "head": "victory",
+  "pt": "vitória",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "victorious",
+     "vitorioso"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3179,
+  "head": "electric",
+  "pt": "elétrico",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "electricity",
+     "eletricidade (corrente elétrica)"
+    ],
+    [
+     "electrician",
+     "eletricista"
+    ]
+   ],
+   "adj": [
+    [
+     "electrical",
+     "elétrico (equipamento)"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added electrical and electrician (both in list, not used elsewhere)"
+ },
+ {
+  "id": 3180,
+  "head": "flat",
+  "pt": "plano (liso)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "flatten",
+     "achatar"
+    ],
+    [
+     "flattens|s",
+     "achata"
+    ],
+    [
+     "flattening|ing",
+     "achatando"
+    ],
+    [
+     "flattened|past",
+     "achatou · achatado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added flattened (in list)"
+ },
+ {
+  "id": 3181,
+  "head": "ill",
+  "pt": "doente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "illness",
+     "doença"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3182,
+  "head": "initial",
+  "pt": "inicial",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "initially",
+     "inicialmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3183,
+  "head": "mail",
+  "pt": "correio (serviço)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "mail",
+     "enviar"
+    ],
+    [
+     "mails|s",
+     "envia"
+    ],
+    [
+     "mailing|ing",
+     "enviando"
+    ],
+    [
+     "mailed|past",
+     "enviou (pelo correio)"
+    ]
+   ],
+   "subst": [
+    [
+     "mailbox",
+     "caixa de correio"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added mailbox (email used elsewhere)"
+ },
+ {
+  "id": 3184,
+  "head": "pair",
+  "pt": "par (dupla)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pair",
+     "emparelhar"
+    ],
+    [
+     "pairs|s",
+     "emparelha"
+    ],
+    [
+     "pairing|ing",
+     "emparelhando"
+    ],
+    [
+     "paired|past",
+     "emparelhou (juntar em pares)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3185,
+  "head": "plane",
+  "pt": "avião (aeronave)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "aeroplane",
+     "avião (aeroplano)"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed planer (rare, carpentry tool, different meaning); added aeroplane (plane is short for it; in list)"
+ },
+ {
+  "id": 3186,
+  "head": "plenty",
+  "pt": "bastante",
+  "pos": "d",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "plentiful",
+     "abundante"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3187,
+  "head": "zone",
+  "pt": "zona",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "zoning",
+     "zoneamento"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed zonal (rare, zipf 2.7); added zoning (in list, zipf 3.5)"
+ },
+ {
+  "id": 3188,
+  "head": "alternative",
+  "pt": "alternativa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "alternatively",
+     "como alternativa"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3189,
+  "head": "climate",
+  "pt": "clima (meteorologia)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "climatic",
+     "climático"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3190,
+  "head": "duty",
+  "pt": "dever (responsabilidade)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "dutiful",
+     "obediente"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3191,
+  "head": "terrible",
+  "pt": "terrível",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "terribly",
+     "terrivelmente (extremamente)"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3192,
+  "head": "beer",
+  "pt": "cerveja",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "removed beery (very rare, zipf 2.15); only head left, drop"
+ },
+ {
+  "id": 3193,
+  "head": "border",
+  "pt": "fronteira (entre países)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "border",
+     "fazer fronteira"
+    ],
+    [
+     "borders|s",
+     "faz fronteira"
+    ],
+    [
+     "bordering|ing",
+     "fazendo fronteira"
+    ],
+    [
+     "bordered|past",
+     "fez fronteira (limitar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "borderline",
+     "no limite (quase)"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added borderline (in list)"
+ },
+ {
+  "id": 3194,
+  "head": "crowd",
+  "pt": "multidão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "overcrowding",
+     "superlotação"
+    ]
+   ],
+   "adj": [
+    [
+     "crowded",
+     "lotado"
+    ],
+    [
+     "overcrowded",
+     "superlotado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed from crowded to base crowd (in list); crowded moved to adj; added overcrowding (in list)"
+ },
+ {
+  "id": 3195,
+  "head": "labour",
+  "pt": "trabalho (esforço)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "labourer",
+     "operário"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3196,
+  "head": "ocean",
+  "pt": "oceano",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "oceanic",
+     "oceânico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 3197,
+  "head": "chair",
+  "pt": "cadeira (móvel)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chair",
+     "presidir"
+    ],
+    [
+     "chairs|s",
+     "preside"
+    ],
+    [
+     "chairing|ing",
+     "presidindo"
+    ],
+    [
+     "chaired|past",
+     "presidiu · presidido"
+    ]
+   ],
+   "subst": [
+    [
+     "wheelchair",
+     "cadeira de rodas"
+    ],
+    [
+     "armchair",
+     "poltrona"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added wheelchair and armchair (in list); chairman is head of family 3147"
+ },
+ {
+  "id": 3198,
+  "head": "debt",
+  "pt": "dívida",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "debtor",
+     "devedor"
+    ]
+   ],
+   "adj": [
+    [
+     "indebted",
+     "endividado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added indebted"
+ },
+ {
+  "id": 3199,
+  "head": "expense",
+  "pt": "despesa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "expensive",
+     "caro (preço)"
+    ],
+    [
+     "inexpensive",
+     "barato"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to base expense (in list); expensive moved to adj"
  }
 ]

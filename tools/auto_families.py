@@ -4,7 +4,8 @@ Each word gets at most one parent (its base word), so every word sits in one fam
   - past forms ("passado de X") hang under their verb;
   - other words hang under the longest base found by stripping a suffix or a prefix,
     when the base is in the list and the link is confirmed (WordNet or a regular pattern).
-The head of a family is the root of its tree. Families with fewer than 3 words are dropped.
+The head of a family is the root of its tree. Families with fewer than 2 words are dropped.
+Irregular plurals ("plural de man") hang under their noun.
 Output: tools/families_auto.json (reviewed later by the two reviewers, 100 families a round).
 Usage: auto_families.py [REPO]"""
 import json, glob, os, sys, re
@@ -21,10 +22,14 @@ pos = json.load(open(os.path.join(repo, "data", "game", "pos.json")))
 
 display, order = {}, {}
 past_of = {}
+plural_of = {}
 for i, r in enumerate(rows):
     w, d = r[0], r[1]
     if not re.fullmatch(r"[a-z]+", w):
         continue
+    mp = re.match(r"plural de ([a-z]+)", d)
+    if mp:
+        plural_of.setdefault(w, mp.group(1))
     m = re.match(r"passado de ([a-z]+)", d)
     if m:
         past_of.setdefault(w, m.group(1))
@@ -169,6 +174,11 @@ for w, v in past_of.items():
     if v in words and w + "|past" in display:
         parent[w + "|past"], link[w + "|past"] = v, "conj"
 
+# irregular plurals ("men") hang under their noun
+for w, n in plural_of.items():
+    if n in words and w in display and w != n:
+        parent[w], link[w] = n, "plural"
+
 def root(w):
     seen = set()
     while w in parent and w not in seen:
@@ -195,6 +205,8 @@ def group_of(w):
     base = w.split("|")[0]
     if link.get(w) == "conj":
         return "conj"
+    if link.get(w) == "plural":
+        return "subst"
     p = pos.get(base, "o")
     if link.get(w) == "pre" and p not in ("a", "d"):
         return "pref"
@@ -220,12 +232,13 @@ for head, members in fam.items():
             if ingw not in words and zipf_frequency(ingw, "en") >= 3.0:
                 groups["conj"].append([ingw + "|ing", ""])
     total = 1 + sum(len(v) for v in groups.values())
-    if total < 3:
+    if total < 2:
         continue
     out.append({"head": head, "pt": first_sense(display[head]), "pos": p if p in "vsad" else "s",
                 "zipf": round(zipf_frequency(head, "en"), 2), "groups": dict(groups)})
 
 out.sort(key=lambda f: (-f["zipf"], f["head"]))
-json.dump(out, open(os.path.join(repo, "tools", "families_auto.json"), "w"), ensure_ascii=False, indent=0)
+dest = sys.argv[2] if len(sys.argv) > 2 else os.path.join(repo, "tools", "families_auto.json")
+json.dump(out, open(dest, "w"), ensure_ascii=False, indent=0)
 n = sum(1 + sum(len(v) for v in f["groups"].values()) for f in out)
 print("families", len(out), "words", n, "biggest", sorted(((sum(len(v) for v in f["groups"].values()), f["head"]) for f in out), reverse=True)[:8])
