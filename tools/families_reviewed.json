@@ -23345,7 +23345,7 @@
     ],
     [
      "equaliser",
-     "gol de empate · equalizador"
+     "gol de empate (futebol)"
     ]
    ],
    "adj": [
@@ -48066,7 +48066,7 @@
    "adj": [
     [
      "gummy",
-     "pegajoso (goma)"
+     "de goma (bala, vitamina)"
     ]
    ],
    "adv": [],
@@ -74731,6 +74731,10 @@
   "groups": {
    "conj": [
     [
+     "re-does|s",
+     "refaz"
+    ],
+    [
      "redoing|ing",
      "refazendo"
     ],
@@ -75144,6 +75148,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "circulate",
+     "circular"
+    ],
     [
      "circulates|s",
      "circula"
@@ -79942,6 +79950,10 @@
      "renuncia"
     ],
     [
+     "foregoing|ing",
+     "renunciando"
+    ],
+    [
      "forgone|past",
      "renunciado"
     ]
@@ -80448,6 +80460,10 @@
     ]
    ],
    "subst": [
+    [
+     "erupt",
+     "explodir (de repente)"
+    ],
     [
      "eruption",
      "erupção"
@@ -92872,6 +92888,10 @@
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "distills|s",
+     "destila"
+    ],
     [
      "distilling|ing",
      "destilando"
@@ -142778,7 +142798,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "cochilar (dormir um pouco)"
  },
  {
   "id": 4738,
@@ -142801,7 +142822,12 @@
      "contaminou · contaminado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "taint",
+     "manchar (reputação)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -142829,7 +142855,12 @@
      "atrofiou · atrofiado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "atrophy",
+     "atrofia (muscular)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -142978,7 +143009,7 @@
     ],
     [
      "filleted|past",
-     "cortou em filés"
+     "filetou"
     ]
    ],
    "subst": [],
@@ -142986,7 +143017,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "filleted pt 'filetou' -> 'cortou em filés' (clearer, same root as filé)"
+  "notes": "filleted pt 'filetou' -> 'cortou em filés' (clearer, same root as filé)",
+  "sub": "filetar (cortar em filés)"
  },
  {
   "id": 4746,
