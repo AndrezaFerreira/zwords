@@ -133666,21 +133666,6 @@
   "notes": "rewound: added participle"
  },
  {
-  "id": 4360,
-  "head": "ritz",
-  "pt": "Ritz",
-  "pos": "s",
-  "drop": true,
-  "groups": {
-   "conj": [],
-   "subst": [],
-   "adj": [],
-   "adv": [],
-   "pref": []
-  },
-  "notes": "drop: head is a brand/proper name (Ritz hotel)"
- },
- {
   "id": 4361,
   "head": "shun",
   "pt": "evitar (fugir de)",
@@ -155391,21 +155376,6 @@
   "notes": "past revisou -> marcou em vermelho"
  },
  {
-  "id": 5173,
-  "head": "slav",
-  "pt": "eslavo",
-  "pos": "s",
-  "drop": true,
-  "groups": {
-   "conj": [],
-   "subst": [],
-   "adj": [],
-   "adv": [],
-   "pref": []
-  },
-  "notes": "drop: ethnonym (proper name, Slav/Slavic)"
- },
- {
   "id": 5174,
   "head": "splint",
   "pt": "tala",
@@ -166401,21 +166371,6 @@
   "notes": ""
  },
  {
-  "id": 5577,
-  "head": "celt",
-  "pt": "celta",
-  "pos": "s",
-  "drop": true,
-  "groups": {
-   "conj": [],
-   "subst": [],
-   "adj": [],
-   "adv": [],
-   "pref": []
-  },
-  "notes": "Celt is an ethnonym/proper name"
- },
- {
   "id": 5578,
   "head": "galvanise",
   "pt": "galvanizar",
@@ -167261,21 +167216,6 @@
    "pref": []
   },
   "notes": ""
- },
- {
-  "id": 5610,
-  "head": "incan",
-  "pt": "inca",
-  "pos": "a",
-  "drop": true,
-  "groups": {
-   "conj": [],
-   "subst": [],
-   "adj": [],
-   "adv": [],
-   "pref": []
-  },
-  "notes": "drop: Incan is a proper-name adjective; incantation is a false relative (from chant)"
  },
  {
   "id": 5611,
