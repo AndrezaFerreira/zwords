@@ -174,7 +174,8 @@
    ]
   ],
   "members": {
-   "adj:close": "próximo (íntimo)"
+   "adj:close": "próximo (íntimo)",
+   "subst:closure": "fechamento"
   }
  },
  "special": {
@@ -450,7 +451,8 @@
    ]
   ],
   "members": {
-   "adj:fit": "em forma"
+   "adj:fit": "em forma",
+   "pref:misfit": "deslocado (pessoa)"
   }
  },
  "physical": {
@@ -797,7 +799,8 @@
  },
  "manage": {
   "members": {
-   "pref:mismanage": "gerenciar mal"
+   "pref:mismanage": "gerenciar mal",
+   "adj:manageable": "gerenciável"
   }
  },
  "lift": {
@@ -1555,7 +1558,10 @@
   }
  },
  "sympathy": {
-  "pt": "compaixão (pena)"
+  "pt": "compaixão (pena)",
+  "members": {
+   "adj:unsympathetic": "pouco solidário (sem compaixão)"
+  }
  },
  "crow": {
   "members": {
@@ -1896,7 +1902,8 @@
  "flirt": {
   "sub": "",
   "members": {
-   "subst:flirt": "paquerador (pessoa)"
+   "subst:flirt": "paquerador (pessoa)",
+   "adj:flirtatious": "paquerador"
   }
  },
  "collaborate": {
@@ -2083,7 +2090,8 @@
  "excite": {
   "members": {
    "adj:excited": "empolgado",
-   "adv:excitedly": "com empolgação"
+   "adv:excitedly": "com empolgação",
+   "adj:exciting": "empolgante"
   }
  },
  "compel": {
@@ -2702,6 +2710,201 @@
  "ligate": {
   "members": {
    "conj:ligated|past": "fez ligadura"
+  }
+ },
+ "talk": {
+  "members": {
+   "adj:talkative": "tagarela"
+  }
+ },
+ "single": {
+  "members": {
+   "adv:singly": "um a um"
+  }
+ },
+ "style": {
+  "members": {
+   "adj:stylish": "estiloso"
+  }
+ },
+ "brain": {
+  "members": {
+   "adj:brainless": "sem cérebro (tolo)"
+  }
+ },
+ "doubt": {
+  "members": {
+   "adv:doubtless": "sem dúvida"
+  }
+ },
+ "appreciate": {
+  "members": {
+   "subst:appreciation": "agradecimento (gratidão)"
+  }
+ },
+ "willing": {
+  "members": {
+   "adv:willingly": "de boa vontade"
+  }
+ },
+ "profit": {
+  "members": {
+   "subst:profitability": "lucratividade"
+  }
+ },
+ "jump": {
+  "members": {
+   "subst:jump": "pulo (salto)"
+  }
+ },
+ "schedule": {
+  "members": {
+   "pref:reschedule": "reagendar (remarcar)"
+  }
+ },
+ "erase": {
+  "members": {
+   "subst:eraser": "borracha (de apagar)"
+  }
+ },
+ "commence": {
+  "members": {
+   "subst:commencement": "começo"
+  }
+ },
+ "dwell": {
+  "members": {
+   "subst:dweller": "morador"
+  }
+ },
+ "safeguard": {
+  "members": {
+   "subst:safeguard": "salvaguarda (proteção)"
+  }
+ },
+ "tidy": {
+  "members": {
+   "adj:untidy": "desarrumado"
+  }
+ },
+ "provoke": {
+  "members": {
+   "adj:unprovoked": "não provocado (sem motivo)"
+  }
+ },
+ "remorse": {
+  "members": {
+   "adj:remorseless": "sem remorso"
+  }
+ },
+ "dizzy": {
+  "members": {
+   "adj:dizzying": "estonteante (vertiginoso)"
+  }
+ },
+ "tact": {
+  "members": {
+   "adj:tactful": "com tato"
+  }
+ },
+ "jest": {
+  "members": {
+   "subst:jester": "bobo da corte"
+  }
+ },
+ "extort": {
+  "members": {
+   "adj:extortionate": "extorsivo (abusivo)"
+  }
+ },
+ "repute": {
+  "members": {
+   "adj:reputable": "de boa reputação"
+  }
+ },
+ "enchant": {
+  "members": {
+   "adj:disenchanted": "desencantado"
+  }
+ },
+ "remunerate": {
+  "members": {
+   "adj:remunerative": "remunerador"
+  }
+ },
+ "whole": {
+  "members": {
+   "adv:wholly": "inteiramente"
+  }
+ },
+ "hungry": {
+  "members": {
+   "adv:hungrily": "com fome (avidamente)"
+  }
+ },
+ "leather": {
+  "members": {
+   "adj:leathery": "como couro (textura)"
+  }
+ },
+ "pension": {
+  "members": {
+   "subst:pensioner": "aposentado (pensionista)"
+  }
+ },
+ "formidable": {
+  "members": {
+   "adv:formidably": "de forma temível (impressionante)"
+  }
+ },
+ "ambient": {
+  "members": {
+   "subst:ambience": "ambiente (clima do lugar)"
+  }
+ },
+ "comrade": {
+  "members": {
+   "subst:comradeship": "companheirismo"
+  }
+ },
+ "equitable": {
+  "members": {
+   "adj:inequitable": "injusto (desigual)"
+  }
+ },
+ "erratic": {
+  "members": {
+   "adv:erratically": "de forma imprevisível"
+  }
+ },
+ "frantic": {
+  "members": {
+   "adv:frantically": "desesperadamente"
+  }
+ },
+ "mutiny": {
+  "members": {
+   "adj:mutinous": "amotinado (rebelde)"
+  }
+ },
+ "insular": {
+  "members": {
+   "subst:insularity": "isolamento (fechado em si)"
+  }
+ },
+ "indolent": {
+  "members": {
+   "subst:indolence": "preguiça"
+  }
+ },
+ "bullfight": {
+  "members": {
+   "subst:bullfighting": "tourada"
+  }
+ },
+ "hanker": {
+  "members": {
+   "subst:hankering": "anseio (desejo forte)"
   }
  }
 }

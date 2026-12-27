@@ -192,3 +192,9 @@ Para cada palavra, antes das outras regras:
 - Se o oposto não existe ou não se usa, fica a tradução natural: unlucky = azarado, unwell = indisposto, disgrace = vergonha (desgraça é falso amigo).
 - Palavras que só parecem ter prefixo não entram na regra: instead, income, disease, invest.
 - Checagem: tools/check_negatives.py lista as palavras com prefixo cuja tradução não usa a raiz da base; cada uma é decidida por um revisor. As já decididas ficam em tools/negatives_ok.txt.
+
+## Harmonia das famílias: checagem automática
+- tools/check_harmony.py confere todas as famílias, palavra por palavra: lista toda palavra derivada (Substantivos, Adjetivos, Advérbios, Prefixos) cuja tradução não tem raiz em comum com o título nem com as outras palavras da família.
+- Cada palavra listada é decidida por dois revisores (e um juiz quando discordam): troca para a forma de mesma raiz quando ela existe com o mesmo sentido e é usada de verdade (sure = certo → unsure = incerto); mantém quando a palavra diferente é a certa (light = luz, lighter = isqueiro).
+- As palavras mantidas ficam em tools/harmony_ok.txt; a checagem só volta a avisar sobre palavras novas ou mudadas.
+- Roda em toda rodada de revisão e de famílias. Os revisores recebem as palavras apontadas da rodada e decidem cada uma.
