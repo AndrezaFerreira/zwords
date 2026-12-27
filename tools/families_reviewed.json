@@ -80564,6 +80564,10 @@
    ],
    "subst": [
     [
+     "scour",
+     "vasculhar (procurar)"
+    ],
+    [
      "scourer",
      "esfregão"
     ]
@@ -80654,6 +80658,10 @@
     ]
    ],
    "subst": [
+    [
+     "yearn",
+     "ter saudades de (sentir falta)"
+    ],
     [
      "yearning",
      "anseio"
@@ -93639,7 +93647,7 @@
    "adj": [
     [
      "intoxicating",
-     "inebriante"
+     "embriagante"
     ]
    ],
    "adv": [],
@@ -143113,7 +143121,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "bater (golpear)"
  },
  {
   "id": 4750,
@@ -143137,7 +143146,7 @@
     ],
     [
      "watermarked|past",
-     "marcou com marca d'água"
+     "com marca d'água"
     ]
    ],
    "subst": [],
@@ -143197,7 +143206,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "British form chiselled is not in the list; kept list key chiseled; added participle"
+  "notes": "British form chiselled is not in the list; kept list key chiseled; added participle",
+  "sub": "cinzelar (esculpir)"
  },
  {
   "id": 4753,
@@ -143248,7 +143258,12 @@
      "abateu · selecionou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "cull",
+     "selecionar (escolher)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
