@@ -110,6 +110,10 @@
     [
      "dislike",
      "não gostar (de algo)"
+    ],
+    [
+     "disliked|past",
+     "não gostou"
     ]
    ]
   },
@@ -223,6 +227,10 @@
     [
      "got|past",
      "pegou"
+    ],
+    [
+     "gotten|past",
+     "pegado (buscar) · conseguido (obter) · chegado (a um lugar) · ficado (tornar-se)"
     ]
    ],
    "subst": [],
@@ -756,16 +764,44 @@
      "erro"
     ],
     [
+     "mistook|past",
+     "confundiu (trocar)"
+    ],
+    [
      "overtake",
      "ultrapassar"
+    ],
+    [
+     "overtaken|past",
+     "ultrapassado"
+    ],
+    [
+     "overtook|past",
+     "ultrapassou"
     ],
     [
      "undertake",
      "realizar (tarefa)"
     ],
     [
+     "undertaken|past",
+     "realizado (tarefa) · comprometido (a fazer)"
+    ],
+    [
+     "undertook|past",
+     "realizou (tarefa) · comprometeu-se (a fazer)"
+    ],
+    [
      "retake",
      "retomar (reconquistar)"
+    ],
+    [
+     "retaken|past",
+     "retomado (reconquistar) · refeito (prova)"
+    ],
+    [
+     "retook|past",
+     "retomou (reconquistar) · refez (prova)"
     ]
    ]
   },
@@ -1075,6 +1111,10 @@
     [
      "lengthened|past",
      "alongou · alongado"
+    ],
+    [
+     "longed|past",
+     "ansiou (desejar muito)"
     ]
    ],
    "subst": [
@@ -1140,6 +1180,10 @@
     [
      "overlook",
      "deixar passar (não notar)"
+    ],
+    [
+     "overlooked|past",
+     "deixou passar (não notar) · tinha vista para (paisagem)"
     ]
    ]
   },
@@ -1210,8 +1254,16 @@
      "reutilizar"
     ],
     [
+     "reused|past",
+     "reutilizou"
+    ],
+    [
      "misuse",
      "uso indevido"
+    ],
+    [
+     "misused|past",
+     "usou mal (de forma errada) · abusou (de poder)"
     ]
    ]
   },
@@ -1280,12 +1332,20 @@
      "tornar-se"
     ],
     [
+     "became|past",
+     "tornou-se"
+    ],
+    [
      "outcome",
      "resultado"
     ],
     [
      "overcome",
      "superar (dificuldade)"
+    ],
+    [
+     "overcame|past",
+     "superou (dificuldade)"
     ]
    ]
   },
@@ -1719,8 +1779,16 @@
      "substituir (ocupar o lugar)"
     ],
     [
+     "replaced|past",
+     "substituiu (ocupar o lugar) · trocou (pôr um novo)"
+    ],
+    [
      "displace",
      "deslocar"
+    ],
+    [
+     "displaced|past",
+     "deslocou (mover) · desalojado (tirar de casa) · substituiu (ocupar o lugar)"
     ],
     [
      "misplace",
@@ -2221,6 +2289,10 @@
     [
      "outnumber",
      "superar em número"
+    ],
+    [
+     "outnumbered|past",
+     "superou em número"
     ]
    ]
   },
@@ -2283,6 +2355,10 @@
      "renomear"
     ],
     [
+     "renamed|past",
+     "renomeou"
+    ],
+    [
      "forename",
      "primeiro nome"
     ]
@@ -2336,6 +2412,10 @@
     [
      "replay",
      "repetição (lance)"
+    ],
+    [
+     "replayed|past",
+     "repetiu (tocar de novo)"
     ]
    ]
   },
@@ -2462,6 +2542,10 @@
     [
      "regroup",
      "reagrupar"
+    ],
+    [
+     "regrouped|past",
+     "reagrupou"
     ]
    ]
   },
@@ -2660,6 +2744,10 @@
     [
      "restart",
      "reiniciar"
+    ],
+    [
+     "restarted|past",
+     "reiniciou (computador) · recomeçou (começar de novo)"
     ]
    ]
   },
@@ -2759,6 +2847,10 @@
     [
      "exchange",
      "troca (de coisas)"
+    ],
+    [
+     "exchanged|past",
+     "trocou (substituir)"
     ]
    ]
   },
@@ -3140,6 +3232,10 @@
      "empoderar"
     ],
     [
+     "empowered|past",
+     "empoderou"
+    ],
+    [
      "overpower",
      "dominar (pela força)"
     ],
@@ -3345,6 +3441,10 @@
     [
      "recall",
      "lembrar"
+    ],
+    [
+     "recalled|past",
+     "lembrou"
     ]
    ]
   },
@@ -3597,8 +3697,16 @@
      "esboço (resumo)"
     ],
     [
+     "outlined|past",
+     "traçou (plano) · contornou (desenho)"
+    ],
+    [
      "underline",
      "sublinhar"
+    ],
+    [
+     "underlined|past",
+     "sublinhou"
     ]
    ]
   },
@@ -3698,6 +3806,10 @@
     [
      "outrun",
      "correr mais que"
+    ],
+    [
+     "outran|past",
+     "correu mais que"
     ],
     [
      "rerun",
@@ -3986,6 +4098,10 @@
     [
      "outlaw",
      "fora da lei (pessoa)"
+    ],
+    [
+     "outlawed|past",
+     "proibiu (por lei)"
     ]
    ]
   },
@@ -4216,6 +4332,10 @@
     [
      "enable",
      "habilitar (ativar)"
+    ],
+    [
+     "enabled|past",
+     "habilitou (ativar) · permitiu (possibilitar)"
     ],
     [
      "inability",
@@ -4587,6 +4707,10 @@
     [
      "remind",
      "lembrar (alguém)"
+    ],
+    [
+     "reminded|past",
+     "lembrou"
     ]
    ]
   },
@@ -4760,6 +4884,10 @@
     [
      "repay",
      "reembolsar"
+    ],
+    [
+     "repaid|past",
+     "reembolsou (dinheiro) · retribuiu (favor)"
     ]
    ]
   },
@@ -4824,6 +4952,10 @@
     [
      "enlarge",
      "ampliar"
+    ],
+    [
+     "enlarged|past",
+     "ampliou · aumentado"
     ]
    ]
   },
@@ -5153,6 +5285,10 @@
     [
      "befriend",
      "fazer amizade"
+    ],
+    [
+     "befriended|past",
+     "fez amizade"
     ]
    ]
   },
@@ -5867,6 +6003,10 @@
     [
      "lit|past",
      "acendeu · aceso"
+    ],
+    [
+     "lighted|past",
+     "acendeu (fogo)"
     ]
    ],
    "subst": [
@@ -6261,6 +6401,10 @@
     [
      "overturn",
      "virar (tombar)"
+    ],
+    [
+     "overturned|past",
+     "virou (tombar) · anulou (decisão)"
     ]
    ]
   },
@@ -6361,6 +6505,10 @@
     [
      "transform",
      "transformar"
+    ],
+    [
+     "transformed|past",
+     "transformou"
     ],
     [
      "deform",
@@ -6472,6 +6620,10 @@
     [
      "react",
      "reagir"
+    ],
+    [
+     "reacted|past",
+     "reagiu"
     ]
    ]
   },
@@ -7593,6 +7745,10 @@
     [
      "reissue",
      "reedição"
+    ],
+    [
+     "reissued|past",
+     "relançou (disco, livro) · reemitiu (documento)"
     ]
    ]
   },
@@ -7776,6 +7932,10 @@
     [
      "update",
      "atualizar"
+    ],
+    [
+     "updated|past",
+     "atualizou"
     ]
    ]
   },
@@ -8185,6 +8345,10 @@
     [
      "mislead",
      "enganar"
+    ],
+    [
+     "misled|past",
+     "enganou · enganado"
     ]
    ]
   },
@@ -8773,12 +8937,20 @@
      "revisão (estudo)"
     ],
     [
+     "reviewed|past",
+     "revisou (conferir)"
+    ],
+    [
      "overview",
      "visão geral"
     ],
     [
      "preview",
      "prévia"
+    ],
+    [
+     "previewed|past",
+     "pré-visualizou"
     ]
    ]
   },
@@ -9935,6 +10107,10 @@
     [
      "withstand",
      "resistir a"
+    ],
+    [
+     "withstood|past",
+     "resistiu · resistido"
     ]
    ]
   },
@@ -10321,6 +10497,10 @@
     [
      "mistrust",
      "desconfiança (sentimento)"
+    ],
+    [
+     "mistrusted|past",
+     "desconfiou (não confiar)"
     ]
    ]
   },
@@ -11233,6 +11413,10 @@
      "decodificar (código)"
     ],
     [
+     "decoded|past",
+     "decodificou (código) · decifrou (entender)"
+    ],
+    [
      "encode",
      "codificar"
     ]
@@ -11287,6 +11471,10 @@
     [
      "discontinue",
      "descontinuar"
+    ],
+    [
+     "discontinued|past",
+     "descontinuou"
     ]
    ]
   },
@@ -11334,6 +11522,10 @@
     [
      "uncover",
      "descobrir (revelar)"
+    ],
+    [
+     "uncovered|past",
+     "descobriu"
     ]
    ]
   },
@@ -12300,6 +12492,10 @@
      "desvio (estrada)"
     ],
     [
+     "bypassed|past",
+     "contornou (evitar)"
+    ],
+    [
      "overpass",
      "viaduto"
     ]
@@ -12484,6 +12680,10 @@
     [
      "rebuild",
      "reconstruir"
+    ],
+    [
+     "rebuilt|past",
+     "reconstruiu · reconstruído"
     ]
    ]
   },
@@ -12807,6 +13007,10 @@
     [
      "disrespect",
      "desrespeitar (tratar sem respeito)"
+    ],
+    [
+     "disrespected|past",
+     "desrespeitou (tratar sem respeito)"
     ]
    ]
   },
@@ -13021,6 +13225,14 @@
     [
      "rewrite",
      "reescrever"
+    ],
+    [
+     "rewritten|past",
+     "reescrito"
+    ],
+    [
+     "rewrote|past",
+     "reescreveu"
     ]
    ]
   },
@@ -13137,6 +13349,10 @@
     [
      "recreate",
      "recriar"
+    ],
+    [
+     "recreated|past",
+     "recriou"
     ]
    ]
   },
@@ -13772,6 +13988,10 @@
     [
      "rejoin",
      "voltar para (um grupo)"
+    ],
+    [
+     "rejoined|past",
+     "voltou para (um grupo)"
     ]
    ]
   },
@@ -13919,6 +14139,10 @@
     [
      "reconsider",
      "reconsiderar"
+    ],
+    [
+     "reconsidered|past",
+     "reconsiderou"
     ]
    ]
   },
@@ -14157,6 +14381,10 @@
      "revender"
     ],
     [
+     "resold|past",
+     "revendeu · revendido"
+    ],
+    [
      "outsell",
      "vender mais que"
     ],
@@ -14244,6 +14472,10 @@
     [
      "disagree",
      "discordar"
+    ],
+    [
+     "disagreed|past",
+     "discordou"
     ]
    ]
   },
@@ -14453,6 +14685,10 @@
      "pesquisa (estudo)"
     ],
     [
+     "researched|past",
+     "pesquisou (investigar)"
+    ],
+    [
      "researcher",
      "pesquisador"
     ]
@@ -14604,6 +14840,10 @@
     [
      "reclaim",
      "recuperar (pegar de volta)"
+    ],
+    [
+     "reclaimed|past",
+     "recuperou (pegar de volta) · reivindicou (exigir direito)"
     ],
     [
      "disclaimer",
@@ -15911,6 +16151,10 @@
     [
      "redirect",
      "redirecionar"
+    ],
+    [
+     "redirected|past",
+     "redirecionou"
     ]
    ]
   },
@@ -16624,6 +16868,10 @@
     [
      "transplant",
      "transplante (cirurgia)"
+    ],
+    [
+     "transplanted|past",
+     "transplantou (mudar de lugar)"
     ]
    ]
   },
@@ -17898,6 +18146,10 @@
     [
      "restructure",
      "reestruturar"
+    ],
+    [
+     "restructured|past",
+     "reestruturou"
     ]
    ]
   },
@@ -18051,6 +18303,10 @@
     [
      "recount",
      "contar (relatar)"
+    ],
+    [
+     "recounted|past",
+     "contou (relatar) · recontou (contar de novo)"
     ]
    ]
   },
@@ -18399,6 +18655,14 @@
     [
      "overthrow",
      "derrubar"
+    ],
+    [
+     "overthrown|past",
+     "derrubado"
+    ],
+    [
+     "overthrew|past",
+     "derrubou"
     ]
    ]
   },
@@ -19326,8 +19590,16 @@
      "melhorar"
     ],
     [
+     "upgraded|past",
+     "melhorou · atualizou"
+    ],
+    [
      "downgrade",
      "rebaixar"
+    ],
+    [
+     "downgraded|past",
+     "rebaixou"
     ]
    ]
   },
@@ -19891,6 +20163,10 @@
     [
      "malfunction",
      "falha (defeito)"
+    ],
+    [
+     "malfunctioned|past",
+     "falhou (funcionar mal)"
     ]
    ]
   },
@@ -19941,6 +20217,10 @@
     [
      "reproduce",
      "reproduzir"
+    ],
+    [
+     "reproduced|past",
+     "reproduziu"
     ],
     [
      "reproduction",
@@ -20294,6 +20574,14 @@
     [
      "disprove",
      "refutar"
+    ],
+    [
+     "disproven|past",
+     "refutado"
+    ],
+    [
+     "disproved|past",
+     "refutou"
     ]
    ]
   },
@@ -21201,6 +21489,10 @@
     [
      "disarm",
      "desarmar"
+    ],
+    [
+     "disarmed|past",
+     "desarmou"
     ]
    ]
   },
@@ -21244,6 +21536,10 @@
     [
      "coexist",
      "coexistir"
+    ],
+    [
+     "coexisted|past",
+     "coexistiu"
     ],
     [
      "coexistence",
@@ -22459,6 +22755,10 @@
      "transbordar"
     ],
     [
+     "overflowed|past",
+     "transbordou"
+    ],
+    [
      "outflow",
      "saída (fluxo)"
     ],
@@ -23083,6 +23383,10 @@
     [
      "unpack",
      "desfazer as malas"
+    ],
+    [
+     "unpacked|past",
+     "desempacotou (caixas) · desfez a mala (viagem)"
     ]
    ]
   },
@@ -23126,6 +23430,10 @@
     [
      "outperform",
      "superar (em desempenho)"
+    ],
+    [
+     "outperformed|past",
+     "superou (em desempenho)"
     ]
    ]
   },
@@ -23631,6 +23939,10 @@
     [
      "refill",
      "reabastecer"
+    ],
+    [
+     "refilled|past",
+     "reabasteceu"
     ]
    ]
   },
@@ -25335,8 +25647,16 @@
      "descarregar"
     ],
     [
+     "unloaded|past",
+     "descarregou"
+    ],
+    [
      "overload",
      "sobrecarga (excesso)"
+    ],
+    [
+     "overloaded|past",
+     "sobrecarregou (pôr peso demais) · sobrecarregado (pôr peso demais)"
     ]
    ]
   },
@@ -27076,6 +27396,10 @@
      "reimpressão (cópia nova)"
     ],
     [
+     "reprinted|past",
+     "reimprimiu (imprimir de novo)"
+    ],
+    [
      "misprint",
      "erro de impressão"
     ]
@@ -27901,6 +28225,10 @@
     [
      "unlock",
      "destrancar (porta)"
+    ],
+    [
+     "unlocked|past",
+     "destrancou (porta) · desbloqueou (celular) · destrancado (porta)"
     ]
    ]
   },
@@ -28231,6 +28559,10 @@
     [
      "uplift",
      "elevação (aumento)"
+    ],
+    [
+     "uplifted|past",
+     "elevou (animar)"
     ]
    ]
   },
@@ -29256,7 +29588,12 @@
   "pos": "a",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "bounded|past",
+     "saltou (pular)"
+    ]
+   ],
    "subst": [
     [
      "boundary",
@@ -32318,6 +32655,10 @@
      "desconectar"
     ],
     [
+     "disconnected|past",
+     "desconectou (desligar)"
+    ],
+    [
      "reconnect",
      "reconectar"
     ],
@@ -34163,8 +34504,16 @@
      "encorajar"
     ],
     [
+     "encouraged|past",
+     "incentivou"
+    ],
+    [
      "discourage",
      "desencorajar"
+    ],
+    [
+     "discouraged|past",
+     "desencorajou (dissuadir) · desanimou (tirar o ânimo) · desanimado (tirar o ânimo)"
     ],
     [
      "encouragement",
@@ -35047,6 +35396,10 @@
     [
      "underestimate",
      "subestimar"
+    ],
+    [
+     "underestimated|past",
+     "subestimou"
     ],
     [
      "overestimate",
@@ -37016,6 +37369,10 @@
     [
      "regenerate",
      "regenerar"
+    ],
+    [
+     "regenerated|past",
+     "regenerou"
     ]
    ]
   },
@@ -37804,6 +38161,10 @@
     [
      "overdose",
      "overdose"
+    ],
+    [
+     "overdosed|past",
+     "teve overdose"
     ]
    ]
   },
@@ -38274,6 +38635,10 @@
     [
      "disqualify",
      "desqualificar (tornar inapto)"
+    ],
+    [
+     "disqualified|past",
+     "desqualificou (tornar inapto) · desclassificou (competição)"
     ]
    ]
   },
@@ -39482,6 +39847,10 @@
     [
      "inconvenience",
      "transtorno (problema)"
+    ],
+    [
+     "inconvenienced|past",
+     "incomodou (atrapalhar)"
     ]
    ]
   },
@@ -40251,7 +40620,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "pigged|past",
+     "empanturrou-se"
+    ]
+   ],
    "subst": [
     [
      "piggy",
@@ -40304,6 +40678,10 @@
     [
      "unplug",
      "tirar da tomada"
+    ],
+    [
+     "unplugged|past",
+     "tirou da tomada"
     ]
    ]
   },
@@ -40663,7 +41041,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "prospected|past",
+     "prospectou"
+    ]
+   ],
    "subst": [
     [
      "prospector",
@@ -40759,6 +41142,10 @@
     [
      "dived|past",
      "mergulhou"
+    ],
+    [
+     "dove|past",
+     "mergulhou (na água)"
     ]
    ],
    "subst": [
@@ -41394,7 +41781,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "bellied|past",
+     "inchou"
+    ]
+   ],
    "subst": [
     [
      "bellybutton",
@@ -42114,6 +42506,10 @@
     [
      "unfold",
      "desdobrar (abrir)"
+    ],
+    [
+     "unfolded|past",
+     "desdobrou (abrir) · desenrolou-se (acontecer)"
     ]
    ]
   },
@@ -43630,7 +44026,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "tided|past",
+     "superou"
+    ]
+   ],
    "subst": [
     [
      "riptide",
@@ -44123,6 +44524,10 @@
     [
      "differed|past",
      "foi diferente"
+    ],
+    [
+     "differentiated|past",
+     "diferenciou"
     ]
    ],
    "subst": [
@@ -45360,6 +45765,10 @@
     [
      "rearrange",
      "reorganizar"
+    ],
+    [
+     "rearranged|past",
+     "reorganizou (arrumar) · remarcou (horário)"
     ]
    ]
   },
@@ -46006,6 +46415,10 @@
     [
      "outweigh",
      "superar"
+    ],
+    [
+     "outweighed|past",
+     "superou"
     ]
    ]
   },
@@ -46018,7 +46431,12 @@
   "pos": "a",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "absented|past",
+     "ausentou-se"
+    ]
+   ],
    "subst": [
     [
      "absence",
@@ -46140,7 +46558,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "bicycled|past",
+     "pedalou"
+    ]
+   ],
    "subst": [
     [
      "bike",
@@ -46503,7 +46926,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "whaled|past",
+     "caçou baleias"
+    ]
+   ],
    "subst": [
     [
      "whaling",
@@ -48060,7 +48488,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "gummed|past",
+     "grudou"
+    ]
+   ],
    "subst": [
     [
      "bubblegum",
@@ -48539,7 +48972,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "merchandised|past",
+     "comercializou"
+    ]
+   ],
    "subst": [
     [
      "merchant",
@@ -49091,7 +49529,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "minted|past",
+     "cunhou (moedas)"
+    ]
+   ],
    "subst": [
     [
      "peppermint",
@@ -49885,6 +50328,10 @@
      "reunir (juntar de novo)"
     ],
     [
+     "reunited|past",
+     "reuniu (juntar de novo) · reencontrou (ver de novo)"
+    ],
+    [
      "reunion",
      "reencontro"
     ]
@@ -50311,6 +50758,10 @@
     [
      "overhaul",
      "revisão (reforma geral)"
+    ],
+    [
+     "overhauled|past",
+     "revisou (reformar)"
     ]
    ]
   },
@@ -50809,7 +51260,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "antiqued|past",
+     "envelheceu"
+    ]
+   ],
    "subst": [
     [
      "antiquity",
@@ -53205,6 +53661,10 @@
     ],
     [
      "crowed|past",
+     "cantou (galo)"
+    ],
+    [
+     "crew|past",
      "cantou (galo)"
     ]
    ],
@@ -56031,7 +56491,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "sorrowed|past",
+     "lamentou"
+    ]
+   ],
    "subst": [],
    "adj": [
     [
@@ -57700,7 +58165,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "trenched|past",
+     "cavou"
+    ]
+   ],
    "subst": [],
    "adj": [
     [
@@ -59618,6 +60088,10 @@
     [
      "unveil",
      "revelar (tornar público)"
+    ],
+    [
+     "unveiled|past",
+     "revelou (tornar público) · inaugurou (estátua, placa)"
     ]
    ]
   },
@@ -59667,7 +60141,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "boozed|past",
+     "bebeu"
+    ]
+   ],
    "subst": [
     [
      "boozer",
@@ -60422,6 +60901,10 @@
     [
      "pleaded|past",
      "implorou · alegou"
+    ],
+    [
+     "pled|past",
+     "implorou (suplicar) · alegou (justificar) · declarou-se (no tribunal)"
     ]
    ],
    "subst": [
@@ -60566,6 +61049,10 @@
     [
      "dampened|past",
      "umedeceu · umedecido"
+    ],
+    [
+     "damped|past",
+     "umedeceu"
     ]
    ],
    "subst": [
@@ -60980,7 +61467,12 @@
   "pos": "a",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "wearied|past",
+     "cansou"
+    ]
+   ],
    "subst": [
     [
      "weariness",
@@ -65024,7 +65516,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "canoed|past",
+     "remou"
+    ]
+   ],
    "subst": [
     [
      "canoeing",
@@ -66461,6 +66958,10 @@
     [
      "unleash",
      "desencadear (liberar)"
+    ],
+    [
+     "unleashed|past",
+     "soltou (da coleira) · desencadeou (provocar)"
     ]
    ]
   },
@@ -67313,7 +67814,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "seamed|past",
+     "costurou"
+    ]
+   ],
    "subst": [
     [
      "seamstress",
@@ -67434,7 +67940,12 @@
   "pos": "a",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "dizzied|past",
+     "tonteou"
+    ]
+   ],
    "subst": [
     [
      "dizziness",
@@ -67851,7 +68362,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "hazed|past",
+     "embaçou"
+    ]
+   ],
    "subst": [],
    "adj": [
     [
@@ -79960,6 +80476,10 @@
     [
      "forgone|past",
      "renunciado"
+    ],
+    [
+     "foregone|past",
+     "renunciado · previsível"
     ]
    ],
    "subst": [],
@@ -88416,6 +88936,10 @@
     [
      "reiterate",
      "reiterar"
+    ],
+    [
+     "reiterated|past",
+     "reiterou"
     ]
    ]
   },
@@ -110312,7 +110836,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "cowed|past",
+     "intimidado"
+    ]
+   ],
    "subst": [
     [
      "cowboy",
@@ -110501,7 +111030,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "pearled|past",
+     "perolou"
+    ]
+   ],
    "subst": [],
    "adj": [
     [
@@ -111692,7 +112226,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "budded|past",
+     "brotou (planta)"
+    ]
+   ],
    "subst": [],
    "adj": [
     [
@@ -111841,7 +112380,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "tolled|past",
+     "dobrou"
+    ]
+   ],
    "subst": [
     [
      "tollbooth",
@@ -112289,7 +112833,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "toed|past",
+     "tocou com os pés"
+    ]
+   ],
    "subst": [
     [
      "toenail",
@@ -112482,7 +113031,12 @@
   "pos": "a",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "intimated|past",
+     "insinuou"
+    ]
+   ],
    "subst": [
     [
      "intimacy",
@@ -112985,7 +113539,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "ranched|past",
+     "pastoreou"
+    ]
+   ],
    "subst": [
     [
      "rancher",
@@ -113055,7 +113614,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "cannoned|past",
+     "colidiu"
+    ]
+   ],
    "subst": [
     [
      "cannonball",
@@ -113380,7 +113944,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "thumbed|past",
+     "folheou"
+    ]
+   ],
    "subst": [
     [
      "thumbnail",
@@ -114116,7 +114685,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "jawed|past",
+     "tagarelou"
+    ]
+   ],
    "subst": [
     [
      "jawline",
@@ -114474,7 +115048,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "pillowed|past",
+     "apoiou"
+    ]
+   ],
    "subst": [
     [
      "pillowcase",
@@ -115341,7 +115920,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "gingered|past",
+     "apimentou"
+    ]
+   ],
    "subst": [
     [
      "gingerbread",
@@ -115866,7 +116450,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "chorused|past",
+     "cantou em coro"
+    ]
+   ],
    "subst": [],
    "adj": [
     [
@@ -116958,6 +117547,10 @@
     [
      "diagrammed|past",
      "diagramou"
+    ],
+    [
+     "diagramed|past",
+     "diagramou"
     ]
    ],
    "subst": [],
@@ -117203,7 +117796,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "goosed|past",
+     "cutucou"
+    ]
+   ],
    "subst": [
     [
      "geese",
@@ -119115,7 +119713,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "gored|past",
+     "feriu"
+    ]
+   ],
    "subst": [],
    "adj": [
     [
@@ -120807,7 +121410,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "scarfed|past",
+     "devorou"
+    ]
+   ],
    "subst": [
     [
      "scarves",
@@ -121160,6 +121768,10 @@
     [
      "parcelled|past",
      "embrulhou · embrulhado"
+    ],
+    [
+     "parceled|past",
+     "embrulhou"
     ]
    ],
    "subst": [],
@@ -121591,6 +122203,10 @@
     [
      "duelled|past",
      "duelou"
+    ],
+    [
+     "dueled|past",
+     "duelou (disputar)"
     ]
    ],
    "subst": [],
@@ -121839,6 +122455,10 @@
     [
      "pedalled|past",
      "pedalou"
+    ],
+    [
+     "pedaled|past",
+     "pedalou (bicicleta)"
     ]
    ],
    "subst": [],
@@ -123430,7 +124050,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "lumbered|past",
+     "andou pesadamente (passos lentos)"
+    ]
+   ],
    "subst": [
     [
      "lumberjack",
@@ -125176,7 +125801,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "robed|past",
+     "vestido de toga"
+    ]
+   ],
    "subst": [
     [
      "bathrobe",
@@ -125549,7 +126179,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "hived|past",
+     "agrupou"
+    ]
+   ],
    "subst": [
     [
      "beehive",
@@ -126353,6 +126988,10 @@
     [
      "funnelled|past",
      "canalizou · canalizado"
+    ],
+    [
+     "funneled|past",
+     "canalizou (direcionar)"
     ]
    ],
    "subst": [],
@@ -129413,7 +130052,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "humped|past",
+     "carregou"
+    ]
+   ],
    "subst": [
     [
      "humpback",
@@ -134873,7 +135517,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "plumed|past",
+     "emplumado"
+    ]
+   ],
    "subst": [
     [
      "plumage",
@@ -136120,7 +136769,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "allured|past",
+     "atraiu"
+    ]
+   ],
    "subst": [],
    "adj": [
     [
@@ -139082,7 +139736,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "sledged|past",
+     "andou de trenó (neve)"
+    ]
+   ],
    "subst": [
     [
      "sledgehammer",
@@ -140642,7 +141301,12 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "scaffolded|past",
+     "escorou"
+    ]
+   ],
    "subst": [
     [
      "scaffolding",
@@ -143243,6 +143907,10 @@
     [
      "chiseled|past",
      "cinzelou · cinzelado"
+    ],
+    [
+     "chiselled|past",
+     "marcado · cinzelou (esculpir)"
     ]
    ],
    "subst": [],
@@ -184653,5 +185321,4741 @@
    "pref": []
   },
   "notes": "homograph of a past form: own family"
+ },
+ {
+  "id": 9007,
+  "head": "understand",
+  "pt": "entender",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "understood|past",
+     "entendeu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9008,
+  "head": "position",
+  "pt": "posição (lugar)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "positioned|past",
+     "posicionou (colocar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9009,
+  "head": "forward",
+  "pt": "para frente (direção)",
+  "pos": "d",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "forwarded|past",
+     "encaminhou (mensagem)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9010,
+  "head": "welcome",
+  "pt": "bem-vindo (saudação)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "welcomed|past",
+     "recebeu (acolher)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9011,
+  "head": "subject",
+  "pt": "assunto (ˈsʌbdʒekt)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "subjected|past",
+     "submeteu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9012,
+  "head": "trip",
+  "pt": "viagem (passeio)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tripped|past",
+     "tropeçou (quase cair)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9013,
+  "head": "peak",
+  "pt": "pico (montanha)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "peaked|past",
+     "atingiu o pico (chegar ao máximo)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9014,
+  "head": "witness",
+  "pt": "testemunha (pessoa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "witnessed|past",
+     "presenciou (ver acontecer)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9015,
+  "head": "shower",
+  "pt": "chuveiro (aparelho)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "showered|past",
+     "tomou banho (verbo)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9016,
+  "head": "rear",
+  "pt": "traseiro (de trás)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "reared|past",
+     "criou (filhos, animais)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9017,
+  "head": "tail",
+  "pt": "rabo (animal)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tailed|past",
+     "seguiu (vigiar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9018,
+  "head": "patent",
+  "pt": "patente (invenção)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "patented|past",
+     "patenteou (registrar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9019,
+  "head": "premiere",
+  "pt": "estreia (filme)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "premiered|past",
+     "estreou (lançar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9020,
+  "head": "crop",
+  "pt": "colheita (safra)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "cropped|past",
+     "cortou (foto)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9021,
+  "head": "soup",
+  "pt": "sopa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "souped|past",
+     "turbinou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9022,
+  "head": "buffalo",
+  "pt": "búfalo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "buffaloed|past",
+     "intimidou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9023,
+  "head": "inventory",
+  "pt": "inventário (lista)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "inventoried|past",
+     "inventariou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9024,
+  "head": "helicopter",
+  "pt": "helicóptero",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "helicoptered|past",
+     "transportou de helicóptero"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9025,
+  "head": "ham",
+  "pt": "presunto",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hammed|past",
+     "exagerou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9026,
+  "head": "interface",
+  "pt": "interface",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "interfaced|past",
+     "interagiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9027,
+  "head": "potter",
+  "pt": "oleiro",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pottered|past",
+     "vagueou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9028,
+  "head": "array",
+  "pt": "conjunto (grupo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "arrayed|past",
+     "dispôs"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9029,
+  "head": "pine",
+  "pt": "pinheiro (árvore)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pined|past",
+     "sentiu saudade (de alguém, de algo)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9030,
+  "head": "tender",
+  "pt": "macio (carne)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tendered|past",
+     "apresentou (demissão)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9031,
+  "head": "bucket",
+  "pt": "balde",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bucketed|past",
+     "choveu forte"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9032,
+  "head": "compact",
+  "pt": "compacto",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "compacted|past",
+     "compactado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9033,
+  "head": "hull",
+  "pt": "casco",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hulled|past",
+     "descascou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9034,
+  "head": "rope",
+  "pt": "corda",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "roped|past",
+     "amarrou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9035,
+  "head": "foul",
+  "pt": "sujo (nojento)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "fouled|past",
+     "cometeu falta (esporte)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9036,
+  "head": "tent",
+  "pt": "barraca",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tented|past",
+     "acampou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9037,
+  "head": "collar",
+  "pt": "colarinho (camisa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "collared|past",
+     "com colarinho"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9038,
+  "head": "ladder",
+  "pt": "escada (de mão)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "laddered|past",
+     "desfiado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9039,
+  "head": "pill",
+  "pt": "pílula",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pilled|past",
+     "fez bolinha"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9040,
+  "head": "badge",
+  "pt": "crachá (identificação)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "badged|past",
+     "distinguiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9041,
+  "head": "sheer",
+  "pt": "puro (total)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "sheered|past",
+     "desviou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9042,
+  "head": "chin",
+  "pt": "queixo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chinned|past",
+     "fez barra"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9043,
+  "head": "flour",
+  "pt": "farinha",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "floured|past",
+     "enfarinhado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9044,
+  "head": "jerk",
+  "pt": "idiota (pessoa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "jerked|past",
+     "puxou (com força)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9045,
+  "head": "hollow",
+  "pt": "oco (por dentro)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hollowed|past",
+     "escavou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9046,
+  "head": "lame",
+  "pt": "manco (que manca)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "lamed|past",
+     "aleijou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9047,
+  "head": "quarterback",
+  "pt": "quarterback",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "quarterbacked|past",
+     "liderou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9048,
+  "head": "cement",
+  "pt": "cimento (material)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "cemented|past",
+     "cimentou (obra) · consolidou (fortalecer)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9049,
+  "head": "prep",
+  "pt": "preparação (preparo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "prepped|past",
+     "preparou (aprontar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9050,
+  "head": "clown",
+  "pt": "palhaço",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "clowned|past",
+     "fez palhaçada"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9051,
+  "head": "jar",
+  "pt": "pote",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "jarred|past",
+     "chocou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9052,
+  "head": "compliment",
+  "pt": "elogio (comentário)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "complimented|past",
+     "elogiou (fazer elogio)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9053,
+  "head": "leverage",
+  "pt": "alavancagem (finanças)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "leveraged|past",
+     "alavancou (aproveitar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9054,
+  "head": "repeal",
+  "pt": "revogar (anular)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "repealed|past",
+     "revogou (anular)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9055,
+  "head": "curtain",
+  "pt": "cortina",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "curtained|past",
+     "com cortinas"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9056,
+  "head": "lime",
+  "pt": "limão (fruta)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "limed|past",
+     "caiou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9057,
+  "head": "relay",
+  "pt": "revezamento (corrida)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "relaid|past",
+     "recolocou"
+    ],
+    [
+     "relayed|past",
+     "retransmitiu (passar adiante)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9058,
+  "head": "whore",
+  "pt": "puta",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "whored|past",
+     "prostituiu-se"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9059,
+  "head": "swan",
+  "pt": "cisne",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "swanned|past",
+     "vagueou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9060,
+  "head": "discourse",
+  "pt": "discurso",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "discoursed|past",
+     "discursou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9061,
+  "head": "ramp",
+  "pt": "rampa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "ramped|past",
+     "aumentou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9062,
+  "head": "reef",
+  "pt": "recife",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "reefed|past",
+     "rizou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9063,
+  "head": "slate",
+  "pt": "ardósia (pedra)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "slated|past",
+     "programou (agendar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9064,
+  "head": "hawk",
+  "pt": "falcão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hawked|past",
+     "vendeu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9065,
+  "head": "rehab",
+  "pt": "reabilitação",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rehabbed|past",
+     "reabilitou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9066,
+  "head": "buffer",
+  "pt": "amortecedor",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "buffered|past",
+     "amorteceu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9067,
+  "head": "mold",
+  "pt": "forma",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "molded|past",
+     "moldou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9068,
+  "head": "peach",
+  "pt": "pêssego",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "peached|past",
+     "delatou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9069,
+  "head": "crab",
+  "pt": "caranguejo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "crabbed|past",
+     "reclamou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9070,
+  "head": "dice",
+  "pt": "plural de die",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "diced|past",
+     "cortou em cubos · em cubos"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9071,
+  "head": "queer",
+  "pt": "estranho (esquisito)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "queered|past",
+     "estragou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9072,
+  "head": "mesh",
+  "pt": "malha (rede)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "meshed|past",
+     "combinou (harmonizar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9073,
+  "head": "brook",
+  "pt": "riacho",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "brooked|past",
+     "tolerou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9074,
+  "head": "compass",
+  "pt": "bússola (direção)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "compassed|past",
+     "cercou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9075,
+  "head": "razor",
+  "pt": "barbeador (aparelho)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "razored|past",
+     "barbeou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9076,
+  "head": "convoy",
+  "pt": "comboio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "convoyed|past",
+     "escoltou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9077,
+  "head": "fin",
+  "pt": "barbatana",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "finned|past",
+     "pôs barbatanas"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9078,
+  "head": "gravel",
+  "pt": "cascalho",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "graveled|past",
+     "cobriu de cascalho"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9079,
+  "head": "shin",
+  "pt": "canela (perna)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "shinned|past",
+     "escalou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9080,
+  "head": "squirrel",
+  "pt": "esquilo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "squirreled|past",
+     "guardou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9081,
+  "head": "gin",
+  "pt": "gim",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "ginned|past",
+     "descaroçou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9082,
+  "head": "honeymoon",
+  "pt": "lua de mel (viagem)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "honeymooned|past",
+     "passou a lua de mel (viajar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9083,
+  "head": "bunker",
+  "pt": "abrigo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bunkered|past",
+     "entrincheirou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9084,
+  "head": "garrison",
+  "pt": "guarnição",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "garrisoned|past",
+     "guarneceu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9085,
+  "head": "hare",
+  "pt": "lebre",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hared|past",
+     "correu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9086,
+  "head": "rouge",
+  "pt": "ruge",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rouged|past",
+     "maquiou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9087,
+  "head": "chord",
+  "pt": "acorde",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chorded|past",
+     "harmonizou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9088,
+  "head": "graffiti",
+  "pt": "grafite (arte)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "graffitied|past",
+     "pichado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9089,
+  "head": "obsolete",
+  "pt": "obsoleto",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "obsoleted|past",
+     "tornou obsoleto"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9090,
+  "head": "posture",
+  "pt": "postura",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "postured|past",
+     "posou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9091,
+  "head": "salvage",
+  "pt": "salvar (recuperar)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "salvaged|past",
+     "salvou (recuperar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9092,
+  "head": "chunk",
+  "pt": "pedaço",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chunked|past",
+     "cortou em pedaços"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9093,
+  "head": "cozy",
+  "pt": "aconchegante",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "cozied|past",
+     "aconchegou-se"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9094,
+  "head": "flank",
+  "pt": "flanco (lado)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "flanked|past",
+     "ladeou (ficar ao lado)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9095,
+  "head": "lever",
+  "pt": "alavanca",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "levered|past",
+     "ergueu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9096,
+  "head": "wig",
+  "pt": "peruca",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "wigged|past",
+     "surtou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9097,
+  "head": "amnesty",
+  "pt": "anistia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "amnestied|past",
+     "anistiou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9098,
+  "head": "bale",
+  "pt": "fardo (de feno)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "baled|past",
+     "enfardou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9099,
+  "head": "gazette",
+  "pt": "gazeta",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "gazetted|past",
+     "publicou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9100,
+  "head": "hymn",
+  "pt": "hino",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hymned|past",
+     "cantou hinos"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9101,
+  "head": "sock",
+  "pt": "meia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "socked|past",
+     "socou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9102,
+  "head": "stint",
+  "pt": "período",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "stinted|past",
+     "economizou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9103,
+  "head": "hale",
+  "pt": "robusto",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "haled|past",
+     "arrastou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9104,
+  "head": "buff",
+  "pt": "fã (de um assunto)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "buffed|past",
+     "poliu (dar brilho)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9105,
+  "head": "caucus",
+  "pt": "reunião partidária (encontro)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "caucused|past",
+     "reuniu-se"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9106,
+  "head": "clad",
+  "pt": "passado de clad",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "clad|past",
+     "vestido · revestido"
+    ],
+    [
+     "cladded|past",
+     "revestiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9107,
+  "head": "tango",
+  "pt": "tango",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tangoed|past",
+     "dançou tango"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9108,
+  "head": "autopsy",
+  "pt": "autópsia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "autopsied|past",
+     "fez autópsia"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9109,
+  "head": "cashier",
+  "pt": "caixa (atendente)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "cashiered|past",
+     "expulsou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9110,
+  "head": "batter",
+  "pt": "massa (culinária)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "battered|past",
+     "espancou (bater) · surrado · maltratado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9111,
+  "head": "boogie",
+  "pt": "dançar (animado)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "boogied|past",
+     "dançou (animado)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9112,
+  "head": "kite",
+  "pt": "pipa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "kited|past",
+     "empinou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9113,
+  "head": "buffet",
+  "pt": "bufê",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "buffeted|past",
+     "golpeou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9114,
+  "head": "hoax",
+  "pt": "farsa (mentira)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hoaxed|past",
+     "enganou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9115,
+  "head": "bleach",
+  "pt": "alvejante (produto)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bleached|past",
+     "clareou (descolorir) · descolorido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9116,
+  "head": "loft",
+  "pt": "sótão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "lofted|past",
+     "lançou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9117,
+  "head": "barge",
+  "pt": "barcaça",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "barged|past",
+     "empurrou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9118,
+  "head": "loaf",
+  "pt": "pão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "loafed|past",
+     "vadiou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9119,
+  "head": "tariff",
+  "pt": "tarifa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tariffed|past",
+     "tarifou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9120,
+  "head": "trance",
+  "pt": "transe",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tranced|past",
+     "enlevou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9121,
+  "head": "ape",
+  "pt": "macaco",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "aped|past",
+     "imitou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9122,
+  "head": "keynote",
+  "pt": "palestra principal",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "keynoted|past",
+     "discursou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9123,
+  "head": "punt",
+  "pt": "chute (bola)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "punted|past",
+     "chutou (bola) · apostou (dinheiro)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9124,
+  "head": "sublime",
+  "pt": "sublime",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "sublimed|past",
+     "sublimou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9125,
+  "head": "slit",
+  "pt": "passado de slit",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "slit|past",
+     "cortou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9126,
+  "head": "taboo",
+  "pt": "tabu",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tabooed|past",
+     "proibiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9127,
+  "head": "garland",
+  "pt": "grinalda (na cabeça)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "garlanded|past",
+     "coroou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9128,
+  "head": "plank",
+  "pt": "tábua (de madeira)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "planked|past",
+     "pranchou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9129,
+  "head": "plight",
+  "pt": "situação difícil",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "plighted|past",
+     "prometeu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9130,
+  "head": "raft",
+  "pt": "jangada (de madeira)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rafted|past",
+     "flutuou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9131,
+  "head": "riddle",
+  "pt": "charada",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "riddled|past",
+     "cheio de"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9132,
+  "head": "wager",
+  "pt": "aposta (dinheiro em jogo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "wagered|past",
+     "apostou (arriscar dinheiro)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9133,
+  "head": "override",
+  "pt": "anular (decisão)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "overrode|past",
+     "anulou (decisão) · substituiu (configuração) · prevaleceu (ter prioridade)"
+    ],
+    [
+     "overridden|past",
+     "anulado (decisão) · substituído (configuração)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9134,
+  "head": "rampage",
+  "pt": "fúria (destruição)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rampaged|past",
+     "devastou (sair destruindo)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9135,
+  "head": "eff",
+  "pt": "foder",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "effed|past",
+     "xingou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9136,
+  "head": "gutter",
+  "pt": "sarjeta (rua)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "guttered|past",
+     "gotejou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9137,
+  "head": "slime",
+  "pt": "gosma (substância viscosa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "slimed|past",
+     "lambuzou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9138,
+  "head": "discard",
+  "pt": "descartar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "discarded|past",
+     "descartou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9139,
+  "head": "hallmark",
+  "pt": "marca registrada (característica)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hallmarked|past",
+     "carimbou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9140,
+  "head": "retard",
+  "pt": "retardar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "retarded|past",
+     "retardou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9141,
+  "head": "overrun",
+  "pt": "passado de overrun",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "overrun|past",
+     "invadido"
+    ],
+    [
+     "overran|past",
+     "invadiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9142,
+  "head": "pasture",
+  "pt": "pasto",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pastured|past",
+     "pastou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9143,
+  "head": "suction",
+  "pt": "sucção",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "suctioned|past",
+     "sugou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9144,
+  "head": "moor",
+  "pt": "charneca (terreno)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "moored|past",
+     "atracou (barco)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9145,
+  "head": "pancake",
+  "pt": "panqueca",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pancaked|past",
+     "achatou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9146,
+  "head": "pip",
+  "pt": "semente",
+  "pos": "d",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pipped|past",
+     "venceu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9147,
+  "head": "tat",
+  "pt": "tatuagem (informal)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tatted|past",
+     "fez renda"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9148,
+  "head": "slew",
+  "pt": "passado de slay",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "slewed|past",
+     "girou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9149,
+  "head": "ante",
+  "pt": "aposta inicial",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "anted|past",
+     "apostou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9150,
+  "head": "dole",
+  "pt": "seguro-desemprego",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "doled|past",
+     "distribuiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9151,
+  "head": "optimize",
+  "pt": "otimizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "optimized|past",
+     "otimizou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9152,
+  "head": "spade",
+  "pt": "pá (ferramenta)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "spaded|past",
+     "cavou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9153,
+  "head": "fag",
+  "pt": "cigarro",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "fagged|past",
+     "cansou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9154,
+  "head": "rendezvous",
+  "pt": "encontro (marcado)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rendezvoused|past",
+     "encontrou-se (combinar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9155,
+  "head": "rebate",
+  "pt": "reembolso",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rebated|past",
+     "abateu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9156,
+  "head": "incur",
+  "pt": "incorrer em",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "incurred|past",
+     "incorreu em"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9157,
+  "head": "jug",
+  "pt": "jarra",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "jugged|past",
+     "cozinhou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9158,
+  "head": "meow",
+  "pt": "som que um gato faz",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "meowed|past",
+     "miou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9159,
+  "head": "occult",
+  "pt": "oculto (sobrenatural)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "occulted|past",
+     "ocultou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9160,
+  "head": "degrade",
+  "pt": "degradar (deteriorar)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "degraded|past",
+     "degradou (deteriorar) · rebaixou (humilhar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9161,
+  "head": "forearm",
+  "pt": "antebraço",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "forearmed|past",
+     "preveniu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9162,
+  "head": "pore",
+  "pt": "poro",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pored|past",
+     "examinou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9163,
+  "head": "squire",
+  "pt": "escudeiro",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "squired|past",
+     "acompanhou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9164,
+  "head": "tinker",
+  "pt": "mexer (tentar consertar)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tinkered|past",
+     "mexeu (tentar consertar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9165,
+  "head": "excise",
+  "pt": "imposto (ˈeksaɪz)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "excised|past",
+     "extirpou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9166,
+  "head": "foreground",
+  "pt": "primeiro plano",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "foregrounded|past",
+     "destacou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9167,
+  "head": "puddle",
+  "pt": "poça",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "puddled|past",
+     "empoçou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9168,
+  "head": "sod",
+  "pt": "grama (em placas)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "sodded|past",
+     "gramou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9169,
+  "head": "pollard",
+  "pt": "podar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pollarded|past",
+     "podou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9170,
+  "head": "signify",
+  "pt": "querer dizer",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "signified|past",
+     "quis dizer"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9171,
+  "head": "entail",
+  "pt": "implicar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "entailed|past",
+     "implicou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9172,
+  "head": "fend",
+  "pt": "virar-se (se cuidar sozinho)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "fended|past",
+     "virou-se (se cuidar sozinho)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9173,
+  "head": "palsy",
+  "pt": "paralisia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "palsied|past",
+     "paralisou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9174,
+  "head": "perk",
+  "pt": "benefício",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "perked|past",
+     "animou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9175,
+  "head": "slag",
+  "pt": "escória",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "slagged|past",
+     "escorificou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9176,
+  "head": "swag",
+  "pt": "brinde (de evento)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "swagged|past",
+     "balançou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9177,
+  "head": "carp",
+  "pt": "carpa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "carped|past",
+     "reclamou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9178,
+  "head": "beggar",
+  "pt": "mendigo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "beggared|past",
+     "empobreceu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9179,
+  "head": "footnote",
+  "pt": "nota de rodapé",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "footnoted|past",
+     "anotou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9180,
+  "head": "shroud",
+  "pt": "mortalha (pano)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "shrouded|past",
+     "envolveu (cobrir) · envolto"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9181,
+  "head": "valet",
+  "pt": "manobrista (estacionamento)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "valeted|past",
+     "estacionou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9182,
+  "head": "probate",
+  "pt": "inventário (herança)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "probated|past",
+     "homologou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9183,
+  "head": "tot",
+  "pt": "criancinha",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "totted|past",
+     "somou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9184,
+  "head": "bayonet",
+  "pt": "baioneta",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bayoneted|past",
+     "apunhalou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9185,
+  "head": "misunderstand",
+  "pt": "entender mal",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "misunderstood|past",
+     "entendeu mal · incompreendido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9186,
+  "head": "ply",
+  "pt": "camada (folha)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "plied|past",
+     "percorreu (rota)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9187,
+  "head": "cipher",
+  "pt": "cifra (código)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "ciphered|past",
+     "cifrou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9188,
+  "head": "surcharge",
+  "pt": "taxa extra",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "surcharged|past",
+     "sobretaxou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9189,
+  "head": "yak",
+  "pt": "iaque (animal)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "yakked|past",
+     "tagarelou (falar muito)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9190,
+  "head": "flurry",
+  "pt": "rajada (de neve)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "flurried|past",
+     "agitou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9191,
+  "head": "whisk",
+  "pt": "batedor (de cozinha)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "whisked|past",
+     "bateu (ovos, creme)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9192,
+  "head": "burlesque",
+  "pt": "burlesco (estilo cômico)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "burlesqued|past",
+     "parodiou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9193,
+  "head": "fob",
+  "pt": "chaveiro",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "fobbed|past",
+     "impingiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9194,
+  "head": "haw",
+  "pt": "fruto de um espinheiro",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hawed|past",
+     "hesitou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9195,
+  "head": "hemorrhage",
+  "pt": "hemorragia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hemorrhaged|past",
+     "sangrou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9196,
+  "head": "jig",
+  "pt": "giga (dança)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "jigged|past",
+     "dançou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9197,
+  "head": "rook",
+  "pt": "torre (xadrez)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rooked|past",
+     "trapaceou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9198,
+  "head": "undercut",
+  "pt": "passado de undercut",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "undercut|past",
+     "minou · vendeu mais barato"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9199,
+  "head": "beset",
+  "pt": "passado de beset",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "beset|past",
+     "assolou · assolado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9200,
+  "head": "harrow",
+  "pt": "gradar (terra)",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "harrowed|past",
+     "gradou (terra)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9201,
+  "head": "jive",
+  "pt": "papo furado (conversa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "jived|past",
+     "dançou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9202,
+  "head": "scribe",
+  "pt": "escriba",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "scribed|past",
+     "escreveu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9203,
+  "head": "brine",
+  "pt": "salmoura",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "brined|past",
+     "em salmoura"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9204,
+  "head": "shank",
+  "pt": "canela (perna)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "shanked|past",
+     "chutou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9205,
+  "head": "telecast",
+  "pt": "passado de telecast",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "telecast|past",
+     "transmitiu · transmitido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9206,
+  "head": "skirmish",
+  "pt": "escaramuça",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "skirmished|past",
+     "escaramuçou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9207,
+  "head": "slough",
+  "pt": "pântano (brejo)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "sloughed|past",
+     "descamou (soltar a pele)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9208,
+  "head": "overcast",
+  "pt": "passado de overcast",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "overcast|past",
+     "nublado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9209,
+  "head": "toil",
+  "pt": "labuta (trabalho duro)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "toiled|past",
+     "labutou (trabalhar duro)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9210,
+  "head": "shag",
+  "pt": "carpete felpudo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "shagged|past",
+     "enrolou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9211,
+  "head": "skew",
+  "pt": "distorcer",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "skewed|past",
+     "distorceu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9212,
+  "head": "xerox",
+  "pt": "xerox",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "xeroxed|past",
+     "fotocopiou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9213,
+  "head": "bugger",
+  "pt": "droga (exclamação)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "buggered|past",
+     "quebrado · exausto"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9214,
+  "head": "disarray",
+  "pt": "desordem",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "disarrayed|past",
+     "desordenou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9215,
+  "head": "misread",
+  "pt": "passado de misread",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "misread|past",
+     "leu mal · lido mal"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9216,
+  "head": "preset",
+  "pt": "passado de preset",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "preset|past",
+     "predefinido · predefinição · predefiniu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9217,
+  "head": "recast",
+  "pt": "passado de recast",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "recast|past",
+     "reformulou · escalou outro ator"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9218,
+  "head": "synthesize",
+  "pt": "sintetizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "synthesized|past",
+     "sintetizou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9219,
+  "head": "pall",
+  "pt": "manto (de fumaça, tristeza)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "palled|past",
+     "perdeu a graça (cansar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9220,
+  "head": "partition",
+  "pt": "divisória (parede)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "partitioned|past",
+     "dividiu (separar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9221,
+  "head": "nickname",
+  "pt": "apelido (nome carinhoso)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "nicknamed|past",
+     "apelidou (dar apelido)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9222,
+  "head": "waterproof",
+  "pt": "à prova d'água",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "waterproofed|past",
+     "impermeabilizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9223,
+  "head": "format",
+  "pt": "formato (forma)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "formatted|past",
+     "formatou (computador)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9224,
+  "head": "bankrupt",
+  "pt": "falido (sem dinheiro)",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bankrupted|past",
+     "levou à falência (arruinar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9225,
+  "head": "pressure",
+  "pt": "pressão (força, cobrança)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pressured|past",
+     "pressionou (forçar alguém)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9226,
+  "head": "shipwreck",
+  "pt": "naufrágio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "shipwrecked|past",
+     "náufrago"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9227,
+  "head": "engineer",
+  "pt": "engenheiro (profissão)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "engineered|past",
+     "projetou (criar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9228,
+  "head": "counter",
+  "pt": "balcão (bancada)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "countered|past",
+     "rebateu (argumento)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9229,
+  "head": "shutter",
+  "pt": "veneziana (janela)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "shuttered|past",
+     "fechado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9230,
+  "head": "package",
+  "pt": "pacote (embrulho)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "packaged|past",
+     "embalou (empacotar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9231,
+  "head": "microwave",
+  "pt": "micro-ondas (aparelho)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "microwaved|past",
+     "esquentou no micro-ondas (comida)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9232,
+  "head": "referee",
+  "pt": "árbitro (esporte)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "refereed|past",
+     "apitou (arbitrar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9233,
+  "head": "reference",
+  "pt": "referência (fonte)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "referenced|past",
+     "referenciou (citar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9234,
+  "head": "silence",
+  "pt": "silêncio (falta de som)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "silenced|past",
+     "silenciou (calar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9235,
+  "head": "transition",
+  "pt": "transição (mudança)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "transitioned|past",
+     "fez a transição (mudar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9236,
+  "head": "distance",
+  "pt": "distância (espaço)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "distanced|past",
+     "distanciou-se (afastar-se)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9237,
+  "head": "volunteer",
+  "pt": "voluntário (pessoa)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "volunteered|past",
+     "voluntariou-se (trabalho voluntário) · ofereceu-se (para ajudar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9238,
+  "head": "evidence",
+  "pt": "prova (evidência)",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "evidenced|past",
+     "evidenciou (demonstrar)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9239,
+  "head": "zipper",
+  "pt": "zíper",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "zippered|past",
+     "com zíper"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9240,
+  "head": "reverence",
+  "pt": "reverência",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "reverenced|past",
+     "reverenciou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9241,
+  "head": "muddy",
+  "pt": "lamacento",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "muddied|past",
+     "enlameado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
+ },
+ {
+  "id": 9242,
+  "head": "warehouse",
+  "pt": "armazém",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "warehoused|past",
+     "armazenou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "auto: base + its past (orphan past in the list)"
  }
 ]

@@ -721,6 +721,7 @@ berthing
 berths
 beseeches
 beseeching
+beset
 besieges
 besieging
 besmirches
@@ -1335,6 +1336,7 @@ civilises
 civilising
 clacking
 clacks
+clad
 claiming
 claims
 clambering
@@ -5112,6 +5114,7 @@ miserly
 misinformation
 mislaying
 mislays
+misread
 misses
 missing
 misting
@@ -5446,6 +5449,7 @@ outdoing
 outrun
 overacting
 overacts
+overcast
 overdoes
 overdoing
 overdubbing
@@ -5460,6 +5464,7 @@ overlies
 overlying
 overpaying
 overpays
+overrun
 overseeing
 oversees
 overtaxes
@@ -5905,6 +5910,7 @@ presenting
 presents_v
 preserves
 preserving
+preset
 presides
 presiding
 presses
@@ -6262,6 +6268,7 @@ recanting
 recants
 recapitulates
 recapitulating
+recast
 receives
 receiving
 rechargeable
@@ -7279,6 +7286,7 @@ sleeping
 sleeps
 sleepwalking
 sleepwalks
+slew
 slices
 slicing
 slicking
@@ -7293,6 +7301,7 @@ slinking
 slinks
 slipping
 slips
+slit
 slithering
 slithers
 slivering
@@ -8108,6 +8117,7 @@ teems
 tees
 teetering
 teeters
+telecast
 telegraphing
 telegraphs
 teleporting
@@ -8466,6 +8476,7 @@ undaunted
 undecided
 undefined
 undemocratic
+undercut
 undergoes
 undergoing
 underlies
