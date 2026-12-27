@@ -198,3 +198,6 @@ Para cada palavra, antes das outras regras:
 - Cada palavra listada é decidida por dois revisores (e um juiz quando discordam): troca para a forma de mesma raiz quando ela existe com o mesmo sentido e é usada de verdade (sure = certo → unsure = incerto); mantém quando a palavra diferente é a certa (light = luz, lighter = isqueiro).
 - As palavras mantidas ficam em tools/harmony_ok.txt; a checagem só volta a avisar sobre palavras novas ou mudadas.
 - Roda em toda rodada de revisão e de famílias. Os revisores recebem as palavras apontadas da rodada e decidem cada uma.
+
+## Forma do verbo que também é adjetivo ou substantivo
+Uma forma do verbo que, na lista, tem outra classe (trying = difícil, adjetivo; working = de trabalho; left = esquerda) também aparece na família, no grupo da sua classe e com o sentido principal. Assim a cor da palavra no card sempre tem um grupo da mesma cor embaixo. O build_families.py faz isso sozinho a cada rodada, só para as palavras já revisadas.

@@ -168,6 +168,38 @@ def _align_conj(word, pt, head):
         c = _verb_ctx(_bare(v), hs)
         out_parts.append(f"{_bare(v)} {c}" if c else v)
     return " · ".join(out_parts)
+# A member word whose own class in the list differs from its group (trying = difícil is an adjective,
+# but sits only in Verbo as tentando) also shows in the group of its class, with its main meaning,
+# so the card's colour always has a matching group below it. Reviewed words only (the list wins).
+try:
+    _pos = json.load(open(os.path.join(repo, "data", "game", "pos.json")))
+except Exception:
+    _pos = {}
+_PG = {"s": "subst", "a": "adj", "d": "adv"}
+# The class table is wrong for a few words: right group here, or None to leave the word where it is.
+_FIXG = {"rolling": "adj", "hanging": "adj", "exhausting": "adj", "excited": "adj", "stray": "adj", "numb": "adj",
+         "blessed": None, "smack": None, "mainline": None, "shilling": None, "pants": None}
+_added = 0
+for fam in out:
+    have = {(g, str(w[0]).lower()) for g, ws in fam["g"] for w in ws}
+    words = {str(w[0]) for g, ws in fam["g"] if g == "conj" for w in ws}   # verb forms only (trying, pleased, left)
+    for w in sorted(words):
+        lw = w.lower()
+        g = _FIXG.get(lw, _PG.get(_pos.get(lw)))
+        lab = _lab.get(w) or _lab.get(lw)
+        if not g or not lab or lab.startswith("passado de ") or (g, lw) in have:
+            continue
+        if lw == fam["h"].lower() and {"s": "subst", "a": "adj", "d": "adv"}.get(fam["pos"]) == g:
+            continue   # the title word in its own class: the card adds it
+        main = lab.split(" · ")[0].strip()
+        grp = next((x for x in fam["g"] if x[0] == g), None)
+        if grp is None:
+            grp = [g, []]
+            at = next((i for i, x in enumerate(fam["g"]) if GROUPS.index(x[0]) > GROUPS.index(g)), len(fam["g"]))
+            fam["g"].insert(at, grp)
+        grp[1].append([w, main, audio(w, main, needed)])
+        have.add((g, lw)); _added += 1
+print("members added to the group of their own class", _added)
 _aligned = 0
 for fam in out:
     new = _align(fam["h"], fam["pt"]); _aligned += new != fam["pt"]; fam["pt"] = new
