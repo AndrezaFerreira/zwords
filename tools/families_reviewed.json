@@ -80710,7 +80710,7 @@
   "id": 2199,
   "head": "profane",
   "pt": "profano",
-  "pos": "a",
+  "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
@@ -80732,6 +80732,10 @@
     ]
    ],
    "subst": [
+    [
+     "profane",
+     "obsceno (linguagem)"
+    ],
     [
      "profanity",
      "palavrão"
@@ -80847,7 +80851,12 @@
      "provocou · provocado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "taunt",
+     "provocação (insulto)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -143370,16 +143379,21 @@
    ],
    "pref": []
   },
-  "notes": "added incremental (new) and incrementally (in list)"
+  "notes": "added incremental (new) and incrementally (in list)",
+  "sub": "incrementar (aumentar)"
  },
  {
   "id": 4759,
   "head": "prune",
-  "pt": "podar",
-  "pos": "v",
+  "pt": "ameixa seca",
+  "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
+    [
+     "prune",
+     "podar"
+    ],
     [
      "prunes|s",
      "poda"
@@ -143403,7 +143417,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "head re-centred on the verb prune (podar), which pruned belongs to; added pruning"
+  "notes": "head re-centred on the verb prune (podar), which pruned belongs to; added pruning",
+  "sub": "podar (plantas)"
  },
  {
   "id": 4760,
@@ -143435,7 +143450,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "retomar (papel)"
  },
  {
   "id": 4761,
@@ -143458,7 +143474,12 @@
      "amarrou · amarrado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "tether",
+     "corda (de amarrar)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -143562,7 +143583,12 @@
      "eliminou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "zap",
+     "zapear (mudar de canal)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
