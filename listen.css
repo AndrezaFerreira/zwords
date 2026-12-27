@@ -2513,3 +2513,26 @@ button {
 @media (prefers-color-scheme: dark) { .ear-lines .line.current .en-word.fw-other { color: #a6a2ae; } }
 /* A word being studied keeps its class colour on the card; only the underline marks it. */
 .ear-lines .line.current .en-word .w.saved { color: inherit; }
+
+/* Tiny previous/next arrows beside the swipe hint, under the card. */
+.ear-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.ear-mini {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: -4px 0;          /* taller tap area without making the hint line taller */
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.ear-mini:active { background: var(--surface-2); }
