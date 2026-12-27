@@ -186,3 +186,9 @@ Para cada palavra, antes das outras regras:
 - Famílias: uma família vale a partir de 2 palavras (título + 1). Plurais irregulares (men) entram em Substantivos da família do singular.
 
 - Mesma escrita de um passado de outro verbo (found = fundar × found = passado de find) não conta como já ter família: a palavra base ganha a sua própria família.
+
+## Prefixo de negação (un-, in-, im-, il-, ir-, dis-, non-)
+- Quando a palavra é a negação da base, a tradução usa o oposto da tradução da base, se ele existe e é usado em português: unsure = incerto (sure = certo), unhappy = infeliz, unable = incapaz, insanity = insanidade (sanity = sanidade).
+- Se o oposto não existe ou não se usa, fica a tradução natural: unlucky = azarado, unwell = indisposto, disgrace = vergonha (desgraça é falso amigo).
+- Palavras que só parecem ter prefixo não entram na regra: instead, income, disease, invest.
+- Checagem: tools/check_negatives.py lista as palavras com prefixo cuja tradução não usa a raiz da base; cada uma é decidida por um revisor. As já decididas ficam em tools/negatives_ok.txt.
