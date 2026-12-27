@@ -178,13 +178,21 @@ for fam in out:
 print("context aligned with the list", _aligned)
 json.dump(out, open(os.path.join(repo, "data", "families.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 # word -> its family head, for the family button on the Ouvir word card
+# A word that is in a family only as a past form (found = past of find) is keyed "word|past",
+# so the card of a same-spelled base word (found = fundar) does not open the wrong family.
+_past_in = set()
+for _f in json.load(open(os.path.join(repo, "tools", "families_reviewed.json"))):
+    for _items in _f.get("groups", {}).values():
+        for _it in _items:
+            if str(_it[0]).endswith("|past"): _past_in.add((_f["head"], str(_it[0])[:-5].lower()))
 fidx = {}
 for f in out:
     fidx.setdefault(f["h"].lower(), f["h"])
 for f in out:
     for _, ws in f["g"]:
         for w in ws:
-            fidx.setdefault(str(w[0]).lower(), f["h"])
+            k = str(w[0]).lower()
+            fidx.setdefault(k + "|past" if (f["h"], k) in _past_in else k, f["h"])
 json.dump(fidx, open(os.path.join(repo, "data", "family_index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 os.makedirs(os.path.join(repo, "media", "families"), exist_ok=True)
 open(os.path.join(repo, "media", "families", "needed.txt"), "w").write("\n".join(sorted(needed)) + "\n")
