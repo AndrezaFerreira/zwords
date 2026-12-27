@@ -2499,3 +2499,13 @@ button {
 .ear-lines .line.current .en .en-word,
 .ear-lines .line.current .en .ipa { grid-column: 1; justify-self: center; text-align: center; }
 .ear-lines .line.current .en .ipa { margin-top: 0.05em; white-space: normal; }
+/* The card's word in the colour of its family group. */
+.ear-lines .line.current .en-word.fw-conj { color: #1f9d55; }
+.ear-lines .line.current .en-word.fw-subst { color: #2b7fe0; }
+.ear-lines .line.current .en-word.fw-adj { color: #e5762b; }
+.ear-lines .line.current .en-word.fw-adv { color: #c2399a; }
+.ear-lines .line.current .en-word.fw-pref { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+    .ear-lines .line.current .en-word.fw-conj { color: #3fcf7f; } .ear-lines .line.current .en-word.fw-subst { color: #5aa2ff; }
+    .ear-lines .line.current .en-word.fw-adj { color: #ff9a52; } .ear-lines .line.current .en-word.fw-adv { color: #f06ac8; }
+}
