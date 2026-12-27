@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "535";
+    const APP_VERSION = "536";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "368";
+    const DICT_VERSION = "369";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=275").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=276").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,19 +1492,19 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=297").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=298").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // word -> family head, for the family button on the word card
     let familyIndex = null;
     function loadFamilyIndex() {
-        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=46").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
+        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=47").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
         return familyIndex;
     }
     // head -> family (groups of related words), shown inside the word card
     let familiesData = null;
     function loadFamilies() {
-        if (!familiesData) familiesData = fetch("data/families.json?v=40").then(r => r.json()).then(list => {
+        if (!familiesData) familiesData = fetch("data/families.json?v=41").then(r => r.json()).then(list => {
             const map = {};
             for (const f of list) map[f.h] = f;
             return map;
@@ -1514,7 +1514,7 @@
     // word -> word class of its main meaning (v, s, a, d, o), shared with the game
     let posTable = null;
     function loadPosTable() {
-        if (!posTable) posTable = fetch("data/game/pos.json?v=35").then(r => r.json()).catch(() => { posTable = null; return {}; });
+        if (!posTable) posTable = fetch("data/game/pos.json?v=36").then(r => r.json()).catch(() => { posTable = null; return {}; });
         return posTable;
     }
     const POS_GROUP = { v: "conj", s: "subst", a: "adj", d: "adv", o: "other" };
@@ -1537,13 +1537,13 @@
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=307").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=308").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=87").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=88").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1589,7 +1589,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=321").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=322").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -6625,7 +6625,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 423;
+        const EAR_VERSION = 424;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6778,7 +6778,7 @@
                     <div class="lines ear-lines bubble-host"></div>
                     <button type="button" class="ear-step" data-act="next" aria-label="Próxima palavra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 </div>
-                <p class="ear-hint"><button type="button" class="ear-mini" data-act="prev" aria-label="Palavra anterior">‹</button><span>Arraste para o lado para voltar ou avançar</span><button type="button" class="ear-mini" data-act="next" aria-label="Próxima palavra">›</button></p>`;
+                <p class="ear-hint">Arraste para cima para avançar e para baixo para voltar</p>`;
             els.earView.querySelector(".ear-rate").value = String(saved().rate || 1);
             els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(Boolean(bg)));
             els.earView.querySelector(".ear-bg").value = bg;
@@ -7316,7 +7316,7 @@
             }
         });
 
-        // Swipe sideways on the word: right → previous word, left → next word.
+        // Swipe like Instagram: up → next word, down → previous word.
         let swipe = null;
         els.earView.addEventListener("touchstart", event => {
             if (event.touches.length !== 1 || event.target.closest(".ear-bar")) { swipe = null; return; }
@@ -7327,13 +7327,13 @@
             const t = event.changedTouches[0];
             const dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
             swipe = null;
-            if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-            step(dx > 0 ? -1 : 1).catch(() => status("Não consegui carregar essa parte."));
+            if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.5) return;
+            step(dy > 0 ? -1 : 1).catch(() => status("Não consegui carregar essa parte."));
         }, { passive: true });
         document.addEventListener("keydown", event => {
             if (!active || event.target.closest("input, select, textarea")) return;
-            if (event.key === "ArrowLeft") step(-1).catch(() => {});
-            if (event.key === "ArrowRight") step(1).catch(() => {});
+            if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1).catch(() => {}); }
+            if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); step(1).catch(() => {}); }
         });
 
         els.captions.addEventListener("touchmove", () => { if (active) lastManualScroll = Date.now(); }, { passive: true });
