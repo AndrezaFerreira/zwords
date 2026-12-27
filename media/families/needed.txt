@@ -910,6 +910,9 @@ bopping
 bops
 bordering
 borders
+bored
+bores
+boring
 borrowing
 borrows
 botches
@@ -3525,6 +3528,8 @@ fossilises
 fossilising
 fostering
 fosters
+founding
+founds
 fracking
 fracks
 fractures
@@ -4722,6 +4727,8 @@ lavishes
 lavishing
 lavishly
 law-abiding
+laying
+lays
 lazes
 lazing
 leaches
@@ -5446,6 +5453,8 @@ overflies
 overflying
 overlapping
 overlaps
+overlaying
+overlays
 overlies
 overlying
 overpaying
@@ -8857,6 +8866,8 @@ worsening
 worsens
 worshipping
 worships
+wounding
+wounds
 wrangles
 wrangling
 wrapping
