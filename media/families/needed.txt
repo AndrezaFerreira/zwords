@@ -1283,6 +1283,7 @@ chipping
 chips
 chirping
 chirps
+chiseled
 chiselling
 chisels
 chlorinates
