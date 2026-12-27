@@ -144444,5 +144444,5366 @@
    "pref": []
   },
   "notes": "unchanged"
+ },
+ {
+  "id": 4800,
+  "head": "chug",
+  "pt": "beber de um gole",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chugs|s",
+     "bebe de um gole"
+    ],
+    [
+     "chugging|ing",
+     "bebendo de um gole"
+    ],
+    [
+     "chugged|past",
+     "bebeu de um gole · bebido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past pt aligned with head sense (was 'bufou')"
+ },
+ {
+  "id": 4801,
+  "head": "cursory",
+  "pt": "superficial",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "cursorily",
+     "superficialmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4802,
+  "head": "distaste",
+  "pt": "desgosto",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "distasteful",
+     "de mau gosto (ofensivo)"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4803,
+  "head": "exacerbate",
+  "pt": "exacerbar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "exacerbates|s",
+     "exacerba"
+    ],
+    [
+     "exacerbating|ing",
+     "exacerbando"
+    ],
+    [
+     "exacerbated|past",
+     "exacerbou · exacerbado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past pt harmonised with head (exacerbar) and participle added"
+ },
+ {
+  "id": 4804,
+  "head": "flaunt",
+  "pt": "ostentar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "flaunts|s",
+     "ostenta"
+    ],
+    [
+     "flaunting|ing",
+     "ostentando"
+    ],
+    [
+     "flaunted|past",
+     "ostentou · ostentado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4805,
+  "head": "flinch",
+  "pt": "estremecer",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "flinches|s",
+     "estremece"
+    ],
+    [
+     "flinching|ing",
+     "estremecendo"
+    ],
+    [
+     "flinched|past",
+     "estremeceu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past pt harmonised with head (was 'recuou')"
+ },
+ {
+  "id": 4806,
+  "head": "freehold",
+  "pt": "propriedade plena",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "freeholder",
+     "proprietário pleno"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4807,
+  "head": "frisk",
+  "pt": "revistar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "frisks|s",
+     "revista"
+    ],
+    [
+     "frisking|ing",
+     "revistando"
+    ],
+    [
+     "frisked|past",
+     "revistou · revistado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "frisky",
+     "brincalhão"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added frisky (in list, from frisk = brincar)"
+ },
+ {
+  "id": 4808,
+  "head": "malevolent",
+  "pt": "malévolo",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "malevolence",
+     "malevolência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4809,
+  "head": "matrimony",
+  "pt": "casamento",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "matrimonial",
+     "matrimonial"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4810,
+  "head": "murmur",
+  "pt": "murmúrio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "murmur",
+     "murmurar"
+    ],
+    [
+     "murmurs|s",
+     "murmura"
+    ],
+    [
+     "murmuring|ing",
+     "murmurando"
+    ],
+    [
+     "murmured|past",
+     "murmurou · murmurado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4811,
+  "head": "plumb",
+  "pt": "prumo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "plumb",
+     "sondar"
+    ],
+    [
+     "plumbs|s",
+     "sonda"
+    ],
+    [
+     "plumbing|ing",
+     "sondando"
+    ],
+    [
+     "plumbed|past",
+     "sondou · sondado"
+    ]
+   ],
+   "subst": [
+    [
+     "plumber",
+     "encanador"
+    ],
+    [
+     "plumbing",
+     "encanamento"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added plumber (in list, not used elsewhere) and plumbing (same root plumb = chumbo/encanar)"
+ },
+ {
+  "id": 4812,
+  "head": "prodigal",
+  "pt": "pródigo",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "prodigality",
+     "prodigalidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4813,
+  "head": "refinance",
+  "pt": "refinanciar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "refinances|s",
+     "refinancia"
+    ],
+    [
+     "refinancing|ing",
+     "refinanciando"
+    ],
+    [
+     "refinanced|past",
+     "refinanciou · refinanciado"
+    ]
+   ],
+   "subst": [
+    [
+     "refinancing",
+     "refinanciamento"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added refinancing (common noun)"
+ },
+ {
+  "id": 4814,
+  "head": "siphon",
+  "pt": "sifão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "siphon",
+     "sifonar"
+    ],
+    [
+     "siphons|s",
+     "sifona"
+    ],
+    [
+     "siphoning|ing",
+     "sifonando"
+    ],
+    [
+     "siphoned|past",
+     "sifonou · sifonado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4815,
+  "head": "allele",
+  "pt": "alelo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "allelic",
+     "alélico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4816,
+  "head": "countenance",
+  "pt": "semblante",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "countenance",
+     "tolerar"
+    ],
+    [
+     "countenances|s",
+     "tolera"
+    ],
+    [
+     "countenancing|ing",
+     "tolerando"
+    ],
+    [
+     "countenanced|past",
+     "tolerou · tolerado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4817,
+  "head": "downplay",
+  "pt": "minimizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "downplays|s",
+     "minimiza"
+    ],
+    [
+     "downplaying|ing",
+     "minimizando"
+    ],
+    [
+     "downplayed|past",
+     "minimizou · minimizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4818,
+  "head": "exterminate",
+  "pt": "exterminar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "exterminates|s",
+     "extermina"
+    ],
+    [
+     "exterminating|ing",
+     "exterminando"
+    ],
+    [
+     "exterminated|past",
+     "exterminou · exterminado"
+    ]
+   ],
+   "subst": [
+    [
+     "exterminator",
+     "exterminador"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt exterminar (closer meaning, same root); participle added; added exterminator"
+ },
+ {
+  "id": 4819,
+  "head": "faze",
+  "pt": "perturbar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "fazes|s",
+     "perturba"
+    ],
+    [
+     "fazing|ing",
+     "perturbando"
+    ],
+    [
+     "fazed|past",
+     "perturbou · perturbado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "unfazed",
+     "impassível"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added unfazed (more common than faze)"
+ },
+ {
+  "id": 4820,
+  "head": "henchman",
+  "pt": "capanga",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "henchmen",
+     "capangas"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4821,
+  "head": "hiccup",
+  "pt": "soluço",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hiccup",
+     "soluçar"
+    ],
+    [
+     "hiccups|s",
+     "soluça"
+    ],
+    [
+     "hiccupping|ing",
+     "soluçando"
+    ],
+    [
+     "hiccupped|past",
+     "soluçou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4822,
+  "head": "mumble",
+  "pt": "murmurar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "mumbles|s",
+     "murmura"
+    ],
+    [
+     "mumbling|ing",
+     "murmurando"
+    ],
+    [
+     "mumbled|past",
+     "murmurou · murmurado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4823,
+  "head": "opulent",
+  "pt": "opulento",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "opulence",
+     "opulência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4824,
+  "head": "ordinate",
+  "pt": "ordenada",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "ordination (sacerdotal) is not a learner-recognisable relative of ordinate (math); only head left and it is a technical term: drop"
+ },
+ {
+  "id": 4825,
+  "head": "pungent",
+  "pt": "pungente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "pungency",
+     "pungência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "pungency pt harmonised with head (was 'acidez')"
+ },
+ {
+  "id": 4826,
+  "head": "remand",
+  "pt": "prisão preventiva",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "remand",
+     "devolver à prisão"
+    ],
+    [
+     "remands|s",
+     "devolve à prisão"
+    ],
+    [
+     "remanding|ing",
+     "devolvendo à prisão"
+    ],
+    [
+     "remanded|past",
+     "devolveu à prisão"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past pt made unambiguous"
+ },
+ {
+  "id": 4827,
+  "head": "repugnant",
+  "pt": "repugnante",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "repugnance",
+     "repugnância"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4828,
+  "head": "scissors",
+  "pt": "tesoura",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "scissors",
+     "cortar com tesoura"
+    ],
+    [
+     "scissorses|s",
+     "corta com tesoura"
+    ],
+    [
+     "scissorsing|ing",
+     "cortando com tesoura"
+    ],
+    [
+     "scissored|past",
+     "cortou com tesoura"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed from scissor to the everyday base scissors (in list)"
+ },
+ {
+  "id": 4829,
+  "head": "snot",
+  "pt": "meleca",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "snotty",
+     "ranhoso"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4830,
+  "head": "countryman",
+  "pt": "compatriota",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "countrymen",
+     "compatriotas"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt changed to main sense compatriota, harmonised with plural"
+ },
+ {
+  "id": 4831,
+  "head": "expend",
+  "pt": "gastar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "expends|s",
+     "gasta"
+    ],
+    [
+     "expending|ing",
+     "gastando"
+    ],
+    [
+     "expended|past",
+     "gastou · gasto"
+    ]
+   ],
+   "subst": [
+    [
+     "expenditure",
+     "gasto"
+    ]
+   ],
+   "adj": [
+    [
+     "expendable",
+     "descartável"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added expenditure (in list) and expendable; expense used elsewhere"
+ },
+ {
+  "id": 4832,
+  "head": "maul",
+  "pt": "mutilar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "mauls|s",
+     "mutila"
+    ],
+    [
+     "mauling|ing",
+     "mutilando"
+    ],
+    [
+     "mauled|past",
+     "mutilou · mutilado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past pt harmonised with head (was 'feriu')"
+ },
+ {
+  "id": 4833,
+  "head": "misogyny",
+  "pt": "misoginia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "misogynist",
+     "misógino (pessoa)"
+    ]
+   ],
+   "adj": [
+    [
+     "misogynistic",
+     "misógino"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to base misogyny (in list); misogynist moved to subst"
+ },
+ {
+  "id": 4834,
+  "head": "mulch",
+  "pt": "cobertura vegetal",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "mulch",
+     "cobrir"
+    ],
+    [
+     "mulches|s",
+     "cobre"
+    ],
+    [
+     "mulching|ing",
+     "cobrindo"
+    ],
+    [
+     "mulched|past",
+     "cobriu (o solo)"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past pt clarified"
+ },
+ {
+  "id": 4835,
+  "head": "orator",
+  "pt": "orador",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "oratory",
+     "oratória"
+    ]
+   ],
+   "adj": [
+    [
+     "oratorical",
+     "oratório"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added oratory (in list)"
+ },
+ {
+  "id": 4836,
+  "head": "reprimand",
+  "pt": "repreensão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "reprimand",
+     "repreender"
+    ],
+    [
+     "reprimands|s",
+     "repreende"
+    ],
+    [
+     "reprimanding|ing",
+     "repreendendo"
+    ],
+    [
+     "reprimanded|past",
+     "repreendeu · repreendido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4837,
+  "head": "saucy",
+  "pt": "atrevido",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "saucily",
+     "atrevidamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4838,
+  "head": "snub",
+  "pt": "desprezar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "snubs|s",
+     "despreza"
+    ],
+    [
+     "snubbing|ing",
+     "desprezando"
+    ],
+    [
+     "snubbed|past",
+     "desprezou · desprezado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4839,
+  "head": "stucco",
+  "pt": "estuque",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "stucco",
+     "estucar"
+    ],
+    [
+     "stuccos|s",
+     "estuca"
+    ],
+    [
+     "stuccoing|ing",
+     "estucando"
+    ],
+    [
+     "stuccoed|past",
+     "estucou · estucado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4840,
+  "head": "thud",
+  "pt": "baque",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "thud",
+     "bater com estrondo"
+    ],
+    [
+     "thuds|s",
+     "bate com estrondo"
+    ],
+    [
+     "thudding|ing",
+     "batendo com estrondo"
+    ],
+    [
+     "thudded|past",
+     "bateu com estrondo"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4841,
+  "head": "unitarian",
+  "pt": "unitarista",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "unitarianism",
+     "unitarismo"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4842,
+  "head": "whizz",
+  "pt": "pessoa talentosa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "whizz",
+     "zunir"
+    ],
+    [
+     "whizzes|s",
+     "zune"
+    ],
+    [
+     "whizzing|ing",
+     "zunindo"
+    ],
+    [
+     "whizzed|past",
+     "zuniu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to British spelling whizz (in list), matching whizzed"
+ },
+ {
+  "id": 4843,
+  "head": "affront",
+  "pt": "afronta",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "affront",
+     "ofender"
+    ],
+    [
+     "affronts|s",
+     "ofende"
+    ],
+    [
+     "affronting|ing",
+     "ofendendo"
+    ],
+    [
+     "affronted|past",
+     "ofendeu · ofendido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4844,
+  "head": "canny",
+  "pt": "esperto",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "cannily",
+     "astutamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4845,
+  "head": "culpable",
+  "pt": "culpável",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "culpability",
+     "culpabilidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4846,
+  "head": "filibuster",
+  "pt": "obstrução parlamentar",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "filibuster",
+     "obstruir"
+    ],
+    [
+     "filibusters|s",
+     "obstrui"
+    ],
+    [
+     "filibustering|ing",
+     "obstruindo"
+    ],
+    [
+     "filibustered|past",
+     "obstruiu · obstruído"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4847,
+  "head": "gauze",
+  "pt": "gaze",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "gauzy",
+     "transparente"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4848,
+  "head": "oar",
+  "pt": "remo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "oar",
+     "remar"
+    ],
+    [
+     "oars|s",
+     "rema"
+    ],
+    [
+     "oaring|ing",
+     "remando"
+    ],
+    [
+     "oared|past",
+     "remou"
+    ]
+   ],
+   "subst": [
+    [
+     "oarsman",
+     "remador"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added oarsman (in list)"
+ },
+ {
+  "id": 4849,
+  "head": "pelt",
+  "pt": "pele",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pelt",
+     "atirar"
+    ],
+    [
+     "pelts|s",
+     "atira"
+    ],
+    [
+     "pelting|ing",
+     "atirando"
+    ],
+    [
+     "pelted|past",
+     "atirou · atirado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4850,
+  "head": "quench",
+  "pt": "saciar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "quenches|s",
+     "sacia"
+    ],
+    [
+     "quenching|ing",
+     "saciando"
+    ],
+    [
+     "quenched|past",
+     "saciou · saciado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "unquenchable",
+     "insaciável"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added unquenchable (in list)"
+ },
+ {
+  "id": 4851,
+  "head": "retort",
+  "pt": "réplica",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "retort",
+     "retrucar"
+    ],
+    [
+     "retorts|s",
+     "retruca"
+    ],
+    [
+     "retorting|ing",
+     "retrucando"
+    ],
+    [
+     "retorted|past",
+     "retrucou · retrucado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4852,
+  "head": "skeptic",
+  "pt": "céptico",
+  "pos": "a",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "American spelling duplicate: sceptic/sceptical already in another family; scepticism (in list) belongs there"
+ },
+ {
+  "id": 4853,
+  "head": "swish",
+  "pt": "sussurrar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "swishes|s",
+     "sussurra"
+    ],
+    [
+     "swishing|ing",
+     "sussurrando"
+    ],
+    [
+     "swished|past",
+     "sussurrou · sussurrado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (sibilou -> sussurrou), participle added"
+ },
+ {
+  "id": 4854,
+  "head": "tomahawk",
+  "pt": "machadinha",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "tomahawked is very rare; only the head left"
+ },
+ {
+  "id": 4855,
+  "head": "airman",
+  "pt": "aviador",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "airmen",
+     "aviadores"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4856,
+  "head": "asynchronous",
+  "pt": "assíncrono",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "asynchronously",
+     "assincronamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4857,
+  "head": "banal",
+  "pt": "banal",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "banality",
+     "banalidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "banality: vulgaridade -> banalidade (harmony)"
+ },
+ {
+  "id": 4858,
+  "head": "electrochemical",
+  "pt": "eletroquímico",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "electrochemically",
+     "eletroquimicamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4859,
+  "head": "marksman",
+  "pt": "atirador",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "marksmen",
+     "atiradores"
+    ],
+    [
+     "marksmanship",
+     "pontaria"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "plural harmonised with head (atiradores)"
+ },
+ {
+  "id": 4860,
+  "head": "neuter",
+  "pt": "castrar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "neuters|s",
+     "castra"
+    ],
+    [
+     "neutering|ing",
+     "castrando"
+    ],
+    [
+     "neutered|past",
+     "castrou · castrado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4861,
+  "head": "reprieve",
+  "pt": "adiamento",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "reprieve",
+     "suspender"
+    ],
+    [
+     "reprieves|s",
+     "suspende"
+    ],
+    [
+     "reprieving|ing",
+     "suspendendo"
+    ],
+    [
+     "reprieved|past",
+     "suspendeu · suspenso"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4862,
+  "head": "screech",
+  "pt": "guincho",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "screech",
+     "guinchar"
+    ],
+    [
+     "screeches|s",
+     "guincha"
+    ],
+    [
+     "screeching|ing",
+     "guinchando"
+    ],
+    [
+     "screeched|past",
+     "guinchou · guinchado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4863,
+  "head": "swoon",
+  "pt": "desmaiar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "swoons|s",
+     "desmaia"
+    ],
+    [
+     "swooning|ing",
+     "desmaiando"
+    ],
+    [
+     "swooned|past",
+     "desmaiou · desmaiado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4864,
+  "head": "tithe",
+  "pt": "dízimo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tithe",
+     "pagar o dízimo"
+    ],
+    [
+     "tithes|s",
+     "paga o dízimo"
+    ],
+    [
+     "tithing|ing",
+     "pagando o dízimo"
+    ],
+    [
+     "tithed|past",
+     "pagou o dízimo"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "tithed: dizimou (decimated) was wrong -> pagou o dízimo"
+ },
+ {
+  "id": 4865,
+  "head": "virulent",
+  "pt": "virulento",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "virulence",
+     "virulência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4866,
+  "head": "admissible",
+  "pt": "admissível",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "admissibility",
+     "admissibilidade"
+    ]
+   ],
+   "adj": [
+    [
+     "inadmissible",
+     "inadmissível"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added inadmissible"
+ },
+ {
+  "id": 4867,
+  "head": "airlift",
+  "pt": "ponte aérea",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "airlift",
+     "levar por ar"
+    ],
+    [
+     "airlifts|s",
+     "leva por ar"
+    ],
+    [
+     "airlifting|ing",
+     "levando por ar"
+    ],
+    [
+     "airlifted|past",
+     "levou por ar · levado por ar"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past made specific (transportou -> levou por ar), participle added"
+ },
+ {
+  "id": 4868,
+  "head": "bootstrap",
+  "pt": "bootstrap",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bootstrap",
+     "iniciar"
+    ],
+    [
+     "bootstraps|s",
+     "inicia"
+    ],
+    [
+     "bootstrapping|ing",
+     "iniciando"
+    ],
+    [
+     "bootstrapped|past",
+     "iniciou · iniciado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4869,
+  "head": "disband",
+  "pt": "dissolver",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "disbands|s",
+     "dissolve"
+    ],
+    [
+     "disbanding|ing",
+     "dissolvendo"
+    ],
+    [
+     "disbanded|past",
+     "dissolveu · dissolvido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4870,
+  "head": "gash",
+  "pt": "corte profundo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "gash",
+     "rasgar"
+    ],
+    [
+     "gashes|s",
+     "rasga"
+    ],
+    [
+     "gashing|ing",
+     "rasgando"
+    ],
+    [
+     "gashed|past",
+     "rasgou · rasgado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4871,
+  "head": "imbecile",
+  "pt": "imbecil",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "imbecility",
+     "imbecilidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4872,
+  "head": "phylogenetic",
+  "pt": "filogenético",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "phylogenetically",
+     "filogeneticamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4873,
+  "head": "puree",
+  "pt": "purê",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "puree",
+     "triturar"
+    ],
+    [
+     "purees|s",
+     "tritura"
+    ],
+    [
+     "pureeing|ing",
+     "triturando"
+    ],
+    [
+     "pureed|past",
+     "triturou · triturado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4874,
+  "head": "rescind",
+  "pt": "revogar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rescinds|s",
+     "revoga"
+    ],
+    [
+     "rescinding|ing",
+     "revogando"
+    ],
+    [
+     "rescinded|past",
+     "revogou · revogado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4875,
+  "head": "revitalize",
+  "pt": "revitalizar",
+  "pos": "v",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "American spelling duplicate: revitalise already has its own family (British spelling)"
+ },
+ {
+  "id": 4876,
+  "head": "slog",
+  "pt": "labuta",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "slog",
+     "labutar"
+    ],
+    [
+     "slogs|s",
+     "labuta"
+    ],
+    [
+     "slogging|ing",
+     "labutando"
+    ],
+    [
+     "slogged|past",
+     "labutou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4877,
+  "head": "smut",
+  "pt": "obscenidade",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "smutty",
+     "obsceno"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4878,
+  "head": "sop",
+  "pt": "ensopar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "sops|s",
+     "ensopa"
+    ],
+    [
+     "sopping|ing",
+     "ensopando"
+    ],
+    [
+     "sopped|past",
+     "ensopou · ensopado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4879,
+  "head": "splice",
+  "pt": "emendar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "splices|s",
+     "emenda"
+    ],
+    [
+     "splicing|ing",
+     "emendando"
+    ],
+    [
+     "spliced|past",
+     "emendou · emendado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4880,
+  "head": "vitriol",
+  "pt": "vitríolo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "vitriolic",
+     "cáustico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4881,
+  "head": "welt",
+  "pt": "vergão",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "welted is very rare; only the head left"
+ },
+ {
+  "id": 4882,
+  "head": "yaw",
+  "pt": "guinar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "yaws|s",
+     "guina"
+    ],
+    [
+     "yawing|ing",
+     "guinando"
+    ],
+    [
+     "yawed|past",
+     "guinou · guinado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt 'mover-se de um lado' was a broken fragment -> guinar (harmony with guinou)"
+ },
+ {
+  "id": 4883,
+  "head": "anode",
+  "pt": "ânodo",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "anodic",
+     "anódico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt anódio -> ânodo (correct Portuguese)"
+ },
+ {
+  "id": 4884,
+  "head": "atone",
+  "pt": "redimir",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "atones|s",
+     "redime"
+    ],
+    [
+     "atoning|ing",
+     "redimindo"
+    ],
+    [
+     "atoned|past",
+     "redimiu · redimido"
+    ]
+   ],
+   "subst": [
+    [
+     "atonement",
+     "redenção"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (expiou -> redimiu); added atonement"
+ },
+ {
+  "id": 4885,
+  "head": "backhand",
+  "pt": "backhand",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "backhanded",
+     "indireto"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "backhanded moved from conj (bateu, wrong) to adj: indireto (backhanded compliment)"
+ },
+ {
+  "id": 4886,
+  "head": "bankroll",
+  "pt": "financiar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bankrolls|s",
+     "financia"
+    ],
+    [
+     "bankrolling|ing",
+     "financiando"
+    ],
+    [
+     "bankrolled|past",
+     "financiou · financiado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4887,
+  "head": "belittle",
+  "pt": "menosprezar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "belittles|s",
+     "menospreza"
+    ],
+    [
+     "belittling|ing",
+     "menosprezando"
+    ],
+    [
+     "belittled|past",
+     "menosprezou · menosprezado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4888,
+  "head": "chock",
+  "pt": "calço",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chock",
+     "calçar"
+    ],
+    [
+     "chocks|s",
+     "calça"
+    ],
+    [
+     "chocking|ing",
+     "calçando"
+    ],
+    [
+     "chocked|past",
+     "calçou · calçado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4889,
+  "head": "insolvent",
+  "pt": "insolvente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "insolvency",
+     "insolvência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4890,
+  "head": "middleman",
+  "pt": "intermediário",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "middlemen",
+     "intermediários"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4891,
+  "head": "probabilistic",
+  "pt": "probabilístico",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "probabilistically",
+     "probabilisticamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4892,
+  "head": "quicken",
+  "pt": "acelerar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "quickens|s",
+     "acelera"
+    ],
+    [
+     "quickening|ing",
+     "acelerando"
+    ],
+    [
+     "quickened|past",
+     "acelerou · acelerado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4893,
+  "head": "tingle",
+  "pt": "formigamento",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tingle",
+     "formigar"
+    ],
+    [
+     "tingles|s",
+     "formiga"
+    ],
+    [
+     "tingling|ing",
+     "formigando"
+    ],
+    [
+     "tingled|past",
+     "formigou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4894,
+  "head": "vamp",
+  "pt": "mulher fatal",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "vamped (improvise, music) is a different sense and rare; only the head left"
+ },
+ {
+  "id": 4895,
+  "head": "blemish",
+  "pt": "mancha",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "blemish",
+     "manchar"
+    ],
+    [
+     "blemishes|s",
+     "mancha"
+    ],
+    [
+     "blemishing|ing",
+     "manchando"
+    ],
+    [
+     "blemished|past",
+     "manchou · manchado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "unblemished",
+     "sem mancha"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added unblemished"
+ },
+ {
+  "id": 4896,
+  "head": "cuckold",
+  "pt": "corno",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "cuckold",
+     "trair"
+    ],
+    [
+     "cuckolds|s",
+     "trai"
+    ],
+    [
+     "cuckolding|ing",
+     "traindo"
+    ],
+    [
+     "cuckolded|past",
+     "traiu · traído"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4897,
+  "head": "defraud",
+  "pt": "defraudar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "defrauds|s",
+     "defrauda"
+    ],
+    [
+     "defrauding|ing",
+     "defraudando"
+    ],
+    [
+     "defrauded|past",
+     "defraudou · defraudado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (fraudou -> defraudou), participle added"
+ },
+ {
+  "id": 4898,
+  "head": "homeschool",
+  "pt": "educar em casa",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "homeschools|s",
+     "educa em casa"
+    ],
+    [
+     "homeschooling|ing",
+     "educando em casa"
+    ],
+    [
+     "homeschooled|past",
+     "educou em casa · educado em casa"
+    ]
+   ],
+   "subst": [
+    [
+     "homeschooling",
+     "educação domiciliar"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head is mainly a verb: pt educar em casa, pos v; homeschooling (in list) added as the noun educação domiciliar"
+ },
+ {
+  "id": 4899,
+  "head": "immutable",
+  "pt": "imutável",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "immutability",
+     "imutabilidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4900,
+  "head": "lunge",
+  "pt": "investida",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "lunge",
+     "investir"
+    ],
+    [
+     "lunges|s",
+     "investe"
+    ],
+    [
+     "lunging|ing",
+     "investindo"
+    ],
+    [
+     "lunged|past",
+     "investiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4901,
+  "head": "nibble",
+  "pt": "roer",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "nibbles|s",
+     "rói"
+    ],
+    [
+     "nibbling|ing",
+     "roendo"
+    ],
+    [
+     "nibbled|past",
+     "roeu · roído"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (roer)"
+ },
+ {
+  "id": 4902,
+  "head": "nullify",
+  "pt": "anular",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "nullifies|s",
+     "anula"
+    ],
+    [
+     "nullifying|ing",
+     "anulando"
+    ],
+    [
+     "nullified|past",
+     "anulou · anulado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4903,
+  "head": "omnipotent",
+  "pt": "onipotente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "omnipotence",
+     "onipotência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4904,
+  "head": "plummet",
+  "pt": "despencar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "plummets|s",
+     "despenca"
+    ],
+    [
+     "plummeting|ing",
+     "despencando"
+    ],
+    [
+     "plummeted|past",
+     "despencou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4905,
+  "head": "romp",
+  "pt": "brincadeira",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "romp",
+     "brincar"
+    ],
+    [
+     "romps|s",
+     "brinca"
+    ],
+    [
+     "romping|ing",
+     "brincando"
+    ],
+    [
+     "romped|past",
+     "brincou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4906,
+  "head": "shoo",
+  "pt": "enxotar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "shoos|s",
+     "enxota"
+    ],
+    [
+     "shooing|ing",
+     "enxotando"
+    ],
+    [
+     "shooed|past",
+     "enxotou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt tocar -> enxotar (main sense)"
+ },
+ {
+  "id": 4907,
+  "head": "smother",
+  "pt": "sufocar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "smothers|s",
+     "sufoca"
+    ],
+    [
+     "smothering|ing",
+     "sufocando"
+    ],
+    [
+     "smothered|past",
+     "sufocou · sufocado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added"
+ },
+ {
+  "id": 4908,
+  "head": "sprain",
+  "pt": "torção",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "sprain",
+     "torcer"
+    ],
+    [
+     "sprains|s",
+     "torce"
+    ],
+    [
+     "spraining|ing",
+     "torcendo"
+    ],
+    [
+     "sprained|past",
+     "torceu · torcido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4909,
+  "head": "tarnish",
+  "pt": "manchar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tarnishes|s",
+     "mancha"
+    ],
+    [
+     "tarnishing|ing",
+     "manchando"
+    ],
+    [
+     "tarnished|past",
+     "manchou · manchado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (manchar)"
+ },
+ {
+  "id": 4910,
+  "head": "apathy",
+  "pt": "apatia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "apathetic",
+     "apático"
+    ]
+   ],
+   "adv": [
+    [
+     "apathetically",
+     "apaticamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "head -> apathy (base, in list); apathetic in adj"
+ },
+ {
+  "id": 4911,
+  "head": "bureaucrat",
+  "pt": "burocrata",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "bureaucracy",
+     "burocracia"
+    ]
+   ],
+   "adj": [
+    [
+     "bureaucratic",
+     "burocrático"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added bureaucracy (in list)"
+ },
+ {
+  "id": 4912,
+  "head": "hexagon",
+  "pt": "hexágono",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "hexagonal",
+     "hexagonal"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4913,
+  "head": "hock",
+  "pt": "penhorar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hocks|s",
+     "penhora"
+    ],
+    [
+     "hocking|ing",
+     "penhorando"
+    ],
+    [
+     "hocked|past",
+     "penhorou · penhorado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt jarrete -> penhorar (main sense, matches past)"
+ },
+ {
+  "id": 4914,
+  "head": "holler",
+  "pt": "gritar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "hollers|s",
+     "grita"
+    ],
+    [
+     "hollering|ing",
+     "gritando"
+    ],
+    [
+     "hollered|past",
+     "gritou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4915,
+  "head": "husk",
+  "pt": "casca",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "husk",
+     "descascar"
+    ],
+    [
+     "husks|s",
+     "descasca"
+    ],
+    [
+     "husking|ing",
+     "descascando"
+    ],
+    [
+     "husked|past",
+     "descascou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4916,
+  "head": "implore",
+  "pt": "implorar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "implores|s",
+     "implora"
+    ],
+    [
+     "imploring|ing",
+     "implorando"
+    ],
+    [
+     "implored|past",
+     "implorou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4917,
+  "head": "kaleidoscope",
+  "pt": "caleidoscópio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "kaleidoscopic",
+     "caleidoscópico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4918,
+  "head": "necessitate",
+  "pt": "exigir",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "necessitates|s",
+     "exige"
+    ],
+    [
+     "necessitating|ing",
+     "exigindo"
+    ],
+    [
+     "necessitated|past",
+     "exigiu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4919,
+  "head": "neutrino",
+  "pt": "neutrino",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "antineutrino very rare; technical head; fewer than 2 words"
+ },
+ {
+  "id": 4920,
+  "head": "quiver",
+  "pt": "tremer",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "quivers|s",
+     "treme"
+    ],
+    [
+     "quivering|ing",
+     "tremendo"
+    ],
+    [
+     "quivered|past",
+     "tremeu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4921,
+  "head": "snip",
+  "pt": "cortar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "snips|s",
+     "corta"
+    ],
+    [
+     "snipping|ing",
+     "cortando"
+    ],
+    [
+     "snipped|past",
+     "cortou · cortado"
+    ]
+   ],
+   "subst": [
+    [
+     "snippet",
+     "trecho"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added snippet (in list), participle"
+ },
+ {
+  "id": 4922,
+  "head": "spurt",
+  "pt": "jorrar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "spurts|s",
+     "jorra"
+    ],
+    [
+     "spurting|ing",
+     "jorrando"
+    ],
+    [
+     "spurted|past",
+     "jorrou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt minar -> jorrar (matches past)"
+ },
+ {
+  "id": 4923,
+  "head": "stencil",
+  "pt": "estêncil",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "stencil",
+     "estampar"
+    ],
+    [
+     "stencils|s",
+     "estampa"
+    ],
+    [
+     "stencilling|ing",
+     "estampando"
+    ],
+    [
+     "stencilled|past",
+     "estampou · estampado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt padrão -> estêncil; British stencilled"
+ },
+ {
+  "id": 4924,
+  "head": "absolve",
+  "pt": "absolver",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "absolves|s",
+     "absolve"
+    ],
+    [
+     "absolving|ing",
+     "absolvendo"
+    ],
+    [
+     "absolved|past",
+     "absolveu"
+    ]
+   ],
+   "subst": [
+    [
+     "absolution",
+     "absolvição"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added absolution (in list)"
+ },
+ {
+  "id": 4925,
+  "head": "agonist",
+  "pt": "agonista",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "technical head; agonistic rare"
+ },
+ {
+  "id": 4926,
+  "head": "contaminate",
+  "pt": "contaminar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "contaminates|s",
+     "contamina"
+    ],
+    [
+     "contaminating|ing",
+     "contaminando"
+    ],
+    [
+     "contaminated|past",
+     "contaminou · contaminado"
+    ]
+   ],
+   "subst": [
+    [
+     "contamination",
+     "contaminação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": [
+    [
+     "decontamination",
+     "descontaminação"
+    ]
+   ]
+  },
+  "notes": "added contamination (not in list) and decontamination (in list)"
+ },
+ {
+  "id": 4927,
+  "head": "cuss",
+  "pt": "xingar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "cusses|s",
+     "xinga"
+    ],
+    [
+     "cussing|ing",
+     "xingando"
+    ],
+    [
+     "cussed|past",
+     "xingou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4928,
+  "head": "foal",
+  "pt": "potro",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "foal",
+     "parir"
+    ],
+    [
+     "foals|s",
+     "pare"
+    ],
+    [
+     "foaling|ing",
+     "parindo"
+    ],
+    [
+     "foaled|past",
+     "pariu"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4929,
+  "head": "gauss",
+  "pt": "gauss",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unit named after a person; gaussian technical"
+ },
+ {
+  "id": 4930,
+  "head": "gobble",
+  "pt": "engolir",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "gobbles|s",
+     "engole"
+    ],
+    [
+     "gobbling|ing",
+     "engolindo"
+    ],
+    [
+     "gobbled|past",
+     "engoliu · engolido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (engolir)"
+ },
+ {
+  "id": 4931,
+  "head": "grout",
+  "pt": "rejunte",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "grout",
+     "rejuntar"
+    ],
+    [
+     "grouts|s",
+     "rejunta"
+    ],
+    [
+     "grouting|ing",
+     "rejuntando"
+    ],
+    [
+     "grouted|past",
+     "rejuntou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4932,
+  "head": "harpoon",
+  "pt": "arpão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "harpoon",
+     "arpoar"
+    ],
+    [
+     "harpoons|s",
+     "arpoa"
+    ],
+    [
+     "harpooning|ing",
+     "arpoando"
+    ],
+    [
+     "harpooned|past",
+     "arpoou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4933,
+  "head": "indivisible",
+  "pt": "indivisível",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "indivisibly",
+     "indivisivelmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4934,
+  "head": "pimple",
+  "pt": "espinha",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "pimply",
+     "espinhento"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt acne -> espinha"
+ },
+ {
+  "id": 4935,
+  "head": "pout",
+  "pt": "fazer beicinho",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pouts|s",
+     "faz beicinho"
+    ],
+    [
+     "pouting|ing",
+     "fazendo beicinho"
+    ],
+    [
+     "pouted|past",
+     "fez beicinho"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "pouty",
+     "emburrado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head; added pouty (in list)"
+ },
+ {
+  "id": 4936,
+  "head": "punctual",
+  "pt": "pontual",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "punctuality",
+     "pontualidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "punctually",
+     "pontualmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "head pt exato -> pontual; added punctually"
+ },
+ {
+  "id": 4937,
+  "head": "rephrase",
+  "pt": "reformular",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rephrases|s",
+     "reformula"
+    ],
+    [
+     "rephrasing|ing",
+     "reformulando"
+    ],
+    [
+     "rephrased|past",
+     "reformulou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4938,
+  "head": "spearhead",
+  "pt": "liderar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "spearheads|s",
+     "lidera"
+    ],
+    [
+     "spearheading|ing",
+     "liderando"
+    ],
+    [
+     "spearheaded|past",
+     "liderou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4939,
+  "head": "squeal",
+  "pt": "guinchar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "squeals|s",
+     "guincha"
+    ],
+    [
+     "squealing|ing",
+     "guinchando"
+    ],
+    [
+     "squealed|past",
+     "guinchou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4940,
+  "head": "squish",
+  "pt": "esmagar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "squishes|s",
+     "esmaga"
+    ],
+    [
+     "squishing|ing",
+     "esmagando"
+    ],
+    [
+     "squished|past",
+     "esmagou · esmagado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "squishy",
+     "mole (macio)"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added squishy (in list)"
+ },
+ {
+  "id": 4941,
+  "head": "subservient",
+  "pt": "subserviente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "subservience",
+     "subserviência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4942,
+  "head": "substantiate",
+  "pt": "comprovar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "substantiates|s",
+     "comprova"
+    ],
+    [
+     "substantiating|ing",
+     "comprovando"
+    ],
+    [
+     "substantiated|past",
+     "comprovou · comprovado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "unsubstantiated",
+     "não comprovado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added unsubstantiated (in list)"
+ },
+ {
+  "id": 4943,
+  "head": "swab",
+  "pt": "cotonete",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "swab",
+     "limpar"
+    ],
+    [
+     "swabs|s",
+     "limpa"
+    ],
+    [
+     "swabbing|ing",
+     "limpando"
+    ],
+    [
+     "swabbed|past",
+     "limpou"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4944,
+  "head": "swordsman",
+  "pt": "espadachim",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "swordsmanship",
+     "esgrima"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4945,
+  "head": "tropic",
+  "pt": "trópico",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "tropical",
+     "tropical"
+    ],
+    [
+     "subtropical",
+     "subtropical"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added subtropical (in list)"
+ },
+ {
+  "id": 4946,
+  "head": "whittle",
+  "pt": "entalhar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "whittles|s",
+     "entalha"
+    ],
+    [
+     "whittling|ing",
+     "entalhando"
+    ],
+    [
+     "whittled|past",
+     "entalhou · entalhado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (entalhar)"
+ },
+ {
+  "id": 4947,
+  "head": "bunt",
+  "pt": "toque curto",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bunt",
+     "dar toque curto"
+    ],
+    [
+     "bunts|s",
+     "dá toque curto"
+    ],
+    [
+     "bunting|ing",
+     "dando toque curto"
+    ],
+    [
+     "bunted|past",
+     "deu toque curto"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past pt bateu -> deu toque curto"
+ },
+ {
+  "id": 4948,
+  "head": "cognizant",
+  "pt": "ciente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "cognizance",
+     "conhecimento"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4949,
+  "head": "constrain",
+  "pt": "restringir",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "constrains|s",
+     "restringe"
+    ],
+    [
+     "constraining|ing",
+     "restringindo"
+    ],
+    [
+     "constrained|past",
+     "restringiu · restrito"
+    ]
+   ],
+   "subst": [
+    [
+     "constraint",
+     "restrição"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added constraint (in list), participle"
+ },
+ {
+  "id": 4950,
+  "head": "covet",
+  "pt": "cobiçar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "covets|s",
+     "cobiça"
+    ],
+    [
+     "coveting|ing",
+     "cobiçando"
+    ],
+    [
+     "coveted|past",
+     "cobiçou · cobiçado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "covetous",
+     "cobiçoso"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "fixed broken head pt (serávidopor); added covetous"
+ },
+ {
+  "id": 4951,
+  "head": "dingy",
+  "pt": "encardido",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "dinginess",
+     "aspecto encardido"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4952,
+  "head": "exclaim",
+  "pt": "exclamar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "exclaims|s",
+     "exclama"
+    ],
+    [
+     "exclaiming|ing",
+     "exclamando"
+    ],
+    [
+     "exclaimed|past",
+     "exclamou · exclamado"
+    ]
+   ],
+   "subst": [
+    [
+     "exclamation",
+     "exclamação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle added; added exclamation (in list); exclamatory left out (rare)"
+ },
+ {
+  "id": 4953,
+  "head": "falter",
+  "pt": "vacilar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "falters|s",
+     "vacila"
+    ],
+    [
+     "faltering|ing",
+     "vacilando"
+    ],
+    [
+     "faltered|past",
+     "vacilou · vacilado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4954,
+  "head": "fantasy",
+  "pt": "fantasia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "fantasise",
+     "fantasiar"
+    ],
+    [
+     "fantasises|s",
+     "fantasia"
+    ],
+    [
+     "fantasising|ing",
+     "fantasiando"
+    ],
+    [
+     "fantasised|past",
+     "fantasiou · fantasiado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "fantastic",
+     "fantástico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to base noun fantasy (in list); verb in British spelling fantasise/fantasised (list has fantasize/fantasized); participle added; added fantastic"
+ },
+ {
+  "id": 4955,
+  "head": "juke",
+  "pt": "driblar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "jukes|s",
+     "dribla"
+    ],
+    [
+     "juking|ing",
+     "driblando"
+    ],
+    [
+     "juked|past",
+     "driblou · driblado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt jukebox was wrong; juke is a verb (driblar), harmonised with juked"
+ },
+ {
+  "id": 4956,
+  "head": "malleable",
+  "pt": "maleável",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "malleability",
+     "maleabilidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4957,
+  "head": "parson",
+  "pt": "pastor",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "parsonage",
+     "casa paroquial"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4958,
+  "head": "peregrine",
+  "pt": "falcão-peregrino",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "peregrination is rare and another sense (peregrine = falcon); fewer than 2 words left"
+ },
+ {
+  "id": 4959,
+  "head": "roleplay",
+  "pt": "interpretar papéis",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "roleplays|s",
+     "interpreta papéis"
+    ],
+    [
+     "roleplaying|ing",
+     "interpretando papéis"
+    ],
+    [
+     "roleplayed|past",
+     "interpretou papéis · interpretado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "harmonised past with head (encenou -> interpretou papéis) and added participle"
+ },
+ {
+  "id": 4960,
+  "head": "shunt",
+  "pt": "desviar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "shunts|s",
+     "desvia"
+    ],
+    [
+     "shunting|ing",
+     "desviando"
+    ],
+    [
+     "shunted|past",
+     "desviou · desviado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4961,
+  "head": "stagger",
+  "pt": "cambalear",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "staggers|s",
+     "cambaleia"
+    ],
+    [
+     "staggering|ing",
+     "cambaleando"
+    ],
+    [
+     "staggered|past",
+     "cambaleou · cambaleado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "staggering",
+     "impressionante"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt vacilar -> cambalear (main sense, harmonised with past); added participle; added staggering"
+ },
+ {
+  "id": 4962,
+  "head": "zigzag",
+  "pt": "ziguezaguear",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "zigzags|s",
+     "ziguezagueia"
+    ],
+    [
+     "zigzagging|ing",
+     "ziguezagueando"
+    ],
+    [
+     "zigzagged|past",
+     "ziguezagueou · ziguezagueado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4963,
+  "head": "burp",
+  "pt": "arrotar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "burps|s",
+     "arrota"
+    ],
+    [
+     "burping|ing",
+     "arrotando"
+    ],
+    [
+     "burped|past",
+     "arrotou · arrotado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4964,
+  "head": "centrifuge",
+  "pt": "centrífuga",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "centrifuge",
+     "centrifugar"
+    ],
+    [
+     "centrifuges|s",
+     "centrifuga"
+    ],
+    [
+     "centrifuging|ing",
+     "centrifugando"
+    ],
+    [
+     "centrifuged|past",
+     "centrifugou · centrifugado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "centrifugal",
+     "centrífugo"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head is mainly a noun (centrífuga); added participle; added centrifugal"
+ },
+ {
+  "id": 4965,
+  "head": "cynic",
+  "pt": "cínico",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "cynicism",
+     "cinismo"
+    ]
+   ],
+   "adj": [
+    [
+     "cynical",
+     "cínico"
+    ]
+   ],
+   "adv": [
+    [
+     "cynically",
+     "cinicamente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "cynical harmonised to cínico; added cynicism, cynically"
+ },
+ {
+  "id": 4966,
+  "head": "girdle",
+  "pt": "cinta",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "girdle",
+     "cingir"
+    ],
+    [
+     "girdles|s",
+     "cinge"
+    ],
+    [
+     "girdling|ing",
+     "cingindo"
+    ],
+    [
+     "girdled|past",
+     "cingiu · cingido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt cintura -> cinta; added participle"
+ },
+ {
+  "id": 4967,
+  "head": "glut",
+  "pt": "excesso",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "glut",
+     "saturar"
+    ],
+    [
+     "gluts|s",
+     "satura"
+    ],
+    [
+     "glutting|ing",
+     "saturando"
+    ],
+    [
+     "glutted|past",
+     "saturou · saturado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4968,
+  "head": "gripe",
+  "pt": "queixa",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "gripe",
+     "queixar-se · reclamar"
+    ],
+    [
+     "gripes|s",
+     "queixa-se · reclama"
+    ],
+    [
+     "griping|ing",
+     "queixando-se · reclamando"
+    ],
+    [
+     "griped|past",
+     "queixou-se · reclamado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head root (queixou-se) and participle added"
+ },
+ {
+  "id": 4969,
+  "head": "hark",
+  "pt": "escutar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "harks|s",
+     "escuta"
+    ],
+    [
+     "harking|ing",
+     "escutando"
+    ],
+    [
+     "harked|past",
+     "escutou · escutado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt ouvir -> escutar to match past; added participle"
+ },
+ {
+  "id": 4970,
+  "head": "jumble",
+  "pt": "mistura",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "jumble",
+     "misturar"
+    ],
+    [
+     "jumbles|s",
+     "mistura"
+    ],
+    [
+     "jumbling|ing",
+     "misturando"
+    ],
+    [
+     "jumbled|past",
+     "misturou · misturado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt bagunça -> mistura, past harmonised (misturou · misturado)"
+ },
+ {
+  "id": 4971,
+  "head": "monetise",
+  "pt": "monetizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "monetises|s",
+     "monetiza"
+    ],
+    [
+     "monetising|ing",
+     "monetizando"
+    ],
+    [
+     "monetised|past",
+     "monetizou · monetizado"
+    ]
+   ],
+   "subst": [
+    [
+     "monetisation",
+     "monetização"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle; added monetisation"
+ },
+ {
+  "id": 4972,
+  "head": "scold",
+  "pt": "repreender",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "scolds|s",
+     "repreende"
+    ],
+    [
+     "scolding|ing",
+     "repreendendo"
+    ],
+    [
+     "scolded|past",
+     "repreendeu · repreendido"
+    ]
+   ],
+   "subst": [
+    [
+     "scolding",
+     "bronca"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt incriminar was wrong -> repreender; added participle; added scolding"
+ },
+ {
+  "id": 4973,
+  "head": "whitewash",
+  "pt": "caiar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "whitewashes|s",
+     "caia"
+    ],
+    [
+     "whitewashing|ing",
+     "caiando"
+    ],
+    [
+     "whitewashed|past",
+     "caiou · caiado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4974,
+  "head": "biff",
+  "pt": "soco",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "biff",
+     "socar"
+    ],
+    [
+     "biffs|s",
+     "soca"
+    ],
+    [
+     "biffing|ing",
+     "socando"
+    ],
+    [
+     "biffed|past",
+     "socou · socado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (bateu -> socou) and participle added"
+ },
+ {
+  "id": 4975,
+  "head": "buffoon",
+  "pt": "palhaço",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "buffoonery",
+     "palhaçada"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt arlequim -> palhaço (harmony with palhaçada)"
+ },
+ {
+  "id": 4976,
+  "head": "gimp",
+  "pt": "coxo",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "dropped: offensive slur for disabled people"
+ },
+ {
+  "id": 4977,
+  "head": "inclement",
+  "pt": "inclemente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "inclemency",
+     "inclemência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "pos d -> a"
+ },
+ {
+  "id": 4978,
+  "head": "iridescent",
+  "pt": "iridescente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "iridescence",
+     "iridescência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4979,
+  "head": "squint",
+  "pt": "semicerrar os olhos",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "squints|s",
+     "semicerra os olhos"
+    ],
+    [
+     "squinting|ing",
+     "semicerrando os olhos"
+    ],
+    [
+     "squinted|past",
+     "semicerrou os olhos · semicerrado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt vesguear -> semicerrar os olhos (main sense, harmony with past); added participle"
+ },
+ {
+  "id": 4980,
+  "head": "throng",
+  "pt": "multidão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "throng",
+     "aglomerar-se · aglomerar"
+    ],
+    [
+     "throngs|s",
+     "aglomera-se · aglomera"
+    ],
+    [
+     "thronging|ing",
+     "aglomerando-se · aglomerando"
+    ],
+    [
+     "thronged|past",
+     "aglomerou-se · aglomerado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4981,
+  "head": "wallow",
+  "pt": "chafurdar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "wallows|s",
+     "chafurda"
+    ],
+    [
+     "wallowing|ing",
+     "chafurdando"
+    ],
+    [
+     "wallowed|past",
+     "chafurdou · chafurdado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4982,
+  "head": "barrack",
+  "pt": "quartel",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "barrack",
+     "vaiar"
+    ],
+    [
+     "barracks|s",
+     "vaia"
+    ],
+    [
+     "barracking|ing",
+     "vaiando"
+    ],
+    [
+     "barracked|past",
+     "vaiou · vaiado"
+    ]
+   ],
+   "subst": [
+    [
+     "barracks",
+     "quartel"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt barraca -> quartel; participle added; added barracks (the common form)"
+ },
+ {
+  "id": 4983,
+  "head": "bellow",
+  "pt": "berrar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bellows|s",
+     "berra"
+    ],
+    [
+     "bellowing|ing",
+     "berrando"
+    ],
+    [
+     "bellowed|past",
+     "berrou · berrado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4984,
+  "head": "chirp",
+  "pt": "piar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chirps|s",
+     "pia"
+    ],
+    [
+     "chirping|ing",
+     "piando"
+    ],
+    [
+     "chirped|past",
+     "piou · piado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt gorjear -> piar (everyday, harmony with piou); added participle"
+ },
+ {
+  "id": 4985,
+  "head": "chloroform",
+  "pt": "clorofórmio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chloroform",
+     "cloroformizar"
+    ],
+    [
+     "chloroforms|s",
+     "cloroformiza"
+    ],
+    [
+     "chloroforming|ing",
+     "cloroformizando"
+    ],
+    [
+     "chloroformed|past",
+     "cloroformizou · cloroformizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4986,
+  "head": "confucian",
+  "pt": "confucionista",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "confucianism",
+     "confucionismo"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4987,
+  "head": "dislodge",
+  "pt": "desalojar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "dislodges|s",
+     "desaloja"
+    ],
+    [
+     "dislodging|ing",
+     "desalojando"
+    ],
+    [
+     "dislodged|past",
+     "desalojou · desalojado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4988,
+  "head": "inadvertent",
+  "pt": "inadvertido",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [
+    [
+     "inadvertently",
+     "sem querer"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "removed inadvertence (rare); added inadvertently (everyday)"
+ },
+ {
+  "id": 4989,
+  "head": "jib",
+  "pt": "bujarrona",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "jibbed (hesitate) is a different word from jib (sail); head rare"
+ },
+ {
+  "id": 4990,
+  "head": "muddle",
+  "pt": "confusão",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "muddle",
+     "confundir"
+    ],
+    [
+     "muddles|s",
+     "confunde"
+    ],
+    [
+     "muddling|ing",
+     "confundindo"
+    ],
+    [
+     "muddled|past",
+     "confundiu · confundido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle confuso -> confundido"
+ },
+ {
+  "id": 4991,
+  "head": "obliterate",
+  "pt": "obliterar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "obliterates|s",
+     "oblitera"
+    ],
+    [
+     "obliterating|ing",
+     "obliterando"
+    ],
+    [
+     "obliterated|past",
+     "obliterou · obliterado"
+    ]
+   ],
+   "subst": [
+    [
+     "obliteration",
+     "obliteração"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle; added obliteration (common noun of the family)"
+ },
+ {
+  "id": 4992,
+  "head": "omnipresent",
+  "pt": "onipresente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "omnipresence",
+     "onipresença"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 4993,
+  "head": "pare",
+  "pt": "descascar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "pares|s",
+     "descasca"
+    ],
+    [
+     "paring|ing",
+     "descascando"
+    ],
+    [
+     "pared|past",
+     "descascou · descascado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4994,
+  "head": "ruffle",
+  "pt": "amarrotar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "ruffles|s",
+     "amarrota"
+    ],
+    [
+     "ruffling|ing",
+     "amarrotando"
+    ],
+    [
+     "ruffled|past",
+     "amarrotou · amarrotado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "unruffled",
+     "imperturbável"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past harmonised with head (amarrotou · amarrotado); added unruffled"
+ },
+ {
+  "id": 4995,
+  "head": "scuffle",
+  "pt": "briga",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "scuffle",
+     "brigar"
+    ],
+    [
+     "scuffles|s",
+     "briga"
+    ],
+    [
+     "scuffling|ing",
+     "brigando"
+    ],
+    [
+     "scuffled|past",
+     "brigou · brigado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head pt luta -> briga (harmony with brigou); added participle"
+ },
+ {
+  "id": 4996,
+  "head": "skyrocket",
+  "pt": "disparar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "skyrockets|s",
+     "dispara"
+    ],
+    [
+     "skyrocketing|ing",
+     "disparando"
+    ],
+    [
+     "skyrocketed|past",
+     "disparou · disparado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 4997,
+  "head": "zag",
+  "pt": "ziguezague",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "zag is not an everyday base (used inside zigzag) -> drop"
+ },
+ {
+  "id": 4998,
+  "head": "bridle",
+  "pt": "freio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "bridle",
+     "refrear"
+    ],
+    [
+     "bridles|s",
+     "refreia"
+    ],
+    [
+     "bridling|ing",
+     "refreando"
+    ],
+    [
+     "bridled|past",
+     "refreou · refreado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "unbridled",
+     "desenfreado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle; added unbridled (common: unbridled enthusiasm)"
+ },
+ {
+  "id": 4999,
+  "head": "caudal",
+  "pt": "caudal",
+  "pos": "a",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "caudally is a rare technical term; removing it leaves only the head -> drop"
  }
 ]
