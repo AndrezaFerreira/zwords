@@ -182553,5 +182553,1766 @@
    "pref": []
   },
   "notes": "head 'trançar' and past 'enfeitou' differed; base word is wreath (everyday, in list, not used elsewhere); wreathe moved to Verbo with harmonised sense"
+ },
+ {
+  "id": 6200,
+  "head": "fictionalise",
+  "pt": "ficcionalizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "fictionalises|s",
+     "ficcionaliza"
+    ],
+    [
+     "fictionalising|ing",
+     "ficcionalizando"
+    ],
+    [
+     "fictionalised|past",
+     "ficcionalizou · ficcionalizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6201,
+  "head": "maltreat",
+  "pt": "maltratar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "maltreats|s",
+     "maltrata"
+    ],
+    [
+     "maltreating|ing",
+     "maltratando"
+    ],
+    [
+     "maltreated|past",
+     "maltratou · maltratado"
+    ]
+   ],
+   "subst": [
+    [
+     "maltreatment",
+     "maus-tratos"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added maltreatment"
+ },
+ {
+  "id": 6202,
+  "head": "mislay",
+  "pt": "extraviar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "mislays|s",
+     "extravia"
+    ],
+    [
+     "mislaying|ing",
+     "extraviando"
+    ],
+    [
+     "mislaid|past",
+     "extraviou · extraviado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6203,
+  "head": "affright",
+  "pt": "assustar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "affrights|s",
+     "assusta"
+    ],
+    [
+     "affrighting|ing",
+     "assustando"
+    ],
+    [
+     "affrighted|past",
+     "assustou · assustado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle; archaic head"
+ },
+ {
+  "id": 6204,
+  "head": "exorcize",
+  "pt": "exorcizar",
+  "pos": "v",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "drop: American spelling of exorcise, which already has its own family"
+ },
+ {
+  "id": 6205,
+  "head": "renascent",
+  "pt": "renascente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "renascence",
+     "renascimento"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "shortened pt"
+ },
+ {
+  "id": 6206,
+  "head": "chlorine",
+  "pt": "cloro",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "chlorinate",
+     "clorar"
+    ],
+    [
+     "chlorinates|s",
+     "clora"
+    ],
+    [
+     "chlorinating|ing",
+     "clorando"
+    ],
+    [
+     "chlorinated|past",
+     "clorou · clorado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base noun chlorine (in the list, not used elsewhere); chlorinate moved to Verbo"
+ },
+ {
+  "id": 6207,
+  "head": "hellene",
+  "pt": "heleno",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "drop: hellene is a rare demonym, and hellenic alone would be a one-word family"
+ },
+ {
+  "id": 6208,
+  "head": "insect",
+  "pt": "inseto",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "insecticide",
+     "inseticida"
+    ],
+    [
+     "insectivore",
+     "insetívoro"
+    ]
+   ],
+   "adj": [
+    [
+     "insectivorous",
+     "insetívoro"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base insect; added insecticide"
+ },
+ {
+  "id": 6209,
+  "head": "quantitate",
+  "pt": "quantificar",
+  "pos": "v",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "drop: rare technical variant of quantify; quantitation is rare too"
+ },
+ {
+  "id": 6210,
+  "head": "steepen",
+  "pt": "tornar mais íngreme",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "steepens|s",
+     "torna mais íngreme"
+    ],
+    [
+     "steepening|ing",
+     "tornando mais íngreme"
+    ],
+    [
+     "steepened|past",
+     "tornou mais íngreme"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged; belongs logically with steep family"
+ },
+ {
+  "id": 6211,
+  "head": "continuant",
+  "pt": "contínuo",
+  "pos": "s",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "continuant is a phonetics term; continuance comes from continue (own family)"
+ },
+ {
+  "id": 6212,
+  "head": "vivify",
+  "pt": "vivificar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "vivifies|s",
+     "vivifica"
+    ],
+    [
+     "vivifying|ing",
+     "vivificando"
+    ],
+    [
+     "vivified|past",
+     "vivificou · vivificado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6213,
+  "head": "decarbonise",
+  "pt": "descarbonizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "decarbonises|s",
+     "descarboniza"
+    ],
+    [
+     "decarbonising|ing",
+     "descarbonizando"
+    ],
+    [
+     "decarbonised|past",
+     "descarbonizou · descarbonizado"
+    ]
+   ],
+   "subst": [
+    [
+     "decarbonisation",
+     "descarbonização"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6214,
+  "head": "individuate",
+  "pt": "individuar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "individuates|s",
+     "individua"
+    ],
+    [
+     "individuating|ing",
+     "individuando"
+    ],
+    [
+     "individuated|past",
+     "individuou · individuado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "harmonised past with head"
+ },
+ {
+  "id": 6215,
+  "head": "transmogrify",
+  "pt": "transformar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "transmogrifies|s",
+     "transforma"
+    ],
+    [
+     "transmogrifying|ing",
+     "transformando"
+    ],
+    [
+     "transmogrified|past",
+     "transformou · transformado"
+    ]
+   ],
+   "subst": [
+    [
+     "transmogrification",
+     "transformação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past gets the participle; added transmogrification (in the list)"
+ },
+ {
+  "id": 6216,
+  "head": "expostulate",
+  "pt": "protestar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "expostulates|s",
+     "protesta"
+    ],
+    [
+     "expostulating|ing",
+     "protestando"
+    ],
+    [
+     "expostulated|past",
+     "protestou · protestado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6217,
+  "head": "particular",
+  "pt": "específico",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "particularise",
+     "particularizar"
+    ],
+    [
+     "particularises|s",
+     "particulariza"
+    ],
+    [
+     "particularising|ing",
+     "particularizando"
+    ],
+    [
+     "particularised|past",
+     "particularizou · particularizado"
+    ]
+   ],
+   "subst": [
+    [
+     "particularity",
+     "particularidade"
+    ]
+   ],
+   "adj": [],
+   "adv": [
+    [
+     "particularly",
+     "especialmente"
+    ]
+   ],
+   "pref": []
+  },
+  "notes": "head changed to the base particular (not used elsewhere); added particularly and particularity"
+ },
+ {
+  "id": 6218,
+  "head": "concretise",
+  "pt": "concretizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "concretises|s",
+     "concretiza"
+    ],
+    [
+     "concretising|ing",
+     "concretizando"
+    ],
+    [
+     "concretised|past",
+     "concretizou · concretizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6219,
+  "head": "controvert",
+  "pt": "contestar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "controverts|s",
+     "contesta"
+    ],
+    [
+     "controverting|ing",
+     "contestando"
+    ],
+    [
+     "controverted|past",
+     "contestou · contestado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6220,
+  "head": "subtend",
+  "pt": "subtender",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "subtends|s",
+     "subtende"
+    ],
+    [
+     "subtending|ing",
+     "subtendendo"
+    ],
+    [
+     "subtended|past",
+     "subtendeu · subtendido"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6221,
+  "head": "traduce",
+  "pt": "difamar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "traduces|s",
+     "difama"
+    ],
+    [
+     "traducing|ing",
+     "difamando"
+    ],
+    [
+     "traduced|past",
+     "difamou · difamado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6222,
+  "head": "germ",
+  "pt": "germe",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "germicide",
+     "germicida"
+    ]
+   ],
+   "adj": [
+    [
+     "germicidal",
+     "germicida"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base germ"
+ },
+ {
+  "id": 6223,
+  "head": "idea",
+  "pt": "ideia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "ideate",
+     "idear"
+    ],
+    [
+     "ideates|s",
+     "ideia"
+    ],
+    [
+     "ideating|ing",
+     "ideando"
+    ],
+    [
+     "ideated|past",
+     "ideou · ideado"
+    ]
+   ],
+   "subst": [
+    [
+     "ideation",
+     "ideação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base idea; ideal stays in its own family"
+ },
+ {
+  "id": 6224,
+  "head": "malinger",
+  "pt": "fingir doença",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "malingers|s",
+     "finge doença"
+    ],
+    [
+     "malingering|ing",
+     "fingindo doença"
+    ],
+    [
+     "malingered|past",
+     "fingiu doença · fingido doença"
+    ]
+   ],
+   "subst": [
+    [
+     "malingerer",
+     "simulador"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6225,
+  "head": "rhapsody",
+  "pt": "rapsódia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "rhapsodise",
+     "exaltar"
+    ],
+    [
+     "rhapsodises|s",
+     "exalta"
+    ],
+    [
+     "rhapsodising|ing",
+     "exaltando"
+    ],
+    [
+     "rhapsodised|past",
+     "exaltou · exaltado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "rhapsodic",
+     "extasiado"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base rhapsody; added rhapsodic"
+ },
+ {
+  "id": 6226,
+  "head": "temporise",
+  "pt": "contemporizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "temporises|s",
+     "contemporiza"
+    ],
+    [
+     "temporising|ing",
+     "contemporizando"
+    ],
+    [
+     "temporised|past",
+     "contemporizou · contemporizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6227,
+  "head": "remould",
+  "pt": "remodelar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "remoulds|s",
+     "remodela"
+    ],
+    [
+     "remoulding|ing",
+     "remodelando"
+    ],
+    [
+     "remoulded|past",
+     "remodelou · remodelado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head made verb (remodelar) to match its past form"
+ },
+ {
+  "id": 6228,
+  "head": "anglicise",
+  "pt": "anglicizar",
+  "pos": "v",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6229,
+  "head": "poleaxe",
+  "pt": "machado de guerra",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "poleaxe",
+     "derrubar · atordoar"
+    ],
+    [
+     "poleaxes|s",
+     "derruba · atordoa"
+    ],
+    [
+     "poleaxing|ing",
+     "derrubando · atordoando"
+    ],
+    [
+     "poleaxed|past",
+     "derrubou · atordoado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "participle sense atordoado"
+ },
+ {
+  "id": 6230,
+  "head": "predecease",
+  "pt": "morrer antes de",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "predeceases|s",
+     "morre antes de"
+    ],
+    [
+     "predeceasing|ing",
+     "morrendo antes de"
+    ],
+    [
+     "predeceased|past",
+     "morreu antes de"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6231,
+  "head": "expectorate",
+  "pt": "expectorar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "expectorates|s",
+     "expectora"
+    ],
+    [
+     "expectorating|ing",
+     "expectorando"
+    ],
+    [
+     "expectorated|past",
+     "expectorou · expectorado"
+    ]
+   ],
+   "subst": [
+    [
+     "expectorant",
+     "expectorante"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added expectorant"
+ },
+ {
+  "id": 6232,
+  "head": "vitrify",
+  "pt": "vitrificar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "vitrifies|s",
+     "vitrifica"
+    ],
+    [
+     "vitrifying|ing",
+     "vitrificando"
+    ],
+    [
+     "vitrified|past",
+     "vitrificou · vitrificado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6233,
+  "head": "beatify",
+  "pt": "beatificar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "beatifies|s",
+     "beatifica"
+    ],
+    [
+     "beatifying|ing",
+     "beatificando"
+    ],
+    [
+     "beatified|past",
+     "beatificou · beatificado"
+    ]
+   ],
+   "subst": [
+    [
+     "beatification",
+     "beatificação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past gets the participle; added beatification (in the list)"
+ },
+ {
+  "id": 6234,
+  "head": "factor",
+  "pt": "fator",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "factorise",
+     "fatorar"
+    ],
+    [
+     "factorises|s",
+     "fatora"
+    ],
+    [
+     "factorising|ing",
+     "fatorando"
+    ],
+    [
+     "factorised|past",
+     "fatorou · fatorado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base factor"
+ },
+ {
+  "id": 6235,
+  "head": "domineer",
+  "pt": "dominar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "domineers|s",
+     "domina"
+    ],
+    [
+     "domineering|ing",
+     "dominando"
+    ],
+    [
+     "domineered|past",
+     "dominou · dominado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "domineering",
+     "dominador"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6236,
+  "head": "encash",
+  "pt": "descontar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "encashes|s",
+     "desconta"
+    ],
+    [
+     "encashing|ing",
+     "descontando"
+    ],
+    [
+     "encashed|past",
+     "descontou · descontado"
+    ]
+   ],
+   "subst": [
+    [
+     "encashment",
+     "resgate"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6237,
+  "head": "adumbrate",
+  "pt": "esboçar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "adumbrates|s",
+     "esboça"
+    ],
+    [
+     "adumbrating|ing",
+     "esboçando"
+    ],
+    [
+     "adumbrated|past",
+     "esboçou · esboçado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6238,
+  "head": "confute",
+  "pt": "refutar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "confutes|s",
+     "refuta"
+    ],
+    [
+     "confuting|ing",
+     "refutando"
+    ],
+    [
+     "confuted|past",
+     "refutou · refutado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6239,
+  "head": "disunite",
+  "pt": "desunir",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "disunites|s",
+     "desune"
+    ],
+    [
+     "disuniting|ing",
+     "desunindo"
+    ],
+    [
+     "disunited|past",
+     "desuniu · desunido"
+    ]
+   ],
+   "subst": [
+    [
+     "disunity",
+     "desunião"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added disunity"
+ },
+ {
+  "id": 6240,
+  "head": "disarrange",
+  "pt": "desarrumar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "disarranges|s",
+     "desarruma"
+    ],
+    [
+     "disarranging|ing",
+     "desarrumando"
+    ],
+    [
+     "disarranged|past",
+     "desarrumou · desarrumado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6241,
+  "head": "afforest",
+  "pt": "florestar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "afforests|s",
+     "floresta"
+    ],
+    [
+     "afforesting|ing",
+     "florestando"
+    ],
+    [
+     "afforested|past",
+     "florestou · florestado"
+    ]
+   ],
+   "subst": [
+    [
+     "afforestation",
+     "florestamento"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past gets the participle; added afforestation"
+ },
+ {
+  "id": 6242,
+  "head": "anaesthesia",
+  "pt": "anestesia",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "anaesthetise",
+     "anestesiar"
+    ],
+    [
+     "anaesthetises|s",
+     "anestesia"
+    ],
+    [
+     "anaesthetising|ing",
+     "anestesiando"
+    ],
+    [
+     "anaesthetised|past",
+     "anestesiou · anestesiado"
+    ]
+   ],
+   "subst": [
+    [
+     "anaesthetic",
+     "anestésico"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base anaesthesia; added anaesthetic"
+ },
+ {
+  "id": 6243,
+  "head": "anapaest",
+  "pt": "anapesto",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [
+    [
+     "anapaestic",
+     "anapéstico"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6244,
+  "head": "carburise",
+  "pt": "carburar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "carburises|s",
+     "carbura"
+    ],
+    [
+     "carburising|ing",
+     "carburando"
+    ],
+    [
+     "carburised|past",
+     "carburou · carburado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6245,
+  "head": "colonoscope",
+  "pt": "colonoscópio",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "colonoscopy",
+     "colonoscopia"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6246,
+  "head": "contraindicate",
+  "pt": "contraindicar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "contraindicates|s",
+     "contraindica"
+    ],
+    [
+     "contraindicating|ing",
+     "contraindicando"
+    ],
+    [
+     "contraindicated|past",
+     "contraindicou · contraindicado"
+    ]
+   ],
+   "subst": [
+    [
+     "contraindication",
+     "contraindicação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past gets the participle; added contraindication"
+ },
+ {
+  "id": 6247,
+  "head": "demerge",
+  "pt": "desmembrar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "demerges|s",
+     "desmembra"
+    ],
+    [
+     "demerging|ing",
+     "desmembrando"
+    ],
+    [
+     "demerged|past",
+     "desmembrou · desmembrado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "harmonised past with head"
+ },
+ {
+  "id": 6248,
+  "head": "deracinate",
+  "pt": "desenraizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "deracinates|s",
+     "desenraiza"
+    ],
+    [
+     "deracinating|ing",
+     "desenraizando"
+    ],
+    [
+     "deracinated|past",
+     "desenraizou · desenraizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6249,
+  "head": "discompose",
+  "pt": "perturbar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "discomposes|s",
+     "perturba"
+    ],
+    [
+     "discomposing|ing",
+     "perturbando"
+    ],
+    [
+     "discomposed|past",
+     "perturbou · perturbado"
+    ]
+   ],
+   "subst": [
+    [
+     "discomposure",
+     "perturbação"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6250,
+  "head": "enamour",
+  "pt": "enamorar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "enamours|s",
+     "enamora"
+    ],
+    [
+     "enamouring|ing",
+     "enamorando"
+    ],
+    [
+     "enamoured|past",
+     "enamorou · enamorado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "British spelling: head enamor -> enamour, enamored -> enamoured (enamoured is in the list; enamour is not); added participle"
+ },
+ {
+  "id": 6251,
+  "head": "europeanise",
+  "pt": "europeizar",
+  "pos": "v",
+  "drop": true,
+  "groups": {
+   "conj": [],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6252,
+  "head": "expurgate",
+  "pt": "expurgar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "expurgates|s",
+     "expurga"
+    ],
+    [
+     "expurgating|ing",
+     "expurgando"
+    ],
+    [
+     "expurgated|past",
+     "expurgou · expurgado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "unexpurgated",
+     "sem cortes"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "past gets the participle; added unexpurgated (in the list)"
+ },
+ {
+  "id": 6253,
+  "head": "focal",
+  "pt": "focal",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "focalise",
+     "focalizar"
+    ],
+    [
+     "focalises|s",
+     "focaliza"
+    ],
+    [
+     "focalising|ing",
+     "focalizando"
+    ],
+    [
+     "focalised|past",
+     "focalizou · focalizado"
+    ]
+   ],
+   "subst": [
+    [
+     "focalisation",
+     "focalização"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base focal (in the list, not used elsewhere); focalise moved to Verbo"
+ },
+ {
+  "id": 6254,
+  "head": "immure",
+  "pt": "emparedar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "immures|s",
+     "empareda"
+    ],
+    [
+     "immuring|ing",
+     "emparedando"
+    ],
+    [
+     "immured|past",
+     "emparedou · emparedado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle"
+ },
+ {
+  "id": 6255,
+  "head": "lightfast",
+  "pt": "resistente à luz",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "lightfastness",
+     "resistência à luz"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6256,
+  "head": "palatal",
+  "pt": "palatal",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "palatalise",
+     "palatalizar"
+    ],
+    [
+     "palatalises|s",
+     "palataliza"
+    ],
+    [
+     "palatalising|ing",
+     "palatalizando"
+    ],
+    [
+     "palatalised|past",
+     "palatalizou · palatalizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base palatal; past gets the participle"
+ },
+ {
+  "id": 6257,
+  "head": "recrudescent",
+  "pt": "recrudescente",
+  "pos": "a",
+  "drop": false,
+  "groups": {
+   "conj": [],
+   "subst": [
+    [
+     "recrudescence",
+     "recrudescência"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged"
+ },
+ {
+  "id": 6258,
+  "head": "schema",
+  "pt": "esquema",
+  "pos": "s",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "schematise",
+     "esquematizar"
+    ],
+    [
+     "schematises|s",
+     "esquematiza"
+    ],
+    [
+     "schematising|ing",
+     "esquematizando"
+    ],
+    [
+     "schematised|past",
+     "esquematizou · esquematizado"
+    ]
+   ],
+   "subst": [],
+   "adj": [
+    [
+     "schematic",
+     "esquemático"
+    ]
+   ],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "head changed to the base schema (in the list, not used elsewhere); added schematic; past gets the participle"
+ },
+ {
+  "id": 6259,
+  "head": "sequestrate",
+  "pt": "sequestrar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "sequestrates|s",
+     "sequestra"
+    ],
+    [
+     "sequestrating|ing",
+     "sequestrando"
+    ],
+    [
+     "sequestrated|past",
+     "sequestrou · sequestrado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "added participle; sequester is used elsewhere"
+ },
+ {
+  "id": 6260,
+  "head": "stultify",
+  "pt": "embotar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "stultifies|s",
+     "embota"
+    ],
+    [
+     "stultifying|ing",
+     "embotando"
+    ],
+    [
+     "stultified|past",
+     "embotou · embotado"
+    ]
+   ],
+   "subst": [],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "changed the past to match the head (embotar): embruteceu -> embotou · embotado"
+ },
+ {
+  "id": 6261,
+  "head": "tranquillise",
+  "pt": "tranquilizar",
+  "pos": "v",
+  "drop": false,
+  "groups": {
+   "conj": [
+    [
+     "tranquillises|s",
+     "tranquiliza"
+    ],
+    [
+     "tranquillising|ing",
+     "tranquilizando"
+    ],
+    [
+     "tranquillised|past",
+     "tranquilizou · tranquilizado"
+    ]
+   ],
+   "subst": [
+    [
+     "tranquilliser",
+     "tranquilizante"
+    ]
+   ],
+   "adj": [],
+   "adv": [],
+   "pref": []
+  },
+  "notes": "unchanged; tranquil and tranquillity are used elsewhere"
  }
 ]

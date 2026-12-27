@@ -161,6 +161,8 @@ adsorbing
 adsorbs
 adulterates
 adulterating
+adumbrates
+adumbrating
 advanced
 advances
 advancing
@@ -186,6 +188,11 @@ afflicting
 afflicts
 affording
 affords
+afforestation
+afforesting
+afforests
+affrighting
+affrights
 affronting
 affronts
 aged
@@ -288,6 +295,8 @@ amputation
 amused
 amuses
 amusing
+anaesthetises
+anaesthetising
 analyses
 analysing
 anchoring
@@ -640,6 +649,8 @@ beaming
 beams
 bearing
 bears
+beatifies
+beatifying
 beating
 beats
 beautifies
@@ -1128,6 +1139,8 @@ captures
 capturing
 carbonises
 carbonising
+carburises
+carburising
 careening
 careens
 cares
@@ -1269,6 +1282,8 @@ chirping
 chirps
 chiselling
 chisels
+chlorinates
+chlorinating
 chloroforming
 chloroforms
 chocking
@@ -1561,6 +1576,8 @@ concluding
 concocting
 concocts
 concretely
+concretises
+concretising
 concurring
 concurs
 concussed
@@ -1606,6 +1623,8 @@ confronts
 confused
 confuses
 confusing
+confutes
+confuting
 congealing
 congeals
 congratulates
@@ -1695,6 +1714,9 @@ contracting
 contracts_v
 contradicting
 contradicts
+contraindicates
+contraindicating
+contraindication
 contrasting
 contrasts
 contravenes
@@ -1706,6 +1728,8 @@ contrives
 contriving
 controlling
 controls
+controverting
+controverts
 convalesces
 convalescing
 convenes
@@ -2013,6 +2037,9 @@ decanting
 decants
 decapitates
 decapitating
+decarbonised
+decarbonises
+decarbonising
 decaying
 decays
 deceives
@@ -2129,6 +2156,8 @@ demarcates
 demarcating
 demeaning
 demeans
+demerges
+demerging
 demobilises
 demobilising
 democratises
@@ -2202,6 +2231,8 @@ deprives
 depriving
 deputes
 deputing
+deracinates
+deracinating
 derailing
 derails
 derides
@@ -2353,6 +2384,8 @@ disappointing
 disappoints
 disapproves
 disapproving
+disarranges
+disarranging
 disavowing
 disavows
 disbanding
@@ -2373,6 +2406,9 @@ discloses
 disclosing
 discomfiting
 discomfits
+discomposed
+discomposes
+discomposing
 discounting
 discounts
 discovering
@@ -2492,6 +2528,8 @@ distrusting
 distrusts
 disturbing
 disturbs
+disunites
+disuniting
 ditches
 ditching
 dithering
@@ -2536,6 +2574,9 @@ domiciles
 domiciling
 dominates
 dominating
+domineered
+domineering
+domineers
 donates
 donating
 doodles
@@ -2798,11 +2839,18 @@ emulsifies
 emulsifying
 enacting
 enacts
+enamour
+enamoured
+enamouring
+enamours
 encamping
 encampment
 encamps
 encapsulates
 encapsulating
+encashed
+encashes
+encashing
 enchanting
 enchants
 encompasses
@@ -3055,6 +3103,8 @@ expands
 expatriates
 expatriating
 expecting
+expectorates
+expectorating
 expects
 expedites
 expediting
@@ -3084,6 +3134,8 @@ exporting
 exports_v
 exposes
 exposing
+expostulates
+expostulating
 expounding
 expounds
 expresses
@@ -3092,6 +3144,8 @@ expropriates
 expropriating
 expunges
 expunging
+expurgates
+expurgating
 extending
 extends
 exterminates
@@ -3133,6 +3187,8 @@ faces
 facilitates
 facilitating
 facing
+factorises
+factorising
 fades
 fading
 failing
@@ -3233,6 +3289,8 @@ feuding
 feuds
 fibbing
 fibs
+fictionalises
+fictionalising
 fiddles
 fiddling
 fiddly
@@ -3391,6 +3449,9 @@ foaling
 foals
 foaming
 foams
+focalised
+focalises
+focalising
 focuses
 focusing
 fogging
@@ -4097,6 +4158,9 @@ ices
 icing
 idealises
 idealising
+ideated
+ideates
+ideating
 identifies
 identifying
 idles
@@ -4130,6 +4194,8 @@ immolating
 immunisation
 immunises
 immunising
+immures
+immuring
 impacting
 impacts
 impaired
@@ -4240,6 +4306,8 @@ indicting
 indicts
 individualises
 individualising
+individuates
+individuating
 indoctrinates
 indoctrinating
 indoctrination
@@ -4858,6 +4926,12 @@ makes
 making
 maligning
 maligns
+malingered
+malingering
+malingers
+maltreating
+maltreatment
+maltreats
 manacles
 manacling
 manages
@@ -5028,6 +5102,8 @@ misconstrues
 misconstruing
 miserly
 misinformation
+mislaying
+mislays
 misses
 missing
 misting
@@ -5404,6 +5480,8 @@ painting
 paints
 pairing
 pairs
+palatalises
+palatalising
 pales
 paling
 palliated
@@ -5457,6 +5535,8 @@ partakes
 partaking
 participates
 participating
+particularises
+particularising
 parting
 partnering
 partners
@@ -5703,6 +5783,8 @@ poking
 polarised
 polarises
 polarising
+poleaxes
+poleaxing
 polishes
 polishing
 politicises
@@ -5783,6 +5865,8 @@ precludes
 precluding
 predates
 predating
+predeceases
+predeceasing
 predicates_v
 predicating
 predicting
@@ -6368,6 +6452,8 @@ remixes
 remixing
 remonstrates
 remonstrating
+remoulding
+remoulds
 removes
 removing
 remunerates
@@ -6564,6 +6650,8 @@ rewinding
 rewinds
 rewording
 rewords
+rhapsodises
+rhapsodising
 rhetorically
 rhymes
 rhyming
@@ -6774,6 +6862,8 @@ scavenges
 scavenging
 schedules
 scheduling
+schematises
+schematising
 schlepping
 schleps
 schmoozes
@@ -6925,6 +7015,8 @@ separates_v
 separating
 sequestering
 sequesters
+sequestrates
+sequestrating
 serenades
 serenading
 sermonised
@@ -7574,6 +7666,8 @@ steaming
 steamrolling
 steamrolls
 steams
+steepening
+steepens
 steeping
 steeply
 steeps
@@ -7705,6 +7799,8 @@ studies
 studying
 stuffing
 stuffs
+stultifies
+stultifying
 stumbles
 stumbling
 stumping
@@ -7755,6 +7851,8 @@ substitutes
 substituting
 subsumes
 subsuming
+subtending
+subtends
 subtly
 subtracting
 subtracts
@@ -8012,6 +8110,8 @@ telling
 tells
 tempering
 tempers
+temporises
+temporising
 tempting
 tempts
 tending
@@ -8178,6 +8278,8 @@ tracking
 tracks
 trades
 trading
+traduces
+traducing
 trafficking
 traffics
 trailing
@@ -8189,6 +8291,9 @@ traipsing
 tramples
 trampling
 tramps
+tranquillised
+tranquillises
+tranquillising
 transacting
 transacts
 transcending
@@ -8212,6 +8317,8 @@ transliterating
 transmits
 transmitter
 transmitting
+transmogrifies
+transmogrifying
 transmutes
 transmuting
 transpires
@@ -8518,6 +8625,10 @@ visualising
 visually
 vitiates
 vitiating
+vitrifies
+vitrifying
+vivifies
+vivifying
 vocalises
 vocalising
 voices
