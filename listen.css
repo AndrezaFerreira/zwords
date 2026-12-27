@@ -2476,3 +2476,20 @@ button {
 .ear-lines .line.current .pt.fam-sec { margin-top: 0.7em; padding: 0.45em 0.55em 0.55em; }
 .ear-lines .line.current .fam-top { padding-bottom: 0.3em; }
 .ear-lines .line.current .fam-it { line-height: 1.35; }
+
+/* The word is centred on its own; the pronunciation hangs to its right. */
+.ear-lines .line.current .en {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: baseline;
+    column-gap: 0.3em;
+    padding: 0 1em;
+}
+.ear-lines .line.current .en::before { content: ""; }
+.ear-lines .line.current .en .en-word { grid-column: 2; }
+.ear-lines .line.current .en .ipa { grid-column: 3; justify-self: start; text-align: left; }
+.ear-lines .line.current .en .ipa { white-space: nowrap; overflow: hidden; }
+.ear-lines .line.current .en.ipa-below { grid-template-columns: 1fr; }
+.ear-lines .line.current .en.ipa-below::before { display: none; }
+.ear-lines .line.current .en.ipa-below .en-word,
+.ear-lines .line.current .en.ipa-below .ipa { grid-column: 1; justify-self: center; text-align: center; }
