@@ -74731,10 +74731,6 @@
   "groups": {
    "conj": [
     [
-     "re-does|s",
-     "refaz"
-    ],
-    [
      "redoing|ing",
      "refazendo"
     ],
@@ -75148,10 +75144,6 @@
   "drop": false,
   "groups": {
    "conj": [
-    [
-     "circulate",
-     "circular"
-    ],
     [
      "circulates|s",
      "circula"
@@ -79948,10 +79940,6 @@
     [
      "forgoes|s",
      "renuncia"
-    ],
-    [
-     "foregoing|ing",
-     "renunciando"
     ],
     [
      "forgone|past",
@@ -92885,10 +92873,6 @@
   "groups": {
    "conj": [
     [
-     "distills|s",
-     "destila"
-    ],
-    [
      "distilling|ing",
      "destilando"
     ],
@@ -98210,7 +98194,7 @@
    "adj": [
     [
      "unwell",
-     "com mal-estar"
+     "indisposto (doente)"
     ]
    ],
    "adv": [],

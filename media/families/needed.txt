@@ -2510,7 +2510,6 @@ dissuades
 dissuading
 distantly
 distilling
-distills
 distils
 distinctly
 distinguished
@@ -3491,7 +3490,6 @@ forecasting
 forecasts
 forecloses
 foreclosing
-foregoing
 foreseeing
 foresees
 foreshadowing
@@ -6225,7 +6223,6 @@ razes
 razing
 razzes
 razzing
-re-does
 re-elect
 reaches
 reaching
