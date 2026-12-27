@@ -330,7 +330,7 @@ back-seat	banco de trás	s
 piercing	piercing (no corpo)	s
 contemplation	contemplação	s
 athleticism	condição atlética	s
-autocorrect	corretor automático	s
+autocorrect	corretor automático (ferramenta)	s
 sellout	vendido (quem se vende)	s
 forklift	empilhadeira	s
 stubbornness	teimosia	s
@@ -1514,8 +1514,8 @@ humiliated	humilhado	a
 humiliated	humilhou (passado de humiliate)	v
 iced	gelado	a
 iced	gelou (passado de ice)	v
-impaired	prejudicado	a
-impaired	com deficiência	a
+impaired	prejudicado (afetado)	a
+impaired	com deficiência (física, sensorial)	a
 impaired	prejudicou (passado de impair)	v
 impoverished	empobrecido	a
 impoverished	pobre	a

@@ -3750,7 +3750,7 @@
     ],
     [
      "unopened",
-     "lacrado (não aberto)"
+     "fechado (nunca aberto)"
     ]
    ],
    "adv": [
@@ -81255,7 +81255,7 @@
     ],
     [
      "impaired|past",
-     "prejudicou · prejudicado"
+     "prejudicou"
     ]
    ],
    "subst": [
@@ -144129,7 +144129,12 @@
      "tagarelou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "yap",
+     "latir (cão)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -144139,7 +144144,7 @@
  {
   "id": 4783,
   "head": "bask",
-  "pt": "deleitar-se",
+  "pt": "aquecer-se",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -144154,10 +144159,15 @@
     ],
     [
      "basked|past",
-     "deleitou-se"
+     "aqueceu-se"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "bask",
+     "deleitar-se (com sucesso, atenção)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -144345,7 +144355,12 @@
      "engoliu"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "gulp",
+     "gole (de bebida)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
