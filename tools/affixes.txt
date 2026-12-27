@@ -1,0 +1,320 @@
+a-, an-: sem, não
+a-: em estado de
+ab-, abs-: afastamento
+acro-: extremidade, altura
+ad-: em direção a
+aero-: ar
+after-: depois
+agro-: agricultura
+allo-: outro
+ambi-: ambos
+amphi-: dos dois lados
+ana-: para cima, de novo
+andro-: masculino
+ante-: antes
+anthropo-: humano
+anti-: contra
+apo-: afastado de
+arch-: principal
+astro-: astro
+audio-: som
+auto-: próprio
+be-: tornar, cercar
+bene-: bem
+bi-: dois
+biblio-: livro
+bio-: vida
+brachy-: curto
+brady-: lento
+by-: secundário
+cardio-: coração
+cata-: para baixo
+centi-: centésimo
+chemo-: química
+chrono-: tempo
+circum-: em volta
+cis-: do mesmo lado
+co-: junto
+col-, com-, con-, cor-: junto
+contra-: contra
+counter-: oposição
+cosmo-: universo
+crypto-: oculto
+cyber-: computação, redes
+cyto-: célula
+de-: reverter, remover
+deca-: dez
+deci-: décimo
+demi-: metade
+demo-: povo
+dermato-: pele
+di-: dois
+dia-: através
+dis-: negação, oposto
+duo-: dois
+dys-: mau funcionamento
+e-: eletrônico
+eco-: ambiente
+ecto-: externo
+electro-: eletricidade
+em-, en-: colocar em, tornar
+endo-: dentro
+epi-: sobre
+equi-: igual
+ethno-: etnia
+eu-: bom
+ex-: anterior
+ex-, e-: para fora
+exa-: 10¹⁸
+exo-: externo
+extra-: além
+femto-: 10⁻¹⁵
+for-: proibição, afastamento
+fore-: antes, frente
+gastro-: estômago
+geo-: terra
+giga-: bilhão
+gyno-, gyneco-: feminino
+haemo-, hemo-: sangue
+hecto-: cem
+helio-: sol
+hemi-: metade
+hepta-: sete
+hetero-: diferente
+hexa-: seis
+histo-: tecido
+holo-: inteiro
+homo-: igual
+homeo-: semelhante
+hydro-: água
+hyper-: excesso
+hypo-: abaixo, deficiência
+ideo-: ideia
+il-, im-, in-, ir-: não
+il-, im-, in-, ir-: para dentro
+immuno-: imunidade
+infra-: abaixo
+inter-: entre
+intra-: dentro
+intro-: para dentro
+iso-: igual
+juxta-: ao lado
+kilo-: mil
+macro-: grande
+mal-: mal
+mega-: milhão, enorme
+meso-: meio
+meta-: além, sobre si
+micro-: muito pequeno
+mid-: meio
+milli-: milésimo
+mini-: pequeno
+mis-: erroneamente
+mono-: um
+morpho-: forma
+multi-: muitos
+myo-: músculo
+nano-: 10⁻⁹
+necro-: morte
+neo-: novo
+neuro-: nervo, cérebro
+non-: não
+nona-: nove
+ob-, op-: contra
+octa-, octo-: oito
+oligo-: poucos
+omni-: tudo
+ortho-: correto, reto
+osteo-: osso
+out-: superar, fora
+over-: excesso
+paleo-: antigo
+pan-: todos
+para-: ao lado, além
+patho-: doença
+penta-: cinco
+per-: através
+peri-: ao redor
+peta-: 10¹⁵
+pharmaco-: fármaco
+philo-: amor por
+phono-: som
+photo-: luz
+physio-: natureza, função
+pico-: 10⁻¹²
+pleio-: mais, vários
+poly-: muitos
+post-: depois
+pre-: antes
+pro-: a favor, para a frente
+proto-: primeiro
+pseudo-: falso
+psycho-: mente
+quadr-, quadri-: quatro
+quasi-: quase
+quin-, quinque-: cinco
+radio-: radiação, rádio
+re-: de novo, de volta
+retro-: para trás
+self-: auto
+semi-: metade, parcial
+septi-: sete
+socio-: sociedade
+step-: parentesco por casamento
+sub-: abaixo
+super-: acima
+supra-: acima
+syl-, sym-, syn-: junto
+tachy-: rápido
+techno-: técnica
+tele-: distância
+tera-: trilhão
+tetra-: quatro
+theo-: deus
+thermo-: calor
+trans-: através, além
+tri-: três
+twi-: dois, meia-luz
+ultra-: extremo, além
+un-: não, reverter
+under-: insuficiente, abaixo
+uni-: um
+up-: para cima
+vice-: substituto
+with-: contra, de volta
+xeno-: estranho
+zoo-: animal
+zygo-: união
+-ability, -ibility: capacidade, qualidade
+-able, -ible: que pode ser
+-ac: relativo a
+-acy: estado, qualidade
+-ade: ação, produto
+-age: ação, coleção
+-al: relativo a
+-al: ato de
+-algia: dor
+-an, -ian: pertencente a, praticante
+-ance, -ence: estado, ação
+-ancy, -ency: estado, qualidade
+-ant, -ent: agente, que faz
+-ar: relativo a
+-archy: governo
+-ard, -art: pessoa com certo traço
+-ary: relativo a, lugar
+-ase: enzima
+-ate: tornar
+-ate: que tem, cargo
+-ation, -tion, -sion, -ion: ação, resultado
+-ative, -itive: tendência
+-ator: agente
+-cide: que mata
+-cracy: forma de governo
+-crat: partidário de um governo
+-cy: estado, cargo
+-cyte: célula
+-dom: estado, domínio
+-ectomy: remoção cirúrgica
+-ed: passado, particípio
+-ed: que tem
+-ee: quem recebe a ação
+-eer: quem se ocupa de
+-emia, -aemia: condição do sangue
+-en: tornar
+-en: feito de
+-en: particípio
+-er, -or: agente
+-er: comparativo
+-ern: direção
+-ery, -ry: atividade, lugar, coleção
+-es, -s: plural
+-es, -s: 3ª pessoa do presente
+-escent: que está se tornando
+-ese: origem, linguagem
+-esque: no estilo de
+-ess: feminino
+-est: superlativo
+-ette, -et: pequeno
+-fold: multiplicado por
+-form: com a forma de
+-ful: cheio de
+-ful: quantidade que enche
+-fy, -ify: tornar
+-gen: que produz
+-genesis: origem, formação
+-genic: que produz
+-gon: ângulo
+-gram: registro
+-graph: instrumento ou registro
+-graphy: escrita, descrição
+-hood: estado, fase
+-ia: condição
+-iatry: tratamento médico
+-ic: relativo a
+-ical: relativo a
+-ics: ciência, área
+-ide: composto químico
+-ie, -y: diminutivo, afeto
+-ile: relativo a, capaz de
+-ine: relativo a, substância
+-ing: ação em curso, gerúndio
+-ise, -ize: tornar
+-ish: um pouco, semelhante
+-ish: nacionalidade
+-ism: doutrina, condição
+-ist: especialista, adepto
+-ite: seguidor, mineral
+-itis: inflamação
+-ity, -ty: qualidade
+-ive: que tende a
+-less: sem
+-let: pequeno
+-like: semelhante a
+-ling: pequeno, jovem
+-logist: especialista
+-logy: estudo
+-ly: de modo
+-ly: com qualidade de, frequência
+-lysis: decomposição
+-mania: obsessão
+-ment: ação, resultado
+-meter: medidor
+-metry: medição
+-most: mais extremo
+-ness: estado, qualidade
+-oid: semelhante a
+-ology: estudo
+-oma: tumor
+-ome: conjunto completo
+-omics: estudo do conjunto
+-ory: relativo a, lugar
+-ose: açúcar
+-ose: cheio de
+-osis: condição, processo
+-ous, -ious, -eous: cheio de, com
+-path: que sofre ou trata
+-pathy: doença, sentimento
+-penia: deficiência
+-phile: que ama
+-phobia: medo
+-phone: som, falante
+-plasty: reconstrução cirúrgica
+-proof: resistente a
+-scope: instrumento de observação
+-scopy: exame visual
+-ship: estado, relação, habilidade
+-some: que tende a
+-some: corpo
+-ster: pessoa ligada a
+-th: número ordinal
+-th: estado, qualidade
+-tomy: incisão
+-tude: estado
+-ure: ação, resultado
+-ward, -wards: em direção a
+-ways: maneira, direção
+-wide: em toda a extensão
+-wise: em relação a
+-worthy: digno de
+-y: cheio de, com
+-y: estado, atividade

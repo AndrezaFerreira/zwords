@@ -233,4 +233,5 @@ missing = [w for w in needed if not os.path.exists(os.path.join(repo, "media", "
 print("families", len(out), "words", len(out) + sum(len(g[1]) for f in out for g in f["g"]), "clips needed", len(needed), "missing", len(missing))
 # Same spelling is not the same word: warn about base words left without their own family.
 import subprocess
+subprocess.run([sys.executable, os.path.join(repo, "tools", "family_affixes.py"), repo])
 subprocess.run([sys.executable, os.path.join(repo, "tools", "check_families.py")])

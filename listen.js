@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "550";
+    const APP_VERSION = "551";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "383";
+    const DICT_VERSION = "384";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=290").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=291").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,19 +1492,19 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=312").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=313").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // word -> family head, for the family button on the word card
     let familyIndex = null;
     function loadFamilyIndex() {
-        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=61").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
+        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=62").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
         return familyIndex;
     }
     // head -> family (groups of related words), shown inside the word card
     let familiesData = null;
     function loadFamilies() {
-        if (!familiesData) familiesData = fetch("data/families.json?v=55").then(r => r.json()).then(list => {
+        if (!familiesData) familiesData = fetch("data/families.json?v=56").then(r => r.json()).then(list => {
             const map = {};
             for (const f of list) map[f.h] = f;
             return map;
@@ -1514,12 +1514,13 @@
     // word -> word class of its main meaning (v, s, a, d, o), shared with the game
     let posTable = null;
     function loadPosTable() {
-        if (!posTable) posTable = fetch("data/game/pos.json?v=50").then(r => r.json()).catch(() => { posTable = null; return {}; });
+        if (!posTable) posTable = fetch("data/game/pos.json?v=51").then(r => r.json()).catch(() => { posTable = null; return {}; });
         return posTable;
     }
     const POS_GROUP = { v: "conj", s: "subst", a: "adj", d: "adv", o: "other" };
     const FAMILY_GROUPS = { conj: "Verbo", subst: "Substantivos", adj: "Adjetivos", adv: "Advérbios", pref: "Prefixos" };
     const FAMILY_OPEN_KEY = "zwl_card_family_open";
+    const AFFIX_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4a1 1 0 0 1 1 1v1.5a2 2 0 1 0 4 0V4h1a1 1 0 0 1 1 1v4h-1.5a2 2 0 1 0 0 4H21v6a1 1 0 0 1-1 1h-6v-1.5a2 2 0 1 0-4 0V20H4a1 1 0 0 1-1-1v-6h1.5a2 2 0 1 0 0-4H3V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1-1z"/></svg>';
     const FAMILY_LAYERS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".55"/></svg>';
     const FAMILY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 1 1 4.79V10h4a2 2 0 0 1 2 2v2.21a2.5 2.5 0 1 1-2 0V12h-4v2.21a2.5 2.5 0 1 1-2 0V12H7v2.21a2.5 2.5 0 1 1-2 0V12a2 2 0 0 1 2-2h4V7.79A2.5 2.5 0 0 1 12 3z"/></svg>';
     /** The word and its regular forms in a sentence: make → make, makes, making, made is its own row. */
@@ -1537,13 +1538,13 @@
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=322").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=323").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=102").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=103").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1589,7 +1590,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=336").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=337").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -5528,7 +5529,7 @@
                 ocrPromise = new Promise((resolve, reject) => {
                     if (window.Tesseract) return resolve();
                     const script = document.createElement("script");
-                    script.src = "libs/tesseract/tesseract.min.js?v=4";
+                    script.src = "libs/tesseract/tesseract.min.js?v=5";
                     script.onload = resolve;
                     script.onerror = reject;
                     document.head.appendChild(script);
@@ -6625,7 +6626,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 438;
+        const EAR_VERSION = 439;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -6908,6 +6909,7 @@
                 loadFamilies().then(map => {
                     const fam = map[head];
                     if (!fam?.g?.length) return;
+                    if (fam.x?.length) addAffixes(el, fam);
                     const box = document.createElement("div");
                     box.className = "pt fam-sec";
                     if (localStorage.getItem(FAMILY_OPEN_KEY) === "0") box.classList.add("closed");
@@ -7072,7 +7074,7 @@
             for (let k = 0; k < nodes.length; k++) {
                 nodes[k].classList.toggle("ahead", k > i);
                 nodes[k].classList.toggle("current", k === i);
-                nodes[k].classList.remove("in-next", "in-prev");
+                nodes[k].classList.remove("in-next", "in-prev", "show-back", "flipping");
             }
             // One word at a time: the new card slides in from the side it came from.
             if (nodes[i] && current >= 0) {
@@ -7247,6 +7249,57 @@
 
         /** The card always fits the screen: its text shrinks (everything is sized in em) until it does. */
         const CARD_EMS = 41.5;
+        /** Top-right button: the card turns over and shows the prefixes and suffixes of the family's words. */
+        function addAffixes(el, fam) {
+            if (el.querySelector(".aff-btn")) return;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "aff-btn";
+            btn.setAttribute("aria-label", "Prefixos e sufixos da família");
+            btn.title = "Prefixos e sufixos";
+            btn.innerHTML = AFFIX_ICON;
+            const back = document.createElement("div");
+            back.className = "aff-back";
+            const title = document.createElement("p");
+            title.className = "aff-title";
+            title.textContent = `Prefixos e sufixos · família ${fam.h}`;
+            back.append(title);
+            const pre = fam.x.filter(a => a[0].endsWith("-")), suf = fam.x.filter(a => !a[0].endsWith("-"));
+            for (const [name, list] of [["Prefixos", pre], ["Sufixos", suf]]) {
+                if (!list.length) continue;
+                const h = document.createElement("p");
+                h.className = "aff-head";
+                h.textContent = name;
+                back.append(h);
+                for (const [aff, meaning, example] of list) {
+                    const row = document.createElement("p");
+                    row.className = "aff-row";
+                    const b = document.createElement("b");
+                    b.textContent = aff;
+                    const i = document.createElement("i");
+                    i.textContent = example;
+                    row.append(b, `: ${meaning} (`, i, ")");
+                    back.append(row);
+                }
+            }
+            const turn = event => {
+                event.stopPropagation();
+                if (el.classList.contains("flipping")) return;
+                el.classList.add("flipping");
+                setTimeout(() => {
+                    el.classList.toggle("show-back");
+                    btn.setAttribute("aria-pressed", String(el.classList.contains("show-back")));
+                    el.classList.remove("flipping");
+                }, 160);
+            };
+            for (const node of [btn, back]) {
+                node.addEventListener("click", turn);
+                node.addEventListener("pointerdown", event => event.stopPropagation());
+            }
+            el.append(back);
+            el.prepend(btn);
+        }
+
         function fitCard() {
             const card = linesEl()?.children[current];
             if (!card || !active) return;
@@ -7545,7 +7598,7 @@
 
         function recognizer() {
             if (!worker) {
-                worker = new Worker("asr-worker.js?v=8", { type: "module" });
+                worker = new Worker("asr-worker.js?v=9", { type: "module" });
                 loadingSince = performance.now();
                 const mine = worker;
                 worker.onmessage = event => {
@@ -8313,7 +8366,7 @@
     window.addEventListener("online", () => enrichPending().then(refreshOutdated));
 
     if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./service-worker.js?v=20260916-3").catch(() => {});
+        navigator.serviceWorker.register("./service-worker.js?v=20260917-3").catch(() => {});
     }
 
     const versionLabel = document.getElementById("appVersion");
