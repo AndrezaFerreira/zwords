@@ -2493,3 +2493,9 @@ button {
 .ear-lines .line.current .en.ipa-below::before { display: none; }
 .ear-lines .line.current .en.ipa-below .en-word,
 .ear-lines .line.current .en.ipa-below .ipa { grid-column: 1; justify-self: center; text-align: center; }
+/* Pronunciation always under the word (the card grows into the space below). */
+.ear-lines .line.current .en { grid-template-columns: 1fr; row-gap: 0; }
+.ear-lines .line.current .en::before { display: none; }
+.ear-lines .line.current .en .en-word,
+.ear-lines .line.current .en .ipa { grid-column: 1; justify-self: center; text-align: center; }
+.ear-lines .line.current .en .ipa { margin-top: 0.05em; white-space: normal; }
