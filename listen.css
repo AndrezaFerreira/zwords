@@ -2515,7 +2515,7 @@ button {
 .ear-lines .line.current .en-word .w.saved { color: inherit; }
 
 /* Vertical swipe changes the word: the page must not scroll or bounce under the finger. */
-.ear-stage, .ear-hint {
+html.ear-swipe, html.ear-swipe body, html.ear-swipe body * {
     touch-action: none;
-    overscroll-behavior: contain;
+    overscroll-behavior: none;
 }
