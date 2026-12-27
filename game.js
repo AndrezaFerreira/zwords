@@ -23,7 +23,7 @@
 
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 416;
+    const EAR_VERSION = 417;
     const STORE_KEY = "zwords-game-v1";
     const RESET_ID = "2026-12-22";
     const SOUND_KEY = "zwords-game-sound";
@@ -31,9 +31,9 @@
     const POWERS = 3;
     const MAX_PT = 34;
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
-    const SENSES_VERSION = 282;
-    const NEW_SENSES_VERSION = 222; // data/game/new_senses.json: bump when meanings are added to words
-    const PT_VOICE_VERSION = 225; // data/game/pt: Portuguese voice of each card, said after the English one on a match
+    const SENSES_VERSION = 283;
+    const NEW_SENSES_VERSION = 223; // data/game/new_senses.json: bump when meanings are added to words
+    const PT_VOICE_VERSION = 226; // data/game/pt: Portuguese voice of each card, said after the English one on a match
     const ADDED_VERSION = 6; // data/game/added.json: bump when words are added to the list
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
@@ -165,7 +165,7 @@
     }
 
     // ---------- part of speech and meaning number ----------
-    const POS_VERSION = 285;
+    const POS_VERSION = 286;
     const POS_NAMES = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio", o: "outra" };
     let posData = null;
 
@@ -355,7 +355,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=300").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=301").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
