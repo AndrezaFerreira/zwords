@@ -25637,7 +25637,7 @@
    "adj": [
     [
      "chatty",
-     "tagarela"
+     "conversador"
     ]
    ],
    "adv": [],
@@ -81291,7 +81291,12 @@
      "golpeou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "smite",
+     "castigar (punir)"
+    ]
+   ],
    "adj": [
     [
      "smitten",
@@ -81325,6 +81330,10 @@
     ]
    ],
    "subst": [
+    [
+     "confine",
+     "limitar (restringir)"
+    ],
     [
      "confinement",
      "confinamento"
@@ -82733,7 +82742,7 @@
     ],
     [
      "brainstorming",
-     "brainstorming"
+     "tempestade de ideias"
     ]
    ],
    "adj": [],
@@ -126197,7 +126206,7 @@
    "adj": [
     [
      "thorny",
-     "cheio de espinhos"
+     "espinhoso (com espinhos)"
     ]
    ],
    "adv": [],
@@ -144425,7 +144434,7 @@
  {
   "id": 4795,
   "head": "pique",
-  "pt": "irritação",
+  "pt": "despertar",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -144452,7 +144461,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "piqued is mostly used in 'piqued my interest'; pt changed to the everyday sense"
+  "notes": "piqued is mostly used in 'piqued my interest'; pt changed to the everyday sense",
+  "sub": "irritação (orgulho ferido)"
  },
  {
   "id": 4796,
@@ -144490,7 +144500,7 @@
  {
   "id": 4797,
   "head": "trifle",
-  "pt": "bugiganga",
+  "pt": "ninharia",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -144517,12 +144527,13 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "pavê (sobremesa) · brincar (não levar a sério)"
  },
  {
   "id": 4798,
   "head": "twine",
-  "pt": "trançar",
+  "pt": "barbante",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -144537,10 +144548,15 @@
     ],
     [
      "twined|past",
-     "trançou"
+     "enroscou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "twine",
+     "enroscar (enrolar em volta)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -144588,7 +144604,12 @@
      "bebeu de um gole · bebido"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "chug",
+     "avançar fazendo barulho (motor)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
