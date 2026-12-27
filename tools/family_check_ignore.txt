@@ -1,1 +1,2 @@
 # Base words spelled like another verb past, checked and accepted without a family of their own.
+dove
