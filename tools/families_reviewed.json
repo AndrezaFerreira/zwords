@@ -3690,7 +3690,7 @@
    "adj": [
     [
      "runny",
-     "escorrendo (nariz)"
+     "líquido (ralo)"
     ]
    ],
    "adv": [],
@@ -38269,7 +38269,7 @@
    "pref": [
     [
      "disqualify",
-     "desclassificar"
+     "desqualificar (tornar inapto)"
     ]
    ]
   },
@@ -59121,7 +59121,7 @@
    "adj": [
     [
      "chewy",
-     "borrachudo (textura)"
+     "mastigável (bala, doce)"
     ]
    ],
    "adv": [],
@@ -80937,13 +80937,17 @@
      "incorporou · incorporado"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "embed",
+     "cravar (fixar)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
   },
-  "notes": "head pt cravar->incorporar · encaixar; filled -ing",
-  "sub": "encaixar"
+  "notes": "head pt cravar->incorporar · encaixar; filled -ing"
  },
  {
   "id": 2206,
@@ -80963,10 +80967,14 @@
     ],
     [
      "immersed|past",
-     "mergulhou"
+     "mergulhado"
     ]
    ],
    "subst": [
+    [
+     "immerse",
+     "mergulhar (envolver-se)"
+    ],
     [
      "immersion",
      "imersão"
@@ -81006,6 +81014,10 @@
    ],
    "subst": [
     [
+     "oust",
+     "expulsar (forçar a sair)"
+    ],
+    [
      "ouster",
      "destituição"
     ]
@@ -81038,6 +81050,10 @@
     ]
    ],
    "subst": [
+    [
+     "profess",
+     "alegar (dizer sem provar)"
+    ],
     [
      "profession",
      "profissão"
@@ -81107,7 +81123,7 @@
  {
   "id": 2210,
   "head": "reproach",
-  "pt": "censura",
+  "pt": "repreensão",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -81126,7 +81142,7 @@
     ],
     [
      "reproached|past",
-     "censurou · censurado"
+     "repreendeu"
     ]
    ],
    "subst": [],
@@ -81143,7 +81159,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "B plus participle; added irreproachable (in list)"
+  "notes": "B plus participle; added irreproachable (in list)",
+  "sub": "repreender (criticar)"
  },
  {
   "id": 2211,
@@ -102913,7 +102930,7 @@
    "subst": [
     [
      "labourer",
-     "operário"
+     "trabalhador braçal"
     ]
    ],
    "adj": [],
@@ -143811,7 +143828,12 @@
      "acariciou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "caress",
+     "carícia (toque)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
@@ -143848,7 +143870,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "censurar (criticar)"
  },
  {
   "id": 4774,
@@ -143880,7 +143903,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "unchanged"
+  "notes": "unchanged",
+  "sub": "tufo (cabelo, grama) · agrupar (juntar)"
  },
  {
   "id": 4775,
@@ -143932,7 +143956,7 @@
     ],
     [
      "mulled|past",
-     "ponderou"
+     "quente"
     ]
    ],
    "subst": [],
@@ -144005,7 +144029,8 @@
    "adv": [],
    "pref": []
   },
-  "notes": "'serenatou' is not Portuguese; fixed"
+  "notes": "'serenatou' is not Portuguese; fixed",
+  "sub": "fazer serenata (cantar)"
  },
  {
   "id": 4779,
@@ -144028,7 +144053,12 @@
      "esbanjou"
     ]
    ],
-   "subst": [],
+   "subst": [
+    [
+     "splurge",
+     "gastança (gasto exagerado)"
+    ]
+   ],
    "adj": [],
    "adv": [],
    "pref": []
