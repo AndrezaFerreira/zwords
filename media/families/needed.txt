@@ -16,6 +16,8 @@ abominates
 abominating
 aborting
 aborts
+abounding
+abounds
 absent-minded
 absorbing
 absorbs
@@ -308,6 +310,8 @@ articulating
 articulation
 ascending
 ascends
+ascertaining
+ascertains
 asking
 asks
 asphalting
@@ -320,6 +324,8 @@ assailing
 assails
 assaulting
 assaults
+assaying
+assays
 assembles
 assembling
 asserting
@@ -360,6 +366,8 @@ attends
 attenuates
 attenuating
 attenuation
+attesting
+attests
 attracting
 attracts
 attributes
@@ -431,6 +439,8 @@ ballooning
 balloons
 balloting
 ballots
+bandages
+bandaging
 banging
 bangs
 banking
@@ -550,6 +560,8 @@ blends
 blessed
 blesses
 blessing
+blighting
+blights
 blinding
 blindly
 blinds
@@ -593,6 +605,8 @@ bogs
 boiling
 boils
 boldness
+bolstering
+bolsters
 bolting
 bolts
 bombing
@@ -607,6 +621,8 @@ boosting
 boosts
 booting
 boots
+bopping
+bops
 bordering
 borders
 borrowing
@@ -629,6 +645,8 @@ braces
 bracing
 bragging
 brags
+braiding
+braids
 brainstorming
 brainstorms
 branches
@@ -637,6 +655,8 @@ branding
 brands
 brawling
 brawls
+braying
+brays
 breaches
 breaching
 breaking
@@ -684,12 +704,16 @@ buckles
 buckling
 bucks
 budding
+budges
 budgeting
 budgets
+budging
 bugging
 bugs
 building
 builds
+bulges
+bulging
 bulldozes
 bulldozing
 bullies
@@ -795,6 +819,8 @@ categorising
 caterer
 catering
 caters
+catfishes
+catfishing
 causes
 causing
 cautioning
@@ -889,8 +915,10 @@ civilises
 civilising
 claiming
 claims
+clamming
 clamping
 clamps
+clams
 clapping
 claps
 clarifies
@@ -936,6 +964,8 @@ clothes
 clothing
 clouding
 clouds
+clouting
+clouts
 clunking
 clunks
 clustering
@@ -972,6 +1002,8 @@ collapses
 collapsing
 collecting
 collects
+collides
+colliding
 collimates
 collimating
 collocates
@@ -1045,6 +1077,8 @@ comporting
 comports
 composes
 composing
+composting
+composts
 compounding
 compounds_v
 comprehending
@@ -1213,6 +1247,7 @@ convincing
 convincingly
 convulses
 convulsing
+cooing
 cooking
 cooks
 cooler
@@ -1225,6 +1260,7 @@ coops
 coordinates_v
 coordinating
 coordination
+coos
 copes
 copies
 coping
@@ -1290,6 +1326,8 @@ crazes
 crazing
 creaking
 creaks
+creases
+creasing
 creates
 creating
 crediting
@@ -1302,14 +1340,20 @@ crested
 cries
 crinkles
 crinkling
+cripples
+crippling
 crisping
 crisps
 criticises
 criticising
 critiques
 critiquing
+crocheting
+crochets
 crosses
 crossing
+crouches
+crouching
 crowing
 crowning
 crowns
@@ -1366,6 +1410,8 @@ cutting
 cycled
 cycles
 cycling
+dabbing
+dabs
 dallies
 dallying
 damages
@@ -1435,6 +1481,8 @@ deduces
 deducing
 deducting
 deducts
+deeming
+deems
 deepening
 deepens
 defames
@@ -1472,6 +1520,9 @@ delighting
 delights
 delivering
 delivers
+deluded
+deludes
+deluding
 demanding
 demands
 demarcates
@@ -1581,6 +1632,8 @@ detesting
 detests
 detonates
 detonating
+detoxes
+detoxing
 detracting
 detracts
 devastated
@@ -1623,6 +1676,7 @@ digs
 dilates
 dilating
 dilation
+diligently
 diminishes
 diminishing
 dimly
@@ -1773,6 +1827,8 @@ dominates
 dominating
 donates
 donating
+doodles
+doodling
 dopes
 doping
 doubles
@@ -1906,6 +1962,7 @@ elevates
 elevating
 eliminates
 eliminating
+eloquently
 emailing
 emails
 emanates
@@ -1987,6 +2044,8 @@ enjoying
 enjoys
 enlightening
 enlightens
+enlisting
+enlists
 enquires
 enquiring
 enriches
@@ -2008,6 +2067,8 @@ entitled
 envies
 environmentalist
 envying
+epitomises
+epitomising
 equalises
 equalising
 equates
@@ -2016,6 +2077,9 @@ equilibrates
 equilibrating
 equipping
 equips
+eradicates
+eradicating
+eradication
 erases
 erasing
 erecting
@@ -2050,6 +2114,8 @@ evaluates
 evaluating
 evicting
 evicts
+evokes
+evoking
 evolves
 evolving
 exaggerates
@@ -2111,6 +2177,8 @@ expanding
 expands
 expecting
 expects
+expelling
+expels
 experimenting
 experiments
 expiates
@@ -2185,6 +2253,8 @@ fashions
 fastening
 fastens
 fatally
+fathoming
+fathoms
 favouring
 favours
 faxes
@@ -2285,6 +2355,8 @@ flexing
 flicking
 flicks
 flies
+flinging
+flings
 flipping
 flips
 flirting
@@ -2361,6 +2433,9 @@ formalises
 formalising
 forming
 forms
+formulates
+formulating
+formulation
 fornicates
 fornicating
 forsakes
@@ -2383,6 +2458,8 @@ framing
 fraternises
 fraternising
 fraudulently
+fraying
+frays
 freaking
 freaks
 freeing
@@ -2413,15 +2490,21 @@ frosting
 frosts
 frothing
 froths
+frowning
+frowns
 frustrated
 frustrates
 frustrating
 fryer
 frying
+fudges
+fudging
 fuelling
 fuels
 fulfilling
 fulfills
+fumbles
+fumbling
 functioning
 functions
 funding
@@ -2473,6 +2556,8 @@ gestures
 gesturing
 gets
 getting
+giggles
+giggling
 gilded
 gilding
 gilds
@@ -2483,6 +2568,10 @@ giving
 gladly
 glances
 glancing
+glares
+glaring
+glazes
+glazing
 gleaming
 gleams
 gleefully
@@ -2598,6 +2687,8 @@ halting
 halts
 hammering
 hammers
+hampering
+hampers
 handing
 handles
 handling
@@ -2668,6 +2759,8 @@ heightens
 helper
 helping
 helps
+hemming
+hems
 heralding
 heralds
 herding
@@ -2677,6 +2770,8 @@ hesitates
 hesitating
 hewing
 hews
+hexes
+hexing
 hides
 hiding
 highlighting
@@ -2702,6 +2797,8 @@ hitting
 hoarder
 hoarding
 hoards
+hoeing
+hoes
 hogging
 hogs
 holding
@@ -3043,6 +3140,8 @@ investing
 invests
 invites
 inviting
+invoices
+invoicing
 invokes
 invoking
 involved
@@ -3063,6 +3162,8 @@ itemises
 itemising
 iterates
 iterating
+jabbing
+jabs
 jailbreaking
 jailbreaks
 jailing
@@ -3071,6 +3172,8 @@ jamming
 jams
 jesting
 jests
+jingles
+jingling
 jockeying
 jockeys
 jogging
@@ -3091,6 +3194,8 @@ justifies
 justifying
 juxtaposes
 juxtaposing
+kayaking
+kayaks
 keeping
 keeps
 kicking
@@ -3112,6 +3217,8 @@ knots
 knotting
 knowing
 knows
+knuckles
+knuckling
 labelling
 labels
 laces
@@ -3136,6 +3243,8 @@ lashes
 lashing
 lasting
 lasts
+latches
+latching
 lauding
 lauds
 laughing
@@ -3148,6 +3257,8 @@ lavishes
 lavishing
 lavishly
 law-abiding
+leaches
+leaching
 leading
 leads_v
 leaking
@@ -3177,6 +3288,8 @@ lending
 lends
 lengthening
 lengthens
+lessening
+lessens
 let
 lets
 letting
@@ -3325,6 +3438,8 @@ marketing
 markets
 marking
 marks
+marooning
+maroons
 married
 marries
 marring
@@ -3343,6 +3458,8 @@ massacring
 massages
 massaging
 mastering
+masterminding
+masterminds
 masters
 masticates
 masticating
@@ -3379,8 +3496,13 @@ meditates
 meditating
 meeting
 meets
+mellowing
+mellows
 melting
 melts
+memorisation
+memorises
+memorising
 menaces
 menacing
 mending
@@ -3408,6 +3530,8 @@ mincing
 mind-boggling
 minding
 minds
+mingles
+mingling
 miniaturises
 miniaturising
 minimises
@@ -3447,6 +3571,8 @@ monitoring
 monitors
 moonlighting
 moonlights
+mooting
+moots
 mopping
 mops
 motivated
@@ -3495,7 +3621,11 @@ mutes
 mutilates
 mutilating
 muting
+mutinies
+mutinying
 mutually
+muzzles
+muzzling
 nagging
 nags
 nailing
@@ -3554,6 +3684,10 @@ notifying
 noting
 nourishes
 nourishing
+nudges
+nudging
+nukes
+nuking
 numbering
 numbers
 numbing
@@ -3755,6 +3889,8 @@ peppering
 peppers
 perceives
 perceiving
+perches
+perching
 percolates
 percolating
 perfecting
@@ -3804,6 +3940,8 @@ phones
 phoning
 photographing
 photographs
+picketing
+pickets
 picking
 picks
 picnicking
@@ -3822,6 +3960,8 @@ pimps
 pinches
 pinching
 pinning
+pinpointing
+pinpoints
 pins
 pioneering
 pioneers
@@ -3951,6 +4091,8 @@ prefaces
 prefacing
 preferring
 prefers
+prefixes
+prefixing
 prepares
 preparing
 prescribes
@@ -3992,8 +4134,12 @@ processes
 processing
 proclaiming
 proclaims
+proctoring
+proctors
 procures
 procuring
+prodding
+prods
 produces_v
 producing
 profanes
@@ -4012,6 +4158,8 @@ prohibiting
 prohibits
 projecting
 projects_v
+prolonging
+prolongs
 promises
 promising
 promotes
@@ -4063,6 +4211,8 @@ publishes
 publishing
 puffing
 puffs
+pukes
+puking
 pulling
 pulls
 pulping
@@ -4075,6 +4225,8 @@ punches
 punching
 punctuates
 punctuating
+punctures
+puncturing
 punishes
 punishing
 purchases
@@ -4108,6 +4260,8 @@ quantifies
 quantifying
 quarantines
 quarantining
+quarrelling
+quarrels
 quarries
 quarrying
 queries
@@ -4168,6 +4322,8 @@ rationalising
 rationally
 rationing
 rations
+rattles
+rattling
 raves
 raving
 re-does
@@ -4289,11 +4445,15 @@ reigning
 reigns
 reinforces
 reinforcing
+reining
+reins
 reinvent
 rejecting
 rejects
 rejoices
 rejoicing
+relapses
+relapsing
 related
 relates
 relating
@@ -4310,6 +4470,8 @@ relieved
 relieves
 relieving
 religiously
+relishes
+relishing
 relocates
 relocating
 relocation
@@ -4447,10 +4609,14 @@ reveres
 revering
 reverses
 reversing
+reverting
+reverts
 revises
 revising
 revives
 reviving
+revokes
+revoking
 revolting
 revolts
 revolutionises
@@ -4459,6 +4625,8 @@ revolves
 revolving
 rewarding
 rewards
+rewinding
+rewinds
 rhetorically
 rhymes
 rhyming
@@ -4537,6 +4705,8 @@ ruminating
 run
 running
 runs
+ruptures
+rupturing
 rushes
 rushing
 rusting
@@ -4553,6 +4723,8 @@ saddles
 saddling
 safeguarding
 safeguards
+sagging
+sags
 sailing
 sails
 salted
@@ -4791,9 +4963,13 @@ shredding
 shreds
 shrinking
 shrinks
+shrugging
+shrugs
 shrunken
 shuffles
 shuffling
+shunning
+shuns
 shut
 shuts
 shutting
@@ -4803,6 +4979,8 @@ shying
 shyly
 sickening
 sickens
+sidelines
+sidelining
 sides
 siding
 sifting
@@ -4815,8 +4993,12 @@ signalling
 signals
 signing
 signs
+silhouettes
+silhouetting
 silting
 silts
+simmering
+simmers
 simplifies
 simplifying
 simulates
@@ -4851,6 +5033,8 @@ skates
 skating
 sketches
 sketching
+skidding
+skids
 skied
 skier
 skiing
@@ -4893,6 +5077,8 @@ slides
 sliding
 slimming
 slims
+slinging
+slings
 slipping
 slips
 slopping
@@ -4905,6 +5091,8 @@ slowing
 slows
 slugging
 slugs
+slumping
+slumps
 smacking
 smacks
 smashes
@@ -4926,6 +5114,8 @@ smuggles
 smuggling
 snacking
 snacks
+snagging
+snags
 snapping
 snaps
 snares
@@ -5036,6 +5226,8 @@ spits
 spitting
 splashes
 splashing
+splintering
+splinters
 spoiling
 spoils
 spokeswoman
@@ -5076,6 +5268,8 @@ squeaking
 squeaks
 squeezes
 squeezing
+squirting
+squirts
 stabbing
 stabilises
 stabilising
@@ -5084,6 +5278,7 @@ stacking
 stacks
 stages
 staging
+stagnation
 staining
 stains
 stakes
@@ -5252,6 +5447,8 @@ submits
 submitting
 subordinates
 subordinating
+subpoenaing
+subpoenas
 subscribes
 subscribing
 subsides
@@ -5386,8 +5583,10 @@ synthesising
 systematises
 systematising
 t-shirt
+tacking
 tackles
 tackling
+tacks
 tagging
 tags
 tailoring
@@ -5497,6 +5696,8 @@ thrusts
 thundering
 thunders
 ticking
+tickles
+tickling
 ticks
 tidies
 tidying
@@ -5511,10 +5712,13 @@ timely
 times
 timetables
 timetabling
+timidly
 timing
 tinned
 tinning
 tins
+tinting
+tints
 tipping
 tips
 tired
@@ -5544,6 +5748,8 @@ tosses
 tossing
 totalling
 totals
+totes
+toting
 touches
 touching
 toughening
@@ -5616,6 +5822,8 @@ trespassing
 triangulates
 triangulating
 tricking
+trickles
+trickling
 tricks
 tries
 triggering
@@ -5638,6 +5846,8 @@ trots
 trotting
 trumpeting
 trumpets
+trusses
+trussing
 trusting
 trusts
 trying
@@ -5662,6 +5872,8 @@ twitching
 tying
 types
 typing
+umpires
+umpiring
 unauthorised
 unblock
 unconstitutional
@@ -5688,6 +5900,7 @@ unequal
 unexplained
 unfasten
 unfurnished
+unhinged
 unifies
 unifying
 unimpressed
@@ -5723,6 +5936,8 @@ uploading
 uploads
 upping
 ups
+upscales
+upscaling
 urges
 urging
 urinates
@@ -5787,6 +6002,7 @@ vibrates
 vibrating
 victimises
 victimising
+vies
 viewing
 views
 vindicates
@@ -5805,6 +6021,8 @@ voices
 voicing
 voiding
 voids
+volleying
+volleys
 vomiting
 vomits
 votes
@@ -5817,8 +6035,11 @@ voyages
 voyaging
 vulgarises
 vulgarising
+vying
 wades
 wading
+waffles
+waffling
 wages
 wagging
 waging
@@ -5894,6 +6115,8 @@ wheeling
 wheels
 wheezes
 wheezing
+whiffing
+whiffs
 whines
 whining
 whipping
@@ -5911,6 +6134,10 @@ widening
 widens
 wielding
 wields
+wiggles
+wiggling
+wilting
+wilts
 winding
 winds_v
 winking
@@ -5931,6 +6158,7 @@ wives
 wobbles
 wobbling
 wobbly
+woefully
 wolves
 wonderfully
 wondering
@@ -5957,6 +6185,8 @@ wrapping
 wraps
 wrecking
 wrecks
+wrenches
+wrenching
 wrestles
 wrestling
 writes
@@ -5969,6 +6199,8 @@ yearning
 yearns
 yelling
 yells
+yelping
+yelps
 yielding
 yields
 zipping
