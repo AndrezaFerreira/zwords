@@ -2511,3 +2511,5 @@ button {
 }
 .ear-lines .line.current .en-word.fw-other { color: #8a8693; }
 @media (prefers-color-scheme: dark) { .ear-lines .line.current .en-word.fw-other { color: #a6a2ae; } }
+/* A word being studied keeps its class colour on the card; only the underline marks it. */
+.ear-lines .line.current .en-word .w.saved { color: inherit; }
