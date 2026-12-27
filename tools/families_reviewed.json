@@ -1954,7 +1954,7 @@
    "adj": [
     [
      "unsure",
-     "em dúvida (sem certeza)"
+     "incerto (sem certeza)"
     ]
    ],
    "adv": [
@@ -100245,7 +100245,7 @@
  {
   "id": 3091,
   "head": "content",
-  "pt": "conteúdo (ˈkɒntent)",
+  "pt": "conteúdo",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -104755,7 +104755,7 @@
  {
   "id": 3267,
   "head": "contest",
-  "pt": "concurso (ˈkɒntest)",
+  "pt": "concurso",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -105070,7 +105070,7 @@
  {
   "id": 3279,
   "head": "suspect",
-  "pt": "suspeitar (səˈspekt)",
+  "pt": "suspeitar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -107601,7 +107601,7 @@
  {
   "id": 3379,
   "head": "bow",
-  "pt": "arco (bəʊ)",
+  "pt": "arco",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -109640,7 +109640,7 @@
  {
   "id": 3462,
   "head": "compound",
-  "pt": "composto (ˈkɒmpaʊnd)",
+  "pt": "composto",
   "pos": "s",
   "drop": false,
   "groups": {
@@ -112365,7 +112365,7 @@
  {
   "id": 3567,
   "head": "elaborate",
-  "pt": "elaborado (complexo, ɪˈlæbərət)",
+  "pt": "elaborado (complexo)",
   "pos": "a",
   "drop": false,
   "groups": {
@@ -115253,7 +115253,7 @@
  {
   "id": 3678,
   "head": "discharge",
-  "pt": "descarregar (bateria, dɪsˈtʃɑːdʒ)",
+  "pt": "descarregar (bateria)",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -125371,7 +125371,7 @@
  {
   "id": 4070,
   "head": "annex",
-  "pt": "anexar (əˈneks)",
+  "pt": "anexar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -155331,7 +155331,7 @@
  {
   "id": 5202,
   "head": "affix",
-  "pt": "afixar (əˈfɪks)",
+  "pt": "afixar",
   "pos": "v",
   "drop": false,
   "groups": {
@@ -162607,7 +162607,7 @@
  {
   "id": 5466,
   "head": "tarry",
-  "pt": "demorar-se (ˈtæri)",
+  "pt": "demorar-se",
   "pos": "v",
   "drop": false,
   "groups": {
