@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#f7f4fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZWords Qual forma?">
+    <title>ZWords · Qual forma?</title>
+    <link rel="manifest" href="listen.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="stylesheet" href="families.css?v=7">
+    <link rel="stylesheet" href="quiz.css?v=1">
+</head>
+
+<body>
+    <main class="fam quiz">
+        <header class="top">
+            <a class="top-back" href="./" aria-label="Voltar ao ZWords">Z</a>
+            <div class="top-title">
+                <strong>Qual forma completa?</strong>
+                <span class="count" id="where">…</span>
+            </div>
+            <span class="hearts" id="hearts" aria-label="Vidas"></span>
+        </header>
+
+        <section class="q-stage" id="stage">
+            <div class="q-card">
+                <p class="q-fam" id="qFam"></p>
+                <p class="q-en" id="qEn"></p>
+                <p class="q-pt" id="qPt"></p>
+            </div>
+            <div class="q-opts" id="qOpts"></div>
+            <button type="button" class="q-hint" id="qHint">💡 Dica</button>
+            <p class="q-hint-text" id="qHintText" hidden></p>
+            <button type="button" class="q-next" id="qNext" hidden>Continuar</button>
+        </section>
+
+        <section class="q-end" id="end" hidden>
+            <p class="q-end-big" id="endBig"></p>
+            <p class="q-end-sub" id="endSub"></p>
+            <div class="q-end-list" id="endList"></div>
+            <button type="button" class="q-next" id="endNext">Próxima rodada</button>
+        </section>
+
+        <div class="bar"><i id="bar"></i></div>
+        <footer class="q-foot"><span id="round"></span><button type="button" class="q-reset" id="reset">Recomeçar</button></footer>
+    </main>
+    <script src="quiz.js?v=2"></script>
+</body>
+
+</html>
