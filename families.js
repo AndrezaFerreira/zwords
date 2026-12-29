@@ -4,8 +4,8 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 147;
-    const EAR_VERSION = 451;
+    const DATA_VERSION = 148;
+    const EAR_VERSION = 452;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
         conj: "Verbo",
@@ -72,6 +72,7 @@
         const fam = list[state.index];
         els.front.innerHTML = face(fam, "front");
         els.back.innerHTML = face(fam, "back");
+        prime(fam);
         const known = families.filter(f => state.marks[f.h] === "know").length;
         els.count.textContent = `${state.index + 1} de ${list.length}` + (known ? ` · ${known} que você sabe` : "");
         els.prev.disabled = state.index === 0;
@@ -155,11 +156,15 @@
         current = a;
         const my = ++token;
         const stopAt = endMs / 1000 + 0.08;
+        // The stop timer counts only while sound really comes out: it starts when playback starts
+        // (after any download or seek) with the time left to the word's end, and stops if playback
+        // has to wait for data, so a slow connection no longer cuts the word.
         a.onplaying = () => {
             if (my !== token) return;
             clearTimeout(stopTimer);
-            stopTimer = setTimeout(() => a.pause(), Math.max(300, endMs - startMs + 120));
+            stopTimer = setTimeout(() => { if (my === token) a.pause(); }, Math.max(80, (stopAt - a.currentTime) * 1000 + 60));
         };
+        a.onwaiting = () => { if (my === token) clearTimeout(stopTimer); };
         a.ontimeupdate = () => { if (my === token && a.currentTime >= stopAt) a.pause(); };
         const go = () => {
             if (my !== token) return;
@@ -191,13 +196,31 @@
         const my = token;
         // The block is started inside the tap (iPhone); the word's place is checked right after.
         const a = block(p);
-        if (a.readyState === 0) { a.muted = true; a.play().catch(() => {}); }
+        if (!a.dataset.unlocked) { a.dataset.unlocked = "1"; a.muted = true; a.play().catch(() => {}); }  // iPhone: start inside the tap, even if already downloaded ahead
         const data = await part(p);
         if (my !== token) return;
         let row = data && data.words[i];
         if (!row || row[0] !== word) row = data && data.words.find(r => r[0] === word);
         if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.mp3?v=${DATA_VERSION}`); return; }
         playSegment(p, row[2], row[3]);
+    }
+
+    // Download ahead: when a family is shown, move each of its audio blocks (paused) to the place of
+    // its first word, so the browser fetches that stretch before the word is tapped.
+    function prime(fam) {
+        const seen = new Set();
+        const refs = [[fam.h, fam.a], ...fam.g.flatMap(([, words]) => words.map(w => [w[0], w[2]]))];
+        for (const [word, ref] of refs) {
+            if (!Array.isArray(ref) || seen.has(ref[0])) continue;
+            seen.add(ref[0]);
+            const [p, i] = ref, a = block(p);
+            part(p).then(data => {
+                const row = data && (data.words[i]?.[0] === String(word).split("|")[0] ? data.words[i] : data.words.find(r => r[0] === String(word).split("|")[0]));
+                if (!row || !a.paused || a === current) return;
+                const seek = () => { if (a.paused && a !== current) a.currentTime = row[2] / 1000; };
+                if (a.readyState >= 1) seek(); else { a.addEventListener("loadedmetadata", seek, { once: true }); if (a.networkState !== 2) a.load(); }
+            });
+        }
     }
 
     els.card.addEventListener("click", event => {
