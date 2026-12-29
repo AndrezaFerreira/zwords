@@ -23,7 +23,7 @@
 
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 452;
+    const EAR_VERSION = 453;
     const STORE_KEY = "zwords-game-v1";
     const RESET_ID = "2026-12-22";
     const SOUND_KEY = "zwords-game-sound";
@@ -33,7 +33,7 @@
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
     const SENSES_VERSION = 301;
     const NEW_SENSES_VERSION = 241; // data/game/new_senses.json: bump when meanings are added to words
-    const PT_VOICE_VERSION = 244; // data/game/pt: Portuguese voice of each card, said after the English one on a match
+    const PT_VOICE_VERSION = 245; // data/game/pt: Portuguese voice of each card, said after the English one on a match
     const ADDED_VERSION = 6; // data/game/added.json: bump when words are added to the list
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
@@ -87,10 +87,12 @@
         return index;
     }
 
+    const partData = new Map();  // parts already loaded, to find a word's clip inside the tap
+
     async function loadPart(p) {
         if (!parts.has(p)) {
             const name = String(p).padStart(3, "0");
-            parts.set(p, fetch(`ear/${name}.json?v=${EAR_VERSION}`).then(r => r.json()));
+            parts.set(p, fetch(`ear/${name}.json?v=${EAR_VERSION}`).then(r => r.json()).then(d => { partData.set(p, d); return d; }));
         }
         return parts.get(p);
     }
@@ -355,7 +357,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=336").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=337").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
@@ -519,6 +521,34 @@
     let voiceTimer = 0;
     let voiceToken = 0;
 
+    // One audio element for English clips and one for Portuguese ones: reused, so once a tap has
+    // started them, iPhone lets them play again (the Portuguese one plays after a short delay).
+    const enClip = new Audio(), ptClip = new Audio();
+    const clipUrl = h => `ear_w/${h.slice(0, 2)}/${h}.aac`;
+    function wordClip(word) {
+        const d = partData.get(word.part);
+        if (!d || !d.clips) return null;
+        const i = d.words.findIndex(r => r[0] === word.en && r[2] === word.start);
+        return i >= 0 && d.clips[i] ? clipUrl(d.clips[i]) : null;
+    }
+    function playOwn(a, src) {
+        if (!a.src.endsWith(src)) a.src = src;
+        a.muted = false;
+        a.currentTime = 0;
+        a.play().catch(() => {});
+    }
+    // Download ahead: the clips of the cards on the board, so a tap plays them at once.
+    const warmed = new Set();
+    function warmClips(words) {
+        for (const w of words || []) {
+            const u = w && !w.het && wordClip(w);
+            if (u && !warmed.has(u)) { warmed.add(u); fetch(u).catch(() => {}); }
+            const hit = w && ptIndex && ptIndex[ptKey(w)];
+            const pu = hit && hit[3] ? `data/game/ptw/${hit[3].slice(0, 2)}/${hit[3]}.aac` : null;
+            if (pu && !warmed.has(pu)) { warmed.add(pu); fetch(pu).catch(() => {}); }
+        }
+    }
+
     function voiceFor(part) {
         if (!voices.has(part)) {
             const a = new Audio();
@@ -533,6 +563,7 @@
         // An expression (of course) has no recording of its own: say nothing rather than half of it.
         if (!soundOn || !word || word.label) return;
         voices.forEach(a => a.pause());
+        enClip.pause(); ptClip.pause();
         ptToken++;
         clearTimeout(ptTimer);
         ptVoices.forEach(a => a.pause());
@@ -551,6 +582,10 @@
             return;
         }
         if (!Number.isFinite(word.start)) return;
+        // Each word has its own small clip (ear_w/): a few KB, so it plays at once even on a slow
+        // connection. The long block below is only a fallback for parts without clips.
+        const clip = wordClip(word);
+        if (clip) { playOwn(enClip, clip); return; }
         const a = voiceFor(word.part);
         const token = ++voiceToken;
         const stopAt = word.end / 1000 + 0.08;
@@ -608,7 +643,19 @@
         if (!soundOn || !word || !ptIndex) return;
         const hit = ptIndex[ptKey(word)];
         if (!hit) return;
-        const [block, start, end] = hit;
+        const [block, start, end, own] = hit;
+        const enMs0 = Number.isFinite(word.start) && !word.het ? word.end - word.start : 900;
+        if (own) {
+            // Its own small clip: started silently inside the tap (iPhone), played after the English.
+            const token = ++ptToken;
+            clearTimeout(ptTimer);
+            const src = `data/game/ptw/${own.slice(0, 2)}/${own}.aac`;
+            if (!ptClip.src.endsWith(src)) ptClip.src = src;
+            ptClip.muted = true;
+            ptClip.play().then(() => { if (token === ptToken && ptClip.muted) ptClip.pause(); }).catch(() => {});
+            ptTimer = setTimeout(() => { if (token === ptToken) playOwn(ptClip, src); }, Math.max(500, enMs0 + 450));
+            return;
+        }
         const a = ptVoiceFor(block);
         const token = ++ptToken;
         clearTimeout(ptTimer);
@@ -900,6 +947,7 @@
 
     function renderAll() {
         renderBoard();
+        if (level) warmClips(level.words);
         renderTray();
         renderHud();
     }
@@ -1408,7 +1456,7 @@
         try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (error) { /* ignore */ }
         paintSound();
         if (soundOn) sfx.tap();
-        else { voices.forEach(a => a.pause()); ptVoices.forEach(a => a.pause()); }
+        else { voices.forEach(a => a.pause()); ptVoices.forEach(a => a.pause()); enClip.pause(); ptClip.pause(); }
     });
     paintSound();
 

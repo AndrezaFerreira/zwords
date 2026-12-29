@@ -3,13 +3,18 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen677";
+    "zwords-static-v20261128-listen678";
 
 // v2: a small cache of the last ~2,000 files used. The old v1 (the full
 // 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
 // phones slow and hot.
 const MEDIA_CACHE =
     "zwords-media-v2";
+
+// Word clips (ear_w/, data/game/ptw/): named by their content, so they never go stale and are
+// kept across app updates.
+const CLIP_CACHE =
+    "zwords-clips-v1";
 
 // Must match MEDIA_BASE_URL in app.js exactly -- images/audio are
 // hosted on R2 (cross-origin), not this same origin.
@@ -47,6 +52,7 @@ self.addEventListener(
                 const validCaches = [
                     STATIC_CACHE,
                     MEDIA_CACHE,
+                    CLIP_CACHE,
                     // app.js OFFLINE_STATIC_CACHE: holds the "everything
                     // downloaded" marker -- never wiped by an app update.
                     "zwords-static-vb8139e8b5a"
@@ -174,6 +180,15 @@ self.addEventListener(
             !==
             self.location.origin
         ) {
+            return;
+        }
+
+
+        // Word clips (ear_w/): named by their content, so each URL is cached once and
+        // then plays offline and at once.
+        // (also the two-pronunciation clips, data/game/het/, which are versioned by ?v=)
+        if (requestURL.pathname.includes("/ear_w/") || requestURL.pathname.includes("/data/game/ptw/") || requestURL.pathname.includes("/data/game/het/")) {
+            event.respondWith(clipRequest(event.request));
             return;
         }
 
@@ -344,7 +359,7 @@ const centralDirectories = new Map();
 
 const MEDIA_TYPES = {
     webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png",
-    gif: "image/gif", mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", wav: "audio/wav"
+    gif: "image/gif", mp3: "audio/aac", m4a: "audio/mp4", ogg: "audio/ogg", wav: "audio/wav"
 };
 
 
@@ -378,7 +393,7 @@ async function fetchWithin(url, ms, init = {}) {
 function mediaIndex() {
 
     if (!mediaIndexPromise) {
-        mediaIndexPromise = fetch(new URL("data/media-index.json?v=18", self.location.href))
+        mediaIndexPromise = fetch(new URL("data/media-index.json?v=19", self.location.href))
             .then(response => {
                 if (!response.ok) throw new Error("media index " + response.status);
                 return response.json();
@@ -868,4 +883,40 @@ async function navigationRequest(
 
     }
 
+}
+
+// A word clip: from the clip cache, else from the network (then kept).
+// iPhone asks for audio in byte ranges and only plays a 206 answer, so ranges are cut here.
+async function clipRequest(request) {
+    const cache = await caches.open(CLIP_CACHE);
+    const url = request.url;
+    let response = await cache.match(url);
+    if (!response) {
+        try {
+            const fresh = await fetch(url);
+            if (!fresh || fresh.status !== 200) return fresh;
+            await cache.put(url, fresh.clone());
+            response = fresh;
+        } catch (error) {
+            return new Response("", { status: 504, statusText: "Offline resource unavailable" });
+        }
+    }
+    const range = request.headers.get("range");
+    if (!range) return response;
+    const bytes = await response.arrayBuffer();
+    const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+    const size = bytes.byteLength;
+    let start = m[1] ? Number(m[1]) : 0;
+    let end = m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+    if (!m[1] && m[2]) { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+    if (start >= size || start > end) return new Response("", { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+    return new Response(bytes.slice(start, end + 1), {
+        status: 206,
+        headers: {
+            "Content-Type": response.headers.get("Content-Type") || "audio/aac",
+            "Content-Range": `bytes ${start}-${end}/${size}`,
+            "Content-Length": String(end - start + 1),
+            "Accept-Ranges": "bytes"
+        }
+    });
 }
