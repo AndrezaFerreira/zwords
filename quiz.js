@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 13;
-    const FAM_VERSION = 147;
-    const EAR_VERSION = 451;
+    const DATA_VERSION = 14;
+    const FAM_VERSION = 148;
+    const EAR_VERSION = 452;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
@@ -71,20 +71,42 @@
             return;
         }
         const [p, i] = ref, my = token, a = block(p);
-        if (a.readyState === 0) { a.muted = true; a.play().catch(() => {}); }
+        if (!a.dataset.unlocked) { a.dataset.unlocked = "1"; a.muted = true; a.play().catch(() => {}); }  // iPhone: start inside the tap, even if already downloaded ahead
         const data = await part(p);
         if (my !== token) return;
         let row = data && data.words[i];
         if (!row || row[0] !== word) row = data && data.words.find(r => r[0] === word);
         if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.mp3?v=${FAM_VERSION}`); return; }
+        const stopAt = row[3] / 1000 + 0.08;
+        // The stop timer counts only while sound really comes out (see families.js): it starts
+        // when playback starts, with the time left to the word's end, and pauses while waiting.
+        a.onplaying = () => {
+            if (my !== token) return;
+            clearTimeout(stopTimer);
+            stopTimer = setTimeout(() => { if (my === token) a.pause(); }, Math.max(80, (stopAt - a.currentTime) * 1000 + 60));
+        };
+        a.onwaiting = () => { if (my === token) clearTimeout(stopTimer); };
+        a.ontimeupdate = () => { if (my === token && a.currentTime >= stopAt) a.pause(); };
         const go = () => {
             if (my !== token) return;
             a.pause(); a.muted = false; a.currentTime = row[2] / 1000;
             a.play().catch(() => {});
-            clearTimeout(stopTimer);
-            stopTimer = setTimeout(() => a.pause(), row[3] - row[2] + 200);
         };
         if (a.readyState >= 1) go(); else a.addEventListener("loadedmetadata", go, { once: true });
+    }
+
+    // Download ahead: when a sentence is shown, move its word's audio block (paused) to the word, so
+    // the browser fetches that stretch while the player reads; the sound is then ready at once.
+    async function prime(word) {
+        const ref = info[word]?.ref;
+        if (!Array.isArray(ref)) return;
+        const [p, i] = ref, a = block(p);
+        const data = await part(p);
+        let row = data && data.words[i];
+        if (!row || row[0] !== word) row = data && data.words.find(r => r[0] === word);
+        if (!row || !a.paused) return;
+        const seek = () => { if (a.paused) a.currentTime = row[2] / 1000; };
+        if (a.readyState >= 1) seek(); else { a.addEventListener("loadedmetadata", seek, { once: true }); if (a.networkState !== 2) a.load(); }
     }
 
     // ---- game ----
@@ -136,6 +158,7 @@
         }
         paintTop();
         paintStar();
+        prime(word);
     }
 
     function answer(btn, w, word, gap, key) {
