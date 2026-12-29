@@ -4,8 +4,8 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 148;
-    const EAR_VERSION = 452;
+    const DATA_VERSION = 149;
+    const EAR_VERSION = 453;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
         conj: "Verbo",
@@ -113,6 +113,7 @@
     // Sound: the English word, same voice as the rest of the app.
     // Words of the word list are cut from its audio blocks (like the game); the others have a clip.
     const parts = new Map();
+    const partData = new Map();  // parts already loaded: a tap can then pick the clip at once
     const blocks = new Map();
     let clip = new Audio();
     let playingEl = null;
@@ -121,7 +122,7 @@
     const done = () => { if (playingEl) playingEl.classList.remove("playing"); playingEl = null; };
 
     function part(p) {
-        if (!parts.has(p)) parts.set(p, fetch(`ear/${String(p).padStart(3, "0")}.json?v=${EAR_VERSION}`).then(r => r.json()).catch(() => null));
+        if (!parts.has(p)) parts.set(p, fetch(`ear/${String(p).padStart(3, "0")}.json?v=${EAR_VERSION}`).then(r => r.json()).then(d => { partData.set(p, d); return d; }).catch(() => null));
         return parts.get(p);
     }
     function block(p) {
@@ -140,9 +141,22 @@
         token++;
         clearTimeout(stopTimer);
         clip.pause();
+        own.pause();
         blocks.forEach(a => a.pause());
         done();
     }
+
+    // Word clips (ear_w/: a few KB each) use one reused element: started once by a tap, iPhone then
+    // lets it play after the short wait for the word's place in the list.
+    const own = new Audio();
+    own.addEventListener("ended", () => { if (current === own) done(); });
+    const clipUrl = h => `ear_w/${h.slice(0, 2)}/${h}.aac`;
+    function clipNow(data, i, word) {
+        if (!data || !data.clips) return null;
+        const ri = data.words[i]?.[0] === word ? i : data.words.findIndex(r => r[0] === word);
+        return ri >= 0 && data.clips[ri] ? clipUrl(data.clips[ri]) : null;
+    }
+    function playOwn(src) { current = own; if (!own.src.endsWith(src)) own.src = src; own.muted = false; own.currentTime = 0; own.play().catch(done); }
 
     function playClip(src) {
         clip = new Audio(src);
@@ -194,14 +208,18 @@
         }
         const [p, i] = ref;
         const my = token;
+        const ready = clipNow(partData.get(p), i, word);
+        if (ready) { playOwn(ready); return; }
         // The block is started inside the tap (iPhone); the word's place is checked right after.
         const a = block(p);
+        if (!own.dataset.unlocked && own.src) { own.dataset.unlocked = "1"; own.muted = true; own.play().then(() => { if (own.muted) own.pause(); }).catch(() => {}); }
         if (!a.dataset.unlocked) { a.dataset.unlocked = "1"; a.muted = true; a.play().catch(() => {}); }  // iPhone: start inside the tap, even if already downloaded ahead
         const data = await part(p);
         if (my !== token) return;
-        let row = data && data.words[i];
-        if (!row || row[0] !== word) row = data && data.words.find(r => r[0] === word);
+        const ri = data && data.words[i] && data.words[i][0] === word ? i : (data ? data.words.findIndex(r => r[0] === word) : -1);
+        const row = ri >= 0 ? data.words[ri] : null;
         if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.mp3?v=${DATA_VERSION}`); return; }
+        if (data.clips && data.clips[ri]) { a.pause(); a.muted = true; playOwn(clipUrl(data.clips[ri])); return; }
         playSegment(p, row[2], row[3]);
     }
 
@@ -211,12 +229,22 @@
         const seen = new Set();
         const refs = [[fam.h, fam.a], ...fam.g.flatMap(([, words]) => words.map(w => [w[0], w[2]]))];
         for (const [word, ref] of refs) {
-            if (!Array.isArray(ref) || seen.has(ref[0])) continue;
-            seen.add(ref[0]);
-            const [p, i] = ref, a = block(p);
+            if (!Array.isArray(ref) || seen.has(ref.join(":"))) continue;
+            seen.add(ref.join(":"));
+            const [p, i] = ref;
             part(p).then(data => {
-                const row = data && (data.words[i]?.[0] === String(word).split("|")[0] ? data.words[i] : data.words.find(r => r[0] === String(word).split("|")[0]));
-                if (!row || !a.paused || a === current) return;
+                const w0 = String(word).split("|")[0];
+                const ri = data ? (data.words[i]?.[0] === w0 ? i : data.words.findIndex(r => r[0] === w0)) : -1;
+                const row = ri >= 0 ? data.words[ri] : null;
+                if (row && data.clips && data.clips[ri]) {
+                    const u = clipUrl(data.clips[ri]);
+                    fetch(u).catch(() => {});
+                    if (!own.src) own.src = u;  // so the first tap can start it (iPhone)
+                    return;
+                }
+                if (!row) return;
+                const a = block(p);
+                if (!a.paused || a === current) return;
                 const seek = () => { if (a.paused && a !== current) a.currentTime = row[2] / 1000; };
                 if (a.readyState >= 1) seek(); else { a.addEventListener("loadedmetadata", seek, { once: true }); if (a.networkState !== 2) a.load(); }
             });

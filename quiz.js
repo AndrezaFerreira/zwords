@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 14;
-    const FAM_VERSION = 148;
-    const EAR_VERSION = 452;
+    const DATA_VERSION = 15;
+    const FAM_VERSION = 149;
+    const EAR_VERSION = 453;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
@@ -55,13 +55,19 @@
     // ---- sound: the English word, cut from the word-list audio or its own clip (like Famílias) ----
     const parts = new Map(), blocks = new Map();
     let clip = new Audio(), token = 0, stopTimer = 0;
-    const part = p => { if (!parts.has(p)) parts.set(p, fetch(`ear/${String(p).padStart(3, "0")}.json?v=${EAR_VERSION}`).then(r => r.json()).catch(() => null)); return parts.get(p); };
+    const partData = new Map();  // parts already loaded: a tap can then pick the clip at once
+    const part = p => { if (!parts.has(p)) parts.set(p, fetch(`ear/${String(p).padStart(3, "0")}.json?v=${EAR_VERSION}`).then(r => r.json()).then(d => { partData.set(p, d); return d; }).catch(() => null)); return parts.get(p); };
     const block = p => {
         if (!blocks.has(p)) { const a = new Audio(); a.preload = "auto"; a.src = `ear/${String(p).padStart(3, "0")}.m4a?v=${EAR_VERSION}`; blocks.set(p, a); }
         return blocks.get(p);
     };
-    function stopAll() { token++; clearTimeout(stopTimer); clip.pause(); blocks.forEach(a => a.pause()); }
+    function stopAll() { token++; clearTimeout(stopTimer); clip.pause(); own.pause(); blocks.forEach(a => a.pause()); }
     function playClip(src) { clip = new Audio(src); clip.play().catch(() => {}); }
+    // Word clips use one reused element: started once by a tap, iPhone then lets it play after
+    // the short wait for the word's place in the list.
+    const own = new Audio();
+    const clipUrl = h => `ear_w/${h.slice(0, 2)}/${h}.aac`;
+    function playOwn(src) { if (!own.src.endsWith(src)) own.src = src; own.muted = false; own.currentTime = 0; own.play().catch(() => {}); }
     async function say(word) {
         const ref = info[word]?.ref;
         stopAll();
@@ -70,13 +76,22 @@
             playClip(ref.startsWith("het:") ? `data/game/het/${ref.slice(4)}.m4a?v=1` : `media/families/${encodeURIComponent(ref)}.mp3?v=${FAM_VERSION}`);
             return;
         }
-        const [p, i] = ref, my = token, a = block(p);
+        const [p, i] = ref, my = token;
+        const pd = partData.get(p);
+        if (pd && pd.clips) {
+            const ri = pd.words[i]?.[0] === word ? i : pd.words.findIndex(r => r[0] === word);
+            if (ri >= 0 && pd.clips[ri]) { playOwn(clipUrl(pd.clips[ri])); return; }
+        }
+        const a = block(p);
+        if (!own.dataset.unlocked && own.src) { own.dataset.unlocked = "1"; own.muted = true; own.play().then(() => { if (own.muted) own.pause(); }).catch(() => {}); }
         if (!a.dataset.unlocked) { a.dataset.unlocked = "1"; a.muted = true; a.play().catch(() => {}); }  // iPhone: start inside the tap, even if already downloaded ahead
         const data = await part(p);
         if (my !== token) return;
-        let row = data && data.words[i];
-        if (!row || row[0] !== word) row = data && data.words.find(r => r[0] === word);
+        let ri = data && data.words[i] && data.words[i][0] === word ? i : (data ? data.words.findIndex(r => r[0] === word) : -1);
+        let row = ri >= 0 ? data.words[ri] : null;
         if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.mp3?v=${FAM_VERSION}`); return; }
+        // The word's own small clip (ear_w/): a few KB, plays at once even on a slow connection.
+        if (data.clips && data.clips[ri]) { a.pause(); a.muted = true; playOwn(clipUrl(data.clips[ri])); return; }
         const stopAt = row[3] / 1000 + 0.08;
         // The stop timer counts only while sound really comes out (see families.js): it starts
         // when playback starts, with the time left to the word's end, and pauses while waiting.
@@ -100,11 +115,19 @@
     async function prime(word) {
         const ref = info[word]?.ref;
         if (!Array.isArray(ref)) return;
-        const [p, i] = ref, a = block(p);
+        const [p, i] = ref;
         const data = await part(p);
-        let row = data && data.words[i];
-        if (!row || row[0] !== word) row = data && data.words.find(r => r[0] === word);
-        if (!row || !a.paused) return;
+        let ri = data && data.words[i] && data.words[i][0] === word ? i : (data ? data.words.findIndex(r => r[0] === word) : -1);
+        let row = ri >= 0 ? data.words[ri] : null;
+        if (row && data.clips && data.clips[ri]) {
+            const u = clipUrl(data.clips[ri]);
+            fetch(u).catch(() => {});
+            if (!own.src) own.src = u;  // so the first tap can start it (iPhone)
+            return;
+        }
+        if (!row) return;
+        const a = block(p);
+        if (!a.paused) return;
         const seek = () => { if (a.paused) a.currentTime = row[2] / 1000; };
         if (a.readyState >= 1) seek(); else { a.addEventListener("loadedmetadata", seek, { once: true }); if (a.networkState !== 2) a.load(); }
     }
