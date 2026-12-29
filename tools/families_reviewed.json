@@ -25384,10 +25384,6 @@
      "merece"
     ],
     [
-     "deserving|ing",
-     "merecendo"
-    ],
-    [
      "deserved|past",
      "mereceu · merecido"
     ]
@@ -25397,6 +25393,10 @@
     [
      "undeserved",
      "imerecido"
+    ],
+    [
+     "deserving",
+     "merecedor"
     ]
    ],
    "adv": [
@@ -29963,7 +29963,7 @@
   "id": 740,
   "head": "acid",
   "pt": "ácido",
-  "pos": "a",
+  "pos": "s",
   "drop": false,
   "groups": {
    "conj": [],
@@ -32748,7 +32748,7 @@
   "id": 819,
   "head": "rapid",
   "pt": "rápido",
-  "pos": "d",
+  "pos": "a",
   "drop": false,
   "groups": {
    "conj": [],
@@ -33127,7 +33127,7 @@
   "id": 829,
   "head": "seed",
   "pt": "semente",
-  "pos": "d",
+  "pos": "s",
   "drop": false,
   "groups": {
    "conj": [],
@@ -39506,7 +39506,7 @@
   "id": 1004,
   "head": "infinite",
   "pt": "infinito",
-  "pos": "s",
+  "pos": "a",
   "drop": false,
   "groups": {
    "conj": [],
@@ -43994,10 +43994,6 @@
     ]
    ],
    "subst": [
-    [
-     "savage",
-     "atacar (com violência)"
-    ],
     [
      "savagery",
      "selvageria"
@@ -50845,12 +50841,7 @@
      "azedou"
     ]
    ],
-   "subst": [
-    [
-     "sour",
-     "azedar (estragar, piorar)"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [
     [
@@ -51087,7 +51078,7 @@
   "id": 1325,
   "head": "regulate",
   "pt": "regular (controlar)",
-  "pos": "s",
+  "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
@@ -52277,19 +52268,19 @@
   "pos": "a",
   "drop": false,
   "groups": {
-   "conj": [],
+   "conj": [
+    [
+     "balding",
+     "ficando careca"
+    ]
+   ],
    "subst": [
     [
      "baldness",
      "calvície"
     ]
    ],
-   "adj": [
-    [
-     "balding",
-     "ficando careca"
-    ]
-   ],
+   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -52616,10 +52607,6 @@
     [
      "shaved|past",
      "barbeou · raspou"
-    ],
-    [
-     "shaven|past",
-     "barbeado"
     ]
    ],
    "subst": [
@@ -52632,6 +52619,10 @@
     [
      "unshaven",
      "com a barba por fazer"
+    ],
+    [
+     "shaven",
+     "barbeado"
     ]
    ],
    "adv": [],
@@ -58241,10 +58232,6 @@
     [
      "feathering|ing",
      "emplumando"
-    ],
-    [
-     "feathered|past",
-     "emplumado"
     ]
    ],
    "subst": [],
@@ -58252,6 +58239,10 @@
     [
      "feathery",
      "leve como pena"
+    ],
+    [
+     "feathered",
+     "emplumado"
     ]
    ],
    "adv": [],
@@ -66884,7 +66875,7 @@
   "id": 1778,
   "head": "crave",
   "pt": "desejar intensamente",
-  "pos": "d",
+  "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
@@ -67500,7 +67491,7 @@
   "id": 1796,
   "head": "quake",
   "pt": "tremor (de terra)",
-  "pos": "v",
+  "pos": "s",
   "drop": false,
   "groups": {
    "conj": [
@@ -74964,13 +74955,13 @@
      "repeliu"
     ]
    ],
-   "subst": [],
-   "adj": [
+   "subst": [
     [
      "repellent",
      "repelente"
     ]
    ],
+   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -75655,7 +75646,7 @@
   "id": 2035,
   "head": "circulate",
   "pt": "circular (mover-se)",
-  "pos": "s",
+  "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
@@ -80588,10 +80579,6 @@
    ],
    "subst": [
     [
-     "incarnate",
-     "encarnar (personificar)"
-    ],
-    [
      "incarnation",
      "encarnação"
     ]
@@ -80779,10 +80766,6 @@
    ],
    "subst": [
     [
-     "fasten",
-     "apertar (cinto)"
-    ],
-    [
      "fastener",
      "fecho"
     ]
@@ -80902,10 +80885,6 @@
     [
      "crumbing|ing",
      "esfarelando · empanando"
-    ],
-    [
-     "crumbed|past",
-     "esfarelou · empanado"
     ]
    ],
    "subst": [],
@@ -80913,6 +80892,10 @@
     [
      "crumbly",
      "farelento"
+    ],
+    [
+     "crumbed",
+     "empanado"
     ]
    ],
    "adv": [],
@@ -80975,10 +80958,6 @@
     ]
    ],
    "subst": [
-    [
-     "erupt",
-     "explodir (de repente)"
-    ],
     [
      "eruption",
      "erupção"
@@ -81079,10 +81058,6 @@
    ],
    "subst": [
     [
-     "scour",
-     "vasculhar (procurar)"
-    ],
-    [
      "scourer",
      "esfregão"
     ]
@@ -81174,10 +81149,6 @@
    ],
    "subst": [
     [
-     "yearn",
-     "ter saudades de (sentir falta)"
-    ],
-    [
      "yearning",
      "anseio"
     ]
@@ -81248,15 +81219,16 @@
    ],
    "subst": [
     [
-     "profane",
-     "obsceno (linguagem)"
-    ],
-    [
      "profanity",
      "palavrão"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "profane",
+     "profano"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -81452,12 +81424,7 @@
      "incorporou · incorporado"
     ]
    ],
-   "subst": [
-    [
-     "embed",
-     "cravar (fixar)"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -81486,10 +81453,6 @@
     ]
    ],
    "subst": [
-    [
-     "immerse",
-     "mergulhar (envolver-se)"
-    ],
     [
      "immersion",
      "imersão"
@@ -81529,10 +81492,6 @@
    ],
    "subst": [
     [
-     "oust",
-     "expulsar (forçar a sair)"
-    ],
-    [
      "ouster",
      "destituição"
     ]
@@ -81565,10 +81524,6 @@
     ]
    ],
    "subst": [
-    [
-     "profess",
-     "alegar (dizer sem provar)"
-    ],
     [
      "profession",
      "profissão"
@@ -81806,12 +81761,7 @@
      "golpeou"
     ]
    ],
-   "subst": [
-    [
-     "smite",
-     "castigar (punir)"
-    ]
-   ],
+   "subst": [],
    "adj": [
     [
      "smitten",
@@ -81845,10 +81795,6 @@
     ]
    ],
    "subst": [
-    [
-     "confine",
-     "limitar (restringir)"
-    ],
     [
      "confinement",
      "confinamento"
@@ -83501,10 +83447,6 @@
     [
      "vexing|ing",
      "irritando"
-    ],
-    [
-     "vexed|past",
-     "irritou · irritado"
     ]
    ],
    "subst": [
@@ -83513,7 +83455,12 @@
      "irritação"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "vexed",
+     "irritado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -87191,10 +87138,6 @@
     [
      "agitating|ing",
      "agitando"
-    ],
-    [
-     "agitated|past",
-     "agitou"
     ]
    ],
    "subst": [
@@ -87207,7 +87150,12 @@
      "agitador"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "agitated",
+     "agitado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -87651,14 +87599,15 @@
     [
      "hewed|past",
      "cortou"
-    ],
-    [
-     "hewn|past",
-     "cortado · talhado"
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "hewn",
+     "talhado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -88767,10 +88716,6 @@
     [
      "acquainting|ing",
      "familiarizando"
-    ],
-    [
-     "acquainted|past",
-     "familiarizou · familiarizado"
     ]
    ],
    "subst": [
@@ -88779,7 +88724,12 @@
      "conhecido (pessoa)"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "acquainted",
+     "familiarizado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -89152,10 +89102,6 @@
     ]
    ],
    "subst": [
-    [
-     "materialise",
-     "materializar-se (aparecer)"
-    ],
     [
      "materialisation",
      "materialização"
@@ -90369,10 +90315,6 @@
     [
      "situating|ing",
      "situando"
-    ],
-    [
-     "situated|past",
-     "situou · situado"
     ]
    ],
    "subst": [
@@ -90385,6 +90327,10 @@
     [
      "situational",
      "situacional"
+    ],
+    [
+     "situated",
+     "situado"
     ]
    ],
    "adv": [],
@@ -92560,10 +92506,6 @@
     [
      "contriving|ing",
      "engendrando"
-    ],
-    [
-     "contrived|past",
-     "engendrou · forçado"
     ]
    ],
    "subst": [
@@ -92572,7 +92514,12 @@
      "artifício"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "contrived",
+     "forçado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -94004,10 +93951,6 @@
     [
      "attuning|ing",
      "sintonizando"
-    ],
-    [
-     "attuned|past",
-     "sintonizou · sintonizado"
     ]
    ],
    "subst": [
@@ -94016,7 +93959,12 @@
      "sintonia"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "attuned",
+     "sintonizado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -94191,10 +94139,6 @@
     [
      "intoxicating|ing",
      "embriagando"
-    ],
-    [
-     "intoxicated|past",
-     "embriagou · embriagado"
     ]
    ],
    "subst": [
@@ -94207,6 +94151,10 @@
     [
      "intoxicating",
      "embriagante"
+    ],
+    [
+     "intoxicated",
+     "embriagado"
     ]
    ],
    "adv": [],
@@ -94623,10 +94571,6 @@
     [
      "striating|ing",
      "estriando"
-    ],
-    [
-     "striated|past",
-     "estriou · estriado"
     ]
    ],
    "subst": [
@@ -94635,7 +94579,12 @@
      "estria"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "striated",
+     "estriado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -96610,10 +96559,6 @@
     [
      "civilising|ing",
      "civilizando"
-    ],
-    [
-     "civilised|past",
-     "civilizou · civilizado"
     ]
    ],
    "subst": [
@@ -96626,6 +96571,10 @@
     [
      "uncivilised",
      "incivilizado"
+    ],
+    [
+     "civilised",
+     "civilizado"
     ]
    ],
    "adv": [],
@@ -98573,10 +98522,6 @@
     [
      "pasteurising|ing",
      "pasteurizando"
-    ],
-    [
-     "pasteurised|past",
-     "pasteurizou · pasteurizado"
     ]
    ],
    "subst": [
@@ -98589,6 +98534,10 @@
     [
      "unpasteurised",
      "não pasteurizado"
+    ],
+    [
+     "pasteurised",
+     "pasteurizado"
     ]
    ],
    "adv": [],
@@ -99087,7 +99036,7 @@
   "id": 3018,
   "head": "less",
   "pt": "menos",
-  "pos": "d",
+  "pos": "a",
   "drop": false,
   "groups": {
    "conj": [],
@@ -99245,14 +99194,13 @@
     [
      "southern",
      "do sul"
-    ]
-   ],
-   "adv": [
+    ],
     [
      "southward",
      "para o sul"
     ]
    ],
+   "adv": [],
    "pref": []
   },
   "notes": "added southern"
@@ -99314,14 +99262,13 @@
     [
      "northern",
      "do norte"
-    ]
-   ],
-   "adv": [
+    ],
     [
      "northward",
      "para o norte"
     ]
    ],
+   "adv": [],
    "pref": []
   },
   "notes": "added northern"
@@ -99471,14 +99418,13 @@
     [
      "western",
      "ocidental"
-    ]
-   ],
-   "adv": [
+    ],
     [
      "westward",
      "para o oeste"
     ]
    ],
+   "adv": [],
    "pref": []
   },
   "notes": "added western"
@@ -99999,14 +99945,13 @@
     [
      "eastern",
      "oriental (do leste)"
-    ]
-   ],
-   "adv": [
+    ],
     [
      "eastward",
      "para leste"
     ]
    ],
+   "adv": [],
    "pref": []
   },
   "notes": "added eastern (common, in vocab)"
@@ -109833,14 +109778,13 @@
     [
      "imperialism",
      "imperialismo"
-    ]
-   ],
-   "adj": [
+    ],
     [
      "imperialist",
      "imperialista"
     ]
    ],
+   "adj": [],
    "adv": [],
    "pref": []
   },
@@ -110827,19 +110771,19 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "cowed|past",
-     "intimidado"
-    ]
-   ],
+   "conj": [],
    "subst": [
     [
      "cowboy",
      "vaqueiro"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "cowed",
+     "intimidado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -119926,17 +119870,16 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "grooved|past",
-     "com ranhuras"
-    ]
-   ],
+   "conj": [],
    "subst": [],
    "adj": [
     [
      "groovy",
      "maneiro"
+    ],
+    [
+     "grooved",
+     "com ranhuras"
     ]
    ],
    "adv": [],
@@ -125792,19 +125735,19 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "robed|past",
-     "vestido de toga"
-    ]
-   ],
+   "conj": [],
    "subst": [
     [
      "bathrobe",
      "roupão de banho"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "robed",
+     "vestido de toga"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -135493,19 +135436,19 @@
   "pos": "s",
   "drop": false,
   "groups": {
-   "conj": [
-    [
-     "plumed|past",
-     "emplumado"
-    ]
-   ],
+   "conj": [],
    "subst": [
     [
      "plumage",
      "plumagem"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "plumed",
+     "emplumado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -142917,14 +142860,15 @@
     [
      "slivering|ing",
      "cortando em lascas"
-    ],
-    [
-     "slivered|past",
-     "cortado em lascas"
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "slivered",
+     "cortado em lascas"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -144819,12 +144763,7 @@
      "aqueceu-se"
     ]
    ],
-   "subst": [
-    [
-     "bask",
-     "deleitar-se (com sucesso, atenção)"
-    ]
-   ],
+   "subst": [],
    "adj": [],
    "adv": [],
    "pref": []
@@ -145083,7 +145022,7 @@
   "id": 4795,
   "head": "pique",
   "pt": "despertar",
-  "pos": "s",
+  "pos": "v",
   "drop": false,
   "groups": {
    "conj": [
@@ -146407,14 +146346,15 @@
     [
      "affronting|ing",
      "ofendendo"
-    ],
-    [
-     "affronted|past",
-     "ofendeu · ofendido"
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "affronted",
+     "ofendido"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -152445,14 +152385,15 @@
     [
      "miring|ing",
      "atolando"
-    ],
-    [
-     "mired|past",
-     "atolou · atolado"
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "mired",
+     "atolado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -154571,14 +154512,15 @@
     [
      "inlaying|ing",
      "incrustando"
-    ],
-    [
-     "inlaid|past",
-     "incrustou · incrustado"
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "inlaid",
+     "incrustado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -158076,10 +158018,6 @@
     [
      "trellis",
      "treliçar"
-    ],
-    [
-     "trellises|s",
-     "treliça"
     ],
     [
      "trellising|ing",
@@ -168259,10 +168197,6 @@
     [
      "satiating|ing",
      "saciando"
-    ],
-    [
-     "satiated|past",
-     "saciou · saciado"
     ]
    ],
    "subst": [
@@ -168271,7 +168205,12 @@
      "saciedade"
     ]
    ],
-   "adj": [],
+   "adj": [
+    [
+     "satiated",
+     "saciado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -182291,14 +182230,15 @@
     [
      "ulcerating|ing",
      "ulcerando"
-    ],
-    [
-     "ulcerated|past",
-     "ulcerou · ulcerado"
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "ulcerated",
+     "ulcerado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },
@@ -184737,14 +184677,15 @@
     [
      "enamouring|ing",
      "enamorando"
-    ],
-    [
-     "enamoured|past",
-     "enamorou · enamorado"
     ]
    ],
    "subst": [],
-   "adj": [],
+   "adj": [
+    [
+     "enamoured",
+     "enamorado"
+    ]
+   ],
    "adv": [],
    "pref": []
   },

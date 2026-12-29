@@ -1,12 +1,14 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 11;
-    const FAM_VERSION = 145;
-    const EAR_VERSION = 449;
+    const DATA_VERSION = 12;
+    const FAM_VERSION = 146;
+    const EAR_VERSION = 450;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
     const GROUP = { conj: "v", subst: "s", adj: "a", adv: "d" };
+    const SHORT = { v: "verbo", s: "subst.", a: "adj.", d: "adv." };
+    const classesOf = {};  // every class a word has in the game's sentences, e.g. love: v, s
 
     let quiz = {}, order = [], info = {}, state, round = [], at = 0, lives = LIVES, results = [];
 
@@ -120,9 +122,13 @@
         for (const w of shuffle([word, ...opts])) {
             const b = document.createElement("button");
             b.type = "button";
-            const c = w === word && tcls ? tcls : (info[w]?.cls || quiz[w]?.[5] || "");
+            // every option shows all the classes it has (love: verbo · subst.), so the label gives
+            // nothing away; once answered, the right one shows its class in this sentence
+            const own = classesOf[w] || [info[w]?.cls].filter(Boolean);
+            const c = own[0] || "";
+            const label = own.length > 1 ? own.map(x => SHORT[x]).join(" · ") : (CLASS[c] || "");
             b.className = "q-opt" + (c ? ` c-${c}` : "");
-            b.innerHTML = `<span></span>${c && CLASS[c] ? `<small>${CLASS[c]}</small>` : ""}`;
+            b.innerHTML = `<span></span>${label ? `<small>${label}</small>` : ""}`;
             b.firstChild.textContent = w;
             b.addEventListener("click", () => answer(b, w, word, gap, key));
             box.append(b);
@@ -135,6 +141,8 @@
         const buttons = [...$("qOpts").children];
         if (w === word) {
             btn.classList.add("ok");
+            const tc = quiz[key]?.[5];
+            if (tc && CLASS[tc]) { const sm = btn.querySelector("small"); if (sm) sm.textContent = CLASS[tc]; btn.className = btn.className.replace(/\bc-\w\b/, `c-${tc}`); }
             buttons.forEach(b => { b.disabled = true; });
             gap.textContent = word; gap.classList.add("ok");
             gap.onclick = () => say(word);
@@ -200,6 +208,12 @@
         fetch(`data/game/pos.json?v=${DATA_VERSION}`).then(r => r.json()).catch(() => ({}))
     ]).then(([q, fams, pos]) => {
         quiz = q;
+        for (const [k, v] of Object.entries(q)) {
+            const w = base(k), c = v[5];
+            if (!c) continue;
+            const list = classesOf[w] || (classesOf[w] = []);
+            if (!list.includes(c)) (k === w ? list.unshift(c) : list.push(c));
+        }
         const seen = new Set();
         for (const f of fams) {
             const head = String(f.h).split("|")[0];

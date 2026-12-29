@@ -12,7 +12,7 @@ def stems(pt):
 out, cdir = sys.argv[1], sys.argv[2]
 raw = json.load(open(out)); res = raw.get("result", raw) if isinstance(raw, dict) else raw
 info = {}
-for f in glob.glob(f"{cdir}/[mx]*.json") + glob.glob(f"{cdir}/redo.json"):
+for f in glob.glob(f"{cdir}/[mx]*.json") + glob.glob(f"{cdir}/redo*.json"):
     for fam in json.load(open(f)):
         members = {x[0].lower() for x in fam["family"]}
         for w in fam["words"]:
