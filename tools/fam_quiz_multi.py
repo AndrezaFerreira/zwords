@@ -12,10 +12,13 @@ def stems(pt):
 out, cdir = sys.argv[1], sys.argv[2]
 raw = json.load(open(out)); res = raw.get("result", raw) if isinstance(raw, dict) else raw
 info = {}
-for f in glob.glob(f"{cdir}/m*.json") + glob.glob(f"{cdir}/redo.json"):
+for f in glob.glob(f"{cdir}/[mx]*.json") + glob.glob(f"{cdir}/redo.json"):
     for fam in json.load(open(f)):
         members = {x[0].lower() for x in fam["family"]}
-        for w in fam["words"]: info[w["word"]] = (w, members)
+        for w in fam["words"]:
+            if "classes" not in w:  # "more" chunks: any class may be added, the agent gives the Portuguese word
+                w = dict(w, classes={c: None for c in "vsad"})
+            info[w["word"]] = (w, members)
 gp, cp = "tools/fam_quiz_gen.json", "tools/fam_quiz_cls.json"
 gen = json.load(open(gp)); cls = json.load(open(cp)) if os.path.exists(cp) else {}
 ok = bad = 0; why = {}
@@ -24,7 +27,7 @@ for chunk in res:
         w = it.get("word")
         if w not in info: continue
         word, members = info[w]
-        if it.get("existing_class") in word["classes"] and w not in cls: cls[w] = it["existing_class"]
+        if it.get("existing_class") in "vsad" and it.get("existing_class") and w not in cls: cls[w] = it["existing_class"]
         for q in it.get("extra", []):
             if q.get("impossible"): why["impossible"] = why.get("impossible", 0) + 1; continue
             c, en, pt, opts, hint = q.get("class"), q.get("en", ""), q.get("pt", ""), q.get("options", []), q.get("hint", "")
@@ -36,6 +39,7 @@ for chunk in res:
             elif "reais" in pt.lower() or "real " in pt.lower(): r = "reais"
             elif len(hint) > 90: r = "hint"
             elif any(c != k and re.search(n, hint.lower()) for k, n in (("v", r"\bverbo"), ("s", r"\bsubstantivo"), ("a", r"\badjetivo"), ("d", r"\badvérbio"))): r = "hint names another class"
+            elif q.get("pt_word") and q["pt_word"].lower() not in pt.lower(): r = "pt word missing"
             elif c in "sad" and stems(word["classes"][c] or "") and not any(s in pt.lower() for s in stems(word["classes"][c])): r = "pt word missing"
             if r: bad += 1; why[r] = why.get(r, 0) + 1; continue
             gen[f"{w}|{c}"] = [en, pt, list(dict.fromkeys(opts)), hint]; ok += 1
