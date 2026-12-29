@@ -12,7 +12,7 @@ def stems(pt):
 out, cdir = sys.argv[1], sys.argv[2]
 raw = json.load(open(out)); res = raw.get("result", raw) if isinstance(raw, dict) else raw
 info = {}
-for f in glob.glob(f"{cdir}/m*.json"):
+for f in glob.glob(f"{cdir}/m*.json") + glob.glob(f"{cdir}/redo.json"):
     for fam in json.load(open(f)):
         members = {x[0].lower() for x in fam["family"]}
         for w in fam["words"]: info[w["word"]] = (w, members)
@@ -24,8 +24,9 @@ for chunk in res:
         w = it.get("word")
         if w not in info: continue
         word, members = info[w]
-        if it.get("existing_class") in word["classes"]: cls[w] = it["existing_class"]
+        if it.get("existing_class") in word["classes"] and w not in cls: cls[w] = it["existing_class"]
         for q in it.get("extra", []):
+            if q.get("impossible"): why["impossible"] = why.get("impossible", 0) + 1; continue
             c, en, pt, opts, hint = q.get("class"), q.get("en", ""), q.get("pt", ""), q.get("options", []), q.get("hint", "")
             en = re.sub(r"_{2,}", w, en, count=1)
             r = None
