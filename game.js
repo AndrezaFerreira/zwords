@@ -23,7 +23,7 @@
 
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 450;
+    const EAR_VERSION = 451;
     const STORE_KEY = "zwords-game-v1";
     const RESET_ID = "2026-12-22";
     const SOUND_KEY = "zwords-game-sound";
@@ -355,7 +355,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=334").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=335").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 

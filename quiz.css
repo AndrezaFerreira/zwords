@@ -48,3 +48,9 @@
 .q-fav button { border: 0; background: none; color: #f5a623; font-size: 18px; cursor: pointer; padding: 2px 4px; }
 .quiz .top-title strong { white-space: nowrap; font-size: 17px; }
 .quiz .hearts { font-size: 15px; letter-spacing: 1px; }
+
+/* each class name in its own colour; the dot between them stays grey */
+.q-opt.q-opt.q-opt small { color: var(--text-3, #8a8a99); }
+.q-opt small i { font-style: normal; }
+.q-opt small .k-v { color: var(--pos-v); } .q-opt small .k-s { color: var(--pos-s); }
+.q-opt small .k-a { color: var(--pos-a); } .q-opt small .k-d { color: var(--pos-d); }
