@@ -23,7 +23,7 @@
 
 
     // Same value as EAR_VERSION in listen.js: bump both together.
-    const EAR_VERSION = 454;
+    const EAR_VERSION = 455;
     const STORE_KEY = "zwords-game-v1";
     const RESET_ID = "2026-12-22";
     const SOUND_KEY = "zwords-game-sound";
@@ -33,7 +33,7 @@
     // Other meanings that are completely different (watch → relógio) come back as their own pair.
     const SENSES_VERSION = 301;
     const NEW_SENSES_VERSION = 241; // data/game/new_senses.json: bump when meanings are added to words
-    const PT_VOICE_VERSION = 246; // data/game/pt: Portuguese voice of each card, said after the English one on a match
+    const PT_VOICE_VERSION = 247; // data/game/pt: Portuguese voice of each card, said after the English one on a match
     const ADDED_VERSION = 6; // data/game/added.json: bump when words are added to the list
     const SENSE_GAP = 4; // levels between one meaning and the next
     // Meanings that only exist inside an expression: the English tile shows the expression.
@@ -357,7 +357,7 @@
     let examples = null;
 
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=338").then(r => r.json()).catch(() => ({}));
+        if (!examples) examples = fetch("data/listen/examples.json?v=339").then(r => r.json()).catch(() => ({}));
         return examples;
     }
 
@@ -572,7 +572,7 @@
             // The word list says both pronunciations in a row: play only this meaning's one.
             const key = `het/${word.en}_${word.het}`;
             if (!voices.has(key)) {
-                const h = new Audio(`data/game/${key}.m4a?v=1`);
+                const h = new Audio(`data/game/${key}.aac?v=1`);
                 h.preload = "auto";
                 voices.set(key, h);
             }

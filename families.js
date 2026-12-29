@@ -4,8 +4,8 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = 150;
-    const EAR_VERSION = 454;
+    const DATA_VERSION = 151;
+    const EAR_VERSION = 455;
     const STORE_KEY = "zwords-families-v1";
     const GROUP_NAMES = {
         conj: "Verbo",
@@ -202,8 +202,8 @@
         playingEl = el;
         el.classList.add("playing");
         if (typeof ref === "string") {
-            if (ref.startsWith("het:")) playClip(`data/game/het/${ref.slice(4)}.m4a?v=1`);
-            else playClip(`media/families/${encodeURIComponent(ref)}.mp3?v=${DATA_VERSION}`);
+            if (ref.startsWith("het:")) playClip(`data/game/het/${ref.slice(4)}.aac?v=1`);
+            else playClip(`media/families/${encodeURIComponent(ref)}.aac?v=${DATA_VERSION}`);
             return;
         }
         const [p, i] = ref;
@@ -218,7 +218,7 @@
         if (my !== token) return;
         const ri = data && data.words[i] && data.words[i][0] === word ? i : (data ? data.words.findIndex(r => r[0] === word) : -1);
         const row = ri >= 0 ? data.words[ri] : null;
-        if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.mp3?v=${DATA_VERSION}`); return; }
+        if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.aac?v=${DATA_VERSION}`); return; }
         if (data.clips && data.clips[ri]) { a.pause(); a.muted = true; playOwn(clipUrl(data.clips[ri])); return; }
         playSegment(p, row[2], row[3]);
     }

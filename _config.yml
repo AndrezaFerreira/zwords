@@ -8,6 +8,10 @@ exclude:
   - data/02_cards_words.json        # the app loads the split copy in data/parts
   - data/word_lookup_index.json
   - "data/game/pt/*.m4a"            # replaced by one clip per word (data/game/ptw), cut from these
+  - "ear/*.m4a"                     # word-list blocks: every word is now its own clip (ear_w/)
+  - ear_pt                          # old English + Portuguese blocks: now clips (data/game/ptw/)
+  - "media/families/*.mp3"          # converted to AAC (.aac), the app's one audio format
+  - "data/game/het/*.m4a"           # converted to AAC (.aac)
   - "*.whl"
   - "*.py"
   - README.md
