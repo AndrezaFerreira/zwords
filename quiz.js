@@ -1,14 +1,50 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 3;
-    const FAM_VERSION = 137;
-    const EAR_VERSION = 441;
+    const DATA_VERSION = 4;
+    const FAM_VERSION = 138;
+    const EAR_VERSION = 442;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
     const GROUP = { conj: "v", subst: "s", adj: "a", adv: "d" };
 
     let quiz = {}, order = [], info = {}, state, round = [], at = 0, lives = LIVES, results = [];
+
+    const FAV_KEY = "zw_quiz_fav";
+    let favs = (() => { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; } })();
+    const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) { /* ignore */ } };
+    const isFav = w => favs.includes(w);
+    function paintStar() {
+        const on = isFav(round[at]);
+        $("qStar").setAttribute("aria-pressed", String(on));
+        $("qStar").setAttribute("aria-label", on ? "Tirar dos favoritos" : "Favoritar a frase");
+    }
+    function toggleFav(w) {
+        favs = isFav(w) ? favs.filter(x => x !== w) : [w, ...favs];
+        saveFavs();
+    }
+    let lastView = "stage";
+    function showFavs() {
+        lastView = !$("end").hidden ? "end" : "stage";
+        stopAll();
+        $("stage").hidden = true; $("end").hidden = true; $("favs").hidden = false;
+        const list = $("favsList"); list.replaceChildren();
+        const items = favs.filter(w => quiz[w]);
+        $("favsSub").textContent = items.length ? `${items.length} ${items.length === 1 ? "frase" : "frases"} · toque para ouvir a palavra` : "Toque na estrela de uma frase para guardá-la aqui.";
+        for (const w of items) {
+            const [en, pt] = quiz[w];
+            const row = document.createElement("div"); row.className = "q-fav";
+            const box = document.createElement("div");
+            const e = document.createElement("p"); e.className = "en";
+            const m = en.match(new RegExp(`(^|[^\\w'-])(${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\w'-])`, "i"));
+            if (m) { const cut = m.index + m[1].length; const b = document.createElement("b"); b.textContent = m[2]; e.append(en.slice(0, cut), b, en.slice(cut + m[2].length)); } else e.textContent = en;
+            const t = document.createElement("p"); t.className = "pt"; t.textContent = pt;
+            box.append(e, t); box.addEventListener("click", () => say(w));
+            const x = document.createElement("button"); x.type = "button"; x.textContent = "★"; x.setAttribute("aria-label", "Tirar dos favoritos");
+            x.addEventListener("click", () => { toggleFav(w); showFavs(); });
+            row.append(box, x); list.append(row);
+        }
+    }
 
     const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || { pos: 0 }; } catch (e) { return { pos: 0 }; } };
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } };
@@ -91,6 +127,7 @@
             box.append(b);
         }
         paintTop();
+        paintStar();
     }
 
     function answer(btn, w, word, gap) {
@@ -145,6 +182,9 @@
         $("round").textContent = "";
     }
 
+    $("qStar").addEventListener("click", () => { toggleFav(round[at]); paintStar(); });
+    $("favsBtn").addEventListener("click", () => { if ($("favs").hidden) showFavs(); else $("favsBack").click(); });
+    $("favsBack").addEventListener("click", () => { $("favs").hidden = true; $(lastView).hidden = false; if (lastView === "stage") paintStar(); });
     $("qHint").addEventListener("click", () => { $("qHintText").hidden = false; $("qHint").hidden = true; });
     $("qNext").addEventListener("click", next);
     $("endNext").addEventListener("click", startRound);
