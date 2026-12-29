@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 7;
-    const FAM_VERSION = 141;
-    const EAR_VERSION = 445;
+    const DATA_VERSION = 8;
+    const FAM_VERSION = 142;
+    const EAR_VERSION = 446;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
@@ -14,6 +14,7 @@
     let favs = (() => { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; } })();
     const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) { /* ignore */ } };
     const isFav = w => favs.includes(w);
+    const base = k => String(k).split("|")[0];
     function paintStar() {
         const on = isFav(round[at]);
         $("qStar").setAttribute("aria-pressed", String(on));
@@ -31,8 +32,8 @@
         const list = $("favsList"); list.replaceChildren();
         const items = favs.filter(w => quiz[w]);
         $("favsSub").textContent = items.length ? `${items.length} ${items.length === 1 ? "frase" : "frases"} · toque para ouvir a palavra` : "Toque na estrela de uma frase para guardá-la aqui.";
-        for (const w of items) {
-            const [en, pt] = quiz[w];
+        for (const k of items) {
+            const w = base(k), [en, pt] = quiz[k];
             const row = document.createElement("div"); row.className = "q-fav";
             const box = document.createElement("div");
             const e = document.createElement("p"); e.className = "en";
@@ -41,7 +42,7 @@
             const t = document.createElement("p"); t.className = "pt"; t.textContent = pt;
             box.append(e, t); box.addEventListener("click", () => say(w));
             const x = document.createElement("button"); x.type = "button"; x.textContent = "★"; x.setAttribute("aria-label", "Tirar dos favoritos");
-            x.addEventListener("click", () => { toggleFav(w); showFavs(); });
+            x.addEventListener("click", () => { toggleFav(k); showFavs(); });
             row.append(box, x); list.append(row);
         }
     }
@@ -103,8 +104,8 @@
     }
 
     function show() {
-        const word = round[at], q = quiz[word];
-        const [en, pt, opts, hint, head] = q;
+        const key = round[at], word = base(key), q = quiz[key];
+        const [en, pt, opts, hint, head, tcls] = q;
         $("qFam").textContent = `família ${head}`;
         const re = new RegExp(`(^|[^\\w'-])(${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\w'-])`, "i");
         const m = en.match(re);
@@ -119,18 +120,18 @@
         for (const w of shuffle([word, ...opts])) {
             const b = document.createElement("button");
             b.type = "button";
-            const c = info[w]?.cls;
+            const c = w === word && tcls ? tcls : info[w]?.cls;
             b.className = "q-opt" + (c ? ` c-${c}` : "");
             b.innerHTML = `<span></span>${c && CLASS[c] ? `<small>${CLASS[c]}</small>` : ""}`;
             b.firstChild.textContent = w;
-            b.addEventListener("click", () => answer(b, w, word, gap));
+            b.addEventListener("click", () => answer(b, w, word, gap, key));
             box.append(b);
         }
         paintTop();
         paintStar();
     }
 
-    function answer(btn, w, word, gap) {
+    function answer(btn, w, word, gap, key) {
         const buttons = [...$("qOpts").children];
         if (w === word) {
             btn.classList.add("ok");
@@ -138,14 +139,14 @@
             gap.textContent = word; gap.classList.add("ok");
             gap.onclick = () => say(word);
             say(word);
-            const first = !results.some(r => r[0] === word);
-            if (first) results.push([word, !btn.dataset.missed && !buttons.some(b => b.classList.contains("bad"))]);
+            const first = !results.some(r => r[0] === key);
+            if (first) results.push([key, !btn.dataset.missed && !buttons.some(b => b.classList.contains("bad"))]);
             $("qHintText").hidden = false; $("qHint").hidden = true;
             $("qNext").hidden = false;
         } else {
             btn.classList.add("bad"); btn.disabled = true;
             lives = Math.max(0, lives - 1);
-            if (!results.some(r => r[0] === word)) { results.push([word, false]); round.push(word); }
+            if (!results.some(r => r[0] === key)) { results.push([key, false]); round.push(key); }
             paintTop();
             if (lives === 0) setTimeout(() => finish(false), 700);
         }
@@ -171,11 +172,11 @@
             $("endNext").textContent = "Tentar de novo";
         }
         const list = $("endList"); list.replaceChildren();
-        for (const [w, ok] of results) {
-            const p = document.createElement("p");
+        for (const [k, ok] of results) {
+            const w = base(k), p = document.createElement("p");
             if (!ok) p.className = "miss";
             const b = document.createElement("b"); b.textContent = w;
-            p.append(ok ? "✓ " : "✗ ", b, ` · ${quiz[w][1]}`);
+            p.append(ok ? "✓ " : "✗ ", b, ` · ${quiz[k][1]}`);
             p.addEventListener("click", () => say(w));
             list.append(p);
         }
@@ -205,7 +206,7 @@
             const words = [[head, f.pos, f.a], ...f.g.flatMap(([g, items]) => items.map(it => [String(it[0]).split("|")[0], g === "pref" ? (pos[String(it[0]).split("|")[0]] || "") : GROUP[g], it[2]]))];
             for (const [w, cls, ref] of words) {
                 if (!info[w]) info[w] = { cls: ["v", "s", "a", "d"].includes(cls) ? cls : "", ref };
-                if (quiz[w] && quiz[w][4] === head && !seen.has(w)) { seen.add(w); order.push(w); }
+                if (quiz[w] && quiz[w][4] === head && !seen.has(w)) { seen.add(w); order.push(w); for (const c of "vsad") if (quiz[`${w}|${c}`]) order.push(`${w}|${c}`); }
             }
         }
         state = load();
