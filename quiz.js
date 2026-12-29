@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 12;
-    const FAM_VERSION = 146;
-    const EAR_VERSION = 450;
+    const DATA_VERSION = 13;
+    const FAM_VERSION = 147;
+    const EAR_VERSION = 451;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
@@ -126,7 +126,8 @@
             // nothing away; once answered, the right one shows its class in this sentence
             const own = classesOf[w] || [info[w]?.cls].filter(Boolean);
             const c = own[0] || "";
-            const label = own.length > 1 ? own.map(x => SHORT[x]).join(" · ") : (CLASS[c] || "");
+            // each class in its own colour (verbo green, subst. in the noun colour…)
+            const label = own.length > 1 ? own.map(x => `<i class="k-${x}">${SHORT[x]}</i>`).join(" · ") : (CLASS[c] ? `<i class="k-${c}">${CLASS[c]}</i>` : "");
             b.className = "q-opt" + (c ? ` c-${c}` : "");
             b.innerHTML = `<span></span>${label ? `<small>${label}</small>` : ""}`;
             b.firstChild.textContent = w;
@@ -142,7 +143,7 @@
         if (w === word) {
             btn.classList.add("ok");
             const tc = quiz[key]?.[5];
-            if (tc && CLASS[tc]) { const sm = btn.querySelector("small"); if (sm) sm.textContent = CLASS[tc]; btn.className = btn.className.replace(/\bc-\w\b/, `c-${tc}`); }
+            if (tc && CLASS[tc]) { const sm = btn.querySelector("small"); if (sm) sm.innerHTML = `<i class="k-${tc}">${CLASS[tc]}</i>`; btn.className = btn.className.replace(/\bc-\w\b/, `c-${tc}`); }
             buttons.forEach(b => { b.disabled = true; });
             gap.textContent = word; gap.classList.add("ok");
             gap.onclick = () => say(word);
