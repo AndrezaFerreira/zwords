@@ -8,6 +8,13 @@ R = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "
 F = json.load(open(f"{R}/data/families.json")); ex = json.load(open(f"{R}/data/listen/examples.json"))
 gp = f"{R}/tools/fam_quiz_gen.json"
 gen = json.load(open(gp)) if os.path.exists(gp) else {}
+cp = f"{R}/tools/fam_quiz_cls.json"  # class of the word in its main sentence, for multi-class words
+CLS = json.load(open(cp)) if os.path.exists(cp) else {}
+def hint_class(h):
+    """The class the hint names for the gap ("vem um verbo"), when it names exactly one."""
+    h = h.lower()
+    found = {c for c, n in (("v", r"\bverbo"), ("s", r"\bsubstantivo"), ("a", r"\badjetivo"), ("d", r"\badvérbio")) if re.search(n, h)}
+    return found.pop() if len(found) == 1 else ""
 CLS = {"v": "um verbo", "s": "um substantivo", "a": "um adjetivo", "d": "um advérbio"}
 def bare(w): return w.split("|")[0]
 def hint(w, g, f):
@@ -34,7 +41,12 @@ for f in F:
     for w, g, pt in uniq:
         if SKIP.match(w): continue
         if w in out: continue
-        if w in gen: out[w] = gen[w] + [head]; continue
+        if w in gen:
+            c0 = CLS.get(w) or hint_class(gen[w][3])
+            out[w] = gen[w][:4] + [head] + ([c0] if c0 else [])
+            for c in "vsad":  # extra questions for the word's other classes
+                if f"{w}|{c}" in gen: out[f"{w}|{c}"] = gen[f"{w}|{c}"][:4] + [head, c]
+            continue
         s = sentence(w)
         todo.append({"word": w, "class": g or f.get("pos"), "pt": pt, "head": head,
                      "example": list(s) if s else None,
