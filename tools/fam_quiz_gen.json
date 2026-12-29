@@ -228393,5 +228393,345 @@
 "overrode"
 ],
 "Depois de 'was', na voz passiva, vem o particípio."
+],
+"certainly": [
+"I will certainly call you tomorrow.",
+"Com certeza vou te ligar amanhã.",
+[
+"certain",
+"certainty",
+"uncertainty"
+],
+"Entre 'will' e o verbo 'call', vem um advérbio."
+],
+"worthwhile": [
+"The trip was long, but it was really worthwhile.",
+"A viagem foi longa, mas foi algo que realmente valeu a pena.",
+[
+"worth",
+"worthless",
+"unworthy"
+],
+"'But' pede uma ideia positiva, que compensa o esforço."
+],
+"faithful": [
+"Our old dog loved us and was always faithful to us.",
+"Nosso cachorro velho nos amava e sempre foi fiel a nós.",
+[
+"faith",
+"faithfully",
+"unfaithful"
+],
+"Depois de 'was', vem um adjetivo positivo."
+],
+"carbonated": [
+"I don't drink carbonated drinks.",
+"Não tomo bebidas gaseificadas.",
+[
+"carbon",
+"carbonise",
+"carbonises"
+],
+"Antes de 'drinks', vem um adjetivo: que bebida tem gás?"
+],
+"circle": [
+"The kids sat in a circle.",
+"As crianças sentaram em círculo.",
+[
+"circles",
+"circling",
+"circular"
+],
+"Depois de 'a', vem um substantivo no singular."
+],
+"preoccupied": [
+"He seems preoccupied.",
+"Ele parece preocupado.",
+[
+"occupation",
+"occupant",
+"occupying"
+],
+"Depois de 'seems', vem um adjetivo."
+],
+"portray": [
+"The book will portray life in a small village.",
+"O livro vai retratar a vida em uma pequena vila.",
+[
+"portrays",
+"portrayed",
+"portrait"
+],
+"Depois de 'will', o verbo fica na forma básica."
+],
+"untidy": [
+"His bedroom is always untidy.",
+"O quarto dele está sempre desarrumado.",
+[
+"tidies",
+"tidily",
+"tidiness"
+],
+"Depois de 'is always', vem um adjetivo."
+],
+"enticed": [
+"Yesterday, the smell of coffee enticed me into the café.",
+"Ontem, o cheiro de café me atraiu para dentro da cafeteria.",
+[
+"entice",
+"entices",
+"enticing"
+],
+"'Yesterday' pede o passado."
+],
+"sleaze": [
+"The minister resigned after a sleaze scandal.",
+"O ministro renunciou após um escândalo de sordidez.",
+[
+"sleazy",
+"sleaziness"
+],
+"Expressão fixa: '___ scandal', com o substantivo curto."
+],
+"sleaziness": [
+"We noticed the dirtiness and sleaziness of the bar.",
+"Notamos a sujeira e a sordidez do bar.",
+[
+"sleaze",
+"sleazy"
+],
+"Use o substantivo com o mesmo sufixo de 'dirtiness'."
+],
+"percolator": [
+"My grandmother makes coffee in an old percolator.",
+"Minha avó faz café numa cafeteira de filtro antiga.",
+[
+"percolate",
+"percolates",
+"percolated"
+],
+"Depois de 'an old', vem um substantivo (um objeto)."
+],
+"motorway": [
+"There was a lot of traffic on the motorway on Friday.",
+"Havia muito trânsito na autoestrada na sexta-feira.",
+[
+"motorist",
+"motorbike",
+"motorised"
+],
+"O trânsito acontece numa estrada, não numa pessoa."
+],
+"riddance": [
+"When the noisy neighbours moved out, we said good riddance.",
+"Quando os vizinhos barulhentos se mudaram, dissemos: que livramento!",
+[
+"rid",
+"rids",
+"ridding"
+],
+"Expressão fixa 'good ___' pede um substantivo."
+],
+"atheistic": [
+"His books are strongly atheistic.",
+"Os livros dele são fortemente ateístas.",
+[
+"atheist",
+"atheism"
+],
+"Depois de 'strongly', vem um adjetivo terminado em -ic."
+],
+"robe": [
+"After her swim, she put on a warm bath robe.",
+"Depois de nadar, ela vestiu um roupão de banho quente.",
+[
+"robed",
+"bathrobe"
+],
+"'Bath' já está na frase; falta só a outra parte."
+],
+"bathrobe": [
+"A robe you wear after a bath is a bathrobe.",
+"Um roupão que você usa depois do banho é um roupão de banho.",
+[
+"robe",
+"robed"
+],
+"A frase pede um nome diferente de 'robe'."
+],
+"beehive": [
+"A hive full of bees is also called a beehive.",
+"Uma colmeia cheia de abelhas também é chamada de colmeia de abelhas.",
+[
+"hive",
+"hived"
+],
+"'Also called' pede um nome diferente de 'hive'."
+],
+"revamps": [
+"Each spring, she revamps the menu, so it always looks new.",
+"Toda primavera, ela reformula o cardápio, então ele sempre parece novo.",
+[
+"revamp",
+"revamping",
+"revamped"
+],
+"'She' no presente pede o verbo com -s."
+],
+"obfuscating": [
+"The politician is obfuscating the truth again.",
+"O político está ofuscando a verdade de novo.",
+[
+"obfuscate",
+"obfuscates",
+"obfuscated"
+],
+"'Is' + ação em andamento pede -ing."
+],
+"pliant": [
+"The wire is pliable, or pliant, so it bends easily.",
+"O fio é maleável, ou flexível, então dobra facilmente.",
+[
+"pliancy",
+"pliable"
+],
+"Depois de 'or' vem um sinônimo, não a mesma palavra."
+],
+"pliable": [
+"The clay is pliant, or pliable, when it is wet.",
+"A argila é flexível, ou maleável, quando está molhada.",
+[
+"pliancy",
+"pliant"
+],
+"Depois de 'or' vem um sinônimo, não a mesma palavra."
+],
+"fictionalises": [
+"In every novel she writes, she fictionalises her own life.",
+"Em todo romance que escreve, ela ficcionaliza a própria vida.",
+[
+"fictionalise",
+"fictionalising",
+"fictionalised"
+],
+"'She' no presente, como em 'writes', pede -s."
+],
+"ticklish": [
+"My feet are very ticklish.",
+"Meus pés sentem muitas cócegas.",
+[
+"tickle",
+"tickles",
+"tickling"
+],
+"Depois de 'are very', vem um adjetivo."
+],
+"particularly": [
+"I love fruit, particularly mangoes.",
+"Eu adoro frutas, principalmente manga.",
+[
+"particular",
+"particularity",
+"particularise"
+],
+"Aqui cabe um advérbio, terminado em -ly."
+],
+"helpful": [
+"These tips are really helpful.",
+"Essas dicas são muito úteis.",
+[
+"helper",
+"helps",
+"helped"
+],
+"Depois de 'really', vem um adjetivo."
+],
+"postal": [
+"What is your postal address?",
+"Qual é o seu endereço postal?",
+[
+"posted",
+"postage",
+"postman"
+],
+"Antes de 'address', vem um adjetivo."
+],
+"sane": [
+"No sane person would do that.",
+"Nenhuma pessoa sã faria isso.",
+[
+"sanity",
+"insanity"
+],
+"Antes de 'person', vem um adjetivo."
+],
+"expenditure": [
+"The family reduced its monthly expenditure.",
+"A família reduziu sua despesa mensal.",
+[
+"expend",
+"expending",
+"expendable"
+],
+"Depois de 'its monthly', vem um substantivo."
+],
+"undead": [
+"Zombies are undead: they died, but they still walk.",
+"Zumbis são mortos-vivos: eles morreram, mas ainda andam.",
+[
+"dead",
+"deadly"
+],
+"Morreram, mas ainda andam: qual palavra descreve isso?"
+],
+"entitled": [
+"You are entitled to a refund.",
+"Você tem direito a reembolso.",
+[
+"entitle",
+"titles",
+"untitled"
+],
+"Depois de 'are', vem um adjetivo seguido de 'to'."
+],
+"grandparent": [
+"My mum's mother is my favourite grandparent.",
+"A mãe da minha mãe é a minha avó favorita.",
+[
+"parent",
+"parenting",
+"parental"
+],
+"A mãe da sua mãe é quem na família?"
+],
+"reputed": [
+"He is reputed to be very rich.",
+"Dizem que ele é muito rico.",
+[
+"reputation",
+"reputedly",
+"reputable"
+],
+"'Is ___ to be' pede um particípio/adjetivo."
+],
+"gratification": [
+"He always looks for instant gratification.",
+"Ele sempre busca satisfação imediata.",
+[
+"gratify",
+"gratifying",
+"gratified"
+],
+"Depois de 'instant', vem um substantivo."
+],
+"humorous": [
+"We watched a humorous programme on TV last night.",
+"Assistimos a um programa humorístico na TV ontem à noite.",
+[
+"humour",
+"humours",
+"humouring"
+],
+"Antes de 'programme', vem um adjetivo."
 ]
 }
