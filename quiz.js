@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 17;
-    const FAM_VERSION = 151;
-    const EAR_VERSION = 455;
+    const DATA_VERSION = 18;
+    const FAM_VERSION = 152;
+    const EAR_VERSION = 456;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
