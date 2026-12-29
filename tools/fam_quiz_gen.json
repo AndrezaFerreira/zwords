@@ -252533,5 +252533,3685 @@
 "coinage"
 ],
 "Um substantivo no plural depois de 'a few'."
+],
+"being|s": [
+"Every human being needs food and water.",
+"Todo ser humano precisa de comida e água.",
+[
+"be",
+"been",
+"were"
+],
+"Procure um substantivo depois de 'human'."
+],
+"like|s": [
+"My new photo got only one like.",
+"Minha foto nova recebeu só uma curtida.",
+[
+"likes",
+"alike",
+"unlike"
+],
+"Depois de 'one' vem um substantivo no singular."
+],
+"liking|s": [
+"He has a liking for spicy food.",
+"Ele tem um gosto por comida apimentada.",
+[
+"likes",
+"liked",
+"alike"
+],
+"Depois de 'a' vem um substantivo."
+],
+"alike|d": [
+"The teacher treats all her students alike.",
+"A professora trata todos os alunos da mesma forma.",
+[
+"like",
+"unlike",
+"liking"
+],
+"Um advérbio: como ela trata os alunos?"
+],
+"dislike|s": [
+"She has a strong dislike of spiders.",
+"Ela tem uma forte aversão a aranhas.",
+[
+"alike",
+"unlike",
+"disliked"
+],
+"Depois de 'a strong' vem um substantivo."
+],
+"disliked|a": [
+"He was the most disliked player on the team.",
+"Ele era o jogador mais detestado do time.",
+[
+"dislike",
+"alike",
+"unlike"
+],
+"Um adjetivo que descreve o jogador."
+],
+"done|a": [
+"Are you done with your homework yet?",
+"Você já terminou a lição de casa?",
+[
+"do",
+"does",
+"did"
+],
+"Um adjetivo depois de 'are you': terminado."
+],
+"timed|a": [
+"This is a timed test, so watch the clock.",
+"Esta é uma prova cronometrada, então fique de olho no relógio.",
+[
+"times",
+"timer",
+"overtime"
+],
+"Um adjetivo que descreve a prova."
+],
+"overtime|s": [
+"She did ten hours of overtime last week.",
+"Ela fez dez horas extras na semana passada.",
+[
+"timer",
+"timeless",
+"timely"
+],
+"Depois de 'hours of' vem um substantivo."
+],
+"getting|s": [
+"Getting up early is hard for me.",
+"Acordar cedo é difícil para mim.",
+[
+"get",
+"gets",
+"got"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"good|s": [
+"Eat your vegetables; it's for your own good.",
+"Coma seus legumes; é para o seu próprio bem.",
+[
+"goods",
+"goodness"
+],
+"Depois de 'your own' vem um substantivo."
+],
+"knowing|a": [
+"She gave me a knowing smile across the room.",
+"Ela me deu um sorriso cúmplice do outro lado da sala.",
+[
+"know",
+"knew",
+"knowledge"
+],
+"Um adjetivo que descreve o sorriso."
+],
+"known|a": [
+"This is a known problem with old phones.",
+"Este é um problema conhecido dos celulares antigos.",
+[
+"know",
+"knew",
+"knows"
+],
+"Um adjetivo que descreve o problema."
+],
+"unknown|s": [
+"Many people have a fear of the unknown.",
+"Muitas pessoas têm medo do desconhecido.",
+[
+"know",
+"knew",
+"knows"
+],
+"Depois de 'the' vem um substantivo."
+],
+"seeing|s": [
+"Seeing is believing, so come and look.",
+"Ver para crer, então venha olhar.",
+[
+"see",
+"saw",
+"seen"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"saw|s": [
+"Dad cut the old tree with a saw.",
+"O papai cortou a árvore velha com um serrote.",
+[
+"see",
+"sees",
+"seen"
+],
+"Depois de 'a' vem um substantivo: uma ferramenta."
+],
+"make|s": [
+"What make is your new car?",
+"Qual é a marca do seu carro novo?",
+[
+"makes",
+"making",
+"made"
+],
+"Um substantivo depois de 'What'."
+],
+"remake|v": [
+"They want to remake the old film next year.",
+"Eles querem refazer o filme antigo no ano que vem.",
+[
+"makes",
+"made",
+"maker"
+],
+"Depois de 'want to' vem um verbo."
+],
+"think|s": [
+"Let me have a think and call you later.",
+"Deixa eu pensar um pouco e te ligo depois.",
+[
+"thinks",
+"thinking",
+"thoughtful"
+],
+"Depois de 'have a' vem um substantivo."
+],
+"rethink|s": [
+"After the bad results, the plan needs a rethink.",
+"Depois dos maus resultados, o plano precisa ser repensado.",
+[
+"thinks",
+"thoughtful",
+"overthink"
+],
+"Depois de 'needs a' vem um substantivo."
+],
+"back|a": [
+"Please use the back door tonight.",
+"Por favor, use a porta dos fundos hoje à noite.",
+[
+"backs",
+"backer",
+"backed"
+],
+"Um adjetivo que descreve a porta."
+],
+"backward|d": [
+"He slipped and fell backward into the pool.",
+"Ele escorregou e caiu de costas na piscina.",
+[
+"backs",
+"backed",
+"backer"
+],
+"Um advérbio: como ele caiu?"
+],
+"wanted|a": [
+"The police are searching for a wanted criminal.",
+"A polícia está procurando um criminoso foragido.",
+[
+"want",
+"wants",
+"wanting"
+],
+"Um adjetivo que descreve o criminoso."
+],
+"go|s": [
+"It's your go now, so roll the dice.",
+"Agora é a sua vez, então jogue o dado.",
+[
+"goes",
+"going",
+"went"
+],
+"Depois de 'your' vem um substantivo."
+],
+"going|s": [
+"Going to the beach is my favourite thing.",
+"Ir à praia é a minha coisa favorita.",
+[
+"go",
+"goes",
+"went"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"gone|a": [
+"When I came back, my bike was gone.",
+"Quando voltei, minha bicicleta tinha sumido.",
+[
+"go",
+"goes",
+"went"
+],
+"Um adjetivo depois de 'was': desaparecido."
+],
+"needs|s": [
+"The school meets the needs of every child.",
+"A escola atende às necessidades de cada criança.",
+[
+"needing",
+"needed",
+"needy"
+],
+"Depois de 'the' vem um substantivo no plural."
+],
+"needy|s": [
+"The church gives food to the needy.",
+"A igreja dá comida aos necessitados.",
+[
+"need",
+"needs",
+"needless"
+],
+"Depois de 'the' vem um substantivo: um grupo de pessoas."
+],
+"right|d": [
+"Turn right at the end of the road.",
+"Vire à direita no fim da rua.",
+[
+"rightful",
+"righteous",
+"rightly"
+],
+"Um advérbio: para onde virar?"
+],
+"works|s": [
+"The museum shows works by many young artists.",
+"O museu exibe obras de muitos artistas jovens.",
+[
+"working",
+"worker",
+"workable"
+],
+"Depois de 'shows' vem um substantivo no plural."
+],
+"working|s": [
+"Working at night makes me very tired.",
+"Trabalhar à noite me deixa muito cansado.",
+[
+"works",
+"worked",
+"worker"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"overwork|s": [
+"She was tired after months of overwork.",
+"Ela estava cansada depois de meses de excesso de trabalho.",
+[
+"worker",
+"workable",
+"workplace"
+],
+"Depois de 'months of' vem um substantivo."
+],
+"taking|s": [
+"Taking photos is her favourite hobby.",
+"Tirar fotos é o passatempo favorito dela.",
+[
+"take",
+"takes",
+"took"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"taken|a": [
+"Excuse me, is this seat taken?",
+"Com licença, este lugar está ocupado?",
+[
+"take",
+"takes",
+"took"
+],
+"Um adjetivo que descreve o lugar."
+],
+"mistake|v": [
+"It is easy to mistake him for his twin.",
+"É fácil confundi-lo com o irmão gêmeo.",
+[
+"mistaken",
+"mistook",
+"undertake"
+],
+"Depois de 'to' vem um verbo no infinitivo."
+],
+"retake|s": [
+"She failed the exam and has a retake in June.",
+"Ela foi reprovada e tem uma prova de recuperação em junho.",
+[
+"retook",
+"retaken",
+"overtaken"
+],
+"Depois de 'a' vem um substantivo."
+],
+"say|s": [
+"Everyone should have a say in the plan.",
+"Todos deveriam ter voz no plano.",
+[
+"says",
+"saying",
+"said"
+],
+"Depois de 'have a' vem um substantivo."
+],
+"downward|d": [
+"The road goes downward to the river.",
+"A estrada desce em direção ao rio.",
+[
+"downs",
+"downed",
+"downing"
+],
+"Um advérbio: para que direção vai a estrada?"
+],
+"downstairs|a": [
+"We always use the downstairs bathroom.",
+"Nós sempre usamos o banheiro do andar de baixo.",
+[
+"downs",
+"downed",
+"downward"
+],
+"Um adjetivo que descreve o banheiro."
+],
+"last|d": [
+"When did you last see your cousin?",
+"Quando você viu seu primo pela última vez?",
+[
+"lasts",
+"lasted",
+"lastly"
+],
+"Um advérbio: quando foi a vez mais recente?"
+],
+"loved|a": [
+"We lost a loved one last year.",
+"Perdemos um ente querido no ano passado.",
+[
+"love",
+"lover",
+"lovingly"
+],
+"Um adjetivo antes de 'one'."
+],
+"home|s": [
+"Our home is near the beach.",
+"Nossa casa fica perto da praia.",
+[
+"homeless",
+"homey",
+"homelessness"
+],
+"Depois de 'Our' vem um substantivo."
+],
+"homeless|s": [
+"She helps the homeless every winter.",
+"Ela ajuda os sem-teto todo inverno.",
+[
+"homey",
+"homelessness",
+"homeward"
+],
+"Depois de 'the' vem um substantivo: um grupo de pessoas."
+],
+"homeward|a": [
+"The homeward journey felt much shorter.",
+"A viagem de volta para casa pareceu bem mais curta.",
+[
+"homeless",
+"homelessness"
+],
+"Um adjetivo que descreve a viagem."
+],
+"long|d": [
+"We didn't stay long at the party.",
+"Não ficamos muito tempo na festa.",
+[
+"length",
+"lengthen",
+"longed"
+],
+"Um advérbio: quanto tempo ficamos?"
+],
+"long|v": [
+"I long to see my family again.",
+"Eu anseio por rever minha família.",
+[
+"length",
+"lengthen",
+"lengthens"
+],
+"Um verbo depois de 'I': desejar muito."
+],
+"looking|s": [
+"Looking at screens all day hurts my eyes.",
+"Olhar para telas o dia todo machuca meus olhos.",
+[
+"look",
+"looks",
+"looked"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"overlooked|a": [
+"This is a small, often overlooked detail.",
+"Este é um detalhe pequeno e muitas vezes esquecido.",
+[
+"overlook",
+"outlook",
+"onlooker"
+],
+"Um adjetivo que descreve o detalhe."
+],
+"using|s": [
+"Using your phone in class is not allowed.",
+"Usar o celular na aula não é permitido.",
+[
+"use",
+"uses",
+"user"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"used|a": [
+"He bought a used car last week.",
+"Ele comprou um carro usado na semana passada.",
+[
+"use",
+"uses",
+"using"
+],
+"Um adjetivo que descreve o carro."
+],
+"misuse|v": [
+"Please don't misuse the school's money.",
+"Por favor, não use mal o dinheiro da escola.",
+[
+"misused",
+"useful",
+"usable"
+],
+"Depois de 'don't' vem um verbo."
+],
+"misused|a": [
+"This is an often misused word.",
+"Esta é uma palavra muitas vezes mal usada.",
+[
+"misuse",
+"user",
+"usage"
+],
+"Um adjetivo que descreve a palavra."
+],
+"coming|a": [
+"It will be cold in the coming days.",
+"Vai fazer frio nos próximos dias.",
+[
+"come",
+"comes",
+"came"
+],
+"Um adjetivo que descreve os dias."
+],
+"parts|s": [
+"The old car needs new parts.",
+"O carro velho precisa de peças novas.",
+[
+"parting",
+"partly",
+"parted"
+],
+"Depois de 'new' vem um substantivo no plural."
+],
+"parting|s": [
+"She has a side parting in her hair.",
+"Ela tem uma risca de lado no cabelo.",
+[
+"parts",
+"parted",
+"partly"
+],
+"Depois de 'a side' vem um substantivo."
+],
+"upstate|a": [
+"She grew up in a small upstate town.",
+"Ela cresceu numa cidadezinha do interior.",
+[
+"stated",
+"stating",
+"statement"
+],
+"Um adjetivo que descreve a cidade."
+],
+"find|s": [
+"This old lamp was a real find.",
+"Este abajur antigo foi um verdadeiro achado.",
+[
+"finds",
+"found",
+"finder"
+],
+"Depois de 'a real' vem um substantivo."
+],
+"helping|s": [
+"Can I have a second helping of pie?",
+"Posso pegar uma segunda porção de torta?",
+[
+"helps",
+"helped",
+"helpful"
+],
+"Depois de 'a second' vem um substantivo."
+],
+"high|d": [
+"The bird flew high above the trees.",
+"O pássaro voou alto acima das árvores.",
+[
+"height",
+"highly",
+"heighten"
+],
+"Um advérbio: como o pássaro voou?"
+],
+"high|s": [
+"Temperatures hit a new high this summer.",
+"As temperaturas atingiram um novo recorde neste verão.",
+[
+"highly",
+"heighten",
+"highness"
+],
+"Depois de 'a new' vem um substantivo."
+],
+"heightened|a": [
+"There is heightened security at the airport today.",
+"Há segurança reforçada no aeroporto hoje.",
+[
+"heighten",
+"heightening",
+"height"
+],
+"Um adjetivo que descreve a segurança."
+],
+"game|a": [
+"It's cold, but are you game for a swim?",
+"Está frio, mas você topa um mergulho?",
+[
+"gaming",
+"gamer"
+],
+"Um adjetivo depois de 'are you': disposto."
+],
+"giving|s": [
+"The holidays are a time for giving and sharing.",
+"As festas são tempo de doar e compartilhar.",
+[
+"give",
+"gives",
+"gave"
+],
+"Depois de 'for' vem um substantivo."
+],
+"giving|a": [
+"She is a very giving person.",
+"Ela é uma pessoa muito generosa.",
+[
+"give",
+"gives",
+"given"
+],
+"Um adjetivo que descreve a pessoa."
+],
+"given|a": [
+"Finish the task in the given time.",
+"Termine a tarefa no tempo determinado.",
+[
+"give",
+"gives",
+"gave"
+],
+"Um adjetivo que descreve o tempo."
+],
+"feel|s": [
+"I love the feel of soft sand.",
+"Eu amo a sensação da areia macia.",
+[
+"feels",
+"felt",
+"unfeeling"
+],
+"Depois de 'the' vem um substantivo."
+],
+"free|d": [
+"I got this T-shirt for free.",
+"Ganhei esta camiseta de graça.",
+[
+"freely",
+"frees",
+"freed"
+],
+"Depois de 'for' a palavra indica 'sem pagar'."
+],
+"second|s": [
+"Can you wait a second, please?",
+"Você pode esperar um segundo, por favor?",
+[
+"seconds",
+"secondly",
+"second-hand"
+],
+"Depois de 'a' vem um substantivo no singular."
+],
+"second|d": [
+"She finished second in the race.",
+"Ela terminou em segundo lugar na corrida.",
+[
+"seconds",
+"secondly",
+"secondary"
+],
+"Um advérbio: em que posição ela terminou?"
+],
+"leftover|s": [
+"This old rule is a leftover from the past.",
+"Esta regra antiga é um resquício do passado.",
+[
+"left",
+"leftist",
+"lefty"
+],
+"Depois de 'a' vem um substantivo."
+],
+"numbers|s": [
+"I have always been good with numbers.",
+"Sempre fui bom com números.",
+[
+"numbering",
+"numerous",
+"numbered"
+],
+"Depois de 'with' vem um substantivo no plural."
+],
+"numbered|a": [
+"All the seats at the theatre are numbered.",
+"Todos os lugares do teatro são numerados.",
+[
+"numbers",
+"numbering",
+"outnumber"
+],
+"Um adjetivo depois de 'are'."
+],
+"names|s": [
+"I always forget people's names.",
+"Eu sempre esqueço os nomes das pessoas.",
+[
+"naming",
+"nameless",
+"namely"
+],
+"Depois de 'people's' vem um substantivo no plural."
+],
+"nickname|v": [
+"Kids often nickname their teachers.",
+"As crianças costumam dar apelidos aos professores.",
+[
+"names",
+"namely",
+"renamed"
+],
+"Depois de 'often' vem um verbo."
+],
+"playing|s": [
+"Playing the piano is fun.",
+"Tocar piano é divertido.",
+[
+"play",
+"plays",
+"played"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"replay|v": [
+"Can we replay the video?",
+"Podemos rever o vídeo?",
+[
+"player",
+"playful",
+"replayed"
+],
+"Depois de 'Can we' vem um verbo."
+],
+"public|s": [
+"The park is open to the public.",
+"O parque está aberto ao público.",
+[
+"publicly",
+"publicity",
+"publicise"
+],
+"Depois de 'the' vem um substantivo."
+],
+"top|a": [
+"The cups are on the top shelf.",
+"As xícaras estão na prateleira de cima.",
+[
+"topped",
+"topping",
+"topless"
+],
+"Um adjetivo que descreve a prateleira."
+],
+"tops|s": [
+"She bought two new tops for the summer.",
+"Ela comprou duas blusas novas para o verão.",
+[
+"topping",
+"topped",
+"topless"
+],
+"Depois de 'two new' vem um substantivo no plural."
+],
+"caring|s": [
+"Caring for a baby is hard work.",
+"Cuidar de um bebê dá muito trabalho.",
+[
+"cares",
+"cared",
+"careful"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"starting|a": [
+"This is a good starting point.",
+"Este é um bom ponto de partida.",
+[
+"starts",
+"started",
+"starter"
+],
+"Um adjetivo que descreve o ponto."
+],
+"personalised|v": [
+"Last year I personalised my phone case with stickers.",
+"No ano passado, personalizei a capinha do celular com adesivos.",
+[
+"personalise",
+"personalises",
+"personally"
+],
+"Um verbo no passado depois de 'I'."
+],
+"changing|a": [
+"The changing weather makes it hard to plan.",
+"O tempo instável dificulta fazer planos.",
+[
+"change",
+"changes",
+"changed"
+],
+"Um adjetivo que descreve o tempo."
+],
+"changed|a": [
+"He is a changed man since he started running.",
+"Ele é um homem mudado desde que começou a correr.",
+[
+"change",
+"changes",
+"exchange"
+],
+"Um adjetivo que descreve o homem."
+],
+"exchange|v": [
+"Can I exchange this shirt for a smaller one?",
+"Posso trocar esta camisa por uma menor?",
+[
+"changes",
+"exchanged",
+"changeable"
+],
+"Depois de 'Can I' vem um verbo."
+],
+"live|d": [
+"The match is shown live on TV.",
+"A partida é transmitida ao vivo na TV.",
+[
+"lives",
+"living",
+"lively"
+],
+"Um advérbio: como a partida é transmitida?"
+],
+"living|s": [
+"What do you do for a living?",
+"O que você faz para ganhar a vida?",
+[
+"live",
+"lives",
+"lived"
+],
+"Depois de 'for a' vem um substantivo."
+],
+"pointed|a": [
+"The witch in the story wore a pointed hat.",
+"A bruxa da história usava um chapéu pontudo.",
+[
+"point",
+"points",
+"pointing"
+],
+"Um adjetivo que descreve o chapéu."
+],
+"read|s": [
+"This book is a really good read.",
+"Este livro é uma leitura muito boa.",
+[
+"reads",
+"reader",
+"readership"
+],
+"Depois de 'a really good' vem um substantivo."
+],
+"hard|d": [
+"She studies hard every day.",
+"Ela estuda com afinco todos os dias.",
+[
+"hardship",
+"hardly",
+"hardens"
+],
+"Um advérbio: como ela estuda?"
+],
+"hardened|a": [
+"The police caught a hardened criminal.",
+"A polícia pegou um criminoso calejado.",
+[
+"harden",
+"hardship",
+"hardly"
+],
+"Um adjetivo que descreve o criminoso."
+],
+"mean|s": [
+"Find the mean of these five numbers.",
+"Calcule a média destes cinco números.",
+[
+"meant",
+"meaningful",
+"meaningless"
+],
+"Depois de 'the' vem um substantivo."
+],
+"supporting|a": [
+"She won a prize for best supporting actress.",
+"Ela ganhou um prêmio de melhor atriz coadjuvante.",
+[
+"support",
+"supports",
+"supported"
+],
+"Um adjetivo que descreve a atriz."
+],
+"telling|s": [
+"Telling lies is always wrong.",
+"Contar mentiras é sempre errado.",
+[
+"tell",
+"tells",
+"told"
+],
+"A frase começa com um substantivo: a ação como sujeito."
+],
+"musical|s": [
+"We went to see a musical last night.",
+"Fomos ver um musical ontem à noite.",
+[
+"music",
+"musically"
+],
+"Depois de 'a' vem um substantivo."
+],
+"power|v": [
+"Solar panels power all the lights in our house.",
+"Painéis solares alimentam todas as luzes da nossa casa.",
+[
+"powerful",
+"powerless",
+"powerfully"
+],
+"Verbo: a ação de fornecer energia às luzes."
+],
+"empowered|a": [
+"After the course, she feels more empowered at work.",
+"Depois do curso, ela se sente mais empoderada no trabalho.",
+[
+"empower",
+"powerfully",
+"overpower"
+],
+"Adjetivo: como ela se sente depois do curso."
+],
+"stops|s": [
+"The train makes five stops before the city centre.",
+"O trem faz cinco paradas antes do centro da cidade.",
+[
+"stop",
+"stopping",
+"stopped"
+],
+"Substantivo no plural: lugares onde o trem para."
+],
+"stopping|s": [
+"Stopping on the motorway is very dangerous.",
+"Parar na rodovia é muito perigoso.",
+[
+"stop",
+"stops",
+"stopped"
+],
+"Substantivo: a ação é o sujeito da frase."
+],
+"stopped|a": [
+"A stopped car was blocking the road.",
+"Um carro parado estava bloqueando a rua.",
+[
+"stops",
+"stoppage",
+"stopper"
+],
+"Adjetivo: descreve o carro que não se mexe."
+],
+"nonstop|a": [
+"We took a nonstop flight to the island.",
+"Pegamos um voo direto para a ilha.",
+[
+"stoppage",
+"stopper",
+"stops"
+],
+"Adjetivo: o voo não faz escalas."
+],
+"waters|s": [
+"The waters of the lake are cold and clear.",
+"As águas do lago são frias e limpas.",
+[
+"watering",
+"watered",
+"watery"
+],
+"Substantivo no plural: as ... do lago."
+],
+"watering|s": [
+"Watering the plants is my job at home.",
+"Regar as plantas é a minha tarefa em casa.",
+[
+"waters",
+"watered",
+"waterproof"
+],
+"Substantivo: a ação é o sujeito da frase."
+],
+"waterproof|v": [
+"You should waterproof your boots before winter.",
+"Você deveria impermeabilizar suas botas antes do inverno.",
+[
+"watery",
+"waterfall",
+"watering"
+],
+"Verbo: proteger as botas contra a água."
+],
+"believing|s": [
+"Seeing is believing, so show me the photo.",
+"Ver para crer, então me mostre a foto.",
+[
+"believe",
+"believed",
+"believes"
+],
+"Substantivo: complete o ditado famoso sobre ver."
+],
+"calling|s": [
+"Teaching is her true calling in life.",
+"Ensinar é a sua verdadeira vocação na vida.",
+[
+"calls",
+"called",
+"caller"
+],
+"Substantivo: o trabalho para o qual ela nasceu."
+],
+"recall|s": [
+"The company announced a recall of the new cars.",
+"A empresa anunciou um recall dos carros novos.",
+[
+"recalled",
+"caller",
+"calls"
+],
+"Substantivo: pedido para devolver produtos com defeito."
+],
+"overhead|d": [
+"A plane flew overhead during our picnic.",
+"Um avião passou por cima durante o nosso piquenique.",
+[
+"header",
+"behead",
+"headed"
+],
+"Advérbio: o avião passou lá no alto."
+],
+"white|s": [
+"Mix the egg white with a little sugar.",
+"Misture a clara do ovo com um pouco de açúcar.",
+[
+"whiten",
+"whiteness",
+"whitens"
+],
+"Substantivo: uma parte do ovo."
+],
+"whitening|s": [
+"Teeth whitening can be very expensive.",
+"O clareamento dos dentes pode ser muito caro.",
+[
+"whiten",
+"whitens",
+"whitened"
+],
+"Substantivo: o nome do tratamento dos dentes."
+],
+"inside|s": [
+"The inside of the box was empty.",
+"O interior da caixa estava vazio.",
+[
+"sided",
+"sideways",
+"beside"
+],
+"Substantivo: a parte de dentro da caixa."
+],
+"inside|a": [
+"I keep my wallet in my inside jacket pocket.",
+"Guardo a carteira no bolso interno do casaco.",
+[
+"sided",
+"aside",
+"beside"
+],
+"Adjetivo: descreve o tipo de bolso."
+],
+"outside|s": [
+"The outside of the house is painted blue.",
+"O lado de fora da casa é pintado de azul.",
+[
+"sided",
+"sideways",
+"beside"
+],
+"Substantivo: a parte externa da casa."
+],
+"outside|a": [
+"We sat at an outside table in the sun.",
+"Sentamos em uma mesa do lado de fora, no sol.",
+[
+"sided",
+"aside",
+"beside"
+],
+"Adjetivo: descreve onde fica a mesa."
+],
+"sideways|a": [
+"She gave me a sideways look and smiled.",
+"Ela me deu um olhar de lado e sorriu.",
+[
+"sided",
+"aside",
+"beside"
+],
+"Adjetivo: descreve o tipo de olhar."
+],
+"try|s": [
+"I'm not sure it works, but give it a try.",
+"Não tenho certeza se funciona, mas faça uma tentativa.",
+[
+"tries",
+"tried",
+"trying"
+],
+"Substantivo: vem depois de 'a'."
+],
+"lined|a": [
+"Please write your answers on lined paper.",
+"Por favor, escreva as respostas em papel pautado.",
+[
+"line",
+"lines",
+"liner"
+],
+"Adjetivo: papel que tem linhas."
+],
+"online|a": [
+"My mum loves online shopping.",
+"Minha mãe adora compras online.",
+[
+"line",
+"lined",
+"lines"
+],
+"Adjetivo: descreve o tipo de compras."
+],
+"outline|v": [
+"Can you outline your plan in two minutes?",
+"Você pode resumir seu plano em dois minutos?",
+[
+"online",
+"linear",
+"lined"
+],
+"Verbo: apresentar só as ideias principais."
+],
+"ordering|s": [
+"Ordering food online is quick and easy.",
+"Pedir comida pela internet é rápido e fácil.",
+[
+"orders",
+"ordered",
+"orderly"
+],
+"Substantivo: a ação é o sujeito da frase."
+],
+"orderly|s": [
+"The orderly pushed the patient to the X-ray room.",
+"O auxiliar de enfermagem levou o paciente para a sala de raio-X.",
+[
+"order",
+"disorder",
+"orders"
+],
+"Substantivo: um funcionário do hospital."
+],
+"run|s": [
+"I went for a short run this morning.",
+"Fiz uma corrida curta hoje de manhã.",
+[
+"runs",
+"runner",
+"runny"
+],
+"Substantivo: vem depois de 'a short'."
+],
+"running|a": [
+"The old hotel has hot running water.",
+"O hotel antigo tem água quente corrente.",
+[
+"runs",
+"ran",
+"runner"
+],
+"Adjetivo: descreve a água da torneira."
+],
+"rerun|v": [
+"We need to rerun the test tomorrow.",
+"Precisamos repetir o teste amanhã.",
+[
+"runny",
+"ran",
+"outran"
+],
+"Verbo: fazer de novo."
+],
+"opening|a": [
+"The opening scene of the film was amazing.",
+"A cena de abertura do filme foi incrível.",
+[
+"opens",
+"opened",
+"opener"
+],
+"Adjetivo: a primeira cena do filme."
+],
+"opened|a": [
+"Keep opened jars of jam in the fridge.",
+"Guarde os potes de geleia abertos na geladeira.",
+[
+"opens",
+"opener",
+"openly"
+],
+"Adjetivo: potes que já foram usados."
+],
+"general|s": [
+"The general gave orders to his soldiers.",
+"O general deu ordens aos seus soldados.",
+[
+"generally",
+"generalise",
+"generalisation"
+],
+"Substantivo: um líder do exército."
+],
+"black|s": [
+"She always wears black to parties.",
+"Ela sempre veste preto nas festas.",
+[
+"blackness",
+"blackout",
+"blacken"
+],
+"Substantivo: a cor que ela usa."
+],
+"blackened|a": [
+"The blackened walls needed new paint.",
+"As paredes enegrecidas precisavam de tinta nova.",
+[
+"blacken",
+"blackens",
+"blackout"
+],
+"Adjetivo: paredes sujas de fumaça."
+],
+"outlaw|v": [
+"Many cities want to outlaw plastic bags.",
+"Muitas cidades querem proibir sacolas plásticas.",
+[
+"lawful",
+"unlawful",
+"outlawed"
+],
+"Verbo: tornar algo ilegal."
+],
+"facial|s": [
+"She booked a facial at the spa.",
+"Ela marcou uma limpeza de pele no spa.",
+[
+"faces",
+"faced",
+"faceless"
+],
+"Substantivo: um tratamento de beleza."
+],
+"booked|a": [
+"Sorry, the hotel is fully booked this weekend.",
+"Desculpe, o hotel está totalmente reservado neste fim de semana.",
+[
+"book",
+"books",
+"booking"
+],
+"Adjetivo: não há mais quartos livres."
+],
+"posting|s": [
+"I saw a job posting on the website.",
+"Vi um anúncio de vaga no site.",
+[
+"posts",
+"posted",
+"postal"
+],
+"Substantivo: um anúncio publicado."
+],
+"socialising|s": [
+"Socialising is important for young children.",
+"Socializar é importante para crianças pequenas.",
+[
+"socialise",
+"socialises",
+"socialised"
+],
+"Substantivo: a ação é o sujeito da frase."
+],
+"socialist|a": [
+"She voted for the socialist party.",
+"Ela votou no partido socialista.",
+[
+"socially",
+"socialise",
+"socialism"
+],
+"Adjetivo: descreve o tipo de partido."
+],
+"talking|s": [
+"No talking during the test, please.",
+"Proibido conversar durante a prova, por favor.",
+[
+"talked",
+"talkative",
+"talker"
+],
+"Substantivo: vem depois de 'No', como em avisos."
+],
+"hands|s": [
+"Wash your hands before dinner, please.",
+"Lave as mãos antes do jantar, por favor.",
+[
+"handing",
+"handful",
+"handmade"
+],
+"Substantivo no plural: partes do corpo."
+],
+"level|a": [
+"Put the table on level ground.",
+"Coloque a mesa em um chão plano.",
+[
+"levels",
+"levelling"
+],
+"Adjetivo: chão sem subidas nem descidas."
+],
+"single|s": [
+"Her new single is number one this week.",
+"O novo single dela está em primeiro lugar esta semana.",
+[
+"singly",
+"singles",
+"singled"
+],
+"Substantivo: uma música lançada sozinha."
+],
+"singles|s": [
+"She prefers playing singles in tennis.",
+"Ela prefere jogar simples no tênis.",
+[
+"single",
+"singling",
+"singly"
+],
+"Substantivo: jogo de um contra um."
+],
+"controlling|a": [
+"My old boss was very controlling and strict.",
+"Meu antigo chefe era muito controlador e rígido.",
+[
+"control",
+"controls",
+"controller"
+],
+"Adjetivo: ele queria mandar em tudo."
+],
+"controlled|a": [
+"She spoke in a calm, controlled voice.",
+"Ela falou com uma voz calma e controlada.",
+[
+"control",
+"controls",
+"controller"
+],
+"Adjetivo: descreve a voz dela."
+],
+"paying|a": [
+"The shop needs more paying customers.",
+"A loja precisa de mais clientes pagantes.",
+[
+"pay",
+"pays",
+"payment"
+],
+"Adjetivo: clientes que pagam."
+],
+"paid|a": [
+"She finally found a paid job.",
+"Ela finalmente encontrou um trabalho remunerado.",
+[
+"pays",
+"payment",
+"repay"
+],
+"Adjetivo: trabalho com salário."
+],
+"win|s": [
+"The team celebrated a big win last night.",
+"O time comemorou uma grande vitória ontem à noite.",
+[
+"wins",
+"won",
+"winning"
+],
+"Substantivo: vem depois de 'a big'."
+],
+"winning|a": [
+"He scored the winning goal in the final.",
+"Ele marcou o gol da vitória na final.",
+[
+"win",
+"wins",
+"won"
+],
+"Adjetivo: o gol que decidiu o jogo."
+],
+"wrong|d": [
+"Everything went wrong on our first day.",
+"Tudo deu errado no nosso primeiro dia.",
+[
+"wrongs",
+"wronging",
+"wrongful"
+],
+"Advérbio: como as coisas aconteceram."
+],
+"wrong|s": [
+"Children must learn right from wrong.",
+"As crianças precisam aprender a diferença entre o certo e o errado.",
+[
+"wrongly",
+"wrongful",
+"wronging"
+],
+"Substantivo: o contrário do certo."
+],
+"classified|a": [
+"The spy stole some classified documents.",
+"O espião roubou alguns documentos secretos.",
+[
+"classify",
+"classifies",
+"classifying"
+],
+"Adjetivo: documentos que não podem ser vistos."
+],
+"closing|a": [
+"The shop's closing time is nine o'clock.",
+"O horário de fechamento da loja é às nove horas.",
+[
+"close",
+"closes",
+"closely"
+],
+"Adjetivo: a hora em que a loja fecha."
+],
+"closed|a": [
+"The shop is closed on Sundays.",
+"A loja fica fechada aos domingos.",
+[
+"closes",
+"closely",
+"closure"
+],
+"Adjetivo: a loja não abre nesse dia."
+],
+"human|a": [
+"The human body is mostly water.",
+"O corpo humano é feito principalmente de água.",
+[
+"humankind",
+"humanism"
+],
+"Adjetivo: descreve o corpo das pessoas."
+],
+"move|s": [
+"Taking the new job was a smart move.",
+"Aceitar o novo emprego foi uma jogada inteligente.",
+[
+"moves",
+"moving",
+"moved"
+],
+"Substantivo: vem depois de 'a smart'."
+],
+"moved|a": [
+"I was deeply moved by her kind words.",
+"Fiquei profundamente emocionado com as palavras gentis dela.",
+[
+"move",
+"moves",
+"movement"
+],
+"Adjetivo: como eu me senti."
+],
+"questioning|s": [
+"The police took him in for questioning.",
+"A polícia o levou para interrogatório.",
+[
+"questioned",
+"questionable",
+"questionnaire"
+],
+"Substantivo: o que a polícia faz com suspeitos."
+],
+"questioning|a": [
+"She gave me a questioning look.",
+"Ela me lançou um olhar interrogativo.",
+[
+"question",
+"questions",
+"questioned"
+],
+"Adjetivo: o olhar parece perguntar algo."
+],
+"wait|s": [
+"There was a long wait at the doctor's.",
+"Houve uma longa espera no consultório médico.",
+[
+"waits",
+"waited",
+"waiting"
+],
+"Substantivo: vem depois de 'a long'."
+],
+"waiting|a": [
+"Please sit in the waiting room.",
+"Por favor, sente-se na sala de espera.",
+[
+"wait",
+"waits",
+"waited"
+],
+"Adjetivo: a sala onde os pacientes ficam."
+],
+"latest|s": [
+"Please be here by eight at the latest.",
+"Por favor, esteja aqui às oito, no máximo.",
+[
+"lately",
+"lateness"
+],
+"Substantivo: expressão que indica o horário limite."
+],
+"later|a": [
+"We took a later train because of the rain.",
+"Pegamos um trem mais tarde por causa da chuva.",
+[
+"lately",
+"latest",
+"lateness"
+],
+"Adjetivo: um trem de um horário seguinte."
+],
+"special|s": [
+"The waiter told us about today's special.",
+"O garçom nos falou sobre o prato do dia.",
+[
+"specially",
+"especially",
+"specialise"
+],
+"Substantivo: algo no cardápio do restaurante."
+],
+"specialised|a": [
+"This job needs specialised training.",
+"Este trabalho exige treinamento especializado.",
+[
+"specialise",
+"specialises",
+"specialising"
+],
+"Adjetivo: descreve o tipo de treinamento."
+],
+"future|a": [
+"She met her future husband at university.",
+"Ela conheceu o futuro marido na faculdade.",
+[
+"futurist",
+"futuristic"
+],
+"Adjetivo: o homem com quem ela vai casar."
+],
+"light|d": [
+"I always travel light, with just one bag.",
+"Eu sempre viajo leve, com uma bolsa só.",
+[
+"lit",
+"lights",
+"lightning"
+],
+"Advérbio: viajar com pouca bagagem."
+],
+"lit|a": [
+"Never leave a lit candle alone.",
+"Nunca deixe uma vela acesa sozinha.",
+[
+"lights",
+"lighting",
+"lightly"
+],
+"Adjetivo: a vela está com fogo."
+],
+"lighter|a": [
+"This bag is lighter than that one.",
+"Esta mala é mais leve do que aquela.",
+[
+"lightly",
+"lit",
+"lights"
+],
+"Adjetivo: compara o peso das malas."
+],
+"ageing|a": [
+"She looks after her ageing parents.",
+"Ela cuida dos pais idosos.",
+[
+"ages",
+"age",
+"ageism"
+],
+"Adjetivo: os pais estão ficando velhos."
+],
+"buy|s": [
+"This coat was a really good buy.",
+"Este casaco foi uma ótima compra.",
+[
+"buys",
+"bought",
+"buying"
+],
+"Substantivo: algo que valeu o preço."
+],
+"overturned|a": [
+"Police closed the road because of an overturned lorry.",
+"A polícia fechou a rua por causa de um caminhão capotado.",
+[
+"overturn",
+"turns",
+"turn"
+],
+"Adjetivo: o caminhão ficou de rodas para cima."
+],
+"checked|a": [
+"He wore a red checked shirt to the party.",
+"Ele usou uma camisa xadrez vermelha na festa.",
+[
+"checks",
+"checking",
+"checklist"
+],
+"Adjetivo: descreve o padrão da camisa."
+],
+"format|v": [
+"Please format your essay before you print it.",
+"Por favor, formate sua redação antes de imprimir.",
+[
+"forms",
+"formed",
+"formation"
+],
+"Verbo: ajustar a aparência do texto."
+],
+"acts|s": [
+"Small acts of kindness can change a day.",
+"Pequenos atos de bondade podem mudar um dia.",
+[
+"acting",
+"acted",
+"actively"
+],
+"Substantivo no plural: ações feitas por alguém."
+],
+"acting|s": [
+"She studied acting at university.",
+"Ela estudou atuação na faculdade.",
+[
+"acted",
+"actor",
+"actively"
+],
+"Substantivo: a arte de interpretar papéis."
+],
+"easy|d": [
+"Take it easy and rest this weekend.",
+"Vá com calma e descanse neste fim de semana.",
+[
+"easily",
+"uneasy"
+],
+"Advérbio: expressão para relaxar."
+],
+"final|s": [
+"Our team is playing in the final tomorrow.",
+"Nosso time vai jogar a final amanhã.",
+[
+"finally",
+"finalise",
+"finalist"
+],
+"Substantivo: o último jogo do torneio."
+],
+"front|a": [
+"Someone is knocking at the front door.",
+"Alguém está batendo na porta da frente.",
+[
+"frontier",
+"frontal"
+],
+"Adjetivo: a porta principal da casa."
+],
+"typing|s": [
+"Fast typing is a useful skill at work.",
+"Digitar rápido é uma habilidade útil no trabalho.",
+[
+"typical",
+"typically",
+"typed"
+],
+"Falta um substantivo: a atividade de usar o teclado."
+],
+"marches|s": [
+"There were three big marches in the city last week.",
+"Houve três grandes passeatas na cidade na semana passada.",
+[
+"march",
+"marcher",
+"marched"
+],
+"Falta um substantivo no plural: veja o 'three'."
+],
+"marching|s": [
+"Marching for hours made the soldiers very tired.",
+"Marchar por horas deixou os soldados muito cansados.",
+[
+"marcher",
+"marched",
+"march"
+],
+"Falta um substantivo: a atividade é o sujeito da frase."
+],
+"processed|a": [
+"Try to eat less processed food every day.",
+"Tente comer menos comida processada todos os dias.",
+[
+"process",
+"processor",
+"processes"
+],
+"Falta um adjetivo que descreve o tipo de comida."
+],
+"studying|s": [
+"Studying every day helps you pass your exams.",
+"Estudar todos os dias ajuda você a passar nas provas.",
+[
+"studious",
+"student",
+"studied"
+],
+"Falta um substantivo: a atividade é o sujeito da frase."
+],
+"words|s": [
+"I can't find the right words to thank you.",
+"Não consigo encontrar as palavras certas para agradecer.",
+[
+"wordy",
+"wordless",
+"worded"
+],
+"Falta um substantivo no plural depois de 'the right'."
+],
+"clearing|s": [
+"We had a picnic in a clearing in the forest.",
+"Fizemos um piquenique numa clareira na floresta.",
+[
+"clearly",
+"cleared",
+"clears"
+],
+"Falta um substantivo: um lugar aberto entre as árvores."
+],
+"boards|s": [
+"We painted these old wooden boards in the garden.",
+"Pintamos estas tábuas velhas de madeira no jardim.",
+[
+"board",
+"boarded",
+"aboard"
+],
+"Falta um substantivo no plural: veja o 'these'."
+],
+"cuts|s": [
+"He has small cuts on both of his hands.",
+"Ele tem pequenos cortes nas duas mãos.",
+[
+"cut",
+"cutter",
+"cutting"
+],
+"Falta um substantivo no plural: machucados na pele."
+],
+"downtown|a": [
+"We had lunch at a downtown café in the city centre.",
+"Almoçamos num café do centro, na região central da cidade.",
+[
+"uptown",
+"hometown",
+"town"
+],
+"Falta um adjetivo: o café fica na região central."
+],
+"forced|a": [
+"She gave him a forced smile and looked away.",
+"Ela deu a ele um sorriso forçado e desviou o olhar.",
+[
+"force",
+"forcefully",
+"forces"
+],
+"Falta um adjetivo: um sorriso que não é sincero."
+],
+"reissue|v": [
+"The bank will reissue your card next week.",
+"O banco vai reemitir seu cartão na semana que vem.",
+[
+"issuer",
+"reissued",
+"issuing"
+],
+"Falta um verbo depois de 'will': emitir de novo."
+],
+"pricing|s": [
+"The pricing of the new phone surprised everyone.",
+"A política de preços do novo celular surpreendeu todo mundo.",
+[
+"priced",
+"pricey",
+"priceless"
+],
+"Falta um substantivo depois de 'The'."
+],
+"spacing|s": [
+"The spacing between the lines is too small.",
+"O espaçamento entre as linhas é pequeno demais.",
+[
+"spaced",
+"spacious",
+"spaces"
+],
+"Falta um substantivo no singular: veja o 'is'."
+],
+"dated|a": [
+"Our kitchen looks a bit dated now.",
+"Nossa cozinha parece um pouco antiquada agora.",
+[
+"dating",
+"dates",
+"update"
+],
+"Falta um adjetivo: algo que parece fora de moda."
+],
+"landscape|v": [
+"We will landscape the garden next spring.",
+"Vamos fazer o paisagismo do jardim na próxima primavera.",
+[
+"landlord",
+"landmark",
+"landing"
+],
+"Falta um verbo depois de 'will'."
+],
+"overland|a": [
+"The overland journey to the coast took three days.",
+"A viagem por terra até o litoral levou três dias.",
+[
+"landing",
+"homeland",
+"landlord"
+],
+"Falta um adjetivo que descreve a viagem."
+],
+"sexist|s": [
+"Only a sexist would say that women can't drive.",
+"Só um sexista diria que mulheres não sabem dirigir.",
+[
+"sexism",
+"sexy",
+"sexiness"
+],
+"Falta um substantivo: uma pessoa, depois de 'a'."
+],
+"account|v": [
+"How do you account for the missing money?",
+"Como você explica o dinheiro que está faltando?",
+[
+"accountant",
+"accountable",
+"accountancy"
+],
+"Falta um verbo: 'explicar', usado com 'for'."
+],
+"common|s": [
+"My brother and I have nothing in common.",
+"Meu irmão e eu não temos nada em comum.",
+[
+"uncommon",
+"commonplace",
+"commonly"
+],
+"Falta o substantivo da expressão 'ter algo em ___'."
+],
+"filming|s": [
+"Filming will start next week in our street.",
+"As filmagens começam na semana que vem na nossa rua.",
+[
+"film",
+"filmmaker",
+"filmed"
+],
+"Falta um substantivo: a atividade é o sujeito da frase."
+],
+"lead|s": [
+"Our team took the lead in the second half.",
+"Nosso time assumiu a liderança no segundo tempo.",
+[
+"leader",
+"led",
+"misled"
+],
+"Falta um substantivo depois de 'took the'."
+],
+"sharing|s": [
+"Sharing is an important lesson for small children.",
+"Compartilhar é uma lição importante para crianças pequenas.",
+[
+"shared",
+"shareholder",
+"shares"
+],
+"Falta um substantivo: a atividade é o sujeito da frase."
+],
+"shared|a": [
+"We live in a shared flat with three friends.",
+"Moramos num apartamento compartilhado com três amigos.",
+[
+"sharing",
+"share",
+"shareholder"
+],
+"Falta um adjetivo que descreve o apartamento."
+],
+"dead|d": [
+"The test was dead easy, so everyone passed.",
+"A prova foi muito fácil, então todo mundo passou.",
+[
+"deadly",
+"undead"
+],
+"Falta um advérbio informal antes de 'easy'."
+],
+"hold|s": [
+"I was on hold for twenty minutes on the phone.",
+"Fiquei na espera por vinte minutos no telefone.",
+[
+"holding",
+"held",
+"holder"
+],
+"Falta o substantivo da expressão 'on ___' (na espera)."
+],
+"industrialised|a": [
+"This is a highly industrialised region with many factories.",
+"Esta é uma região muito industrializada, com muitas fábricas.",
+[
+"industrialisation",
+"industrialises",
+"industry"
+],
+"Falta um adjetivo que descreve a região."
+],
+"private|s": [
+"Can we talk in private for a minute?",
+"Podemos conversar em particular por um minuto?",
+[
+"privately",
+"privatised",
+"privatisation"
+],
+"Falta o substantivo da expressão 'in ___'."
+],
+"viewing|s": [
+"We booked a viewing of the flat for Saturday.",
+"Marcamos uma visita ao apartamento para sábado.",
+[
+"viewer",
+"viewed",
+"viewpoint"
+],
+"Falta um substantivo: a visita para ver o imóvel."
+],
+"review|v": [
+"Please review your answers before you finish.",
+"Por favor, revise suas respostas antes de terminar.",
+[
+"reviewed",
+"viewer",
+"overview"
+],
+"Falta um verbo no imperativo depois de 'Please'."
+],
+"preview|v": [
+"You can preview the photos before printing them.",
+"Você pode pré-visualizar as fotos antes de imprimi-las.",
+[
+"previewed",
+"viewer",
+"overview"
+],
+"Falta um verbo depois de 'can'."
+],
+"breaking|a": [
+"Here is some breaking news from the city.",
+"Aqui estão algumas notícias de última hora da cidade.",
+[
+"broken",
+"breakable",
+"breakage"
+],
+"Falta um adjetivo: notícias que acabaram de chegar."
+],
+"broke|a": [
+"I can't buy anything; I'm broke until payday.",
+"Não posso comprar nada; estou sem dinheiro até o pagamento.",
+[
+"breaking",
+"breakable",
+"breaker"
+],
+"Falta um adjetivo informal: sem nenhum dinheiro."
+],
+"broken|v": [
+"Someone has broken the kitchen window again.",
+"Alguém quebrou a janela da cozinha de novo.",
+[
+"broke",
+"breaking",
+"breaks"
+],
+"Falta o particípio do verbo depois de 'has'."
+],
+"banks|s": [
+"Most banks close at four on Saturdays.",
+"A maioria dos bancos fecha às quatro aos sábados.",
+[
+"bank",
+"banker",
+"banking"
+],
+"Falta um substantivo no plural depois de 'Most'."
+],
+"bankrupt|v": [
+"These high costs could bankrupt the company.",
+"Esses custos altos podem falir a empresa.",
+[
+"bankruptcy",
+"banker",
+"banking"
+],
+"Falta um verbo depois de 'could'."
+],
+"original|s": [
+"This is a copy; the original is in the museum.",
+"Isto é uma cópia; o original está no museu.",
+[
+"originality",
+"originally",
+"unoriginal"
+],
+"Falta um substantivo: a obra verdadeira, não a cópia."
+],
+"parks|s": [
+"There are three big parks in our city.",
+"Há três parques grandes na nossa cidade.",
+[
+"park",
+"parking",
+"parked"
+],
+"Falta um substantivo no plural: veja o 'three'."
+],
+"parked|a": [
+"There was a parked car outside all night.",
+"Havia um carro estacionado lá fora a noite toda.",
+[
+"park",
+"parks"
+],
+"Falta um adjetivo que descreve o carro."
+],
+"pressure|v": [
+"Please don't pressure me into buying it.",
+"Por favor, não me pressione a comprar isso.",
+[
+"pressing",
+"pressed",
+"presses"
+],
+"Falta um verbo depois de 'don't'."
+],
+"underground|d": [
+"Moles live underground and rarely come out.",
+"As toupeiras vivem debaixo da terra e raramente saem.",
+[
+"ground",
+"groundless",
+"background"
+],
+"Falta um advérbio: onde as toupeiras vivem?"
+],
+"underground|s": [
+"We took the underground to work this morning.",
+"Pegamos o metrô para o trabalho hoje de manhã.",
+[
+"ground",
+"background",
+"grounds"
+],
+"Falta um substantivo: um meio de transporte."
+],
+"sound|a": [
+"She always gives sound advice about money.",
+"Ela sempre dá conselhos sensatos sobre dinheiro.",
+[
+"sounding",
+"sounded",
+"soundtrack"
+],
+"Falta um adjetivo que descreve os conselhos."
+],
+"sound|d": [
+"The baby is sound asleep in her cot.",
+"A bebê está dormindo profundamente no berço.",
+[
+"sounding",
+"sounded",
+"sounds"
+],
+"Falta um advérbio antes de 'asleep'."
+],
+"source|v": [
+"The café tries to source all its milk locally.",
+"O café tenta obter todo o seu leite de produtores locais.",
+[
+"outsourcing",
+"outsource"
+],
+"Falta um verbo depois de 'tries to'."
+],
+"values|s": [
+"My grandparents have very traditional values.",
+"Meus avós têm valores muito tradicionais.",
+[
+"valuable",
+"valued",
+"valuing"
+],
+"Falta um substantivo no plural depois de 'traditional'."
+],
+"valued|a": [
+"You are a valued customer of our shop.",
+"Você é um cliente muito estimado da nossa loja.",
+[
+"valuing",
+"values",
+"valuation"
+],
+"Falta um adjetivo que descreve o cliente."
+],
+"following|s": [
+"The band has a big following on social media.",
+"A banda tem um grande público fiel nas redes sociais.",
+[
+"followed",
+"follows",
+"follow"
+],
+"Falta um substantivo depois de 'a big'."
+],
+"official|s": [
+"An official from the city came to check our school.",
+"Um funcionário da prefeitura veio inspecionar nossa escola.",
+[
+"officially",
+"unofficial"
+],
+"Falta um substantivo: uma pessoa, depois de 'An'."
+],
+"rates|s": [
+"Interest rates are very high this year.",
+"As taxas de juros estão muito altas este ano.",
+[
+"rate",
+"rated",
+"rating"
+],
+"Falta um substantivo no plural: veja o 'are'."
+],
+"save|s": [
+"The goalkeeper made a great save in the last minute.",
+"O goleiro fez uma grande defesa no último minuto.",
+[
+"saver",
+"saved",
+"savings"
+],
+"Falta um substantivo depois de 'a great'."
+],
+"taxing|a": [
+"It was a long and taxing day at work.",
+"Foi um dia longo e desgastante no trabalho.",
+[
+"taxation",
+"taxpayer",
+"taxed"
+],
+"Falta um adjetivo que descreve o dia."
+],
+"driven|a": [
+"She is very driven and works long hours.",
+"Ela é muito determinada e trabalha por longas horas.",
+[
+"driving",
+"driver",
+"drove"
+],
+"Falta um adjetivo depois de 'very'."
+],
+"eating|s": [
+"Healthy eating is important for everyone.",
+"Alimentação saudável é importante para todos.",
+[
+"eats",
+"eaten",
+"ate"
+],
+"Falta um substantivo depois de 'Healthy'."
+],
+"falls|s": [
+"Most falls at home happen in the bathroom.",
+"A maioria das quedas em casa acontece no banheiro.",
+[
+"fall",
+"falling",
+"fallen"
+],
+"Falta um substantivo no plural depois de 'Most'."
+],
+"fallen|v": [
+"The old tree has fallen across the road.",
+"A árvore velha caiu no meio da estrada.",
+[
+"fell",
+"falls",
+"falling"
+],
+"Falta o particípio do verbo depois de 'has'."
+],
+"matching|v": [
+"We are matching each student with a partner.",
+"Estamos juntando cada aluno com um parceiro.",
+[
+"matched",
+"matches",
+"mismatch"
+],
+"Falta um verbo terminado em -ing depois de 'are'."
+],
+"modelling|s": [
+"She has a successful career in modelling.",
+"Ela tem uma carreira de sucesso como modelo.",
+[
+"model",
+"modelled",
+"supermodel"
+],
+"Falta um substantivo: a profissão, depois de 'in'."
+],
+"steps|s": [
+"Climb these twenty steps to reach the door.",
+"Suba estes vinte degraus para chegar à porta.",
+[
+"step",
+"stepped",
+"stepping"
+],
+"Falta um substantivo no plural: veja o 'twenty'."
+],
+"trusting|a": [
+"She is too trusting and believes everything strangers say.",
+"Ela é confiante demais e acredita em tudo que estranhos dizem.",
+[
+"trustee",
+"trusts",
+"mistrust"
+],
+"Falta um adjetivo depois de 'too'."
+],
+"trusted|a": [
+"He is my most trusted friend.",
+"Ele é meu amigo de maior confiança.",
+[
+"trustee",
+"trusts",
+"mistrust"
+],
+"Falta um adjetivo depois de 'most'."
+],
+"mistrust|v": [
+"Many people mistrust online shops.",
+"Muitas pessoas desconfiam de lojas online.",
+[
+"trustee",
+"entrust",
+"trustworthy"
+],
+"Falta um verbo: o que as pessoas fazem?"
+],
+"centre|v": [
+"Please centre the title at the top of the page.",
+"Por favor, centralize o título no topo da página.",
+[
+"central",
+"centralised",
+"centralisation"
+],
+"Falta um verbo no imperativo depois de 'Please'."
+],
+"characteristic|a": [
+"That big smile is very characteristic of her.",
+"Aquele sorriso grande é muito típico dela.",
+[
+"character",
+"characterised",
+"characterisation"
+],
+"Falta um adjetivo depois de 'very'."
+],
+"low|d": [
+"The plane flew very low over our house.",
+"O avião voou muito baixo sobre a nossa casa.",
+[
+"lower",
+"lowering",
+"lowered"
+],
+"Falta um advérbio: como o avião voou?"
+],
+"lower|a": [
+"Prices are lower this week than last week.",
+"Os preços estão mais baixos esta semana do que na semana passada.",
+[
+"low",
+"lowered",
+"lowering"
+],
+"Falta um adjetivo comparativo: veja o 'than'."
+],
+"natural|s": [
+"She never had lessons, but she's a natural at tennis.",
+"Ela nunca teve aulas, mas tem um talento natural para o tênis.",
+[
+"naturally",
+"nature",
+"unnatural"
+],
+"Falta um substantivo: uma pessoa com talento, depois de 'a'."
+],
+"supernatural|s": [
+"She believes in the supernatural and in ghosts.",
+"Ela acredita no sobrenatural e em fantasmas.",
+[
+"naturally",
+"naturalise",
+"naturalised"
+],
+"Falta um substantivo depois de 'the'."
+],
+"styling|s": [
+"Hair styling takes her an hour every morning.",
+"Fazer o penteado leva uma hora dela toda manhã.",
+[
+"styles",
+"stylist",
+"stylish"
+],
+"Substantivo: a atividade de arrumar o cabelo."
+],
+"completed|a": [
+"Please send the completed form by Friday.",
+"Por favor, envie o formulário preenchido até sexta.",
+[
+"completes",
+"completion",
+"completely"
+],
+"Adjetivo: o formulário que já foi todo preenchido."
+],
+"staged|a": [
+"That photo looks staged, not natural.",
+"Essa foto parece encenada, não natural.",
+[
+"stages",
+"staging",
+"backstage"
+],
+"Adjetivo: algo armado de propósito, não espontâneo."
+],
+"backstage|a": [
+"I won a backstage pass for the concert.",
+"Ganhei um passe para os bastidores do show.",
+[
+"stages",
+"staging",
+"staged"
+],
+"Adjetivo: o passe que deixa entrar atrás do palco."
+],
+"added|a": [
+"This juice has no added sugar.",
+"Este suco não tem açúcar adicionado.",
+[
+"add",
+"adds",
+"addition"
+],
+"Adjetivo: açúcar que foi colocado a mais."
+],
+"newborn|s": [
+"The newborn slept for most of the day.",
+"O recém-nascido dormiu quase o dia todo.",
+[
+"born",
+"inborn",
+"reborn"
+],
+"Substantivo: o bebê que acabou de nascer."
+],
+"poor|s": [
+"The charity gives food to the poor.",
+"A instituição dá comida aos pobres.",
+[
+"poverty",
+"poorly"
+],
+"Substantivo: as pessoas que têm pouco dinheiro."
+],
+"poorly|a": [
+"My son was poorly with a cold, so he missed school.",
+"Meu filho estava doente com um resfriado, então faltou à escola.",
+[
+"poor",
+"poverty"
+],
+"Adjetivo britânico: como alguém se sente quando está doente."
+],
+"continued|a": [
+"Thank you for your continued support.",
+"Obrigado pelo seu apoio contínuo.",
+[
+"continue",
+"continues",
+"continuity"
+],
+"Adjetivo: o apoio que segue ao longo do tempo."
+],
+"discontinued|a": [
+"This phone is a discontinued model, so it's cheap.",
+"Este celular é um modelo fora de linha, por isso é barato.",
+[
+"discontinue",
+"continuity",
+"continuation"
+],
+"Adjetivo: um modelo que não é mais fabricado."
+],
+"covering|s": [
+"There was a light covering of snow on the cars.",
+"Havia uma leve camada de neve sobre os carros.",
+[
+"covers",
+"covered",
+"uncover"
+],
+"Substantivo: uma camada fina por cima de algo."
+],
+"covered|a": [
+"We had lunch in the covered market.",
+"Almoçamos no mercado coberto.",
+[
+"covers",
+"covering",
+"coverage"
+],
+"Adjetivo: um mercado que tem teto."
+],
+"uncovered|a": [
+"Don't leave the food uncovered, or flies will land on it.",
+"Não deixe a comida descoberta, senão as moscas pousam nela.",
+[
+"uncover",
+"undercover",
+"coverage"
+],
+"Adjetivo: comida sem nada por cima."
+],
+"increasing|a": [
+"An increasing number of people work from home.",
+"Um número crescente de pessoas trabalha de casa.",
+[
+"increase",
+"increases",
+"increasingly"
+],
+"Adjetivo: um número que fica cada vez maior."
+],
+"losing|a": [
+"The losing team shook hands with the winners.",
+"O time perdedor apertou a mão dos vencedores.",
+[
+"lose",
+"loses",
+"loss"
+],
+"Adjetivo: o time que não ganhou o jogo."
+],
+"lost|a": [
+"We found a lost dog in the park.",
+"Encontramos um cachorro perdido no parque.",
+[
+"lose",
+"losing",
+"loss"
+],
+"Adjetivo: um cachorro que não sabe voltar para casa."
+],
+"pick|s": [
+"This book is my top pick for the summer.",
+"Este livro é a minha escolha favorita para o verão.",
+[
+"picks",
+"picked",
+"picky"
+],
+"Substantivo: aquilo que você escolheu."
+],
+"picking|s": [
+"Apple picking is fun in autumn.",
+"A colheita de maçãs é divertida no outono.",
+[
+"pick",
+"picks",
+"picky"
+],
+"Substantivo: a atividade de colher frutas."
+],
+"racist|s": [
+"Calling someone a racist is a serious accusation.",
+"Chamar alguém de racista é uma acusação séria.",
+[
+"racism",
+"races",
+"racial"
+],
+"Substantivo: a pessoa que tem preconceito de raça."
+],
+"signing|s": [
+"The author is doing a book signing at the shop.",
+"O autor está fazendo uma sessão de autógrafos na loja.",
+[
+"signs",
+"signed",
+"signature"
+],
+"Substantivo: evento em que o autor assina livros."
+],
+"signed|a": [
+"I have a signed copy of her book.",
+"Tenho um exemplar autografado do livro dela.",
+[
+"sign",
+"signs",
+"signing"
+],
+"Adjetivo: um livro com a assinatura do autor."
+],
+"dying|a": [
+"The vet tried to save the dying bird.",
+"O veterinário tentou salvar o pássaro que estava morrendo.",
+[
+"die",
+"dies",
+"death"
+],
+"Adjetivo: um pássaro que está quase morto."
+],
+"forgotten|a": [
+"We found a forgotten box of old photos in the attic.",
+"Encontramos uma caixa esquecida de fotos antigas no sótão.",
+[
+"forget",
+"forgets",
+"forgot"
+],
+"Adjetivo: algo de que ninguém se lembrava mais."
+],
+"listening|s": [
+"Listening is the hardest part of the exam.",
+"Compreensão auditiva é a parte mais difícil da prova.",
+[
+"listen",
+"listens",
+"listener"
+],
+"Substantivo: a habilidade de entender o que se ouve."
+],
+"based|v": [
+"She based the film on her own childhood.",
+"Ela baseou o filme na própria infância.",
+[
+"base",
+"basing",
+"basic"
+],
+"Verbo no passado: o que ela fez com a ideia do filme."
+],
+"marks|s": [
+"She got good marks in maths.",
+"Ela tirou boas notas em matemática.",
+[
+"mark",
+"marking",
+"marked"
+],
+"Substantivo no plural: o que a professora dá nas provas."
+],
+"marked|a": [
+"There has been a marked improvement in his work.",
+"Houve uma melhora notável no trabalho dele.",
+[
+"mark",
+"marks",
+"marker"
+],
+"Adjetivo: uma melhora fácil de perceber."
+],
+"offers|s": [
+"This shop has great offers this week.",
+"Esta loja tem ótimas promoções esta semana.",
+[
+"offer",
+"offering",
+"offered"
+],
+"Substantivo no plural: preços especiais nas lojas."
+],
+"passes|s": [
+"The students get free bus passes.",
+"Os alunos ganham passes de ônibus grátis.",
+[
+"pass",
+"passing",
+"passed"
+],
+"Substantivo no plural: cartões para andar de ônibus."
+],
+"passing|a": [
+"A passing car splashed water on my shoes.",
+"Um carro que passava espirrou água nos meus sapatos.",
+[
+"pass",
+"passes",
+"passed"
+],
+"Adjetivo: um carro que estava indo por ali."
+],
+"bypass|v": [
+"We can bypass the traffic by taking this road.",
+"Podemos evitar o trânsito pegando esta estrada.",
+[
+"passenger",
+"password",
+"overpass"
+],
+"Verbo: desviar de algo, passando ao redor."
+],
+"sleeping|s": [
+"Sleeping in a tent is fun.",
+"Dormir numa barraca é divertido.",
+[
+"sleep",
+"sleeps",
+"slept"
+],
+"Substantivo: a atividade é o sujeito da frase."
+],
+"boxes|s": [
+"We need more boxes for the move.",
+"Precisamos de mais caixas para a mudança.",
+[
+"box",
+"boxed",
+"inbox"
+],
+"Substantivo no plural: onde guardamos as coisas."
+],
+"build|s": [
+"He is tall with a slim build.",
+"Ele é alto e de porte magro.",
+[
+"builds",
+"built",
+"rebuild"
+],
+"Substantivo: o formato do corpo de uma pessoa."
+],
+"dark|s": [
+"My little brother is afraid of the dark.",
+"Meu irmãozinho tem medo do escuro.",
+[
+"darken",
+"darkens",
+"darkened"
+],
+"Substantivo: a falta de luz à noite."
+],
+"darkened|a": [
+"She sat alone in the darkened room.",
+"Ela se sentou sozinha no quarto escurecido.",
+[
+"darken",
+"darkens",
+"darkness"
+],
+"Adjetivo: um quarto onde apagaram as luzes."
+],
+"notes|s": [
+"My notes are in my bag.",
+"Minhas anotações estão na minha mochila.",
+[
+"note",
+"noting",
+"noted"
+],
+"Substantivo no plural: o que escrevemos durante a aula."
+],
+"visits|s": [
+"Grandma's visits always make us happy.",
+"As visitas da vovó sempre nos deixam felizes.",
+[
+"visit",
+"visiting",
+"visited"
+],
+"Substantivo no plural: as vezes em que ela vem nos ver."
+],
+"visiting|a": [
+"The visiting team scored first.",
+"O time visitante marcou primeiro.",
+[
+"visit",
+"visits",
+"visited"
+],
+"Adjetivo: o time que joga fora de casa."
+],
+"respects|s": [
+"We went to the funeral to pay our respects.",
+"Fomos ao funeral para prestar nossas homenagens.",
+[
+"respecting",
+"respected",
+"respectful"
+],
+"Substantivo no plural: na expressão 'prestar homenagens'."
+],
+"respected|a": [
+"She is a highly respected doctor in our town.",
+"Ela é uma médica muito respeitada na nossa cidade.",
+[
+"respect",
+"respects",
+"respecting"
+],
+"Adjetivo: uma médica que todos admiram."
+],
+"disrespect|s": [
+"I meant no disrespect, I was only joking.",
+"Não quis faltar com o respeito, era só brincadeira.",
+[
+"disrespected",
+"disrespectful",
+"respecting"
+],
+"Substantivo: falta de respeito, depois de 'meant no'."
+],
+"rocks|s": [
+"The children climbed on the rocks near the sea.",
+"As crianças subiram nas pedras perto do mar.",
+[
+"rocking",
+"rocked",
+"rocky"
+],
+"Substantivo no plural: pedras grandes perto do mar."
+],
+"speaking|s": [
+"Speaking is the hardest part of the test.",
+"Falar é a parte mais difícil da prova.",
+[
+"speak",
+"speaks",
+"spoke"
+],
+"Substantivo: a habilidade de se comunicar em voz alta."
+],
+"spoke|s": [
+"A spoke on my bike wheel broke.",
+"Um raio da roda da minha bicicleta quebrou.",
+[
+"speak",
+"speaks",
+"spoken"
+],
+"Substantivo: uma das varetas finas da roda da bicicleta."
+],
+"spoken|a": [
+"My spoken English is better than my written English.",
+"Meu inglês falado é melhor do que meu inglês escrito.",
+[
+"speak",
+"spoke",
+"speech"
+],
+"Adjetivo: o inglês usado na fala."
+],
+"standard|s": [
+"Her work is of a very high standard.",
+"O trabalho dela é de altíssimo padrão.",
+[
+"standardise",
+"standardises",
+"standardisation"
+],
+"Substantivo: o nível de qualidade de algo."
+],
+"standardised|a": [
+"Students take standardised tests every spring.",
+"Os alunos fazem provas padronizadas toda primavera.",
+[
+"standardise",
+"standardising",
+"standardisation"
+],
+"Adjetivo: provas iguais para todos os alunos."
+],
+"written|a": [
+"We have a written test on Friday.",
+"Temos uma prova escrita na sexta.",
+[
+"write",
+"wrote",
+"writes"
+],
+"Adjetivo: uma prova feita no papel, não oral."
+],
+"rewrite|s": [
+"The script needs a rewrite before we film it.",
+"O roteiro precisa de uma reescrita antes de filmarmos.",
+[
+"rewrote",
+"rewritten",
+"written"
+],
+"Substantivo: uma nova versão do texto."
+],
+"charges|s": [
+"There are no extra charges for delivery.",
+"Não há taxas extras para entrega.",
+[
+"charge",
+"charging",
+"charged"
+],
+"Substantivo no plural: valores cobrados a mais."
+],
+"charged|a": [
+"I need a fully charged battery for the trip.",
+"Preciso de uma bateria totalmente carregada para a viagem.",
+[
+"charge",
+"charges",
+"charging"
+],
+"Adjetivo: uma bateria cheia de energia."
+],
+"effects|s": [
+"The side effects of this medicine are mild.",
+"Os efeitos colaterais deste remédio são leves.",
+[
+"effect",
+"effecting",
+"effected"
+],
+"Substantivo no plural: reações que um remédio pode causar."
+],
+"stores|s": [
+"The stores close at six on Sundays.",
+"As lojas fecham às seis aos domingos.",
+[
+"store",
+"storing",
+"stored"
+],
+"Substantivo no plural: lugares onde compramos coisas."
+],
+"tracks|s": [
+"This album has twelve tracks.",
+"Este álbum tem doze faixas.",
+[
+"track",
+"tracking",
+"tracked"
+],
+"Substantivo no plural: as músicas de um álbum."
+],
+"beats|s": [
+"The DJ played loud beats all night.",
+"O DJ tocou batidas altas a noite toda.",
+[
+"beating",
+"beaten",
+"upbeat"
+],
+"Substantivo no plural: os ritmos de uma música."
+],
+"beating|s": [
+"Our team took a real beating last night.",
+"Nosso time levou uma surra ontem à noite.",
+[
+"beats",
+"beaten",
+"unbeatable"
+],
+"Substantivo: uma derrota muito feia."
+],
+"beaten|v": [
+"We have beaten them twice this season.",
+"Nós já vencemos eles duas vezes nesta temporada.",
+[
+"beats",
+"upbeat",
+"unbeatable"
+],
+"Verbo no particípio, depois de 'have'."
+],
+"capital|a": [
+"Start each sentence with a capital letter.",
+"Comece cada frase com letra maiúscula.",
+[
+"capitalise",
+"capitalism",
+"capitalisation"
+],
+"Adjetivo: o tipo de letra do começo da frase."
+],
+"capitalist|s": [
+"He is a rich capitalist who owns three factories.",
+"Ele é um capitalista rico que tem três fábricas.",
+[
+"capitalise",
+"capitalism",
+"capitalisation"
+],
+"Substantivo: a pessoa dona de muito dinheiro e empresas."
+],
+"doubles|s": [
+"We played doubles at tennis yesterday.",
+"Jogamos duplas no tênis ontem.",
+[
+"double",
+"doubling",
+"doubly"
+],
+"Substantivo: jogo de tênis com dois de cada lado."
+],
+"credits|s": [
+"We stayed to watch the credits at the end of the film.",
+"Ficamos para ver os créditos no fim do filme.",
+[
+"credit",
+"crediting",
+"credited"
+],
+"Substantivo no plural: os nomes que aparecem no fim do filme."
+],
+"cross|a": [
+"Mum was cross with me for coming home late.",
+"A mamãe ficou brava comigo por chegar tarde.",
+[
+"crosses",
+"crossword",
+"crossroads"
+],
+"Adjetivo: como alguém fica quando está irritado."
+],
+"focused|a": [
+"She is very focused on her studies.",
+"Ela é muito focada nos estudos.",
+[
+"focus",
+"focuses",
+"focusing"
+],
+"Adjetivo: alguém que presta muita atenção no que faz."
+],
+"individual|s": [
+"Every individual has the right to vote.",
+"Todo indivíduo tem o direito de votar.",
+[
+"individually",
+"individualistic",
+"individualise"
+],
+"Substantivo: uma pessoa, vista sozinha."
+],
+"joint|s": [
+"My knee joint hurts when it rains.",
+"A articulação do meu joelho dói quando chove.",
+[
+"joins",
+"joining",
+"rejoin"
+],
+"Substantivo: onde dois ossos se encontram."
+],
+"speeding|a": [
+"A speeding car nearly hit the cyclist.",
+"Um carro em alta velocidade quase atingiu o ciclista.",
+[
+"speed",
+"speeds",
+"sped"
+],
+"Adjetivo: um carro que vai rápido demais."
+],
+"travelling|s": [
+"Travelling alone has taught me a lot.",
+"Viajar sozinha me ensinou muito.",
+[
+"travels",
+"travelled",
+"traveller"
+],
+"Substantivo: a atividade é o sujeito da frase."
+],
+"fair|s": [
+"We went to the fair and rode the big wheel.",
+"Fomos à feira e andamos na roda-gigante.",
+[
+"fairness",
+"fairly",
+"unfair"
+],
+"Substantivo: um evento com brinquedos e barracas."
+],
+"fair|d": [
+"Please play fair and don't cheat.",
+"Por favor, jogue limpo e não trapaceie.",
+[
+"fairness",
+"unfair",
+"unfairly"
+],
+"Advérbio: na expressão 'jogar limpo', seguindo as regras."
+],
+"links|s": [
+"She sent me two links to funny videos.",
+"Ela me mandou dois links de vídeos engraçados.",
+[
+"link",
+"linking",
+"linked"
+],
+"Substantivo no plural: endereços que levam a sites."
+],
+"tours|s": [
+"The museum offers free tours every day.",
+"O museu oferece visitas guiadas grátis todos os dias.",
+[
+"tour",
+"touring",
+"toured"
+],
+"Substantivo no plural: passeios com um guia."
+],
+"agreed|a": [
+"We paid the agreed price for the car.",
+"Pagamos o preço combinado pelo carro.",
+[
+"agree",
+"agreeing",
+"agreement"
+],
+"Adjetivo: o preço que os dois aceitaram antes."
+],
+"research|v": [
+"I always research a hotel before I book it.",
+"Eu sempre pesquiso um hotel antes de reservá-lo.",
+[
+"searching",
+"searches",
+"researcher"
+],
+"Procure um verbo no presente depois de 'I always'."
+],
+"trained|a": [
+"She is a trained nurse at the local hospital.",
+"Ela é uma enfermeira qualificada do hospital local.",
+[
+"train",
+"trains",
+"trainer"
+],
+"Adjetivo que descreve a enfermeira."
+],
+"reclaimed|a": [
+"This table is made of reclaimed wood.",
+"Esta mesa é feita de madeira reaproveitada.",
+[
+"reclaim",
+"claimant",
+"disclaimer"
+],
+"Adjetivo que descreve a madeira."
+],
+"fit|s": [
+"These shoes are a perfect fit for me.",
+"Estes sapatos têm um caimento perfeito em mim.",
+[
+"fits",
+"fitted",
+"unfit"
+],
+"Substantivo depois de 'a perfect'."
+],
+"fitting|a": [
+"It was a fitting end to our holiday.",
+"Foi um final apropriado para as nossas férias.",
+[
+"fits",
+"fitted",
+"fitness"
+],
+"Adjetivo que descreve o final."
+],
+"fitted|a": [
+"I need a fitted sheet for my new bed.",
+"Preciso de um lençol com elástico para minha cama nova.",
+[
+"fits",
+"fitness",
+"misfit"
+],
+"Adjetivo que descreve o lençol."
+],
+"judges|s": [
+"All three judges gave her the highest score.",
+"Os três jurados deram a ela a nota máxima.",
+[
+"judge",
+"judged",
+"judgemental"
+],
+"Substantivo no plural depois de 'three'."
+],
+"judging|s": [
+"The judging at the contest was unfair.",
+"A avaliação no concurso foi injusta.",
+[
+"judged",
+"judgemental",
+"misjudge"
+],
+"Substantivo depois de 'The'."
+],
+"material|a": [
+"She doesn't care about material things like cars.",
+"Ela não liga para coisas materiais como carros.",
+[
+"materialism",
+"materialist",
+"materialistic"
+],
+"Adjetivo que descreve as coisas."
+],
+"regular|s": [
+"He is a regular at this café.",
+"Ele é um cliente habitual deste café.",
+[
+"regularly",
+"regularity",
+"regularise"
+],
+"Substantivo: uma pessoa que vem sempre ao lugar."
+],
+"hurt|a": [
+"She felt very hurt by his words.",
+"Ela se sentiu muito magoada com as palavras dele.",
+[
+"hurts",
+"hurting",
+"hurtful"
+],
+"Adjetivo depois de 'felt very'."
+],
+"reach|s": [
+"Keep the medicine out of reach of children.",
+"Mantenha o remédio fora do alcance das crianças.",
+[
+"reaches",
+"reaching",
+"reached"
+],
+"Substantivo depois de 'out of'."
+],
+"ruling|a": [
+"The ruling party lost the election.",
+"O partido no poder perdeu a eleição.",
+[
+"rules",
+"ruled",
+"ruler"
+],
+"Adjetivo que descreve o partido."
+],
+"ruled|a": [
+"I need some ruled paper for my notes.",
+"Preciso de papel pautado para minhas anotações.",
+[
+"rules",
+"ruling",
+"ruler"
+],
+"Adjetivo que descreve o papel."
+],
+"approaching|a": [
+"We could hear the approaching train.",
+"Dava para ouvir o trem que se aproximava.",
+[
+"approach",
+"approaches",
+"approached"
+],
+"Adjetivo antes de 'train'."
+],
+"civilian|a": [
+"He wore civilian clothes on his day off.",
+"Ele usou roupas civis no dia de folga.",
+[
+"civil",
+"civility"
+],
+"Adjetivo que descreve as roupas."
+],
+"masters|s": [
+"Those two old men are masters of chess.",
+"Aqueles dois senhores são mestres do xadrez.",
+[
+"master",
+"mastery",
+"masterpiece"
+],
+"Substantivo no plural depois de 'are'."
+],
+"stock|v": [
+"We only stock local cheese, never imported cheese.",
+"Nós só vendemos queijo local, nunca importado.",
+[
+"restock",
+"overstock"
+],
+"Verbo: o que a loja oferece aos clientes."
+],
+"commercial|a": [
+"This is a commercial area with lots of shops.",
+"Esta é uma área comercial com muitas lojas.",
+[
+"commerce",
+"commercially",
+"commercialise"
+],
+"Adjetivo que descreve a área."
+],
+"multiple|s": [
+"Twelve is a multiple of three.",
+"Doze é múltiplo de três.",
+[
+"multiply",
+"multiplies",
+"multiplied"
+],
+"Substantivo depois de 'a'."
+],
+"protected|a": [
+"This forest is a protected area.",
+"Esta floresta é uma área protegida.",
+[
+"protect",
+"protects",
+"protecting"
+],
+"Adjetivo que descreve a área."
+],
+"wear|s": [
+"This shop sells evening wear and suits.",
+"Esta loja vende roupa de festa e ternos.",
+[
+"wears",
+"wore",
+"wearable"
+],
+"Substantivo depois de 'evening'."
+],
+"worn|a": [
+"He sat on a worn leather chair.",
+"Ele sentou numa poltrona de couro gasta.",
+[
+"wore",
+"wear",
+"wearable"
+],
+"Adjetivo que descreve a poltrona."
+],
+"direct|d": [
+"This bus goes direct to the airport.",
+"Este ônibus vai direto para o aeroporto.",
+[
+"direction",
+"directs",
+"director"
+],
+"Advérbio: sem paradas no caminho."
+],
+"finish|s": [
+"The race had a very close finish.",
+"A corrida teve um final muito disputado.",
+[
+"finishes",
+"finishing",
+"finished"
+],
+"Substantivo depois de 'a very close'."
+],
+"finished|a": [
+"The finished painting looks amazing.",
+"A pintura finalizada ficou incrível.",
+[
+"finish",
+"finishes",
+"finishing"
+],
+"Adjetivo que descreve a pintura."
+],
+"touching|a": [
+"It was a touching story about a lost dog.",
+"Foi uma história comovente sobre um cachorro perdido.",
+[
+"touch",
+"touches",
+"untouched"
+],
+"Adjetivo que descreve a história."
+],
+"touched|a": [
+"I was really touched by your kind letter.",
+"Fiquei muito emocionado com sua carta gentil.",
+[
+"touch",
+"touches",
+"touchy"
+],
+"Adjetivo: como a pessoa se sentiu."
+],
+"drinking|s": [
+"Drinking too much coffee is bad for you.",
+"Beber café demais faz mal.",
+[
+"drinks",
+"drank",
+"drunk"
+],
+"Substantivo (forma -ing) como sujeito da frase."
+],
+"drunk|a": [
+"He was too drunk to drive home.",
+"Ele estava bêbado demais para dirigir para casa.",
+[
+"drank",
+"drink",
+"drinks"
+],
+"Adjetivo depois de 'too'."
+],
+"grown|a": [
+"He is a grown man, not a child.",
+"Ele é um homem adulto, não uma criança.",
+[
+"grew",
+"grows",
+"grow"
+],
+"Adjetivo que descreve o homem."
+],
+"planting|s": [
+"Spring is the best time for planting.",
+"A primavera é a melhor época para o plantio.",
+[
+"plant",
+"planted",
+"transplanted"
+],
+"Substantivo (forma -ing) depois de 'for'."
+],
+"transplant|v": [
+"We need to transplant the tomatoes to bigger pots.",
+"Precisamos transplantar os tomates para vasos maiores.",
+[
+"plants",
+"planted",
+"transplanted"
+],
+"Verbo na forma base depois de 'need to'."
+],
+"spots|s": [
+"The dog has black spots on its back.",
+"O cachorro tem manchas pretas nas costas.",
+[
+"spotting",
+"spotless",
+"spotted"
+],
+"Substantivo no plural depois de 'black'."
+],
+"spotted|a": [
+"She wore a red spotted dress.",
+"Ela usou um vestido vermelho de bolinhas.",
+[
+"spot",
+"spots",
+"spotter"
+],
+"Adjetivo que descreve o vestido."
+],
+"blocked|a": [
+"I have a cold and a blocked nose.",
+"Estou resfriado e com o nariz entupido.",
+[
+"blocks",
+"blockage",
+"blocker"
+],
+"Adjetivo que descreve o nariz."
+],
+"nationalist|a": [
+"A nationalist party won the election.",
+"Um partido nacionalista venceu a eleição.",
+[
+"nationally",
+"nationalise",
+"nationality"
+],
+"Adjetivo que descreve o partido."
+],
+"nationwide|a": [
+"There was a nationwide strike last week.",
+"Houve uma greve em todo o país semana passada.",
+[
+"nationally",
+"nationalise",
+"nationality"
+],
+"Adjetivo que descreve a greve."
+],
+"sickening|a": [
+"There was a sickening noise when he fell.",
+"Houve um barulho horrível quando ele caiu.",
+[
+"sickens",
+"sickened",
+"sickness"
+],
+"Adjetivo que descreve o barulho."
+],
+"catch|s": [
+"That was a great catch by the goalkeeper.",
+"Aquela foi uma ótima defesa do goleiro.",
+[
+"catches",
+"caught",
+"catchy"
+],
+"Substantivo depois de 'a great'."
+],
+"coast|v": [
+"We stopped pedalling and let our bikes coast down the hill.",
+"Paramos de pedalar e deixamos as bicicletas descerem sozinhas a ladeira.",
+[
+"coastal",
+"coastline"
+],
+"Verbo depois de 'let our bikes'."
+],
+"footing|s": [
+"He lost his footing on the wet rocks.",
+"Ele perdeu o equilíbrio nas pedras molhadas.",
+[
+"foots",
+"footed",
+"footer"
+],
+"Substantivo depois de 'lost his'."
+],
+"pop|s": [
+"The balloon burst with a loud pop.",
+"O balão estourou com um estalo alto.",
+[
+"pops",
+"popped"
+],
+"Substantivo depois de 'a loud'."
+],
+"conditions|s": [
+"The weather conditions are terrible today.",
+"As condições do tempo estão péssimas hoje.",
+[
+"conditioning",
+"conditioner",
+"conditional"
+],
+"Substantivo no plural depois de 'weather'."
+],
+"conditioning|s": [
+"The air conditioning in my car is broken.",
+"O ar-condicionado do meu carro está quebrado.",
+[
+"conditions",
+"conditioned",
+"conditional"
+],
+"Substantivo depois de 'air'."
+],
+"heated|a": [
+"The hotel has a heated swimming pool.",
+"O hotel tem uma piscina aquecida.",
+[
+"heats",
+"heating",
+"heater"
+],
+"Adjetivo que descreve a piscina."
+],
+"accepting|a": [
+"My grandmother is very accepting of other people.",
+"Minha avó é muito tolerante com outras pessoas.",
+[
+"accepts",
+"acceptance",
+"acceptable"
+],
+"Adjetivo depois de 'very'."
+],
+"riding|s": [
+"Horse riding is my favourite sport.",
+"Equitação é meu esporte favorito.",
+[
+"rides",
+"rode",
+"ridden"
+],
+"Substantivo (forma -ing) depois de 'Horse'."
+],
+"serve|s": [
+"She hit the ball hard with her first serve.",
+"Ela bateu forte na bola no primeiro saque.",
+[
+"serves",
+"served",
+"server"
+],
+"Substantivo depois de 'her first'."
+],
+"serving|s": [
+"A serving of rice has few calories.",
+"Uma porção de arroz tem poucas calorias.",
+[
+"serves",
+"served",
+"servant"
+],
+"Substantivo depois de 'A'."
+],
+"service|v": [
+"I need to service my car before the trip.",
+"Preciso fazer a revisão do carro antes da viagem.",
+[
+"serves",
+"served",
+"servant"
+],
+"Verbo na forma base depois de 'need to'."
+],
+"lying|s": [
+"Lying to your friends is never a good idea.",
+"Mentir para os amigos nunca é uma boa ideia.",
+[
+"lies",
+"lied",
+"liar"
+],
+"Substantivo (forma -ing) como sujeito da frase."
+],
+"square|a": [
+"We bought a square table for the kitchen.",
+"Compramos uma mesa quadrada para a cozinha.",
+[
+"squares",
+"squared",
+"squarely"
+],
+"Adjetivo que descreve a mesa."
 ]
 }
