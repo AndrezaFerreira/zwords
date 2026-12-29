@@ -1,0 +1,13 @@
+# GitHub Pages: files kept in the repository but not published on the site.
+# The app never loads them; only the build tools (tools/) read them.
+exclude:
+  - tools
+  - ios
+  - out_3.json
+  - wrangler.jsonc
+  - data/02_cards_words.json        # the app loads the split copy in data/parts
+  - data/word_lookup_index.json
+  - "data/game/pt/*.m4a"            # replaced by one clip per word (data/game/ptw), cut from these
+  - "*.whl"
+  - "*.py"
+  - README.md

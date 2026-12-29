@@ -8,7 +8,7 @@
 (() => {
     "use strict";
 
-    const DATA_VERSION = "411";
+    const DATA_VERSION = "412";
     const MEDIA_BASE_URL = "https://pub-278133aaa2ee4e8c96dc7c89f8a6ef6e.r2.dev/";
     const MEDIA_FALLBACK_URL = "https://zwords-translate.zwords-api.workers.dev/media/";
     const LEVEL_SIZE = 10;
@@ -54,7 +54,7 @@
     const byWord = new Map();
 
     // Past forms (data/listen/speak_past.json, tools/build_speak_past.py).
-    const PAST_VERSION = "351";
+    const PAST_VERSION = "352";
     const byKey = new Map();                              // "read·both" → the past "read" card
     const keyOf = entry => entry.key || entry.word.toLowerCase();
     let pastIrregular = [];
@@ -64,7 +64,7 @@
         const [data, past, pastPt] = await Promise.all([
             fetch(`data/listen/speak.json?v=${DATA_VERSION}`).then(response => response.json()),
             fetch(`data/listen/speak_past.json?v=${PAST_VERSION}`).then(response => response.json()).catch(() => ({ irregular: [], regular: [] })),
-            fetch("data/listen/past_pt.json?v=305").then(response => response.json()).catch(() => ({}))
+            fetch("data/listen/past_pt.json?v=306").then(response => response.json()).catch(() => ({}))
         ]);
         words = data.words.map(([word, ipa, audio, pt], rank) => ({ word, ipa, audio, pt, rank }));
         for (const entry of words) {
@@ -331,7 +331,7 @@
 
         function load() {
             if (!worker) {
-                const mine = worker = new Worker("speak-worker.js?v=19", { type: "module" });
+                const mine = worker = new Worker("speak-worker.js?v=20", { type: "module" });
                 mine.onmessage = event => {
                     const data = event.data || {};
                     if (data.type === "progress" && data.total > 1048576 && !els.practice.hidden) {
