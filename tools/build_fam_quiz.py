@@ -9,7 +9,7 @@ F = json.load(open(f"{R}/data/families.json")); ex = json.load(open(f"{R}/data/l
 gp = f"{R}/tools/fam_quiz_gen.json"
 gen = json.load(open(gp)) if os.path.exists(gp) else {}
 cp = f"{R}/tools/fam_quiz_cls.json"  # class of the word in its main sentence, for multi-class words
-CLS = json.load(open(cp)) if os.path.exists(cp) else {}
+SENT_CLS = json.load(open(cp)) if os.path.exists(cp) else {}
 def hint_class(h):
     """The class the hint names for the gap ("vem um verbo"), when it names exactly one."""
     h = h.lower()
@@ -42,7 +42,7 @@ for f in F:
         if SKIP.match(w): continue
         if w in out: continue
         if w in gen:
-            c0 = CLS.get(w) or hint_class(gen[w][3])
+            c0 = SENT_CLS.get(w) or hint_class(gen[w][3])
             out[w] = gen[w][:4] + [head] + ([c0] if c0 else [])
             for c in "vsad":  # extra questions for the word's other classes
                 if f"{w}|{c}" in gen: out[f"{w}|{c}"] = gen[f"{w}|{c}"][:4] + [head, c]
