@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen664";
+    "zwords-static-v20261128-listen665";
 
 // v2: a small cache of the last ~2,000 files used. The old v1 (the full
 // 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
@@ -249,7 +249,7 @@ self.addEventListener(
         // ====================================================
 
         if (
-            /\/(listen\.(js|css|webmanifest)|speak\.(js|css)|game\.(js|css)|families\.(js|css)|speak-worker\.js|app\.js|asr-worker\.js|style\.css|shared\/[^/]+\.js)$/.test(
+            /\/(listen\.(js|css|webmanifest)|speak\.(js|css)|game\.(js|css)|families\.(js|css)|quiz\.(js|css)|speak-worker\.js|app\.js|asr-worker\.js|style\.css|shared\/[^/]+\.js)$/.test(
                 pathname
             )
             ||
@@ -378,7 +378,7 @@ async function fetchWithin(url, ms, init = {}) {
 function mediaIndex() {
 
     if (!mediaIndexPromise) {
-        mediaIndexPromise = fetch(new URL("data/media-index.json?v=5", self.location.href))
+        mediaIndexPromise = fetch(new URL("data/media-index.json?v=6", self.location.href))
             .then(response => {
                 if (!response.ok) throw new Error("media index " + response.status);
                 return response.json();
@@ -793,7 +793,7 @@ async function navigationRequest(
     const pageKey =
         (() => {
             const page = new URL(request.url).pathname.split("/").pop();
-            return ["listen.html", "speak.html", "game.html", "families.html"].includes(page)
+            return ["listen.html", "speak.html", "game.html", "families.html", "quiz.html"].includes(page)
                 ? "./" + page
                 : "./index.html";
         })();
