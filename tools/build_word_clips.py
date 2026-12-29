@@ -84,13 +84,60 @@ ip = os.path.join(repo, "data", "game", "pt", "index.json")
 idx = json.load(open(ip))
 jobs = {}
 for k, v in idx.items():
+    if v[0] is None: continue   # a clip made on its own (gen_pt_missing.py), with no block
     jobs.setdefault(os.path.join(repo, "data", "game", "pt", f"{v[0]:03d}.m4a"), []).append((v[1], v[2]))
 res = {bp: iter(hs) for bp, hs in do_blocks(jobs, os.path.join("data", "game", "ptw")).items()}
 for k, v in idx.items():
+    if v[0] is None: continue
     h = next(res[os.path.join(repo, "data", "game", "pt", f"{v[0]:03d}.m4a")])
     # the Portuguese blocks are removed once cut (the clips replace them): keep the clip already made
     idx[k] = v[:3] + [h or (v[3] if len(v) > 3 else None)]
 json.dump(idx, open(ip, "w"), ensure_ascii=False, separators=(",", ":"))
+
+# Portuguese of each word for the Palavras list ("inglês + português"): a "ptc" list parallel to
+# "words" in ear/NNN.json, each item the clips said after the English (data/game/ptw/):
+# - words of the old bilingual blocks (ear_pt/, same order as the list): their Portuguese
+#   segment, cut whole (it is the reviewed spoken text, pt_say);
+# - later reviewed words: the pairs game's clips of their spoken meanings (first meaning and
+#   tools-made extra meanings in data/game/senses.json; for past forms, the past meanings).
+# Words after REVIEWED_UNTIL get none until their review (the translation may still change).
+REVIEWED_UNTIL = 17011
+import re
+senses = json.load(open(os.path.join(repo, "data", "game", "senses.json")))
+def pkey(t): return re.sub(r"\s+", " ", re.sub(r"\s*\([^)]*\)", "", t)).strip()
+def plain(t): return re.sub(r"\s+", " ", re.sub(r"\s*\([^)]*[ˈːəɪʊʌæɒɜθðŋʃʒɔɑ][^)]*\)", "", t)).strip()
+bi = sorted(glob.glob(os.path.join(repo, "ear_pt", "[0-9][0-9][0-9].json")))
+jobs, bi_rows = {}, []
+for jp in bi:
+    rows = json.load(open(jp))["words"]
+    jobs[jp[:-5] + ".m4a"] = [(r[4], r[5]) for r in rows]
+    bi_rows += [(r[0], jp[:-5] + ".m4a", k) for k, r in enumerate(rows)]
+res = do_blocks(jobs, os.path.join("data", "game", "ptw"))
+bi_clip = [(w, res[bp][k]) for w, bp, k in bi_rows]
+n = 0
+for jp in parts:
+    d = json.load(open(jp)); ptc = []
+    for r in d["words"]:
+        n += 1
+        if n <= len(bi_clip) and bi_clip[n - 1][0] == r[0] and bi_clip[n - 1][1]:
+            ptc.append([bi_clip[n - 1][1]]); continue
+        if n > REVIEWED_UNTIL: ptc.append(None); continue
+        items = [x for x in str(r[1]).split(" · ") if not re.match(r"^(passado|particípio|plural) de ", x)]
+        past = len(items) < len(str(r[1]).split(" · "))
+        texts = [plain(x) for x in items] if past else ([plain(items[0])] if items else []) + senses.get(r[0], [0, []])[1]
+        hs = []
+        for t in texts:
+            v = idx.get(pkey(t))
+            if v and len(v) > 3 and v[3] and v[3] not in hs: hs.append(v[3])
+        ptc.append(hs or None)
+    d["ptc"] = ptc
+    json.dump(d, open(jp, "w"), ensure_ascii=False, separators=(",", ":"))
+
+# Silences between the words of the Palavras list, as clips (no timers: iPhone keeps playing
+# a chain of clips with the screen locked, but not timers).
+for name, secs in (("gap3", 3.0), ("gap05", 0.5)):
+    p = os.path.join(repo, "ear_w", name + ".aac")
+    if not os.path.exists(p): open(p, "wb").write(encode(np.zeros(int(secs * SR), dtype=np.int16)))
 
 json.dump(used, open(cache_path, "w"), separators=(",", ":"))
 print("clips", len(used))

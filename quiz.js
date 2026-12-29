@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 16;
-    const FAM_VERSION = 150;
-    const EAR_VERSION = 454;
+    const DATA_VERSION = 17;
+    const FAM_VERSION = 151;
+    const EAR_VERSION = 455;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
@@ -73,7 +73,7 @@
         stopAll();
         if (!ref) return;
         if (typeof ref === "string") {
-            playClip(ref.startsWith("het:") ? `data/game/het/${ref.slice(4)}.m4a?v=1` : `media/families/${encodeURIComponent(ref)}.mp3?v=${FAM_VERSION}`);
+            playClip(ref.startsWith("het:") ? `data/game/het/${ref.slice(4)}.aac?v=1` : `media/families/${encodeURIComponent(ref)}.aac?v=${FAM_VERSION}`);
             return;
         }
         const [p, i] = ref, my = token;
@@ -89,7 +89,7 @@
         if (my !== token) return;
         let ri = data && data.words[i] && data.words[i][0] === word ? i : (data ? data.words.findIndex(r => r[0] === word) : -1);
         let row = ri >= 0 ? data.words[ri] : null;
-        if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.mp3?v=${FAM_VERSION}`); return; }
+        if (!row) { a.pause(); a.muted = false; playClip(`media/families/${encodeURIComponent(word)}.aac?v=${FAM_VERSION}`); return; }
         // The word's own small clip (ear_w/): a few KB, plays at once even on a slow connection.
         if (data.clips && data.clips[ri]) { a.pause(); a.muted = true; playOwn(clipUrl(data.clips[ri])); return; }
         const stopAt = row[3] / 1000 + 0.08;

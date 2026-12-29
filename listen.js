@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "566";
+    const APP_VERSION = "567";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "399";
+    const DICT_VERSION = "400";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=306").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=307").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,19 +1492,19 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=328").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=329").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // word -> family head, for the family button on the word card
     let familyIndex = null;
     function loadFamilyIndex() {
-        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=77").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
+        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=78").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
         return familyIndex;
     }
     // head -> family (groups of related words), shown inside the word card
     let familiesData = null;
     function loadFamilies() {
-        if (!familiesData) familiesData = fetch("data/families.json?v=71").then(r => r.json()).then(list => {
+        if (!familiesData) familiesData = fetch("data/families.json?v=72").then(r => r.json()).then(list => {
             const map = {};
             for (const f of list) map[f.h] = f;
             return map;
@@ -1514,7 +1514,7 @@
     // word -> word class of its main meaning (v, s, a, d, o), shared with the game
     let posTable = null;
     function loadPosTable() {
-        if (!posTable) posTable = fetch("data/game/pos.json?v=66").then(r => r.json()).catch(() => { posTable = null; return {}; });
+        if (!posTable) posTable = fetch("data/game/pos.json?v=67").then(r => r.json()).catch(() => { posTable = null; return {}; });
         return posTable;
     }
     const POS_GROUP = { v: "conj", s: "subst", a: "adj", d: "adv", o: "other" };
@@ -1538,13 +1538,13 @@
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=338").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=339").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=118").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=119").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1590,7 +1590,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=352").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=353").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -5529,7 +5529,7 @@
                 ocrPromise = new Promise((resolve, reject) => {
                     if (window.Tesseract) return resolve();
                     const script = document.createElement("script");
-                    script.src = "libs/tesseract/tesseract.min.js?v=20";
+                    script.src = "libs/tesseract/tesseract.min.js?v=21";
                     script.onload = resolve;
                     script.onerror = reject;
                     document.head.appendChild(script);
@@ -6626,42 +6626,45 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 454;
+        const EAR_VERSION = 455;
         const audio = new Audio();
         audio.preload = "auto";
-        // Paused + tap on a word: that word, in the same voice, from the same block.
-        const voice = new Audio();
-        voice.preload = "auto";
-        let voiceStop = 0;
-        // Each word's own small clip (ear_w/, a few KB): a tap plays it at once, even on a slow
-        // connection, instead of downloading the whole block. Only in the English-only list.
-        let clips = null;
-        const clipAudio = new Audio();
+        // Every word is its own small clip (AAC, a few KB): the English in ear_w/, the Portuguese
+        // in data/game/ptw/. Play goes through them one after another, with silences that are
+        // clips too (ear_w/gap3.aac): no timers, so it keeps going with the screen locked.
+        let clips = null;               // English clip of each word of the block
+        let ptc = null;                 // Portuguese clips of each word (reviewed words only)
+        const clipAudio = new Audio();  // a tapped word (paused)
         const clipUrl = h => `ear_w/${h.slice(0, 2)}/${h}.aac`;
-        function playClipUrl(src) {
-            if (!clipAudio.src.endsWith(src)) clipAudio.src = src;
-            clipAudio.muted = false;
-            clipAudio.currentTime = 0;
-            clipAudio.play().catch(() => {});
+        const ptUrl = h => `data/game/ptw/${h.slice(0, 2)}/${h}.aac`;
+        const GAP = "ear_w/gap3.aac", SHORT_GAP = "ear_w/gap05.aac";
+        /** The clips of word i: English, 3 s, and with the translation on, its Portuguese, 3 s. */
+        function itemsFor(i, gap = GAP) {
+            if (!clips || !clips[i]) return [];
+            const out = [clipUrl(clips[i]), gap];
+            const pt = withPt && ptc && ptc[i];
+            if (pt && pt.length) {
+                pt.forEach((h, k) => { if (k) out.push(SHORT_GAP); out.push(ptUrl(h)); });
+                out.push(gap);
+            }
+            return out;
         }
-        const clipOf = entry => {
-            if (withPt || !clips) return null;
-            const i = words.indexOf(entry);
-            return i >= 0 && clips[i] ? clipUrl(clips[i]) : null;
-        };
+        let running = false;            // the list is playing (between clips the element is briefly paused)
+        let seq = null;                 // { i, items, k }: the word being said and its clip
+        let tapItems = [], tapAt = 0;
+        clipAudio.addEventListener("ended", () => { if (++tapAt < tapItems.length) { clipAudio.src = tapItems[tapAt]; clipAudio.play().catch(() => {}); } });
         let active = false;
         let index = null;               // { parts, per, total } of the current set
         const indexes = {};
-        // "ear": English only; "ear_pt": English, 3 s, its Portuguese translation, 3 s.
+        // false: English only; true: English, 3 s, its Portuguese translation, 3 s.
         let withPt = false;
-        const base = () => (withPt ? "ear_pt" : "ear");
+        const base = () => "ear";       // one list; the Portuguese comes from each word's clips
         let part = 0;                   // 1-based block number
         let words = [];                 // [[word, pt, startMs, endMs], ...] of the block
         let first = 1;                  // number of the block's first word
         let current = -1;               // index in words of the line on screen
         let lastManualScroll = 0;
         let frame = 0;
-        let holdUntil = 0;              // after a swipe while playing: wait for the seek
         let built = false;
 
         const saved = () => { try { return JSON.parse(localStorage.getItem("zwl_ear") || "null") || {}; } catch (error) { return {}; } };
@@ -6734,7 +6737,7 @@
             // Once started, it keeps going while the words are paused;
             // only "Sem som de fundo" stops it.
             if (!m) { stopSynth(); return; }
-            if (audio.paused && !synth) return;
+            if (!running && !synth) return;
             if (synth?.key === bg) return;
             stopSynth();
             startSynth(m[1], m[2]);
@@ -6824,8 +6827,8 @@
         }
 
         function paintPlay() {
-            els.earView.querySelector(".ear-play").classList.toggle("playing", !audio.paused);
-            els.earView.querySelector(".ear-play").setAttribute("aria-label", audio.paused ? "Tocar" : "Pausar");
+            els.earView.querySelector(".ear-play").classList.toggle("playing", running);
+            els.earView.querySelector(".ear-play").setAttribute("aria-label", running ? "Pausar" : "Tocar");
         }
 
         function lineFor(i) {
@@ -6851,7 +6854,7 @@
                 if (POS_GROUP[code]) colourWord(POS_GROUP[code]);
             });
             // "the /ðiː/": the pronunciation after the English word (last item of the row).
-            const ipa = words[i][withPt ? 6 : 4];
+            const ipa = words[i][4];
             if (typeof ipa === "string" && ipa) {
                 const ipaEl = document.createElement("span");
                 ipaEl.className = "ipa";
@@ -7067,18 +7070,13 @@
             part = p;
             words = data.words;
             clips = data.clips || null;
+            ptc = data.ptc || null;
             first = data.first;
             const host = linesEl();
             host.replaceChildren(...words.map((_, i) => lineFor(i)));
-            audio.src = `${base()}/${name}.m4a?v=${EAR_VERSION}`;
-            voice.src = audio.src;
             current = -1;
+            seq = null;
             show(Math.min(Math.max(0, at), words.length - 1), true);
-            const startAt = at > 0 ? Math.max(0, words[at][2] / 1000 - 0.25) : 0;
-            if (startAt) {
-                if (audio.readyState >= 1) audio.currentTime = startAt;
-                else audio.addEventListener("loadedmetadata", () => { audio.currentTime = startAt; }, { once: true });
-            }
             status("");
             mediaSession();
         }
@@ -7086,8 +7084,8 @@
         /** Line i becomes the current one: it and every earlier line are visible. */
         function show(i, jump = false) {
             if (i === current) return;
-            // Download ahead: this word's clip and the next one's, so a tap plays at once.
-            if (!withPt && clips) for (const k of [i, i + 1]) if (clips[k]) fetch(clipUrl(clips[k])).catch(() => {});
+            // Download ahead: the clips of this word and the next two, so they play at once.
+            for (const k of [i, i + 1, i + 2]) for (const u of itemsFor(k)) if (u !== GAP && !warm.has(u)) { warm.add(u); fetch(u).catch(() => {}); }
             const host = linesEl();
             const nodes = host.children;
             const back = current >= 0 && i < current;
@@ -7107,6 +7105,7 @@
             fitCard();
         }
 
+        const warm = new Set();
         function wordAt(ms) {
             let i = Math.max(0, current);
             if (words[i] && words[i][2] > ms) i = 0;
@@ -7114,11 +7113,42 @@
             return i;
         }
 
-        function tick() {
-            cancelAnimationFrame(frame);
-            if (!active || audio.paused) return;
-            if (Date.now() > holdUntil) show(wordAt(audio.currentTime * 1000));
-            frame = requestAnimationFrame(tick);
+        function tick() { cancelAnimationFrame(frame); }
+
+        const rate = () => Number(els.earView.querySelector(".ear-rate").value) || 1;
+        let switching = false;          // our own change of clip (not a pause from outside)
+        function playItem() {
+            if (!seq) return;
+            switching = true;
+            audio.src = seq.items[seq.k];
+            audio.defaultPlaybackRate = audio.playbackRate = rate();
+            audio.play().then(() => { switching = false; }, () => {
+                switching = false;
+                if (!running) return;
+                running = false;
+                paintPlay();
+                status("Não consegui tocar o áudio. Verifique a internet e toque de novo.");
+            });
+        }
+        /** Word i of the block, from its English clip; the card on screen follows. */
+        function startWord(i) {
+            const items = itemsFor(i);
+            if (!items.length) { nextWord(i); return; }
+            seq = { i, items, k: 0 };
+            show(i, true);
+            playItem();
+        }
+        async function nextWord(i) {
+            if (!running) return;
+            if (i + 1 < words.length) { startWord(i + 1); return; }
+            if (!index || part >= index.parts) {
+                running = false;
+                paintPlay();
+                status(index && index.all > index.total ? "As próximas palavras ainda estão sendo preparadas." : "Fim! Você ouviu todas as palavras.");
+                return;
+            }
+            try { await loadPart(part + 1, 0); } catch (error) { running = false; paintPlay(); status("Não consegui carregar a próxima parte."); return; }
+            if (running) startWord(0);
         }
 
         async function play() {
@@ -7126,36 +7156,37 @@
                 const s = saved();
                 await loadPart(s.part || 1, s.word || 0);
             }
-            audio.playbackRate = Number(els.earView.querySelector(".ear-rate").value) || 1;
             setSession();
-            try {
-                await audio.play();
-            } catch (error) {
-                status("Não consegui tocar o áudio. Verifique a internet e toque de novo.");
-            }
+            clipAudio.pause();
+            running = true;
+            paintPlay();
+            syncBg();
+            // Paused in the middle of a word: go on from there; otherwise start the word on screen.
+            if (seq && seq.i === Math.max(current, 0) && audio.src && audio.currentTime > 0 && !audio.ended) {
+                audio.defaultPlaybackRate = audio.playbackRate = rate();
+                audio.play().catch(() => startWord(seq.i));
+            } else startWord(Math.max(current, 0));
+        }
+        function pause() {
+            running = false;
+            audio.pause();
+            paintPlay();
+            save();
+            syncBg();
         }
 
-        audio.addEventListener("play", () => {
-            clearTimeout(voiceStop);
-            voice.pause();
-            try { source?.stop(); } catch (error) { /* already stopped */ }
-            paintPlay();
-            tick();
-            syncBg();
+        audio.addEventListener("ended", () => {
+            if (!running || !seq) return;
+            if (++seq.k < seq.items.length) playItem(); else nextWord(seq.i);
         });
-        audio.addEventListener("pause", () => { paintPlay(); save(); syncBg(); });
-        audio.addEventListener("ended", async () => {
-            if (!index || part >= index.parts) {
-                paintPlay();
-                status(index && index.all > index.total ? "As próximas palavras ainda estão sendo preparadas." : "Fim! Você ouviu todas as palavras.");
-                return;
-            }
-            await loadPart(part + 1, 0).catch(() => status("Não consegui carregar a próxima parte."));
-            play();
+        // Paused or resumed from outside (lock screen, headphones, a call): follow it.
+        audio.addEventListener("pause", () => { if (running && !switching && !audio.ended && audio.currentTime > 0) { running = false; paintPlay(); save(); syncBg(); } });
+        audio.addEventListener("play", () => { if (!running && seq) { running = true; paintPlay(); syncBg(); } });
+        // A clip that cannot load is skipped, so one bad file never stops the list.
+        audio.addEventListener("error", () => {
+            if (!running || !seq || !audio.src) return;
+            if (++seq.k < seq.items.length) playItem(); else nextWord(seq.i);
         });
-        audio.addEventListener("error", () => { if (audio.src) status("Não consegui carregar o áudio. Verifique a internet."); });
-        // Keeps playing with the screen locked; the lock screen shows where you are.
-        audio.addEventListener("timeupdate", () => { if (document.hidden && words.length) show(wordAt(audio.currentTime * 1000)); });
 
         function mediaSession() {
             if (!("mediaSession" in navigator)) return;
@@ -7167,45 +7198,17 @@
             } catch (error) { /* ignore */ }
         }
 
-        // Paused + tap: the block is decoded once (Web Audio) and the word is played
-        // from it whole, so iPhone never cuts its start or end. The <audio> way below is the fallback.
-        let context = null;
-        let source = null;
-        let decoded = { url: "", promise: null };
+        // Paused + tap: the word's clips (English, and with the translation on, its Portuguese),
+        // one after another on their own element, started inside the tap (iPhone).
+        let context = null;   // Web Audio: only for the background sounds
         function say(entry) {
-            const own = clipOf(entry);
-            if (own) { setSession(); try { source?.stop(); } catch (error) { /* already stopped */ } playClipUrl(own); return; }
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContextClass || !audio.src) { sayWithElement(entry); return; }
+            const i = words.indexOf(entry);
+            const items = i >= 0 ? itemsFor(i, SHORT_GAP).slice(0, -1) : [];
+            if (!items.length) return;
             setSession();
-            context = context || new AudioContextClass();
-            if (context.state !== "running") context.resume().catch(() => {});
-            // Unlocks iPhone audio inside the tap; the real sound comes a moment later.
-            const unlock = context.createBufferSource();
-            unlock.buffer = context.createBuffer(1, 1, 22050);
-            unlock.connect(context.destination);
-            unlock.start(0);
-            try { source?.stop(); } catch (error) { /* already stopped */ }
-            const from = Math.max(0, entry[2] / 1000 - 0.3);
-            const to = ((withPt && entry[5]) || entry[3]) / 1000 + 0.45;   // with its translation in "inglês + português"
-            const url = audio.src;
-            if (decoded.url !== url) {
-                decoded = {
-                    url,
-                    promise: fetch(url).then(response => response.arrayBuffer())
-                        .then(bytes => new Promise((resolve, reject) => context.decodeAudioData(bytes, resolve, reject)))
-                };
-                decoded.promise.catch(() => { decoded = { url: "", promise: null }; });
-            }
-            decoded.promise
-                .then(buffer => {
-                    if (!audio.paused || audio.src !== url) return;
-                    source = context.createBufferSource();
-                    source.buffer = buffer;
-                    source.connect(context.destination);
-                    source.start(0, from, to - from);
-                })
-                .catch(() => sayWithElement(entry));
+            tapItems = items; tapAt = 0;
+            clipAudio.src = items[0];
+            clipAudio.play().catch(() => {});
         }
 
         /** A word of the card's family, said on tap: its place in a word block, or its own clip. */
@@ -7245,12 +7248,12 @@
             }).catch(() => {});
         }
         async function famSay(word, ref) {
-            if (!audio.paused) audio.pause();
+            if (running) pause();
             if (typeof ref === "string") {
-                famPlay(ref.startsWith("het:") ? `data/game/het/${ref.slice(4)}.m4a?v=1` : `media/families/${encodeURIComponent(ref)}.mp3?v=${EAR_VERSION}`, 0, 0);
+                famPlay(ref.startsWith("het:") ? `data/game/het/${ref.slice(4)}.aac?v=1` : `media/families/${encodeURIComponent(ref)}.aac?v=${EAR_VERSION}`, 0, 0);
                 return;
             }
-            if (!Array.isArray(ref)) { famPlay(`media/families/${encodeURIComponent(word)}.mp3?v=${EAR_VERSION}`, 0, 0); return; }
+            if (!Array.isArray(ref)) { famPlay(`media/families/${encodeURIComponent(word)}.aac?v=${EAR_VERSION}`, 0, 0); return; }
             const [p, i] = ref, name = String(p).padStart(3, "0");
             // The word's own clip when its part is known: played straight from the tap.
             const known = famData[p];
@@ -7265,30 +7268,9 @@
             famVoice.muted = false;
             const ri = data ? (data.words[i]?.[0] === word ? i : data.words.findIndex(r => r[0] === word)) : -1;
             const row = ri >= 0 ? data.words[ri] : null;
-            if (!row) { famPlay(`media/families/${encodeURIComponent(word)}.mp3?v=${EAR_VERSION}`, 0, 0); return; }
+            if (!row) { famPlay(`media/families/${encodeURIComponent(word)}.aac?v=${EAR_VERSION}`, 0, 0); return; }
             if (data.clips && data.clips[ri]) { famPlay(clipUrl(data.clips[ri]), 0, 0); return; }
             famPlay(src, Math.max(0, row[2] / 1000 - 0.15), row[3] / 1000 + 0.35);
-        }
-
-        function sayWithElement(entry) {
-            setSession();
-            // A margin on both sides (the block has 2 s of silence around each word),
-            // and it stops by the audio's own clock: iPhone starts the sound late.
-            const start = Math.max(0, entry[2] / 1000 - 0.15);
-            const end = ((withPt && entry[5]) || entry[3]) / 1000 + 0.35;
-            clearTimeout(voiceStop);
-            voice.pause();
-            try { voice.currentTime = start; } catch (error) { /* not loaded yet */ }
-            const watch = () => {
-                if (voice.paused) return;
-                if (voice.currentTime >= end) { voice.pause(); return; }
-                requestAnimationFrame(watch);
-            };
-            voice.play().then(() => {
-                if (Math.abs(voice.currentTime - start) > 0.5) voice.currentTime = start;
-                watch();
-                voiceStop = setTimeout(() => voice.pause(), (end - start) * 1000 + 2000);   // safety net
-            }).catch(() => {});
         }
 
         /** The card always fits the screen: its text shrinks (everything is sized in em) until it does. */
@@ -7371,15 +7353,13 @@
             if (!words.length || !index) return;
             const i = current + d;
             if (i >= 0 && i < words.length) {
-                const wasPlaying = !audio.paused;
-                show(i, true);
-                if (wasPlaying) { holdUntil = Date.now() + 400; audio.currentTime = Math.max(0, words[i][2] / 1000 - 0.25); }
-                else say(words[i]);
+                if (running) startWord(i);
+                else { show(i, true); say(words[i]); }
                 return;
             }
             const n = first + current + d;
             if (n < 1 || n > index.total) return;
-            const wasPlaying = !audio.paused;
+            const wasPlaying = running;
             await goTo(n);
             if (!wasPlaying && words[current]) say(words[current]);
         }
@@ -7387,8 +7367,8 @@
         async function goTo(n) {
             await loadIndex();
             n = Math.min(Math.max(1, Math.round(n)), index.total);
-            const wasPlaying = !audio.paused;
-            audio.pause();
+            const wasPlaying = running;
+            if (running) pause();
             await loadPart(Math.ceil(n / index.per), (n - 1) % index.per);
             if (wasPlaying) play();
         }
@@ -7396,7 +7376,7 @@
         els.earView.addEventListener("click", event => {
             const act = event.target.closest("[data-act]")?.dataset.act;
             if (act === "play") {
-                if (audio.paused) { wakeSynth(); play(); } else audio.pause();
+                if (!running) { wakeSynth(); play(); } else pause();
                 return;
             }
             if (act === "prev" || act === "next") {
@@ -7406,8 +7386,8 @@
             if (act === "ptaudio") {
                 // Same word, the other set of blocks.
                 const n = first + Math.max(current, 0);
-                const wasPlaying = !audio.paused;
-                audio.pause();
+                const wasPlaying = running;
+                if (running) pause();
                 withPt = !withPt;
                 paintPtAudio();
                 status(withPt ? "Inglês e, em seguida, a tradução em português." : "");
@@ -7432,7 +7412,7 @@
             if (span) {
                 const lineEl = span.closest(".line");
                 const entry = words[Number(lineEl.dataset.i)];
-                if (entry && audio.paused) say(entry);
+                if (entry && !running) say(entry);
                 if (entry) wordTap(span, lineEl, entry[0], entry[1]);
             }
         });
@@ -7444,7 +7424,7 @@
                 els.earView.querySelector(".ear-mix").setAttribute("aria-pressed", String(Boolean(bg)));
                 save();
                 setSession();
-                if (mix && !audio.paused) { audio.pause(); play(); }   // the new mode takes effect on play
+                if (mix && running) { pause(); play(); }   // the new mode takes effect on play
                 stopSynth();
                 if (/^(alpha|beta|gamma)[12]$/.test(bg)) { wakeSynth(); startSynth(bg.slice(0, -1), bg.slice(-1)); }
                 const note = BG_NOTE[bg] || (bg ? BG_NOTE.binaural : "");
@@ -7501,7 +7481,8 @@
 
         function close() {
             active = false;
-            audio.pause();
+            if (running) pause();
+            clipAudio.pause();
             cancelAnimationFrame(frame);
             els.earView.hidden = true;
             els.app.classList.remove("ear-tab");
@@ -7512,7 +7493,7 @@
         return {
             open, close, goTo,
             get active() { return active; },
-            debug: () => ({ part, first, current, time: audio.currentTime, paused: audio.paused })
+            debug: () => ({ part, first, current, running, item: seq && seq.items[seq.k] })
         };
     })();
 
@@ -7642,7 +7623,7 @@
 
         function recognizer() {
             if (!worker) {
-                worker = new Worker("asr-worker.js?v=24", { type: "module" });
+                worker = new Worker("asr-worker.js?v=25", { type: "module" });
                 loadingSince = performance.now();
                 const mine = worker;
                 worker.onmessage = event => {
@@ -8410,7 +8391,7 @@
     window.addEventListener("online", () => enrichPending().then(refreshOutdated));
 
     if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./service-worker.js?v=20260932-3").catch(() => {});
+        navigator.serviceWorker.register("./service-worker.js?v=20260933-3").catch(() => {});
     }
 
     const versionLabel = document.getElementById("appVersion");
