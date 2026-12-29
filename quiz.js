@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 10;
-    const FAM_VERSION = 144;
-    const EAR_VERSION = 448;
+    const DATA_VERSION = 11;
+    const FAM_VERSION = 145;
+    const EAR_VERSION = 449;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
@@ -120,7 +120,7 @@
         for (const w of shuffle([word, ...opts])) {
             const b = document.createElement("button");
             b.type = "button";
-            const c = w === word && tcls ? tcls : info[w]?.cls;
+            const c = w === word && tcls ? tcls : (info[w]?.cls || quiz[w]?.[5] || "");
             b.className = "q-opt" + (c ? ` c-${c}` : "");
             b.innerHTML = `<span></span>${c && CLASS[c] ? `<small>${CLASS[c]}</small>` : ""}`;
             b.firstChild.textContent = w;
