@@ -17,7 +17,7 @@
     "use strict";
 
     // Shown in "Minhas palavras" and compared with the server on every load.
-    const APP_VERSION = "555";
+    const APP_VERSION = "556";
 
     // Small free service (Cloudflare Worker, see tools/transcript-worker/) that
     // reads YouTube's own captions, which a website cannot read directly.
@@ -267,7 +267,7 @@
     // ============================================================
 
     // Bump when data/listen is rebuilt: a new URL bypasses every cached copy.
-    const DICT_VERSION = "388";
+    const DICT_VERSION = "389";
 
     const Dict = (() => {
         const shards = new Map();
@@ -1480,7 +1480,7 @@
     /** The target's translations moved to the past; the base form's ones when none is a verb. */
     // What the list and the audio say for each past form: { "went": "foi", "had": "teve · tomou (refeição)" }.
     let pastPt = {};
-    fetch("data/listen/past_pt.json?v=295").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
+    fetch("data/listen/past_pt.json?v=296").then(r => r.json()).then(d => { pastPt = d; }).catch(() => {});
     function pastTexts(target, texts) {
         if (!target.pastKind) return texts;
         if (pastPt[target.form]) return pastPt[target.form].split(" · ");
@@ -1492,19 +1492,19 @@
 
     let homophones = null;         // word (or "read|past") → [[same-sounding word, translation], ...]
     function loadHomophones() {
-        if (!homophones) homophones = fetch("data/listen/homophones.json?v=317").then(r => r.json()).catch(() => { homophones = null; return {}; });
+        if (!homophones) homophones = fetch("data/listen/homophones.json?v=318").then(r => r.json()).catch(() => { homophones = null; return {}; });
         return homophones;
     }
     // word -> family head, for the family button on the word card
     let familyIndex = null;
     function loadFamilyIndex() {
-        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=66").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
+        if (!familyIndex) familyIndex = fetch("data/family_index.json?v=67").then(r => r.json()).catch(() => { familyIndex = null; return {}; });
         return familyIndex;
     }
     // head -> family (groups of related words), shown inside the word card
     let familiesData = null;
     function loadFamilies() {
-        if (!familiesData) familiesData = fetch("data/families.json?v=60").then(r => r.json()).then(list => {
+        if (!familiesData) familiesData = fetch("data/families.json?v=61").then(r => r.json()).then(list => {
             const map = {};
             for (const f of list) map[f.h] = f;
             return map;
@@ -1514,7 +1514,7 @@
     // word -> word class of its main meaning (v, s, a, d, o), shared with the game
     let posTable = null;
     function loadPosTable() {
-        if (!posTable) posTable = fetch("data/game/pos.json?v=55").then(r => r.json()).catch(() => { posTable = null; return {}; });
+        if (!posTable) posTable = fetch("data/game/pos.json?v=56").then(r => r.json()).catch(() => { posTable = null; return {}; });
         return posTable;
     }
     const POS_GROUP = { v: "conj", s: "subst", a: "adj", d: "adv", o: "other" };
@@ -1538,13 +1538,13 @@
     // Example sentences: { "lost|past": [["perdeu", "She lost her keys.", "Ela perdeu as chaves."], …] }
     let examples = null;
     function loadExamples() {
-        if (!examples) examples = fetch("data/listen/examples.json?v=327").then(r => r.json()).catch(() => { examples = null; return {}; });
+        if (!examples) examples = fetch("data/listen/examples.json?v=328").then(r => r.json()).catch(() => { examples = null; return {}; });
         return examples;
     }
     // The ZWords vocabulary (the reviewed word list): is a tapped word in it?
     let vocab = null;
     function loadVocab() {
-        if (!vocab) vocab = fetch("data/listen/vocab.json?v=107").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
+        if (!vocab) vocab = fetch("data/listen/vocab.json?v=108").then(r => r.json()).then(list => new Set(list)).catch(() => { vocab = null; return null; });
         return vocab;
     }
     /** true / false, or null while the list cannot be read (offline on first use). */
@@ -1590,7 +1590,7 @@
     let pastTable = null;          // English past form → [base, "past" | "pp" | "both"] (real forms only)
     function loadPastTable() {
         if (!pastTable) {
-            pastTable = fetch("data/listen/speak_past.json?v=341").then(r => r.json())
+            pastTable = fetch("data/listen/speak_past.json?v=342").then(r => r.json())
                 .then(data => Object.fromEntries([
                     ...(data.regular || []).map(row => [row[2], [row[0], "past", row[1]]]),
                     ...(data.irregular || []).map(row => [row[2], [row[0], row[5], row[1]]])
@@ -5529,7 +5529,7 @@
                 ocrPromise = new Promise((resolve, reject) => {
                     if (window.Tesseract) return resolve();
                     const script = document.createElement("script");
-                    script.src = "libs/tesseract/tesseract.min.js?v=9";
+                    script.src = "libs/tesseract/tesseract.min.js?v=10";
                     script.onload = resolve;
                     script.onerror = reject;
                     document.head.appendChild(script);
@@ -6626,7 +6626,7 @@
     // Audio in blocks of 500 words (ear/001.mp3 …) with their timings (ear/001.json).
     // ============================================================
     const Ear = (() => {
-        const EAR_VERSION = 443;
+        const EAR_VERSION = 444;
         const audio = new Audio();
         audio.preload = "auto";
         // Paused + tap on a word: that word, in the same voice, from the same block.
@@ -7598,7 +7598,7 @@
 
         function recognizer() {
             if (!worker) {
-                worker = new Worker("asr-worker.js?v=13", { type: "module" });
+                worker = new Worker("asr-worker.js?v=14", { type: "module" });
                 loadingSince = performance.now();
                 const mine = worker;
                 worker.onmessage = event => {
@@ -8366,7 +8366,7 @@
     window.addEventListener("online", () => enrichPending().then(refreshOutdated));
 
     if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./service-worker.js?v=20260921-3").catch(() => {});
+        navigator.serviceWorker.register("./service-worker.js?v=20260922-3").catch(() => {});
     }
 
     const versionLabel = document.getElementById("appVersion");

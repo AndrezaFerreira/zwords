@@ -220206,5 +220206,8192 @@
 "elided"
 ],
 "O sujeito antes de 'is' é um substantivo."
+],
+"encamp": [
+"The soldiers will encamp near the river tonight.",
+"Os soldados vão acampar perto do rio hoje à noite.",
+[
+"encamps",
+"encamped",
+"encampment"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"encamps": [
+"The group usually encamps here when it is warm.",
+"O grupo geralmente acampa aqui quando está quente.",
+[
+"encamp",
+"encamping",
+"encampment"
+],
+"Sujeito 'the group' no presente pede verbo com -s."
+],
+"encamping": [
+"The soldiers are encamping in the valley right now.",
+"Os soldados estão acampando no vale agora.",
+[
+"encamp",
+"encamps",
+"encampment"
+],
+"Depois de 'are' e com 'right now', use a forma -ing."
+],
+"encamped": [
+"Last night the soldiers encamped beside the old bridge.",
+"Ontem à noite os soldados acamparam ao lado da ponte velha.",
+[
+"encamp",
+"encamps",
+"encamping"
+],
+"'Last night' pede o passado."
+],
+"encampment": [
+"They set up a large encampment in the forest.",
+"Eles montaram um grande acampamento na floresta.",
+[
+"encamp",
+"encamps",
+"encamped"
+],
+"Depois de 'a large', vem um substantivo."
+],
+"gibber": [
+"Fear made him gibber like a child.",
+"O medo o fez balbuciar como uma criança.",
+[
+"gibbers",
+"gibbered",
+"gibberish"
+],
+"Depois de 'made him', vem o verbo na forma base."
+],
+"gibbers": [
+"Every time he is scared, he gibbers nonsense.",
+"Toda vez que ele fica com medo, ele balbucia bobagens.",
+[
+"gibber",
+"gibbering",
+"gibberish"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"gibbering": [
+"The frightened man is gibbering in the corner right now.",
+"O homem assustado está balbuciando no canto agora.",
+[
+"gibber",
+"gibbers",
+"gibberish"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"gibbered": [
+"Yesterday he gibbered with fear during the storm.",
+"Ontem ele balbuciou de medo durante a tempestade.",
+[
+"gibber",
+"gibbers",
+"gibbering"
+],
+"'Yesterday' pede o passado."
+],
+"gibberish": [
+"He was talking gibberish.",
+"Ele estava falando baboseira.",
+[
+"gibber",
+"gibbering",
+"gibbered"
+],
+"Depois de 'talking', vem um substantivo."
+],
+"hightail": [
+"We had to hightail it out of there.",
+"Tivemos que sair correndo de lá.",
+[
+"hightails",
+"hightailing",
+"hightailed"
+],
+"Depois de 'had to', vem o verbo na forma base."
+],
+"hightails": [
+"Every time it rains, the cat hightails it home.",
+"Toda vez que chove, o gato sai correndo para casa.",
+[
+"hightail",
+"hightailing",
+"hightailed"
+],
+"Com 'the cat' no presente, o verbo leva -s."
+],
+"hightailing": [
+"Look, the kids are hightailing it down the street!",
+"Olha, as crianças estão saindo correndo pela rua!",
+[
+"hightail",
+"hightails",
+"hightailed"
+],
+"Depois de 'are', use a forma -ing."
+],
+"hightailed": [
+"Yesterday the thief hightailed it out of the shop.",
+"Ontem o ladrão saiu correndo da loja.",
+[
+"hightail",
+"hightails",
+"hightailing"
+],
+"'Yesterday' pede o passado."
+],
+"bruit": [
+"Don't bruit it about that I'm leaving.",
+"Não espalhe por aí que eu vou embora.",
+[
+"bruits",
+"bruiting",
+"bruited"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"bruits": [
+"Every time she hears gossip, she bruits it about.",
+"Toda vez que ela ouve uma fofoca, ela a espalha por aí.",
+[
+"bruit",
+"bruiting",
+"bruited"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"bruiting": [
+"Someone is bruiting rumours about the new boss right now.",
+"Alguém está espalhando boatos sobre o novo chefe agora.",
+[
+"bruit",
+"bruits",
+"bruited"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"bruited": [
+"Last week someone bruited the story around the office.",
+"Semana passada alguém espalhou a história pelo escritório.",
+[
+"bruit",
+"bruits",
+"bruiting"
+],
+"'Last week' pede o passado."
+],
+"glower": [
+"Don't glower at me like that!",
+"Não me olhe feio desse jeito!",
+[
+"glowers",
+"glowering",
+"glowered"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"glowers": [
+"Every time I sing, my brother glowers at me.",
+"Toda vez que eu canto, meu irmão me olha feio.",
+[
+"glower",
+"glowering",
+"glowered"
+],
+"Com 'my brother' no presente, o verbo leva -s."
+],
+"glowering": [
+"Why is she glowering at me right now?",
+"Por que ela está me olhando feio agora?",
+[
+"glower",
+"glowers",
+"glowered"
+],
+"Com 'is she' e 'right now', use a forma -ing."
+],
+"glowered": [
+"Yesterday the teacher glowered at the noisy students.",
+"Ontem a professora olhou feio para os alunos barulhentos.",
+[
+"glower",
+"glowers",
+"glowering"
+],
+"'Yesterday' pede o passado."
+],
+"quaver": [
+"Her voice began to quaver when she spoke.",
+"A voz dela começou a tremer quando ela falou.",
+[
+"quavers",
+"quavering",
+"quavered"
+],
+"Depois de 'began to', vem o verbo na forma base."
+],
+"quavers": [
+"Every time he is nervous, his voice quavers.",
+"Toda vez que ele fica nervoso, a voz dele treme.",
+[
+"quaver",
+"quavering",
+"quavered"
+],
+"Com 'his voice' no presente, o verbo leva -s."
+],
+"quavering": [
+"Her voice is quavering, so she must be scared.",
+"A voz dela está tremendo, então ela deve estar com medo.",
+[
+"quaver",
+"quavers",
+"quavered"
+],
+"Depois de 'is', use a forma -ing (ação em curso)."
+],
+"quavered": [
+"Yesterday his voice quavered during the speech.",
+"Ontem a voz dele tremeu durante o discurso.",
+[
+"quaver",
+"quavers",
+"quavering"
+],
+"'Yesterday' pede o passado."
+],
+"rankle": [
+"Small insults can rankle for years.",
+"Pequenos insultos podem irritar por anos.",
+[
+"rankles",
+"rankling",
+"rankled"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"rankles": [
+"It really rankles me when people are late.",
+"Realmente me irrita quando as pessoas se atrasam.",
+[
+"rankle",
+"rankling",
+"rankled"
+],
+"Com 'it' no presente ('are late'), o verbo leva -s."
+],
+"rankling": [
+"Her comment is still rankling him today.",
+"O comentário dela ainda o está irritando hoje.",
+[
+"rankle",
+"rankles",
+"rankled"
+],
+"Depois de 'is still', use a forma -ing."
+],
+"rankled": [
+"Yesterday his joke rankled the whole team.",
+"Ontem a piada dele irritou a equipe toda.",
+[
+"rankle",
+"rankles",
+"rankling"
+],
+"'Yesterday' pede o passado."
+],
+"burble": [
+"The coffee pot will burble when it is ready.",
+"A cafeteira vai borbulhar quando estiver pronta.",
+[
+"burbles",
+"burbling",
+"burbled"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"burbles": [
+"Every time I make coffee, the pot burbles loudly.",
+"Toda vez que faço café, a cafeteira borbulha alto.",
+[
+"burble",
+"burbling",
+"burbled"
+],
+"Com 'the pot' no presente, o verbo leva -s."
+],
+"burbling": [
+"The soup is burbling on the stove right now.",
+"A sopa está borbulhando no fogão agora.",
+[
+"burble",
+"burbles",
+"burbled"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"burbled": [
+"Yesterday the little stream burbled past our tent.",
+"Ontem o riachinho borbulhou ao lado da nossa barraca.",
+[
+"burble",
+"burbles",
+"burbling"
+],
+"'Yesterday' pede o passado."
+],
+"emulsify": [
+"Whisk the oil and egg to emulsify them.",
+"Bata o óleo e o ovo para emulsioná-los.",
+[
+"emulsifies",
+"emulsifying",
+"emulsion"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"emulsifies": [
+"Every time you whisk it, the sauce emulsifies quickly.",
+"Toda vez que você bate, o molho emulsiona rápido.",
+[
+"emulsify",
+"emulsifying",
+"emulsion"
+],
+"Com 'the sauce' no presente, o verbo leva -s."
+],
+"emulsifying": [
+"The chef is emulsifying the sauce right now.",
+"O chef está emulsionando o molho agora.",
+[
+"emulsify",
+"emulsifies",
+"emulsion"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"emulsified": [
+"Yesterday she emulsified the dressing with a whisk.",
+"Ontem ela emulsionou o molho com um batedor.",
+[
+"emulsify",
+"emulsifying",
+"emulsion"
+],
+"'Yesterday' pede o passado."
+],
+"emulsion": [
+"Oil and vinegar can form an emulsion.",
+"Óleo e vinagre podem formar uma emulsão.",
+[
+"emulsify",
+"emulsifies",
+"emulsified"
+],
+"Depois de 'an', vem um substantivo."
+],
+"immolate": [
+"In old stories, priests would immolate a lamb.",
+"Em histórias antigas, sacerdotes costumavam imolar um cordeiro.",
+[
+"immolates",
+"immolating",
+"immolated"
+],
+"Depois de 'would', vem o verbo na forma base."
+],
+"immolates": [
+"Every time the festival begins, the priest immolates a goat.",
+"Toda vez que o festival começa, o sacerdote imola uma cabra.",
+[
+"immolate",
+"immolating",
+"immolated"
+],
+"Com 'the priest' no presente, o verbo leva -s."
+],
+"immolating": [
+"In the play, the priest is immolating a lamb right now.",
+"Na peça, o sacerdote está imolando um cordeiro agora.",
+[
+"immolate",
+"immolates",
+"immolated"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"immolated": [
+"Long ago, the priests immolated animals at the temple.",
+"Há muito tempo, os sacerdotes imolaram animais no templo.",
+[
+"immolate",
+"immolates",
+"immolating"
+],
+"'Long ago' pede o passado."
+],
+"requite": [
+"I hope one day to requite your kindness.",
+"Espero um dia retribuir sua gentileza.",
+[
+"requites",
+"requiting",
+"unrequited"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"requites": [
+"Every time I help him, he requites the favour.",
+"Toda vez que eu o ajudo, ele retribui o favor.",
+[
+"requite",
+"requiting",
+"unrequited"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"requiting": [
+"She is requiting his kindness by cooking dinner tonight.",
+"Ela está retribuindo a gentileza dele cozinhando o jantar hoje.",
+[
+"requite",
+"requites",
+"unrequited"
+],
+"Depois de 'is', use a forma -ing."
+],
+"requited": [
+"Last year she finally requited his love.",
+"Ano passado ela finalmente retribuiu o amor dele.",
+[
+"requite",
+"requites",
+"requiting"
+],
+"'Last year' pede o passado."
+],
+"unrequited": [
+"He wrote sad songs about his unrequited love.",
+"Ele escreveu músicas tristes sobre seu amor não correspondido.",
+[
+"requite",
+"requites",
+"requiting"
+],
+"Antes de 'love', vem um adjetivo; pense em 'sad songs'."
+],
+"sensationalise": [
+"Reporters should not sensationalise sad events.",
+"Repórteres não deveriam sensacionalizar eventos tristes.",
+[
+"sensationalises",
+"sensationalising",
+"sensationalist"
+],
+"Depois de 'should not', vem o verbo na forma base."
+],
+"sensationalises": [
+"Every time something happens, that paper sensationalises it.",
+"Toda vez que algo acontece, aquele jornal sensacionaliza o fato.",
+[
+"sensationalise",
+"sensationalising",
+"sensationalist"
+],
+"Com 'that paper' no presente, o verbo leva -s."
+],
+"sensationalising": [
+"The news channel is sensationalising the story right now.",
+"O canal de notícias está sensacionalizando a história agora.",
+[
+"sensationalise",
+"sensationalises",
+"sensationalist"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"sensationalised": [
+"Yesterday the magazine sensationalised the accident.",
+"Ontem a revista sensacionalizou o acidente.",
+[
+"sensationalise",
+"sensationalising",
+"sensationalist"
+],
+"'Yesterday' pede o passado."
+],
+"sensationalist": [
+"That newspaper is very sensationalist.",
+"Aquele jornal é muito sensacionalista.",
+[
+"sensationalise",
+"sensationalises",
+"sensationalising"
+],
+"Depois de 'very', vem um adjetivo."
+],
+"skedaddle": [
+"We should skedaddle before it starts raining.",
+"Devíamos fugir antes que comece a chover.",
+[
+"skedaddles",
+"skedaddling",
+"skedaddled"
+],
+"Depois de 'should', vem o verbo na forma base."
+],
+"skedaddles": [
+"Every time the dog barks, the cat skedaddles.",
+"Toda vez que o cachorro late, o gato foge.",
+[
+"skedaddle",
+"skedaddling",
+"skedaddled"
+],
+"Com 'the cat' no presente, o verbo leva -s."
+],
+"skedaddling": [
+"Look, the kids are skedaddling out of the garden!",
+"Olha, as crianças estão fugindo do jardim!",
+[
+"skedaddle",
+"skedaddles",
+"skedaddled"
+],
+"Depois de 'are', use a forma -ing."
+],
+"skedaddled": [
+"Yesterday the boys skedaddled when the farmer came.",
+"Ontem os meninos fugiram quando o fazendeiro chegou.",
+[
+"skedaddle",
+"skedaddles",
+"skedaddling"
+],
+"'Yesterday' pede o passado."
+],
+"smoulder": [
+"The fire will smoulder all night.",
+"O fogo vai arder em brasa a noite toda.",
+[
+"smoulders",
+"smouldering",
+"smouldered"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"smoulders": [
+"Every time we leave the campfire, it smoulders for hours.",
+"Toda vez que deixamos a fogueira, ela arde em brasa por horas.",
+[
+"smoulder",
+"smouldering",
+"smouldered"
+],
+"Com 'it' no presente, o verbo leva -s."
+],
+"smouldering": [
+"The campfire is still smouldering this morning.",
+"A fogueira ainda está ardendo em brasa esta manhã.",
+[
+"smoulder",
+"smoulders",
+"smouldered"
+],
+"Depois de 'is still', use a forma -ing."
+],
+"smouldered": [
+"Last night the logs smouldered in the fireplace.",
+"Ontem à noite a lenha ardeu em brasa na lareira.",
+[
+"smoulder",
+"smoulders",
+"smouldering"
+],
+"'Last night' pede o passado."
+],
+"souse": [
+"Don't souse the salad in dressing.",
+"Não ensope a salada com molho.",
+[
+"souses",
+"sousing",
+"soused"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"souses": [
+"Every time we walk home, the rain souses us.",
+"Toda vez que voltamos a pé, a chuva nos ensopa.",
+[
+"souse",
+"sousing",
+"soused"
+],
+"Com 'the rain' no presente, o verbo leva -s."
+],
+"sousing": [
+"The rain is sousing everyone at the bus stop right now.",
+"A chuva está ensopando todo mundo no ponto de ônibus agora.",
+[
+"souse",
+"souses",
+"soused"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"soused": [
+"Yesterday the sudden rain soused our clothes.",
+"Ontem a chuva repentina ensopou nossas roupas.",
+[
+"souse",
+"souses",
+"sousing"
+],
+"'Yesterday' pede o passado."
+],
+"vouchsafe": [
+"He refused to vouchsafe any answer.",
+"Ele se recusou a conceder qualquer resposta.",
+[
+"vouchsafes",
+"vouchsafing",
+"vouchsafed"
+],
+"Depois de 'refused to', vem o verbo na forma base."
+],
+"vouchsafes": [
+"Every time I ask, she vouchsafes only a smile.",
+"Toda vez que eu pergunto, ela concede apenas um sorriso.",
+[
+"vouchsafe",
+"vouchsafing",
+"vouchsafed"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"vouchsafing": [
+"The king is vouchsafing them a short meeting today.",
+"O rei está concedendo a eles uma breve reunião hoje.",
+[
+"vouchsafe",
+"vouchsafes",
+"vouchsafed"
+],
+"Depois de 'is', use a forma -ing."
+],
+"vouchsafed": [
+"Yesterday the manager vouchsafed us a few minutes.",
+"Ontem o gerente nos concedeu alguns minutos.",
+[
+"vouchsafe",
+"vouchsafes",
+"vouchsafing"
+],
+"'Yesterday' pede o passado."
+],
+"cavort": [
+"The lambs love to cavort in the field.",
+"Os cordeirinhos adoram cabriolar no campo.",
+[
+"cavorts",
+"cavorting",
+"cavorted"
+],
+"Depois de 'love to', vem o verbo na forma base."
+],
+"cavorts": [
+"Every time it snows, our puppy cavorts in the garden.",
+"Toda vez que neva, nosso filhote cabriola no jardim.",
+[
+"cavort",
+"cavorting",
+"cavorted"
+],
+"Com 'our puppy' no presente, o verbo leva -s."
+],
+"cavorting": [
+"The children are cavorting on the beach right now.",
+"As crianças estão cabriolando na praia agora.",
+[
+"cavort",
+"cavorts",
+"cavorted"
+],
+"Depois de 'are' e com 'right now', use a forma -ing."
+],
+"cavorted": [
+"Yesterday the dolphins cavorted near our boat.",
+"Ontem os golfinhos cabriolaram perto do nosso barco.",
+[
+"cavort",
+"cavorts",
+"cavorting"
+],
+"'Yesterday' pede o passado."
+],
+"depopulate": [
+"The war could depopulate the whole region.",
+"A guerra poderia despovoar a região inteira.",
+[
+"depopulates",
+"depopulating",
+"depopulated"
+],
+"Depois de 'could', vem o verbo na forma base."
+],
+"depopulates": [
+"Every time a mine closes, it depopulates the town nearby.",
+"Toda vez que uma mina fecha, ela despovoa a cidade vizinha.",
+[
+"depopulate",
+"depopulating",
+"depopulated"
+],
+"Com 'it' no presente, o verbo leva -s."
+],
+"depopulating": [
+"The drought is depopulating the countryside these days.",
+"A seca está despovoando o interior hoje em dia.",
+[
+"depopulate",
+"depopulates",
+"depopulated"
+],
+"Depois de 'is', use a forma -ing."
+],
+"depopulated": [
+"Last century, disease depopulated many villages.",
+"No século passado, doenças despovoaram muitas aldeias.",
+[
+"depopulate",
+"depopulates",
+"depopulating"
+],
+"'Last century' pede o passado."
+],
+"embroil": [
+"Don't embroil me in your arguments.",
+"Não me envolva nas suas discussões.",
+[
+"embroils",
+"embroiling",
+"embroiled"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"embroils": [
+"Every time he talks, he embroils us in trouble.",
+"Toda vez que ele fala, ele nos envolve em problemas.",
+[
+"embroil",
+"embroiling",
+"embroiled"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"embroiling": [
+"She is embroiling her friends in the fight right now.",
+"Ela está envolvendo os amigos na briga agora.",
+[
+"embroil",
+"embroils",
+"embroiled"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"embroiled": [
+"Last year he embroiled his family in a scandal.",
+"Ano passado ele envolveu a família num escândalo.",
+[
+"embroil",
+"embroils",
+"embroiling"
+],
+"'Last year' pede o passado."
+],
+"equivocate": [
+"Please don't equivocate; just tell me the truth.",
+"Por favor, não tergiverse; apenas me diga a verdade.",
+[
+"equivocates",
+"equivocal",
+"unequivocal"
+],
+"Depois de 'don't', vem um verbo na forma base."
+],
+"equivocates": [
+"Every time I ask about money, he equivocates.",
+"Toda vez que pergunto sobre dinheiro, ele tergiversa.",
+[
+"equivocate",
+"equivocal",
+"unequivocal"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"equivocating": [
+"Stop equivocating and answer the question!",
+"Pare de ficar tergiversando e responda à pergunta!",
+[
+"equivocate",
+"equivocal",
+"unequivocal"
+],
+"Depois de 'stop', o verbo vem com -ing."
+],
+"equivocated": [
+"Yesterday the minister equivocated when asked about taxes.",
+"Ontem o ministro tergiversou quando perguntaram sobre impostos.",
+[
+"equivocate",
+"equivocal",
+"unequivocal"
+],
+"'Yesterday' pede o passado."
+],
+"unequivocal": [
+"Her answer was a clear and unequivocal no.",
+"A resposta dela foi um não claro e inequívoco.",
+[
+"equivocate",
+"equivocates",
+"equivocated"
+],
+"Depois de 'clear and', vem um adjetivo de sentido parecido."
+],
+"equivocal": [
+"His vague reply was equivocal, so nobody understood it.",
+"A resposta vaga dele foi ambígua, então ninguém a entendeu.",
+[
+"equivocate",
+"equivocates",
+"unequivocal"
+],
+"Resposta vaga que ninguém entende: adjetivo de dúvida."
+],
+"geminate": [
+"Some languages can geminate consonants.",
+"Algumas línguas podem geminar consoantes.",
+[
+"geminates",
+"geminating",
+"geminated"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"geminates": [
+"Every time she says this word, she geminates the 't'.",
+"Toda vez que ela diz esta palavra, ela gemina o 't'.",
+[
+"geminate",
+"geminating",
+"geminated"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"geminating": [
+"The singer is geminating the consonants right now.",
+"O cantor está geminando as consoantes agora.",
+[
+"geminate",
+"geminates",
+"geminated"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"geminated": [
+"Yesterday the teacher geminated the 'l' to show us.",
+"Ontem a professora geminou o 'l' para nos mostrar.",
+[
+"geminate",
+"geminates",
+"geminating"
+],
+"'Yesterday' pede o passado."
+],
+"interpose": [
+"I must interpose a few words here.",
+"Preciso interpor algumas palavras aqui.",
+[
+"interposes",
+"interposing",
+"interposed"
+],
+"Depois de 'must', vem o verbo na forma base."
+],
+"interposes": [
+"Every time we argue, Mum interposes herself between us.",
+"Toda vez que discutimos, a mamãe se interpõe entre nós.",
+[
+"interpose",
+"interposing",
+"interposed"
+],
+"Com 'Mum' no presente, o verbo leva -s."
+],
+"interposing": [
+"The referee is interposing himself between the players right now.",
+"O árbitro está se interpondo entre os jogadores agora.",
+[
+"interpose",
+"interposes",
+"interposed"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"interposed": [
+"Yesterday the teacher interposed herself between the two boys.",
+"Ontem a professora se interpôs entre os dois meninos.",
+[
+"interpose",
+"interposes",
+"interposing"
+],
+"'Yesterday' pede o passado."
+],
+"jaywalk": [
+"You shouldn't jaywalk on such a busy road.",
+"Você não deveria atravessar fora da faixa numa rua tão movimentada.",
+[
+"jaywalks",
+"jaywalking",
+"jaywalked"
+],
+"Depois de 'shouldn't', vem o verbo na forma base."
+],
+"jaywalks": [
+"Every time he is late, he jaywalks to save time.",
+"Toda vez que ele está atrasado, ele atravessa fora da faixa para ganhar tempo.",
+[
+"jaywalk",
+"jaywalking",
+"jaywalked"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"jaywalking": [
+"Look, that man is jaywalking right now!",
+"Olha, aquele homem está atravessando fora da faixa agora!",
+[
+"jaywalk",
+"jaywalks",
+"jaywalked"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"jaywalked": [
+"Yesterday I jaywalked and a police officer stopped me.",
+"Ontem eu atravessei fora da faixa e um policial me parou.",
+[
+"jaywalk",
+"jaywalks",
+"jaywalking"
+],
+"'Yesterday' pede o passado."
+],
+"underpay": [
+"Companies should never underpay their workers.",
+"As empresas nunca deveriam pagar mal seus funcionários.",
+[
+"underpays",
+"underpaying",
+"underpaid"
+],
+"Depois de 'should never', vem o verbo na forma base."
+],
+"underpays": [
+"Every time he hires someone, he underpays them.",
+"Toda vez que ele contrata alguém, ele paga mal a pessoa.",
+[
+"underpay",
+"underpaying",
+"underpaid"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"underpaying": [
+"The shop is clearly underpaying its staff.",
+"A loja está claramente pagando mal os funcionários.",
+[
+"underpay",
+"underpays",
+"underpaid"
+],
+"Depois de 'is' e antes de um objeto, use a forma -ing."
+],
+"underpaid": [
+"Nurses often feel underpaid and tired.",
+"Enfermeiras muitas vezes se sentem mal pagas e cansadas.",
+[
+"underpay",
+"underpays",
+"underpaying"
+],
+"Depois de 'feel', vem um adjetivo (particípio)."
+],
+"genuflect": [
+"Visitors must genuflect before the altar.",
+"Os visitantes devem genuflectir diante do altar.",
+[
+"genuflects",
+"genuflecting",
+"genuflection"
+],
+"Depois de 'must', vem o verbo na forma base."
+],
+"genuflects": [
+"Every time she enters the church, she genuflects.",
+"Toda vez que entra na igreja, ela genuflecte.",
+[
+"genuflect",
+"genuflecting",
+"genuflection"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"genuflecting": [
+"The old man is genuflecting near the altar right now.",
+"O velho está genuflectindo perto do altar agora.",
+[
+"genuflect",
+"genuflects",
+"genuflection"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"genuflected": [
+"Yesterday the boy genuflected before sitting down.",
+"Ontem o menino genuflectiu antes de se sentar.",
+[
+"genuflect",
+"genuflects",
+"genuflection"
+],
+"'Yesterday' pede o passado."
+],
+"genuflection": [
+"He made a quick genuflection before the altar.",
+"Ele fez uma rápida genuflexão diante do altar.",
+[
+"genuflect",
+"genuflects",
+"genuflected"
+],
+"Depois de 'a quick', vem um substantivo."
+],
+"lacerate": [
+"Broken glass can lacerate your feet.",
+"Vidro quebrado pode lacerar seus pés.",
+[
+"lacerates",
+"lacerating",
+"lacerated"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"lacerates": [
+"Every time he climbs that fence, the wire lacerates his hands.",
+"Toda vez que ele pula aquela cerca, o arame lacera as mãos dele.",
+[
+"lacerate",
+"lacerating",
+"lacerated"
+],
+"Com 'the wire' no presente, o verbo leva -s."
+],
+"lacerating": [
+"The thorns are lacerating my arms right now!",
+"Os espinhos estão lacerando meus braços agora!",
+[
+"lacerate",
+"lacerates",
+"lacerated"
+],
+"Depois de 'are' e com 'right now', use a forma -ing."
+],
+"lacerated": [
+"Yesterday the sharp rock lacerated his knee.",
+"Ontem a pedra afiada lacerou o joelho dele.",
+[
+"lacerate",
+"lacerates",
+"lacerating"
+],
+"'Yesterday' pede o passado."
+],
+"propaganda": [
+"The film was pure war propaganda.",
+"O filme era pura propaganda de guerra.",
+[
+"propagandise",
+"propagandises",
+"propagandist"
+],
+"Um filme não é pessoa: falta um substantivo de conteúdo."
+],
+"propagandise": [
+"Leaders often try to propagandise through films.",
+"Os líderes muitas vezes tentam fazer propaganda por meio de filmes.",
+[
+"propagandises",
+"propagandised",
+"propaganda"
+],
+"Depois de 'try to', vem o verbo na forma base."
+],
+"propagandises": [
+"Every time he speaks, he propagandises for his party.",
+"Toda vez que ele fala, ele faz propaganda do seu partido.",
+[
+"propagandise",
+"propaganda",
+"propagandist"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"propagandising": [
+"The group is propagandising on social media right now.",
+"O grupo está fazendo propaganda nas redes sociais agora.",
+[
+"propagandise",
+"propagandises",
+"propaganda"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"propagandised": [
+"Last year the government propagandised against its rivals.",
+"Ano passado o governo fez propaganda contra os rivais.",
+[
+"propagandise",
+"propagandises",
+"propagandist"
+],
+"'Last year' pede o passado."
+],
+"propagandist": [
+"He worked as a propagandist for the old regime.",
+"Ele trabalhou como propagandista do antigo regime.",
+[
+"propaganda",
+"propagandise",
+"propagandising"
+],
+"Depois de 'worked as a', vem uma pessoa (função)."
+],
+"anneal": [
+"You need to anneal the glass slowly.",
+"Você precisa recozer o vidro lentamente.",
+[
+"anneals",
+"annealing",
+"annealed"
+],
+"Depois de 'need to', vem o verbo na forma base."
+],
+"anneals": [
+"Every time he makes a sword, he anneals the steel.",
+"Toda vez que ele faz uma espada, ele recoze o aço.",
+[
+"anneal",
+"annealing",
+"annealed"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"annealing": [
+"The worker is annealing the metal right now.",
+"O trabalhador está recozendo o metal agora.",
+[
+"anneal",
+"anneals",
+"annealed"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"annealed": [
+"Yesterday we annealed the copper wire in the lab.",
+"Ontem nós recozemos o fio de cobre no laboratório.",
+[
+"anneal",
+"anneals",
+"annealing"
+],
+"'Yesterday' pede o passado."
+],
+"gestate": [
+"Elephants can gestate for almost two years.",
+"Os elefantes podem gestar por quase dois anos.",
+[
+"gestates",
+"gestating",
+"gestation"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"gestates": [
+"A cow gestates for about nine months.",
+"Uma vaca gesta por cerca de nove meses.",
+[
+"gestate",
+"gestating",
+"gestation"
+],
+"Com 'a cow' no presente, o verbo leva -s."
+],
+"gestating": [
+"The mother whale is gestating a calf right now.",
+"A baleia mãe está gestando um filhote agora.",
+[
+"gestate",
+"gestates",
+"gestation"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"gestated": [
+"Last year our dog gestated for about two months.",
+"Ano passado nossa cadela gestou por cerca de dois meses.",
+[
+"gestate",
+"gestates",
+"gestation"
+],
+"'Last year' pede o passado."
+],
+"gestation": [
+"The gestation of a horse lasts eleven months.",
+"A gestação de um cavalo dura onze meses.",
+[
+"gestate",
+"gestates",
+"gestated"
+],
+"Depois de 'the' e antes de 'of', vem um substantivo."
+],
+"abrade": [
+"Rough sand can abrade the skin.",
+"A areia áspera pode desgastar a pele.",
+[
+"abrades",
+"abrading",
+"abraded"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"abrades": [
+"Every time the wind blows, the sand abrades the rocks.",
+"Toda vez que o vento sopra, a areia desgasta as rochas.",
+[
+"abrade",
+"abrading",
+"abraded"
+],
+"Com 'the sand' no presente, o verbo leva -s."
+],
+"abrading": [
+"The rope is abrading the edge of the boat right now.",
+"A corda está desgastando a borda do barco agora.",
+[
+"abrade",
+"abrades",
+"abraded"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"abraded": [
+"Yesterday the fall abraded the skin on his elbow.",
+"Ontem a queda desgastou a pele do cotovelo dele.",
+[
+"abrade",
+"abrades",
+"abrading"
+],
+"'Yesterday' pede o passado."
+],
+"arrogate": [
+"He tried to arrogate all the credit.",
+"Ele tentou se arrogar todo o crédito.",
+[
+"arrogates",
+"arrogating",
+"arrogated"
+],
+"Depois de 'tried to', vem o verbo na forma base."
+],
+"arrogates": [
+"Every time we win, the boss arrogates the credit to himself.",
+"Toda vez que ganhamos, o chefe arroga-se o crédito.",
+[
+"arrogate",
+"arrogating",
+"arrogated"
+],
+"Com 'the boss' no presente, o verbo leva -s."
+],
+"arrogating": [
+"She is arrogating powers that she doesn't have.",
+"Ela está se arrogando poderes que não tem.",
+[
+"arrogate",
+"arrogates",
+"arrogated"
+],
+"Depois de 'is', use a forma -ing."
+],
+"arrogated": [
+"Last year the council arrogated the right to decide alone.",
+"Ano passado o conselho arrogou-se o direito de decidir sozinho.",
+[
+"arrogate",
+"arrogates",
+"arrogating"
+],
+"'Last year' pede o passado."
+],
+"adduce": [
+"Can you adduce any proof for that?",
+"Você pode alegar alguma prova disso?",
+[
+"adduces",
+"adducing",
+"adduced"
+],
+"Depois de 'can you', vem o verbo na forma base."
+],
+"adduces": [
+"Every time she argues, she adduces a new reason.",
+"Toda vez que ela discute, ela alega um novo motivo.",
+[
+"adduce",
+"adducing",
+"adduced"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"adducing": [
+"The lawyer is adducing new facts right now.",
+"O advogado está alegando novos fatos agora.",
+[
+"adduce",
+"adduces",
+"adduced"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"adduced": [
+"Yesterday he adduced three reasons for his delay.",
+"Ontem ele alegou três motivos para o atraso.",
+[
+"adduce",
+"adduces",
+"adducing"
+],
+"'Yesterday' pede o passado."
+],
+"disbar": [
+"The court may disbar the dishonest lawyer.",
+"O tribunal pode expulsar o advogado desonesto da advocacia.",
+[
+"disbars",
+"disbarring",
+"disbarred"
+],
+"Depois de 'may', vem o verbo na forma base."
+],
+"disbars": [
+"Every time a lawyer cheats, the board disbars them.",
+"Toda vez que um advogado trapaceia, o conselho o expulsa da advocacia.",
+[
+"disbar",
+"disbarring",
+"disbarred"
+],
+"Com 'the board' no presente, o verbo leva -s."
+],
+"disbarring": [
+"The board is disbarring two lawyers this week.",
+"O conselho está expulsando dois advogados da advocacia esta semana.",
+[
+"disbar",
+"disbars",
+"disbarred"
+],
+"Depois de 'is' e antes de um objeto, use a forma -ing."
+],
+"disbarred": [
+"Last year the lawyer was disbarred for fraud.",
+"Ano passado o advogado foi expulso da advocacia por fraude.",
+[
+"disbar",
+"disbars",
+"disbarring"
+],
+"Depois de 'was', use o particípio (voz passiva)."
+],
+"encumber": [
+"Don't encumber yourself with heavy bags.",
+"Não se sobrecarregue com bolsas pesadas.",
+[
+"encumbers",
+"encumbrance",
+"unencumbered"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"encumbers": [
+"Every time she travels, too much luggage encumbers her.",
+"Toda vez que ela viaja, bagagem demais a sobrecarrega.",
+[
+"encumber",
+"encumbrance",
+"unencumbered"
+],
+"Com 'too much luggage' no presente, o verbo leva -s."
+],
+"encumbering": [
+"Your huge backpack is encumbering you right now.",
+"Sua mochila enorme está sobrecarregando você agora.",
+[
+"encumber",
+"encumbers",
+"encumbrance"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"encumbered": [
+"Yesterday heavy bags encumbered us on the hike.",
+"Ontem bolsas pesadas nos sobrecarregaram na trilha.",
+[
+"encumber",
+"encumbers",
+"encumbrance"
+],
+"'Yesterday' pede o passado."
+],
+"encumbrance": [
+"The old car became an encumbrance to the family.",
+"O carro velho se tornou um ônus para a família.",
+[
+"encumber",
+"encumbers",
+"unencumbered"
+],
+"Depois de 'an', vem um substantivo."
+],
+"unencumbered": [
+"She travelled light and unencumbered.",
+"Ela viajou leve e desimpedida.",
+[
+"encumber",
+"encumbers",
+"encumbrance"
+],
+"Depois de 'light and', vem um adjetivo de sentido parecido."
+],
+"ennoble": [
+"Hard work can ennoble a person.",
+"O trabalho duro pode enobrecer uma pessoa.",
+[
+"ennobles",
+"ennobling",
+"ennobled"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"ennobles": [
+"Every time he helps others, his kindness ennobles him.",
+"Toda vez que ele ajuda os outros, sua bondade o enobrece.",
+[
+"ennoble",
+"ennobling",
+"ennobled"
+],
+"Com 'his kindness' no presente, o verbo leva -s."
+],
+"ennobling": [
+"Helping these children is ennobling her life.",
+"Ajudar essas crianças está enobrecendo a vida dela.",
+[
+"ennoble",
+"ennobles",
+"ennobled"
+],
+"Depois de 'is' e antes de um objeto, use a forma -ing."
+],
+"ennobled": [
+"Last century the king ennobled the brave soldier.",
+"No século passado, o rei enobreceu o soldado corajoso.",
+[
+"ennoble",
+"ennobles",
+"ennobling"
+],
+"'Last century' pede o passado."
+],
+"eulogy": [
+"Her brother gave a moving eulogy at the funeral.",
+"O irmão dela fez um elogio fúnebre comovente no funeral.",
+[
+"eulogise",
+"eulogised",
+"eulogising"
+],
+"Depois de 'a moving', vem um substantivo."
+],
+"eulogise": [
+"It is hard to eulogise a friend at a funeral.",
+"É difícil elogiar um amigo num funeral.",
+[
+"eulogises",
+"eulogised",
+"eulogy"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"eulogises": [
+"Every time he speaks at a funeral, he eulogises beautifully.",
+"Toda vez que ele fala num funeral, ele elogia lindamente.",
+[
+"eulogise",
+"eulogising",
+"eulogy"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"eulogising": [
+"The priest is eulogising the old teacher right now.",
+"O padre está elogiando a velha professora agora.",
+[
+"eulogise",
+"eulogises",
+"eulogy"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"eulogised": [
+"Yesterday her friends eulogised her at the service.",
+"Ontem os amigos dela a elogiaram na cerimônia.",
+[
+"eulogise",
+"eulogising",
+"eulogy"
+],
+"'Yesterday' pede o passado."
+],
+"furl": [
+"Help me furl the sail before the storm.",
+"Me ajude a enrolar a vela antes da tempestade.",
+[
+"furls",
+"furling",
+"furled"
+],
+"Depois de 'help me', vem o verbo na forma base."
+],
+"furls": [
+"Every time it rains, the waiter furls the umbrellas.",
+"Toda vez que chove, o garçom enrola os guarda-sóis.",
+[
+"furl",
+"furling",
+"furled"
+],
+"Com 'the waiter' no presente, o verbo leva -s."
+],
+"furling": [
+"The sailors are furling the sails right now.",
+"Os marinheiros estão enrolando as velas agora.",
+[
+"furl",
+"furls",
+"furled"
+],
+"Depois de 'are' e com 'right now', use a forma -ing."
+],
+"furled": [
+"Yesterday she furled the flag after the ceremony.",
+"Ontem ela enrolou a bandeira depois da cerimônia.",
+[
+"furl",
+"furls",
+"furling"
+],
+"'Yesterday' pede o passado."
+],
+"wangle": [
+"Can you wangle us two free tickets?",
+"Você pode conseguir por esperteza dois ingressos grátis para nós?",
+[
+"wangles",
+"wangling",
+"wangled"
+],
+"Depois de 'can you', vem o verbo na forma base."
+],
+"wangles": [
+"Every time we travel, he wangles a better seat.",
+"Toda vez que viajamos, ele consegue por esperteza um assento melhor.",
+[
+"wangle",
+"wangling",
+"wangled"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"wangling": [
+"She is wangling an invitation to the party right now.",
+"Ela está conseguindo por esperteza um convite para a festa agora.",
+[
+"wangle",
+"wangles",
+"wangled"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"wangled": [
+"Yesterday he wangled a day off from work.",
+"Ontem ele conseguiu uma folga no trabalho por esperteza.",
+[
+"wangle",
+"wangles",
+"wangling"
+],
+"'Yesterday' pede o passado."
+],
+"lambaste": [
+"Critics will lambaste the new film.",
+"Os críticos vão criticar duramente o novo filme.",
+[
+"lambastes",
+"lambasting",
+"lambasted"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"lambastes": [
+"Every time I am late, my boss lambastes me.",
+"Toda vez que me atraso, meu chefe me critica duramente.",
+[
+"lambaste",
+"lambasting",
+"lambasted"
+],
+"Com 'my boss' no presente, o verbo leva -s."
+],
+"lambasting": [
+"The coach is lambasting the team right now.",
+"O técnico está criticando duramente o time agora.",
+[
+"lambaste",
+"lambastes",
+"lambasted"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"lambasted": [
+"Yesterday the newspaper lambasted the mayor's plan.",
+"Ontem o jornal criticou duramente o plano do prefeito.",
+[
+"lambaste",
+"lambastes",
+"lambasting"
+],
+"'Yesterday' pede o passado."
+],
+"adulterate": [
+"It is illegal to adulterate milk with water.",
+"É ilegal adulterar leite com água.",
+[
+"adulterates",
+"adulterating",
+"adulterated"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"adulterates": [
+"Every time he sells honey, he adulterates it with sugar.",
+"Toda vez que vende mel, ele o adultera com açúcar.",
+[
+"adulterate",
+"adulterating",
+"adulterated"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"adulterating": [
+"That shop is adulterating its olive oil, I'm sure.",
+"Aquela loja está adulterando o azeite, tenho certeza.",
+[
+"adulterate",
+"adulterates",
+"adulterated"
+],
+"Depois de 'is' e antes de um objeto, use a forma -ing."
+],
+"adulterated": [
+"Last year a factory adulterated its juice with dye.",
+"Ano passado uma fábrica adulterou seu suco com corante.",
+[
+"adulterate",
+"adulterates",
+"adulterating"
+],
+"'Last year' pede o passado."
+],
+"extirpate": [
+"We must extirpate the weeds from the garden.",
+"Precisamos extirpar as ervas daninhas do jardim.",
+[
+"extirpates",
+"extirpating",
+"extirpated"
+],
+"Depois de 'must', vem o verbo na forma base."
+],
+"extirpates": [
+"Every time weeds appear, she extirpates them.",
+"Toda vez que aparecem ervas daninhas, ela as extirpa.",
+[
+"extirpate",
+"extirpating",
+"extirpated"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"extirpating": [
+"The doctor is extirpating the tumour right now.",
+"O médico está extirpando o tumor agora.",
+[
+"extirpate",
+"extirpates",
+"extirpated"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"extirpated": [
+"Yesterday the surgeon extirpated a small cyst.",
+"Ontem o cirurgião extirpou um pequeno cisto.",
+[
+"extirpate",
+"extirpates",
+"extirpating"
+],
+"'Yesterday' pede o passado."
+],
+"militate": [
+"Bad weather may militate against the picnic.",
+"O mau tempo pode militar contra o piquenique.",
+[
+"militates",
+"militating",
+"militated"
+],
+"Depois de 'may', vem o verbo na forma base."
+],
+"militates": [
+"His lack of experience militates against him now.",
+"A falta de experiência dele milita contra ele agora.",
+[
+"militate",
+"militating",
+"militated"
+],
+"Com 'his lack' e 'now', o verbo vai no presente com -s."
+],
+"militating": [
+"Several problems are militating against success right now.",
+"Vários problemas estão militando contra o sucesso agora.",
+[
+"militate",
+"militates",
+"militated"
+],
+"Depois de 'are' e com 'right now', use a forma -ing."
+],
+"militated": [
+"Last year the high cost militated against the project.",
+"Ano passado o alto custo militou contra o projeto.",
+[
+"militate",
+"militates",
+"militating"
+],
+"'Last year' pede o passado."
+],
+"prorogue": [
+"The government wants to prorogue parliament.",
+"O governo quer suspender o parlamento.",
+[
+"prorogues",
+"proroguing",
+"prorogued"
+],
+"Depois de 'wants to', vem o verbo na forma base."
+],
+"prorogues": [
+"Every time there is a crisis, the leader prorogues parliament.",
+"Toda vez que há uma crise, o líder suspende o parlamento.",
+[
+"prorogue",
+"proroguing",
+"prorogued"
+],
+"Com 'the leader' no presente, o verbo leva -s."
+],
+"proroguing": [
+"The government is proroguing parliament this week.",
+"O governo está suspendendo o parlamento esta semana.",
+[
+"prorogue",
+"prorogues",
+"prorogued"
+],
+"Depois de 'is' e antes de um objeto, use a forma -ing."
+],
+"prorogued": [
+"Last year the king prorogued parliament for a month.",
+"Ano passado o rei suspendeu o parlamento por um mês.",
+[
+"prorogue",
+"prorogues",
+"proroguing"
+],
+"'Last year' pede o passado."
+],
+"psychoanalyse": [
+"Please don't psychoanalyse me.",
+"Por favor, não me psicanalise.",
+[
+"psychoanalyses",
+"psychoanalysis",
+"psychoanalyst"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"psychoanalyses": [
+"Every time we talk, she psychoanalyses my dreams.",
+"Toda vez que conversamos, ela psicanalisa meus sonhos.",
+[
+"psychoanalyse",
+"psychoanalysis",
+"psychoanalyst"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"psychoanalysing": [
+"Stop psychoanalysing everything I say!",
+"Pare de ficar psicanalisando tudo o que eu digo!",
+[
+"psychoanalyse",
+"psychoanalysis",
+"psychoanalytic"
+],
+"Depois de 'stop', o verbo vem com -ing."
+],
+"psychoanalysed": [
+"Yesterday my sister psychoanalysed my strange dream.",
+"Ontem minha irmã psicanalisou meu sonho estranho.",
+[
+"psychoanalyse",
+"psychoanalysis",
+"psychoanalyst"
+],
+"'Yesterday' pede o passado."
+],
+"psychoanalysis": [
+"He studied psychoanalysis at university.",
+"Ele estudou psicanálise na universidade.",
+[
+"psychoanalyse",
+"psychoanalyst",
+"psychoanalytic"
+],
+"Depois de 'studied', vem o nome de uma área de estudo."
+],
+"psychoanalyst": [
+"She sees a psychoanalyst every Tuesday.",
+"Ela vai a um psicanalista toda terça.",
+[
+"psychoanalyse",
+"psychoanalysis",
+"psychoanalytic"
+],
+"Depois de 'sees a', vem uma pessoa."
+],
+"psychoanalytic": [
+"She uses a psychoanalytic approach with patients.",
+"Ela usa uma abordagem psicanalítica com os pacientes.",
+[
+"psychoanalyse",
+"psychoanalyses",
+"psychoanalysed"
+],
+"Antes de 'approach', vem um adjetivo."
+],
+"splotch": [
+"There is a big splotch of paint on my shirt.",
+"Há uma grande mancha de tinta na minha camisa.",
+[
+"splotching",
+"splotched",
+"splotchy"
+],
+"Depois de 'a big', vem um substantivo."
+],
+"splotches": [
+"Every time he paints, he splotches the floor.",
+"Toda vez que ele pinta, ele mancha o chão.",
+[
+"splotch",
+"splotching",
+"splotchy"
+],
+"Com 'he' no presente, o verbo leva -s."
+],
+"splotching": [
+"The baby is splotching jam all over the table.",
+"O bebê está manchando a mesa toda de geleia.",
+[
+"splotch",
+"splotches",
+"splotchy"
+],
+"Depois de 'is' e antes de um objeto, use a forma -ing."
+],
+"splotched": [
+"Yesterday the rain splotched my new shoes.",
+"Ontem a chuva manchou meus sapatos novos.",
+[
+"splotch",
+"splotching",
+"splotchy"
+],
+"'Yesterday' pede o passado."
+],
+"splotchy": [
+"After crying, her face looked red and splotchy.",
+"Depois de chorar, o rosto dela ficou vermelho e cheio de manchas.",
+[
+"splotch",
+"splotches",
+"splotching"
+],
+"Depois de 'red and', vem outro adjetivo."
+],
+"enfranchise": [
+"The new law will enfranchise young people.",
+"A nova lei vai conceder direito de voto aos jovens.",
+[
+"enfranchises",
+"enfranchising",
+"enfranchised"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"enfranchises": [
+"Every time the law changes, it enfranchises more people.",
+"Toda vez que a lei muda, ela concede direito de voto a mais pessoas.",
+[
+"enfranchise",
+"enfranchising",
+"enfranchised"
+],
+"Com 'it' no presente, o verbo leva -s."
+],
+"enfranchising": [
+"The country is enfranchising women for the first time.",
+"O país está concedendo direito de voto às mulheres pela primeira vez.",
+[
+"enfranchise",
+"enfranchises",
+"enfranchised"
+],
+"Depois de 'is' e antes de um objeto, use a forma -ing."
+],
+"enfranchised": [
+"Last century the country enfranchised all adults.",
+"No século passado, o país concedeu direito de voto a todos os adultos.",
+[
+"enfranchise",
+"enfranchises",
+"enfranchising"
+],
+"'Last century' pede o passado."
+],
+"glom": [
+"He tried to glom the last cookie.",
+"Ele tentou agarrar o último biscoito.",
+[
+"gloms",
+"glomming",
+"glommed"
+],
+"Depois de 'tried to', vem o verbo na forma base."
+],
+"gloms": [
+"Every time I bake, my brother gloms the biggest slice.",
+"Toda vez que eu asso algo, meu irmão agarra a maior fatia.",
+[
+"glom",
+"glomming",
+"glommed"
+],
+"Com 'my brother' no presente, o verbo leva -s."
+],
+"glomming": [
+"The kids are glomming all the sweets right now!",
+"As crianças estão agarrando todos os doces agora!",
+[
+"glom",
+"gloms",
+"glommed"
+],
+"Depois de 'are' e com 'right now', use a forma -ing."
+],
+"glommed": [
+"Yesterday she glommed the best seat in the room.",
+"Ontem ela agarrou o melhor lugar da sala.",
+[
+"glom",
+"gloms",
+"glomming"
+],
+"'Yesterday' pede o passado."
+],
+"intersperse": [
+"Try to intersperse your study with short breaks.",
+"Tente intercalar seus estudos com pausas curtas.",
+[
+"intersperses",
+"interspersing",
+"interspersed"
+],
+"Depois de 'try to', vem o verbo na forma base."
+],
+"intersperses": [
+"Every time she teaches, she intersperses jokes with facts.",
+"Toda vez que dá aula, ela intercala piadas com fatos.",
+[
+"intersperse",
+"interspersing",
+"interspersed"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"interspersing": [
+"The DJ is interspersing old songs with new ones.",
+"O DJ está intercalando músicas antigas com novas.",
+[
+"intersperse",
+"intersperses",
+"interspersed"
+],
+"Depois de 'is' e antes de um objeto, use a forma -ing."
+],
+"interspersed": [
+"Yesterday the speaker interspersed his talk with stories.",
+"Ontem o palestrante intercalou a palestra com histórias.",
+[
+"intersperse",
+"intersperses",
+"interspersing"
+],
+"'Yesterday' pede o passado."
+],
+"spectroscope": [
+"The scientist looked through the spectroscope carefully.",
+"O cientista olhou pelo espectroscópio com cuidado.",
+[
+"spectroscopy",
+"spectroscopic"
+],
+"Olha-se através de um instrumento, não de uma ciência."
+],
+"spectroscopy": [
+"We studied spectroscopy in chemistry class.",
+"Estudamos espectroscopia na aula de química.",
+[
+"spectroscope",
+"spectroscopic"
+],
+"Depois de 'studied', vem o nome de uma área de estudo."
+],
+"spectroscopic": [
+"The method was spectroscopic, not chemical.",
+"O método era espectroscópico, não químico.",
+[
+"spectroscope",
+"spectroscopy"
+],
+"Em paralelo com 'chemical', precisa de um adjetivo."
+],
+"tweeze": [
+"She likes to tweeze her eyebrows at night.",
+"Ela gosta de depilar com pinça as sobrancelhas à noite.",
+[
+"tweezes",
+"tweezed",
+"tweezers"
+],
+"Depois de 'likes to', vem o verbo na forma base."
+],
+"tweezes": [
+"Every time she has a party, she tweezes her eyebrows.",
+"Toda vez que tem uma festa, ela depila com pinça as sobrancelhas.",
+[
+"tweeze",
+"tweezing",
+"tweezers"
+],
+"Com 'she' no presente, o verbo leva -s."
+],
+"tweezing": [
+"She is tweezing her eyebrows in the bathroom right now.",
+"Ela está depilando com pinça as sobrancelhas no banheiro agora.",
+[
+"tweeze",
+"tweezes",
+"tweezers"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"tweezed": [
+"Yesterday she tweezed her eyebrows too thin.",
+"Ontem ela depilou com pinça as sobrancelhas finas demais.",
+[
+"tweeze",
+"tweezing",
+"tweezers"
+],
+"'Yesterday' pede o passado."
+],
+"tweezers": [
+"I used tweezers to remove the splinter.",
+"Usei uma pinça para tirar a farpa.",
+[
+"tweeze",
+"tweezes",
+"tweezed"
+],
+"Depois de 'used', vem um substantivo (objeto)."
+],
+"convoke": [
+"The president will convoke a meeting tomorrow.",
+"O presidente vai convocar uma reunião amanhã.",
+[
+"convokes",
+"convoking",
+"convocation"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"convokes": [
+"Every time there is a problem, the boss convokes the team.",
+"Toda vez que há um problema, o chefe convoca a equipe.",
+[
+"convoke",
+"convoking",
+"convocation"
+],
+"Com 'the boss' no presente, o verbo leva -s."
+],
+"convoking": [
+"The council is convoking all members right now.",
+"O conselho está convocando todos os membros agora.",
+[
+"convoke",
+"convokes",
+"convocation"
+],
+"Depois de 'is' e com 'right now', use a forma -ing."
+],
+"convoked": [
+"Last week the director convoked an urgent meeting.",
+"Semana passada o diretor convocou uma reunião urgente.",
+[
+"convoke",
+"convokes",
+"convocation"
+],
+"'Last week' pede o passado."
+],
+"convocation": [
+"We received a convocation for the meeting.",
+"Recebemos uma convocação para a reunião.",
+[
+"convoke",
+"convokes",
+"convoked"
+],
+"Depois de 'a', vem um substantivo."
+],
+"shamble": [
+"Don't shamble; pick up your feet when you walk.",
+"Não arraste os pés; levante os pés ao andar.",
+[
+"shambles",
+"shambling",
+"shambled"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"shambles": [
+"He always shambles when he's tired.",
+"Ele sempre arrasta os pés quando está cansado.",
+[
+"shamble",
+"shambling",
+"shambled"
+],
+"'He' no presente pede o verbo com -s."
+],
+"shambling": [
+"The tired man is shambling down the street.",
+"O homem cansado está arrastando os pés pela rua.",
+[
+"shamble",
+"shambles",
+"shambled"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"shambled": [
+"Yesterday, the old man shambled slowly to the bus stop.",
+"Ontem, o velho arrastou os pés devagar até o ponto de ônibus.",
+[
+"shamble",
+"shambles",
+"shambling"
+],
+"'Yesterday' pede o passado."
+],
+"swelter": [
+"You will swelter if you wear that coat.",
+"Você vai sufocar de calor se usar esse casaco.",
+[
+"swelters",
+"sweltering",
+"sweltered"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"swelters": [
+"She always swelters when she wears wool.",
+"Ela sempre sufoca de calor quando usa lã.",
+[
+"swelter",
+"sweltering",
+"sweltered"
+],
+"'She' no presente pede o verbo com -s."
+],
+"sweltering": [
+"We are sweltering in this hot classroom.",
+"Estamos sufocando de calor nesta sala de aula quente.",
+[
+"swelter",
+"swelters",
+"sweltered"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"sweltered": [
+"Last July, we sweltered in a tiny hotel room.",
+"Em julho passado, sufocamos de calor num quartinho de hotel.",
+[
+"swelter",
+"swelters",
+"sweltering"
+],
+"'Last July' pede o passado."
+],
+"bedazzle": [
+"The bright lights will bedazzle the children.",
+"As luzes fortes vão deslumbrar as crianças.",
+[
+"bedazzles",
+"bedazzling",
+"bedazzled"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"bedazzles": [
+"Her smile always bedazzles everyone she meets.",
+"O sorriso dela sempre deslumbra todos que ela conhece.",
+[
+"bedazzle",
+"bedazzling",
+"bedazzled"
+],
+"'Her smile' no presente pede o verbo com -s."
+],
+"bedazzling": [
+"The magician is bedazzling the crowd right now.",
+"O mágico está deslumbrando a plateia agora mesmo.",
+[
+"bedazzle",
+"bedazzles",
+"bedazzled"
+],
+"'Is' e 'right now' pedem a forma com -ing."
+],
+"bedazzled": [
+"Yesterday, the fireworks bedazzled all the guests.",
+"Ontem, os fogos deslumbraram todos os convidados.",
+[
+"bedazzle",
+"bedazzles",
+"bedazzling"
+],
+"'Yesterday' pede o passado."
+],
+"bodge": [
+"Don't bodge the repair; do it properly.",
+"Não remende o conserto de qualquer jeito; faça direito.",
+[
+"bodges",
+"bodging",
+"bodged"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"bodges": [
+"My dad always bodges things when he's in a hurry.",
+"Meu pai sempre remenda as coisas quando está com pressa.",
+[
+"bodge",
+"bodging",
+"bodged"
+],
+"'My dad' no presente pede o verbo com -s."
+],
+"bodging": [
+"He is bodging the broken fence with old wire.",
+"Ele está remendando a cerca quebrada com arame velho.",
+[
+"bodge",
+"bodges",
+"bodged"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"bodged": [
+"Yesterday, I bodged the leaking pipe with tape.",
+"Ontem, remendei o cano que vazava com fita.",
+[
+"bodge",
+"bodges",
+"bodging"
+],
+"'Yesterday' pede o passado."
+],
+"waylay": [
+"Robbers used to waylay travellers on this road.",
+"Ladrões costumavam emboscar viajantes nesta estrada.",
+[
+"waylays",
+"waylaying",
+"waylaid"
+],
+"Depois de 'used to', vem o verbo na forma base."
+],
+"waylays": [
+"My neighbour always waylays me when I'm late.",
+"Meu vizinho sempre me embosca quando estou atrasado.",
+[
+"waylay",
+"waylaying",
+"waylaid"
+],
+"'My neighbour' no presente pede o verbo com -s."
+],
+"waylaying": [
+"The bandits are waylaying the travellers right now.",
+"Os bandidos estão emboscando os viajantes agora mesmo.",
+[
+"waylay",
+"waylays",
+"waylaid"
+],
+"'Are' e 'right now' pedem a forma com -ing."
+],
+"waylaid": [
+"Last night, thieves waylaid two tourists near the bridge.",
+"Ontem à noite, ladrões emboscaram dois turistas perto da ponte.",
+[
+"waylay",
+"waylays",
+"waylaying"
+],
+"'Last night' pede o passado."
+],
+"despoil": [
+"Soldiers should never despoil a defeated town.",
+"Soldados nunca deveriam espoliar uma cidade derrotada.",
+[
+"despoils",
+"despoiling",
+"despoiled"
+],
+"Depois de 'should', vem o verbo na forma base."
+],
+"despoils": [
+"This company despoils the forest, and nobody stops it.",
+"Esta empresa espolia a floresta, e ninguém a impede.",
+[
+"despoil",
+"despoiling",
+"despoiled"
+],
+"'This company' no presente pede o verbo com -s."
+],
+"despoiling": [
+"Illegal miners are despoiling the river right now.",
+"Garimpeiros ilegais estão espoliando o rio agora mesmo.",
+[
+"despoil",
+"despoils",
+"despoiled"
+],
+"'Are' e 'right now' pedem a forma com -ing."
+],
+"despoiled": [
+"Last century, invaders despoiled the old temple.",
+"No século passado, invasores espoliaram o antigo templo.",
+[
+"despoil",
+"despoils",
+"despoiling"
+],
+"'Last century' pede o passado."
+],
+"gesticulate": [
+"Try not to gesticulate so much during the talk.",
+"Tente não gesticular tanto durante a palestra.",
+[
+"gesticulates",
+"gesticulating",
+"gesticulated"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"gesticulates": [
+"My teacher always gesticulates when she gets excited.",
+"Minha professora sempre gesticula quando fica animada.",
+[
+"gesticulate",
+"gesticulating",
+"gesticulated"
+],
+"'My teacher' no presente pede o verbo com -s."
+],
+"gesticulating": [
+"Why is he gesticulating like that?",
+"Por que ele está gesticulando assim?",
+[
+"gesticulate",
+"gesticulates",
+"gesticulated"
+],
+"Depois de 'is he', use a forma com -ing."
+],
+"gesticulated": [
+"Yesterday, the driver gesticulated angrily at me.",
+"Ontem, o motorista gesticulou com raiva para mim.",
+[
+"gesticulate",
+"gesticulates",
+"gesticulating"
+],
+"'Yesterday' pede o passado."
+],
+"jilt": [
+"She would never jilt him before the wedding.",
+"Ela nunca daria o fora nele antes do casamento.",
+[
+"jilts",
+"jilting",
+"jilted"
+],
+"Depois de 'would', vem o verbo na forma base."
+],
+"jilts": [
+"He always jilts his girlfriends when things get serious.",
+"Ele sempre dá o fora nas namoradas quando as coisas ficam sérias.",
+[
+"jilt",
+"jilting",
+"jilted"
+],
+"'He' no presente pede o verbo com -s."
+],
+"jilting": [
+"Is she really jilting him after ten years?",
+"Ela está mesmo dando o fora nele depois de dez anos?",
+[
+"jilt",
+"jilts",
+"jilted"
+],
+"Depois de 'is she', use a forma com -ing."
+],
+"jilted": [
+"Last year, his girlfriend jilted him at the altar.",
+"No ano passado, a namorada dele deu o fora nele no altar.",
+[
+"jilt",
+"jilts",
+"jilting"
+],
+"'Last year' pede o passado."
+],
+"overdub": [
+"We need to overdub the guitar part tomorrow.",
+"Precisamos sobregravar a parte da guitarra amanhã.",
+[
+"overdubs",
+"overdubbing",
+"overdubbed"
+],
+"Depois de 'need to', vem o verbo na forma base."
+],
+"overdubs": [
+"The singer always overdubs her voice when she records.",
+"A cantora sempre sobregrava a voz quando grava.",
+[
+"overdub",
+"overdubbing",
+"overdubbed"
+],
+"'The singer' no presente pede o verbo com -s."
+],
+"overdubbing": [
+"The band is overdubbing the drums in the studio now.",
+"A banda está sobregravando a bateria no estúdio agora.",
+[
+"overdub",
+"overdubs",
+"overdubbed"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"overdubbed": [
+"Last week, they overdubbed the piano on the new song.",
+"Na semana passada, eles sobregravaram o piano na música nova.",
+[
+"overdub",
+"overdubs",
+"overdubbing"
+],
+"'Last week' pede o passado."
+],
+"prevaricate": [
+"Please don't prevaricate; just answer the question.",
+"Por favor, não tergiverse; apenas responda à pergunta.",
+[
+"prevaricates",
+"prevaricating",
+"prevaricated"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"prevaricates": [
+"He always prevaricates when he doesn't know the answer.",
+"Ele sempre tergiversa quando não sabe a resposta.",
+[
+"prevaricate",
+"prevaricating",
+"prevaricated"
+],
+"'He' no presente pede o verbo com -s."
+],
+"prevaricating": [
+"You are prevaricating again; give me a clear answer.",
+"Você está tergiversando de novo; me dê uma resposta clara.",
+[
+"prevaricate",
+"prevaricates",
+"prevaricated"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"prevaricated": [
+"Yesterday, the manager prevaricated when we asked about pay.",
+"Ontem, o gerente tergiversou quando perguntamos sobre o salário.",
+[
+"prevaricate",
+"prevaricates",
+"prevaricating"
+],
+"'Yesterday' pede o passado."
+],
+"declaim": [
+"The actor loves to declaim poems on stage.",
+"O ator adora declamar poemas no palco.",
+[
+"declaims",
+"declamation",
+"declamatory"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"declaims": [
+"My grandpa always declaims poems when we visit him.",
+"Meu avô sempre declama poemas quando o visitamos.",
+[
+"declaim",
+"declamation",
+"declamatory"
+],
+"'My grandpa' no presente pede o verbo com -s."
+],
+"declaiming": [
+"She is declaiming a long poem in front of the class.",
+"Ela está declamando um longo poema na frente da turma.",
+[
+"declaim",
+"declamation",
+"declamatory"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"declaimed": [
+"Last night, he declaimed a poem at the party.",
+"Ontem à noite, ele declamou um poema na festa.",
+[
+"declaim",
+"declaiming",
+"declamation"
+],
+"'Last night' pede o passado."
+],
+"declamation": [
+"Her declamation of the poem moved the audience.",
+"A declamação do poema dela emocionou a plateia.",
+[
+"declaim",
+"declaims",
+"declamatory"
+],
+"Depois de 'her', vem um substantivo."
+],
+"declamatory": [
+"He spoke in a very declamatory style.",
+"Ele falou num estilo muito declamatório.",
+[
+"declaim",
+"declaims",
+"declamation"
+],
+"Depois de 'very', vem um adjetivo."
+],
+"parasitise": [
+"These worms can parasitise many kinds of fish.",
+"Esses vermes podem parasitar muitos tipos de peixe.",
+[
+"parasitises",
+"parasitising",
+"parasitised"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"parasitises": [
+"This wasp parasitises caterpillars, doesn't it?",
+"Esta vespa parasita lagartas, não é?",
+[
+"parasitise",
+"parasitising",
+"parasitised"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"parasitising": [
+"The worms are parasitising the fish in this lake.",
+"Os vermes estão parasitando os peixes deste lago.",
+[
+"parasitise",
+"parasitises",
+"parasitised"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"parasitised": [
+"Last year, a fungus parasitised most of the ants here.",
+"No ano passado, um fungo parasitou a maioria das formigas daqui.",
+[
+"parasitise",
+"parasitises",
+"parasitising"
+],
+"'Last year' pede o passado."
+],
+"prefigure": [
+"These small protests may prefigure a bigger change.",
+"Esses pequenos protestos podem prefigurar uma mudança maior.",
+[
+"prefigures",
+"prefiguring",
+"prefigured"
+],
+"Depois de 'may', vem o verbo na forma base."
+],
+"prefigures": [
+"The first chapter prefigures the ending, doesn't it?",
+"O primeiro capítulo prefigura o final, não é?",
+[
+"prefigure",
+"prefiguring",
+"prefigured"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"prefiguring": [
+"The author is prefiguring the hero's death here.",
+"O autor está prefigurando a morte do herói aqui.",
+[
+"prefigure",
+"prefigures",
+"prefigured"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"prefigured": [
+"Last year, the small crisis prefigured the big one.",
+"No ano passado, a pequena crise prefigurou a grande.",
+[
+"prefigure",
+"prefigures",
+"prefiguring"
+],
+"'Last year' pede o passado."
+],
+"abase": [
+"He refused to abase himself before the boss.",
+"Ele se recusou a se humilhar diante do chefe.",
+[
+"abases",
+"abasing",
+"abased"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"abases": [
+"She never abases herself, even when she's wrong.",
+"Ela nunca se humilha, mesmo quando está errada.",
+[
+"abase",
+"abasing",
+"abased"
+],
+"'She' no presente pede o verbo com -s."
+],
+"abasing": [
+"Why are you abasing yourself in front of them?",
+"Por que você está se humilhando na frente deles?",
+[
+"abase",
+"abases",
+"abased"
+],
+"Depois de 'are you', use a forma com -ing."
+],
+"abased": [
+"Yesterday, he abased himself to get the job back.",
+"Ontem, ele se humilhou para conseguir o emprego de volta.",
+[
+"abase",
+"abases",
+"abasing"
+],
+"'Yesterday' pede o passado."
+],
+"inhere": [
+"Some danger will always inhere in climbing mountains.",
+"Algum perigo sempre vai ser inerente à escalada de montanhas.",
+[
+"inheres",
+"inherent",
+"inherently"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"inheres": [
+"Risk inheres in every investment, doesn't it?",
+"O risco é inerente a todo investimento, não é?",
+[
+"inhere",
+"inherent",
+"inherently"
+],
+"'Doesn't it?' pede um verbo no presente com -s."
+],
+"inhering": [
+"Danger kept inhering in every plan we made.",
+"O perigo continuava sendo inerente a todo plano que fazíamos.",
+[
+"inhere",
+"inheres",
+"inherently"
+],
+"Depois de 'kept', use a forma com -ing."
+],
+"inhered": [
+"Some risk has always inhered in this job.",
+"Algum risco sempre foi inerente a este trabalho.",
+[
+"inhere",
+"inheres",
+"inherent"
+],
+"Depois de 'has', vem o particípio."
+],
+"inherent": [
+"There is an inherent risk in every sport.",
+"Há um risco inerente em todo esporte.",
+[
+"inhere",
+"inheres",
+"inherently"
+],
+"Antes do substantivo 'risk', vem um adjetivo."
+],
+"inherently": [
+"Climbing mountains without ropes is inherently dangerous.",
+"Escalar montanhas sem cordas é inerentemente perigoso.",
+[
+"inherent",
+"inhere",
+"inheres"
+],
+"Antes do adjetivo 'dangerous', vem um advérbio."
+],
+"yowl": [
+"The cat will yowl if you leave it alone.",
+"O gato vai uivar se você o deixar sozinho.",
+[
+"yowls",
+"yowling",
+"yowled"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"yowls": [
+"Our cat yowls at the door when it's hungry.",
+"Nosso gato uiva na porta quando está com fome.",
+[
+"yowl",
+"yowling",
+"yowled"
+],
+"'Our cat' no presente pede o verbo com -s."
+],
+"yowling": [
+"The neighbour's dog is yowling again.",
+"O cachorro do vizinho está uivando de novo.",
+[
+"yowl",
+"yowls",
+"yowled"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"yowled": [
+"Last night, a cat yowled outside my window.",
+"Ontem à noite, um gato uivou do lado de fora da minha janela.",
+[
+"yowl",
+"yowls",
+"yowling"
+],
+"'Last night' pede o passado."
+],
+"commingle": [
+"Don't commingle your money with the company's money.",
+"Não misture seu dinheiro com o dinheiro da empresa.",
+[
+"commingles",
+"commingling",
+"commingled"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"commingles": [
+"This dish commingles sweet and sour flavours, doesn't it?",
+"Este prato mistura sabores doces e azedos, não é?",
+[
+"commingle",
+"commingling",
+"commingled"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"commingling": [
+"The chef is commingling spices from different recipes.",
+"O chef está misturando temperos de receitas diferentes.",
+[
+"commingle",
+"commingles",
+"commingled"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"commingled": [
+"Yesterday, the two crowds commingled in the square.",
+"Ontem, as duas multidões se misturaram na praça.",
+[
+"commingle",
+"commingles",
+"commingling"
+],
+"'Yesterday' pede o passado."
+],
+"efface": [
+"Time cannot efface the memory of that day.",
+"O tempo não pode apagar a lembrança daquele dia.",
+[
+"effaces",
+"effacing",
+"effaced"
+],
+"Depois de 'cannot', vem o verbo na forma base."
+],
+"effaces": [
+"The rain slowly effaces the chalk drawings, doesn't it?",
+"A chuva apaga aos poucos os desenhos de giz, não é?",
+[
+"efface",
+"effacing",
+"effaced"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"effacing": [
+"The sea is effacing our footprints in the sand.",
+"O mar está apagando nossas pegadas na areia.",
+[
+"efface",
+"effaces",
+"effaced"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"effaced": [
+"Last winter, the wind effaced the old sign's letters.",
+"No inverno passado, o vento apagou as letras da placa antiga.",
+[
+"efface",
+"effaces",
+"effacing"
+],
+"'Last winter' pede o passado."
+],
+"headbang": [
+"Fans love to headbang at rock concerts.",
+"Os fãs adoram balançar a cabeça em shows de rock.",
+[
+"headbangs",
+"headbanger",
+"headbanged"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"headbangs": [
+"My brother always headbangs when this song comes on.",
+"Meu irmão sempre balança a cabeça quando essa música toca.",
+[
+"headbang",
+"headbanger",
+"headbanging"
+],
+"'My brother' no presente pede o verbo com -s."
+],
+"headbanging": [
+"Everyone in the front row is headbanging to the music.",
+"Todos na primeira fila estão balançando a cabeça ao som da música.",
+[
+"headbang",
+"headbanger",
+"headbangs"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"headbanged": [
+"Last night, we headbanged until our necks hurt.",
+"Ontem à noite, balançamos a cabeça até o pescoço doer.",
+[
+"headbangs",
+"headbanger",
+"headbanging"
+],
+"'Last night' pede o passado."
+],
+"headbanger": [
+"My uncle is a real headbanger who loves heavy metal.",
+"Meu tio é um verdadeiro metaleiro que adora heavy metal.",
+[
+"headbang",
+"headbangs",
+"headbanged"
+],
+"Depois de 'a real', vem um substantivo."
+],
+"primp": [
+"She likes to primp before every party.",
+"Ela gosta de se arrumar com capricho antes de toda festa.",
+[
+"primps",
+"primping",
+"primped"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"primps": [
+"My sister always primps for an hour before she goes out.",
+"Minha irmã sempre se arruma com capricho por uma hora antes de sair.",
+[
+"primp",
+"primping",
+"primped"
+],
+"'My sister' no presente pede o verbo com -s."
+],
+"primping": [
+"He is primping in front of the mirror again.",
+"Ele está se arrumando com capricho na frente do espelho de novo.",
+[
+"primp",
+"primps",
+"primped"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"primped": [
+"Yesterday, she primped for hours before the wedding.",
+"Ontem, ela se arrumou por horas antes do casamento.",
+[
+"primp",
+"primps",
+"primping"
+],
+"'Yesterday' pede o passado."
+],
+"propound": [
+"The scientist wants to propound a new theory.",
+"O cientista quer propor uma nova teoria.",
+[
+"propounds",
+"propounding",
+"propounded"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"propounds": [
+"This book propounds a simple idea, doesn't it?",
+"Este livro propõe uma ideia simples, não é?",
+[
+"propound",
+"propounding",
+"propounded"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"propounding": [
+"The professor is propounding a theory nobody believes.",
+"O professor está propondo uma teoria em que ninguém acredita.",
+[
+"propound",
+"propounds",
+"propounded"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"propounded": [
+"Last year, she propounded a new plan for the school.",
+"No ano passado, ela propôs um novo plano para a escola.",
+[
+"propound",
+"propounds",
+"propounding"
+],
+"'Last year' pede o passado."
+],
+"reify": [
+"We should not reify ideas as if they were things.",
+"Não devemos reificar ideias como se fossem coisas.",
+[
+"reifies",
+"reifying",
+"reification"
+],
+"Depois de 'should not', vem o verbo na forma base."
+],
+"reifies": [
+"This theory reifies social classes, doesn't it?",
+"Esta teoria reifica as classes sociais, não é?",
+[
+"reify",
+"reifying",
+"reification"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"reifying": [
+"The author is reifying an abstract concept here.",
+"O autor está reificando um conceito abstrato aqui.",
+[
+"reify",
+"reifies",
+"reification"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"reified": [
+"Last century, thinkers reified the idea of the nation.",
+"No século passado, pensadores reificaram a ideia de nação.",
+[
+"reify",
+"reifies",
+"reification"
+],
+"'Last century' pede o passado."
+],
+"reification": [
+"The reification of ideas is a common mistake.",
+"A reificação de ideias é um erro comum.",
+[
+"reify",
+"reifies",
+"reified"
+],
+"Depois de 'the' e antes de 'of', vem um substantivo."
+],
+"stargaze": [
+"We went to the countryside to stargaze.",
+"Fomos para o campo contemplar as estrelas.",
+[
+"stargazes",
+"stargazer",
+"stargazed"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"stargazes": [
+"My dad stargazes on the roof when the sky is clear.",
+"Meu pai contempla as estrelas no telhado quando o céu está limpo.",
+[
+"stargaze",
+"stargazer",
+"stargazing"
+],
+"'My dad' no presente pede o verbo com -s."
+],
+"stargazing": [
+"They are stargazing in the garden right now.",
+"Eles estão contemplando as estrelas no jardim agora mesmo.",
+[
+"stargaze",
+"stargazes",
+"stargazed"
+],
+"'Are' e 'right now' pedem a forma com -ing."
+],
+"stargazed": [
+"Last summer, we stargazed every night at the beach.",
+"No verão passado, contemplamos as estrelas toda noite na praia.",
+[
+"stargaze",
+"stargazes",
+"stargazer"
+],
+"'Last summer' pede o passado."
+],
+"stargazer": [
+"My little sister is a keen stargazer.",
+"Minha irmãzinha é uma observadora de estrelas dedicada.",
+[
+"stargaze",
+"stargazes",
+"stargazed"
+],
+"Depois de 'a keen', vem um substantivo."
+],
+"adjudge": [
+"The court will adjudge the case next month.",
+"O tribunal vai julgar o caso no mês que vem.",
+[
+"adjudges",
+"adjudging",
+"adjudged"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"adjudges": [
+"The panel adjudges each entry fairly, doesn't it?",
+"O júri julga cada inscrição de forma justa, não é?",
+[
+"adjudge",
+"adjudging",
+"adjudged"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"adjudging": [
+"The judges are adjudging the cakes right now.",
+"Os jurados estão julgando os bolos agora mesmo.",
+[
+"adjudge",
+"adjudges",
+"adjudged"
+],
+"'Are' e 'right now' pedem a forma com -ing."
+],
+"adjudged": [
+"Last week, the court adjudged him guilty.",
+"Na semana passada, o tribunal o julgou culpado.",
+[
+"adjudge",
+"adjudges",
+"adjudging"
+],
+"'Last week' pede o passado."
+],
+"gainsay": [
+"Nobody can gainsay the facts in this report.",
+"Ninguém pode contradizer os fatos deste relatório.",
+[
+"gainsays",
+"gainsaying",
+"gainsaid"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"gainsays": [
+"She always gainsays her brother when he speaks.",
+"Ela sempre contradiz o irmão quando ele fala.",
+[
+"gainsay",
+"gainsaying",
+"gainsaid"
+],
+"'She' no presente pede o verbo com -s."
+],
+"gainsaying": [
+"Why is he gainsaying everything I say?",
+"Por que ele está contradizendo tudo o que eu digo?",
+[
+"gainsay",
+"gainsays",
+"gainsaid"
+],
+"Depois de 'is he', use a forma com -ing."
+],
+"gainsaid": [
+"Yesterday, nobody gainsaid the boss at the meeting.",
+"Ontem, ninguém contradisse o chefe na reunião.",
+[
+"gainsay",
+"gainsays",
+"gainsaying"
+],
+"'Yesterday' pede o passado."
+],
+"hearten": [
+"Good news will hearten the whole team.",
+"Boas notícias vão encorajar a equipe toda.",
+[
+"heartens",
+"heartening",
+"heartened"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"heartens": [
+"Your support always heartens me when I feel down.",
+"Seu apoio sempre me encoraja quando estou para baixo.",
+[
+"hearten",
+"heartening",
+"disheartened"
+],
+"'Your support' no presente pede o verbo com -s."
+],
+"heartening": [
+"The coach is heartening the players before the final.",
+"O técnico está encorajando os jogadores antes da final.",
+[
+"hearten",
+"heartens",
+"disheartened"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"heartened": [
+"Yesterday, her kind words heartened everyone in the room.",
+"Ontem, as palavras gentis dela encorajaram todos na sala.",
+[
+"hearten",
+"heartens",
+"heartening"
+],
+"'Yesterday' pede o passado."
+],
+"disheartened": [
+"She felt disheartened after failing the test again.",
+"Ela se sentiu desencorajada depois de reprovar na prova de novo.",
+[
+"dishearten",
+"hearten",
+"heartens"
+],
+"Depois de 'felt', vem um adjetivo de sentido negativo."
+],
+"dishearten": [
+"Don't let one bad grade dishearten you.",
+"Não deixe uma nota ruim desencorajar você.",
+[
+"disheartened",
+"heartening",
+"heartens"
+],
+"Depois de 'let ... ', vem o verbo na forma base."
+],
+"transliterate": [
+"Can you transliterate this name into our alphabet?",
+"Você pode transliterar este nome para o nosso alfabeto?",
+[
+"transliterates",
+"transliterating",
+"transliterated"
+],
+"Depois de 'can you', vem o verbo na forma base."
+],
+"transliterates": [
+"This app transliterates words automatically, doesn't it?",
+"Este aplicativo translitera palavras automaticamente, não é?",
+[
+"transliterate",
+"transliterating",
+"transliterated"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"transliterating": [
+"She is transliterating old letters for a museum.",
+"Ela está transliterando cartas antigas para um museu.",
+[
+"transliterate",
+"transliterates",
+"transliterated"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"transliterated": [
+"Last month, he transliterated the whole poem by hand.",
+"No mês passado, ele transliterou o poema inteiro à mão.",
+[
+"transliterate",
+"transliterates",
+"transliterating"
+],
+"'Last month' pede o passado."
+],
+"feminise": [
+"The designers want to feminise the shop's look.",
+"Os designers querem feminizar o visual da loja.",
+[
+"feminises",
+"feminising",
+"feminised"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"feminises": [
+"This haircut feminises her face, doesn't it?",
+"Este corte de cabelo feminiza o rosto dela, não é?",
+[
+"feminise",
+"feminising",
+"feminised"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"feminising": [
+"The company is feminising its new clothing line.",
+"A empresa está feminizando sua nova linha de roupas.",
+[
+"feminise",
+"feminises",
+"feminised"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"feminised": [
+"Last year, they feminised the uniform with softer colours.",
+"No ano passado, eles feminizaram o uniforme com cores mais suaves.",
+[
+"feminise",
+"feminises",
+"feminising"
+],
+"'Last year' pede o passado."
+],
+"tyrant": [
+"The king was a cruel tyrant.",
+"O rei era um tirano cruel.",
+[
+"tyrannical",
+"tyrannise",
+"tyrannises"
+],
+"Depois de 'a cruel', vem um substantivo."
+],
+"tyrannise": [
+"Don't let your boss tyrannise you.",
+"Não deixe seu chefe tiranizar você.",
+[
+"tyrant",
+"tyranny",
+"tyrannical"
+],
+"Depois de 'let your boss', vem o verbo na forma base."
+],
+"tyrannises": [
+"He tyrannises his little brother, doesn't he?",
+"Ele tiraniza o irmão mais novo, não é?",
+[
+"tyrannise",
+"tyranny",
+"tyrannical"
+],
+"'Doesn't he?' indica presente, com verbo terminado em -s."
+],
+"tyrannising": [
+"The older kids are tyrannising the new student.",
+"As crianças mais velhas estão tiranizando o aluno novo.",
+[
+"tyrannise",
+"tyrant",
+"tyrannical"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"tyrannised": [
+"Last century, a cruel king tyrannised this land.",
+"No século passado, um rei cruel tiranizou esta terra.",
+[
+"tyrannise",
+"tyrannises",
+"tyranny"
+],
+"'Last century' pede o passado."
+],
+"tyranny": [
+"The people fought against tyranny.",
+"O povo lutou contra a tirania.",
+[
+"tyrant",
+"tyrannical",
+"tyrannises"
+],
+"Depois de 'against', vem um substantivo abstrato."
+],
+"tyrannical": [
+"The workers complained about their tyrannical boss.",
+"Os funcionários reclamaram do chefe tirânico.",
+[
+"tyranny",
+"tyrannise",
+"tyrannises"
+],
+"Antes do substantivo 'boss', vem um adjetivo."
+],
+"interleave": [
+"You should interleave the photos with the text.",
+"Você deveria intercalar as fotos com o texto.",
+[
+"interleaves",
+"interleaving",
+"interleaved"
+],
+"Depois de 'should', vem o verbo na forma base."
+],
+"interleaves": [
+"The teacher interleaves games with lessons, doesn't she?",
+"A professora intercala jogos com as aulas, não é?",
+[
+"interleave",
+"interleaving",
+"interleaved"
+],
+"'Doesn't she?' indica presente, com verbo terminado em -s."
+],
+"interleaving": [
+"I am interleaving blank pages between the old ones.",
+"Estou intercalando páginas em branco entre as antigas.",
+[
+"interleave",
+"interleaves",
+"interleaved"
+],
+"Depois de 'am', use a forma com -ing."
+],
+"interleaved": [
+"Yesterday, she interleaved study sessions with short breaks.",
+"Ontem, ela intercalou sessões de estudo com pausas curtas.",
+[
+"interleave",
+"interleaves",
+"interleaving"
+],
+"'Yesterday' pede o passado."
+],
+"inveigle": [
+"He tried to inveigle me into buying his old car.",
+"Ele tentou me seduzir a comprar o carro velho dele.",
+[
+"inveigles",
+"inveigling",
+"inveigled"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"inveigles": [
+"She inveigles her dad into buying sweets, doesn't she?",
+"Ela seduz o pai a comprar doces, não é?",
+[
+"inveigle",
+"inveigling",
+"inveigled"
+],
+"'Doesn't she?' indica presente, com verbo terminado em -s."
+],
+"inveigling": [
+"The salesman is inveigling customers into expensive deals.",
+"O vendedor está seduzindo clientes para negócios caros.",
+[
+"inveigle",
+"inveigles",
+"inveigled"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"inveigled": [
+"Last week, she inveigled me into joining her gym.",
+"Na semana passada, ela me seduziu a entrar na academia dela.",
+[
+"inveigle",
+"inveigles",
+"inveigling"
+],
+"'Last week' pede o passado."
+],
+"macerate": [
+"You need to macerate the strawberries in sugar.",
+"Você precisa macerar os morangos no açúcar.",
+[
+"macerates",
+"macerating",
+"macerated"
+],
+"Depois de 'need to', vem o verbo na forma base."
+],
+"macerates": [
+"The chef macerates the berries before he serves them.",
+"O chef macera as frutas vermelhas antes de servi-las.",
+[
+"macerate",
+"macerating",
+"macerated"
+],
+"'The chef' no presente pede o verbo com -s."
+],
+"macerating": [
+"She is macerating the cherries in sweet wine.",
+"Ela está macerando as cerejas em vinho doce.",
+[
+"macerate",
+"macerates",
+"macerated"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"macerated": [
+"Yesterday, I macerated the peaches for the cake.",
+"Ontem, macerei os pêssegos para o bolo.",
+[
+"macerate",
+"macerates",
+"macerating"
+],
+"'Yesterday' pede o passado."
+],
+"defoliate": [
+"These insects can defoliate an entire tree in days.",
+"Esses insetos podem desfolhar uma árvore inteira em dias.",
+[
+"defoliates",
+"defoliating",
+"defoliated"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"defoliates": [
+"This caterpillar defoliates oak trees, doesn't it?",
+"Esta lagarta desfolha carvalhos, não é?",
+[
+"defoliate",
+"defoliating",
+"defoliated"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"defoliating": [
+"The strong wind is defoliating the trees in the park.",
+"O vento forte está desfolhando as árvores do parque.",
+[
+"defoliate",
+"defoliates",
+"defoliated"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"defoliated": [
+"Last autumn, the storm defoliated every tree on our street.",
+"No outono passado, a tempestade desfolhou todas as árvores da nossa rua.",
+[
+"defoliate",
+"defoliates",
+"defoliating"
+],
+"'Last autumn' pede o passado."
+],
+"lionise": [
+"The media love to lionise young sports stars.",
+"A mídia adora celebrar jovens estrelas do esporte.",
+[
+"lionises",
+"lionising",
+"lionised"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"lionises": [
+"The town lionises its football team, doesn't it?",
+"A cidade celebra seu time de futebol, não é?",
+[
+"lionise",
+"lionising",
+"lionised"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"lionising": [
+"Everyone is lionising the young hero right now.",
+"Todos estão celebrando o jovem herói agora mesmo.",
+[
+"lionise",
+"lionises",
+"lionised"
+],
+"'Is' e 'right now' pedem a forma com -ing."
+],
+"lionised": [
+"Last year, the press lionised the brave firefighter.",
+"No ano passado, a imprensa celebrou o bombeiro corajoso.",
+[
+"lionise",
+"lionises",
+"lionising"
+],
+"'Last year' pede o passado."
+],
+"suborn": [
+"He tried to suborn a witness with money.",
+"Ele tentou subornar uma testemunha com dinheiro.",
+[
+"suborns",
+"suborning",
+"suborned"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"suborns": [
+"In the film, the villain suborns a judge, doesn't he?",
+"No filme, o vilão suborna um juiz, não é?",
+[
+"suborn",
+"suborning",
+"suborned"
+],
+"'Doesn't he?' indica presente, com verbo terminado em -s."
+],
+"suborning": [
+"The police say he is suborning witnesses.",
+"A polícia diz que ele está subornando testemunhas.",
+[
+"suborn",
+"suborns",
+"suborned"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"suborned": [
+"Last year, the gang suborned two police officers.",
+"No ano passado, a gangue subornou dois policiais.",
+[
+"suborn",
+"suborns",
+"suborning"
+],
+"'Last year' pede o passado."
+],
+"deflower": [
+"Don't let the goats deflower the garden plants.",
+"Não deixe as cabras desflorarem as plantas do jardim.",
+[
+"deflowers",
+"deflowering",
+"deflowered"
+],
+"Depois de 'let the goats', vem o verbo na forma base."
+],
+"deflowers": [
+"The hail deflowers the cherry trees every spring, doesn't it?",
+"O granizo desflora as cerejeiras toda primavera, não é?",
+[
+"deflower",
+"deflowering",
+"deflowered"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"deflowering": [
+"The storm is deflowering all the rose bushes.",
+"A tempestade está desflorando todas as roseiras.",
+[
+"deflower",
+"deflowers",
+"deflowered"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"deflowered": [
+"Yesterday, the wind deflowered the young apple trees.",
+"Ontem, o vento desflorou as macieiras jovens.",
+[
+"deflower",
+"deflowers",
+"deflowering"
+],
+"'Yesterday' pede o passado."
+],
+"commodity": [
+"Coffee is an important commodity for the country.",
+"O café é uma mercadoria importante para o país.",
+[
+"commodify",
+"commodified",
+"commodifies"
+],
+"Depois de 'an important', vem um substantivo."
+],
+"commodify": [
+"Some people fear apps will commodify friendship.",
+"Algumas pessoas temem que aplicativos vão mercantilizar a amizade.",
+[
+"commodity",
+"commodification",
+"commodifies"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"commodifies": [
+"Social media commodifies our attention, doesn't it?",
+"As redes sociais mercantilizam nossa atenção, não é?",
+[
+"commodify",
+"commodity",
+"commodification"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"commodifying": [
+"The company is commodifying a local tradition.",
+"A empresa está mercantilizando uma tradição local.",
+[
+"commodify",
+"commodity",
+"commodification"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"commodified": [
+"Last year, the organisers commodified the old festival.",
+"No ano passado, os organizadores mercantilizaram o velho festival.",
+[
+"commodify",
+"commodifies",
+"commodity"
+],
+"'Last year' pede o passado."
+],
+"commodification": [
+"The commodification of water worries many people.",
+"A mercantilização da água preocupa muitas pessoas.",
+[
+"commodify",
+"commodified",
+"commodifies"
+],
+"Depois de 'the' e antes de 'of', vem um substantivo."
+],
+"crosshatch": [
+"The artist used a fine crosshatch to add shadow.",
+"O artista usou uma hachura cruzada fina para adicionar sombra.",
+[
+"crosshatches",
+"crosshatched"
+],
+"Depois de 'a fine', vem um substantivo no singular."
+],
+"crosshatches": [
+"She crosshatches the shadows in every drawing, doesn't she?",
+"Ela hachura as sombras em todo desenho, não é?",
+[
+"crosshatch",
+"crosshatching",
+"crosshatched"
+],
+"'Doesn't she?' indica presente, com verbo terminado em -s."
+],
+"crosshatching": [
+"He is crosshatching the background of his sketch.",
+"Ele está hachurando o fundo do esboço dele.",
+[
+"crosshatch",
+"crosshatches",
+"crosshatched"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"crosshatched": [
+"Yesterday, I crosshatched the dark areas of my drawing.",
+"Ontem, hachurei as áreas escuras do meu desenho.",
+[
+"crosshatch",
+"crosshatches",
+"crosshatching"
+],
+"'Yesterday' pede o passado."
+],
+"anthropomorphise": [
+"It's natural to anthropomorphise our pets.",
+"É natural antropomorfizar nossos animais de estimação.",
+[
+"anthropomorphises",
+"anthropomorphism",
+"anthropomorphic"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"anthropomorphises": [
+"My son anthropomorphises every toy he owns.",
+"Meu filho antropomorfiza todo brinquedo que tem.",
+[
+"anthropomorphise",
+"anthropomorphism",
+"anthropomorphic"
+],
+"'My son' no presente pede o verbo com -s."
+],
+"anthropomorphising": [
+"You are anthropomorphising the robot again.",
+"Você está antropomorfizando o robô de novo.",
+[
+"anthropomorphise",
+"anthropomorphism",
+"anthropomorphic"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"anthropomorphised": [
+"Last year, the cartoon anthropomorphised a family of cars.",
+"No ano passado, o desenho antropomorfizou uma família de carros.",
+[
+"anthropomorphise",
+"anthropomorphises",
+"anthropomorphism"
+],
+"'Last year' pede o passado."
+],
+"anthropomorphism": [
+"Anthropomorphism is common in children's stories.",
+"O antropomorfismo é comum em histórias infantis.",
+[
+"anthropomorphic",
+"anthropomorphise",
+"anthropomorphises"
+],
+"O sujeito da frase é um substantivo."
+],
+"anthropomorphic": [
+"The film has many anthropomorphic animals that talk.",
+"O filme tem muitos animais antropomórficos que falam.",
+[
+"anthropomorphism",
+"anthropomorphise",
+"anthropomorphises"
+],
+"Antes do substantivo 'animals', vem um adjetivo."
+],
+"mummify": [
+"Ancient priests knew how to mummify the dead.",
+"Sacerdotes antigos sabiam como mumificar os mortos.",
+[
+"mummifies",
+"mummifying",
+"mummified"
+],
+"Depois de 'how to', vem o verbo na forma base."
+],
+"mummifies": [
+"Dry sand naturally mummifies bodies, doesn't it?",
+"A areia seca mumifica corpos naturalmente, não é?",
+[
+"mummify",
+"mummifying",
+"mummified"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"mummifying": [
+"In class, we are mummifying an apple as an experiment.",
+"Na aula, estamos mumificando uma maçã como experiência.",
+[
+"mummify",
+"mummifies",
+"mummified"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"mummified": [
+"Long ago, priests mummified the bodies of kings.",
+"Há muito tempo, sacerdotes mumificaram os corpos dos reis.",
+[
+"mummify",
+"mummifies",
+"mummifying"
+],
+"'Long ago' pede o passado."
+],
+"overtax": [
+"Don't overtax your brain before the exam.",
+"Não sobrecarregue o seu cérebro antes da prova.",
+[
+"overtaxes",
+"overtaxing",
+"overtaxed"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"overtaxes": [
+"This long walk overtaxes his weak heart, doesn't it?",
+"Essa longa caminhada sobrecarrega o coração fraco dele, não é?",
+[
+"overtax",
+"overtaxing",
+"overtaxed"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"overtaxing": [
+"You are overtaxing yourself with all this extra work.",
+"Você está se sobrecarregando com todo esse trabalho extra.",
+[
+"overtax",
+"overtaxes",
+"overtaxed"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"overtaxed": [
+"Last month, the heavy rain overtaxed the city's drains.",
+"No mês passado, a chuva forte sobrecarregou os bueiros da cidade.",
+[
+"overtax",
+"overtaxes",
+"overtaxing"
+],
+"'Last month' pede o passado."
+],
+"whipsaw": [
+"Two men cut the log with a whipsaw.",
+"Dois homens cortaram o tronco com uma serra de dois cabos.",
+[
+"whipsaws",
+"whipsawing",
+"whipsawed"
+],
+"Depois de 'a', vem um substantivo no singular."
+],
+"whipsaws": [
+"He whipsaws the logs every winter, doesn't he?",
+"Ele serra os troncos todo inverno, não é?",
+[
+"whipsaw",
+"whipsawing",
+"whipsawed"
+],
+"'Doesn't he?' indica presente, com verbo terminado em -s."
+],
+"whipsawing": [
+"The two men are whipsawing a huge log.",
+"Os dois homens estão serrando um tronco enorme.",
+[
+"whipsaw",
+"whipsaws",
+"whipsawed"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"whipsawed": [
+"Yesterday, they whipsawed the old tree into planks.",
+"Ontem, eles serraram a árvore velha em tábuas.",
+[
+"whipsaw",
+"whipsaws",
+"whipsawing"
+],
+"'Yesterday' pede o passado."
+],
+"calcify": [
+"Without treatment, the tissue may calcify over time.",
+"Sem tratamento, o tecido pode calcificar com o tempo.",
+[
+"calcifies",
+"calcification",
+"calcified"
+],
+"Depois de 'may', vem o verbo na forma base."
+],
+"calcifies": [
+"Cartilage slowly calcifies as we get older.",
+"A cartilagem se calcifica lentamente à medida que envelhecemos.",
+[
+"calcify",
+"calcifying",
+"calcification"
+],
+"'Cartilage' no presente pede o verbo com -s."
+],
+"calcifying": [
+"The doctor says the old wound is calcifying.",
+"O médico diz que a ferida antiga está calcificando.",
+[
+"calcify",
+"calcifies",
+"calcification"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"calcified": [
+"The scan showed a calcified artery.",
+"O exame mostrou uma artéria calcificada.",
+[
+"calcify",
+"calcifies",
+"calcification"
+],
+"Antes do substantivo 'artery', vem um adjetivo."
+],
+"calcification": [
+"The X-ray showed some calcification in her knee.",
+"O raio X mostrou um pouco de calcificação no joelho dela.",
+[
+"calcify",
+"calcifies",
+"calcified"
+],
+"Depois de 'some', vem um substantivo."
+],
+"debark": [
+"Passengers must debark through the front door.",
+"Os passageiros devem desembarcar pela porta da frente.",
+[
+"debarks",
+"debarking",
+"debarked"
+],
+"Depois de 'must', vem o verbo na forma base."
+],
+"debarks": [
+"The captain always debarks last, doesn't he?",
+"O capitão sempre desembarca por último, não é?",
+[
+"debark",
+"debarking",
+"debarked"
+],
+"'Doesn't he?' indica presente, com verbo terminado em -s."
+],
+"debarking": [
+"The passengers kept debarking for over an hour.",
+"Os passageiros continuaram desembarcando por mais de uma hora.",
+[
+"debark",
+"debarks",
+"debarked"
+],
+"Depois de 'kept', use a forma com -ing."
+],
+"debarked": [
+"Yesterday, we debarked at a small, quiet port.",
+"Ontem, desembarcamos num porto pequeno e tranquilo.",
+[
+"debark",
+"debarks",
+"debarking"
+],
+"'Yesterday' pede o passado."
+],
+"elute": [
+"Use water to elute the dye from the column.",
+"Use água para eluir o corante da coluna.",
+[
+"elutes",
+"eluting",
+"eluted"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"elutes": [
+"This protein elutes first, doesn't it?",
+"Esta proteína elui primeiro, não é?",
+[
+"elute",
+"eluting",
+"eluted"
+],
+"'Doesn't it?' indica presente, com verbo terminado em -s."
+],
+"eluting": [
+"The dye kept eluting from the column for an hour.",
+"O corante continuou eluindo da coluna por uma hora.",
+[
+"elute",
+"elutes",
+"eluted"
+],
+"Depois de 'kept', use a forma com -ing."
+],
+"eluted": [
+"Yesterday, the student eluted the sample with alcohol.",
+"Ontem, o aluno eluiu a amostra com álcool.",
+[
+"elute",
+"elutes",
+"eluting"
+],
+"'Yesterday' pede o passado."
+],
+"overact": [
+"Try not to overact in the final scene.",
+"Tente não exagerar na atuação na cena final.",
+[
+"overacts",
+"overacting",
+"overacted"
+],
+"Depois de 'not to', vem o verbo na forma base."
+],
+"overacts": [
+"That actor always overacts, doesn't he?",
+"Aquele ator sempre exagera na atuação, não é?",
+[
+"overact",
+"overacting",
+"overacted"
+],
+"'Doesn't he?' indica presente, com verbo terminado em -s."
+],
+"overacting": [
+"You are overacting; just say the line calmly.",
+"Você está exagerando na atuação; diga a fala com calma.",
+[
+"overact",
+"overacts",
+"overacted"
+],
+"Depois de 'are', use a forma com -ing."
+],
+"overacted": [
+"Last night, the lead actor overacted in every scene.",
+"Ontem à noite, o ator principal exagerou na atuação em todas as cenas.",
+[
+"overact",
+"overacts",
+"overacting"
+],
+"'Last night' pede o passado."
+],
+"upbraid": [
+"Please don't upbraid him in front of his friends.",
+"Por favor, não o repreenda na frente dos amigos dele.",
+[
+"upbraids",
+"upbraiding",
+"upbraided"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"upbraids": [
+"Mum upbraids me whenever I come home late.",
+"A mamãe me repreende sempre que chego tarde em casa.",
+[
+"upbraid",
+"upbraiding",
+"upbraided"
+],
+"'Mum' no presente pede o verbo com -s."
+],
+"upbraiding": [
+"The coach is upbraiding the players for their mistakes.",
+"O técnico está repreendendo os jogadores pelos erros.",
+[
+"upbraid",
+"upbraids",
+"upbraided"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"upbraided": [
+"Yesterday, the teacher upbraided us for being noisy.",
+"Ontem, a professora nos repreendeu por fazer barulho.",
+[
+"upbraid",
+"upbraids",
+"upbraiding"
+],
+"'Yesterday' pede o passado."
+],
+"putrefy": [
+"Meat will putrefy quickly in this heat.",
+"A carne vai apodrecer rápido neste calor.",
+[
+"putrefies",
+"putrid",
+"putrefaction"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"putrefies": [
+"Fish putrefies fast when you leave it outside.",
+"O peixe apodrece rápido quando você o deixa do lado de fora.",
+[
+"putrefy",
+"putrid",
+"putrefaction"
+],
+"'Fish' e 'you leave' indicam presente: verbo com -s."
+],
+"putrefying": [
+"The fruit in the bin is putrefying in the sun.",
+"A fruta no lixo está apodrecendo no sol.",
+[
+"putrefy",
+"putrefies",
+"putrefaction"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"putrefied": [
+"Last week, the food we forgot putrefied in the fridge.",
+"Na semana passada, a comida que esquecemos apodreceu na geladeira.",
+[
+"putrefy",
+"putrefying",
+"putrefaction"
+],
+"'Last week' pede o passado."
+],
+"putrefaction": [
+"Putrefaction begins quickly in hot weather.",
+"A putrefação começa rápido no tempo quente.",
+[
+"putrid",
+"putrefy",
+"putrefies"
+],
+"O sujeito da frase é um substantivo."
+],
+"putrid": [
+"A putrid smell came from the old fridge.",
+"Um cheiro pútrido veio da geladeira velha.",
+[
+"putrefy",
+"putrefies",
+"putrefaction"
+],
+"Antes do substantivo 'smell', vem um adjetivo."
+],
+"ulcer": [
+"Stress gave him a stomach ulcer.",
+"O estresse causou uma úlcera no estômago dele.",
+[
+"ulcerate",
+"ulcerates",
+"ulcerated"
+],
+"Depois de 'a stomach', vem um substantivo."
+],
+"ulcerate": [
+"Without care, the wound may ulcerate.",
+"Sem cuidado, a ferida pode ulcerar.",
+[
+"ulcer",
+"ulcerates",
+"ulcerated"
+],
+"Depois de 'may', vem o verbo na forma base."
+],
+"ulcerates": [
+"This kind of wound ulcerates if you don't clean it.",
+"Esse tipo de ferida ulcera se você não a limpa.",
+[
+"ulcer",
+"ulcerate",
+"ulcerating"
+],
+"'This kind of wound' no presente pede o verbo com -s."
+],
+"ulcerating": [
+"The doctor says the cut is ulcerating badly.",
+"O médico diz que o corte está ulcerando muito.",
+[
+"ulcer",
+"ulcerate",
+"ulcerates"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"ulcerated": [
+"The nurse cleaned his ulcerated leg carefully.",
+"A enfermeira limpou com cuidado a perna ulcerada dele.",
+[
+"ulcer",
+"ulcerate",
+"ulcerates"
+],
+"Antes do substantivo 'leg', vem um adjetivo."
+],
+"importune": [
+"Please don't importune the guests for money.",
+"Por favor, não importune os convidados pedindo dinheiro.",
+[
+"importunes",
+"importunate",
+"importuning"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"importunes": [
+"He importunes his boss for a raise every week, doesn't he?",
+"Ele importuna o chefe por um aumento toda semana, não é?",
+[
+"importune",
+"importunate",
+"importuning"
+],
+"'Doesn't he?' indica presente, com verbo terminado em -s."
+],
+"importuning": [
+"The street seller is importuning tourists again.",
+"O vendedor de rua está importunando os turistas de novo.",
+[
+"importune",
+"importunes",
+"importunate"
+],
+"Depois de 'is', use a forma com -ing."
+],
+"importuned": [
+"Yesterday, a stranger importuned me for my phone number.",
+"Ontem, um estranho me importunou pedindo meu número de telefone.",
+[
+"importune",
+"importunes",
+"importunate"
+],
+"'Yesterday' pede o passado."
+],
+"importunate": [
+"The importunate salesman would not leave us alone.",
+"O vendedor importuno não nos deixava em paz.",
+[
+"importune",
+"importunes"
+],
+"Entre 'the' e o substantivo 'salesman', vem um adjetivo."
+],
+"bewail": [
+"It is useless to bewail what you cannot change.",
+"É inútil lamentar o que você não pode mudar.",
+[
+"bewails",
+"bewailing",
+"bewailed"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"bewails": [
+"These days, she often bewails her lost youth.",
+"Hoje em dia, ela lamenta com frequência a juventude perdida.",
+[
+"bewail",
+"bewailing",
+"bewailed"
+],
+"'These days' e 'she' pedem o presente com -s."
+],
+"bewailing": [
+"He is always bewailing his bad luck.",
+"Ele está sempre lamentando a sua má sorte.",
+[
+"bewail",
+"bewails",
+"bewailed"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"bewailed": [
+"Yesterday, the old man bewailed the loss of his dog.",
+"Ontem, o velho lamentou a perda do seu cachorro.",
+[
+"bewail",
+"bewails",
+"bewailing"
+],
+"'Yesterday' pede o passado."
+],
+"denude": [
+"Strong winds can denude the trees of their leaves.",
+"Ventos fortes podem desnudar as árvores de suas folhas.",
+[
+"denudes",
+"denuding",
+"denuded"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"denudes": [
+"When autumn comes, the wind denudes the trees.",
+"Quando chega o outono, o vento desnuda as árvores.",
+[
+"denude",
+"denuding",
+"denuded"
+],
+"'Comes' está no presente; com 'the wind', use -s."
+],
+"denuding": [
+"Farmers are denuding the hills of their forests.",
+"Os agricultores estão desnudando as colinas de suas florestas.",
+[
+"denude",
+"denudes",
+"denuded"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"denuded": [
+"Last winter, the storm denuded the whole garden.",
+"No inverno passado, a tempestade desnudou o jardim inteiro.",
+[
+"denude",
+"denudes",
+"denuding"
+],
+"'Last winter' pede o passado."
+],
+"freeload": [
+"He wants to freeload at our house all summer.",
+"Ele quer viver de favor na nossa casa o verão inteiro.",
+[
+"freeloader",
+"freeloads",
+"freeloaded"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"freeloads": [
+"These days, my cousin freeloads at his sister's flat.",
+"Hoje em dia, meu primo vive de favor no apartamento da irmã.",
+[
+"freeload",
+"freeloader",
+"freeloaded"
+],
+"'These days' e 'my cousin' pedem o presente com -s."
+],
+"freeloading": [
+"He is freeloading at his parents' house again.",
+"Ele está vivendo de favor na casa dos pais de novo.",
+[
+"freeload",
+"freeloads",
+"freeloader"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"freeloaded": [
+"Last year, he freeloaded at my flat for months.",
+"No ano passado, ele viveu de favor no meu apartamento por meses.",
+[
+"freeload",
+"freeloads",
+"freeloader"
+],
+"'Last year' pede o passado."
+],
+"freeloader": [
+"My roommate is a lazy freeloader who never pays.",
+"Meu colega de quarto é um aproveitador preguiçoso que nunca paga.",
+[
+"freeload",
+"freeloads",
+"freeloading"
+],
+"Depois de 'a lazy', vem um substantivo."
+],
+"horsewhip": [
+"The old rider kept a horsewhip in the barn.",
+"O velho cavaleiro guardava um chicote no celeiro.",
+[
+"horsewhips",
+"horsewhipping",
+"horsewhipped"
+],
+"Depois de 'a', vem um objeto no singular."
+],
+"horsewhips": [
+"When he gets angry, the cruel lord horsewhips his servants.",
+"Quando fica com raiva, o lorde cruel chicoteia seus criados.",
+[
+"horsewhip",
+"horsewhipping",
+"horsewhipped"
+],
+"'Gets' está no presente; com 'the lord', use -s."
+],
+"horsewhipping": [
+"The rider was horsewhipping his tired horse.",
+"O cavaleiro estava chicoteando seu cavalo cansado.",
+[
+"horsewhip",
+"horsewhips",
+"horsewhipped"
+],
+"Depois de 'was', vem a forma com -ing."
+],
+"horsewhipped": [
+"Long ago, the cruel captain horsewhipped his men.",
+"Há muito tempo, o capitão cruel chicoteou seus homens.",
+[
+"horsewhip",
+"horsewhips",
+"horsewhipping"
+],
+"'Long ago' pede o passado."
+],
+"impanel": [
+"The court will impanel a new jury tomorrow.",
+"O tribunal vai convocar um novo júri amanhã.",
+[
+"empanels",
+"empanelling",
+"empanelled"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"empanels": [
+"When a trial starts, the judge empanels a jury.",
+"Quando um julgamento começa, o juiz convoca um júri.",
+[
+"impanel",
+"empanelling",
+"empanelled"
+],
+"'Starts' está no presente; com 'the judge', use -s."
+],
+"empanelling": [
+"The court is empanelling a jury this morning.",
+"O tribunal está convocando um júri hoje de manhã.",
+[
+"impanel",
+"empanels",
+"empanelled"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"empanelled": [
+"Last week, the court empanelled twelve jurors.",
+"Na semana passada, o tribunal convocou doze jurados.",
+[
+"impanel",
+"empanels",
+"empanelling"
+],
+"'Last week' pede o passado."
+],
+"limn": [
+"The artist tried to limn her face in charcoal.",
+"O artista tentou retratar o rosto dela em carvão.",
+[
+"limns",
+"limning",
+"limned"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"limns": [
+"When she paints, she limns every detail of the sea.",
+"Quando pinta, ela retrata cada detalhe do mar.",
+[
+"limn",
+"limning",
+"limned"
+],
+"'Paints' está no presente; com 'she', use -s."
+],
+"limning": [
+"The painter is limning the hills at sunset.",
+"O pintor está retratando as colinas ao pôr do sol.",
+[
+"limn",
+"limns",
+"limned"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"limned": [
+"Last year, the writer limned village life in her novel.",
+"No ano passado, a escritora retratou a vida do vilarejo no seu romance.",
+[
+"limn",
+"limns",
+"limning"
+],
+"'Last year' pede o passado."
+],
+"manacle": [
+"The guard locked a manacle around his wrist.",
+"O guarda prendeu uma algema no pulso dele.",
+[
+"manacles",
+"manacling",
+"manacled"
+],
+"Depois de 'a', vem um substantivo no singular."
+],
+"manacles": [
+"When a prisoner arrives, the guard manacles him.",
+"Quando um prisioneiro chega, o guarda o algema.",
+[
+"manacle",
+"manacling",
+"manacled"
+],
+"'Arrives' está no presente; com 'the guard', use -s."
+],
+"manacling": [
+"The officer is manacling the thief's hands now.",
+"O policial está algemando as mãos do ladrão agora.",
+[
+"manacle",
+"manacles",
+"manacled"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"manacled": [
+"Yesterday, the police manacled the suspect.",
+"Ontem, a polícia algemou o suspeito.",
+[
+"manacle",
+"manacles",
+"manacling"
+],
+"'Yesterday' pede o passado."
+],
+"cadge": [
+"He always tries to cadge a free lunch.",
+"Ele sempre tenta filar um almoço grátis.",
+[
+"cadger",
+"cadges",
+"cadged"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"cadges": [
+"These days, my brother cadges money from everyone.",
+"Hoje em dia, meu irmão fila dinheiro de todo mundo.",
+[
+"cadge",
+"cadger",
+"cadged"
+],
+"'These days' e 'my brother' pedem o presente com -s."
+],
+"cadging": [
+"She is cadging snacks from her classmates again.",
+"Ela está filando lanches dos colegas de novo.",
+[
+"cadge",
+"cadges",
+"cadger"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"cadged": [
+"Yesterday, he cadged a ride home from his boss.",
+"Ontem, ele filou uma carona do chefe para casa.",
+[
+"cadge",
+"cadges",
+"cadger"
+],
+"'Yesterday' pede o passado."
+],
+"cadger": [
+"Nobody likes him because he is a cadger.",
+"Ninguém gosta dele porque ele é um filão.",
+[
+"cadge",
+"cadges",
+"cadging"
+],
+"Depois de 'a', vem um substantivo."
+],
+"engorge": [
+"Ticks can engorge themselves with blood in hours.",
+"Carrapatos podem inchar de sangue em poucas horas.",
+[
+"engorges",
+"engorging",
+"engorged"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"engorges": [
+"When it feeds, the tick engorges with blood.",
+"Quando se alimenta, o carrapato incha de sangue.",
+[
+"engorge",
+"engorging",
+"engorged"
+],
+"'Feeds' está no presente; com 'the tick', use -s."
+],
+"engorging": [
+"The rain is engorging the river this week.",
+"A chuva está inchando o rio esta semana.",
+[
+"engorge",
+"engorges",
+"engorged"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"engorged": [
+"Last night, the heavy rain engorged the small stream.",
+"Ontem à noite, a chuva forte inchou o pequeno córrego.",
+[
+"engorge",
+"engorges",
+"engorging"
+],
+"'Last night' pede o passado."
+],
+"laparoscope": [
+"The surgeon used a laparoscope to look inside.",
+"O cirurgião usou um laparoscópio para olhar por dentro.",
+[
+"laparoscopy",
+"laparoscopic"
+],
+"'Used a' pede o nome de um instrumento."
+],
+"laparoscopy": [
+"She had a laparoscopy at the hospital last week.",
+"Ela fez uma laparoscopia no hospital na semana passada.",
+[
+"laparoscope",
+"laparoscopic"
+],
+"'Had a' pede o nome de um procedimento."
+],
+"laparoscopic": [
+"The operation was fully laparoscopic and left tiny scars.",
+"A operação foi totalmente laparoscópica e deixou cicatrizes minúsculas.",
+[
+"laparoscope",
+"laparoscopy"
+],
+"Depois de 'fully', vem um adjetivo."
+],
+"purloin": [
+"Someone tried to purloin my lunch from the fridge.",
+"Alguém tentou furtar meu almoço da geladeira.",
+[
+"purloins",
+"purloining",
+"purloined"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"purloins": [
+"Every time he visits, he purloins my best pens.",
+"Toda vez que ele visita, ele furta minhas melhores canetas.",
+[
+"purloin",
+"purloining",
+"purloined"
+],
+"'Visits' está no presente; com 'he', use -s."
+],
+"purloining": [
+"The cat is purloining food from the table again.",
+"O gato está furtando comida da mesa de novo.",
+[
+"purloin",
+"purloins",
+"purloined"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"purloined": [
+"Last night, someone purloined my bike from the garden.",
+"Ontem à noite, alguém furtou minha bicicleta do jardim.",
+[
+"purloin",
+"purloins",
+"purloining"
+],
+"'Last night' pede o passado."
+],
+"electroplate": [
+"They plan to electroplate the old spoons with silver.",
+"Eles planejam galvanizar as colheres antigas com prata.",
+[
+"electroplates",
+"electroplating",
+"electroplated"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"electroplates": [
+"When the factory gets an order, it electroplates the parts.",
+"Quando a fábrica recebe um pedido, ela galvaniza as peças.",
+[
+"electroplate",
+"electroplating",
+"electroplated"
+],
+"'Gets' está no presente; com 'it', use -s."
+],
+"electroplating": [
+"The workers are electroplating the car parts today.",
+"Os operários estão galvanizando as peças do carro hoje.",
+[
+"electroplate",
+"electroplates",
+"electroplated"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"electroplated": [
+"Last month, my uncle electroplated an old brass key.",
+"No mês passado, meu tio galvanizou uma velha chave de latão.",
+[
+"electroplate",
+"electroplates",
+"electroplating"
+],
+"'Last month' pede o passado."
+],
+"revivify": [
+"A long holiday can revivify a tired mind.",
+"Umas longas férias podem reavivar uma mente cansada.",
+[
+"revivifies",
+"revivifying",
+"revivified"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"revivifies": [
+"Whenever I feel low, music revivifies my spirit.",
+"Sempre que me sinto pra baixo, a música reaviva meu ânimo.",
+[
+"revivify",
+"revivifying",
+"revivified"
+],
+"'Feel' está no presente; com 'music', use -s."
+],
+"revivifying": [
+"The new café is revivifying the old high street.",
+"O novo café está reavivando a velha rua principal.",
+[
+"revivify",
+"revivifies",
+"revivified"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"revivified": [
+"Last spring, the new park revivified the whole town.",
+"Na primavera passada, o novo parque reavivou a cidade inteira.",
+[
+"revivify",
+"revivifies",
+"revivifying"
+],
+"'Last spring' pede o passado."
+],
+"disestablish": [
+"Some people want to disestablish the state church.",
+"Algumas pessoas querem desvincular a igreja do Estado.",
+[
+"disestablishes",
+"disestablishing",
+"disestablished"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"disestablishes": [
+"If parliament agrees, the new law disestablishes the church.",
+"Se o parlamento concordar, a nova lei desvincula a igreja do Estado.",
+[
+"disestablish",
+"disestablishing",
+"disestablished"
+],
+"'Agrees' está no presente; com 'the law', use -s."
+],
+"disestablishing": [
+"The government is disestablishing the national church.",
+"O governo está desvinculando a igreja nacional do Estado.",
+[
+"disestablish",
+"disestablishes",
+"disestablished"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"disestablished": [
+"Many years ago, the country disestablished its church.",
+"Muitos anos atrás, o país desvinculou sua igreja do Estado.",
+[
+"disestablish",
+"disestablishes",
+"disestablishing"
+],
+"'Many years ago' pede o passado."
+],
+"cosset": [
+"Grandparents love to cosset their grandchildren.",
+"Os avós adoram mimar os netos.",
+[
+"cossets",
+"cosseting",
+"cosseted"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"cossets": [
+"Whenever I visit, my gran cossets me with cake.",
+"Sempre que eu visito, minha avó me mima com bolo.",
+[
+"cosset",
+"cosseting",
+"cosseted"
+],
+"'Visit' está no presente; com 'my gran', use -s."
+],
+"cosseting": [
+"She is cosseting her new puppy too much.",
+"Ela está mimando demais o seu novo filhote.",
+[
+"cosset",
+"cossets",
+"cosseted"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"cosseted": [
+"Last weekend, my aunt cosseted the baby all day.",
+"No fim de semana passado, minha tia mimou o bebê o dia todo.",
+[
+"cosset",
+"cossets",
+"cosseting"
+],
+"'Last weekend' pede o passado."
+],
+"inveigh": [
+"Please don't inveigh against the new rules.",
+"Por favor, não proteste contra as novas regras.",
+[
+"inveighs",
+"inveighing",
+"inveighed"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"inveighs": [
+"Whenever taxes rise, my uncle inveighs against the government.",
+"Sempre que os impostos sobem, meu tio protesta contra o governo.",
+[
+"inveigh",
+"inveighing",
+"inveighed"
+],
+"'Rise' está no presente; com 'my uncle', use -s."
+],
+"inveighing": [
+"She is always inveighing against fast food.",
+"Ela está sempre protestando contra fast food.",
+[
+"inveigh",
+"inveighs",
+"inveighed"
+],
+"Depois de 'is always', vem a forma com -ing."
+],
+"inveighed": [
+"Yesterday, the teacher inveighed against cheating in exams.",
+"Ontem, o professor protestou contra a cola nas provas.",
+[
+"inveigh",
+"inveighs",
+"inveighing"
+],
+"'Yesterday' pede o passado."
+],
+"bestride": [
+"He tried to bestride the huge horse.",
+"Ele tentou montar o cavalo enorme.",
+[
+"bestrides",
+"bestriding",
+"bestrode"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"bestrides": [
+"Before each race starts, the jockey bestrides his horse.",
+"Antes de cada corrida começar, o jóquei monta seu cavalo.",
+[
+"bestride",
+"bestriding",
+"bestrode"
+],
+"'Starts' está no presente; com 'the jockey', use -s."
+],
+"bestriding": [
+"The boy is bestriding a wooden horse in the park.",
+"O menino está montando um cavalo de madeira no parque.",
+[
+"bestride",
+"bestrides",
+"bestrode"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"bestrode": [
+"Yesterday, the knight bestrode his white horse.",
+"Ontem, o cavaleiro montou seu cavalo branco.",
+[
+"bestride",
+"bestrides",
+"bestriding"
+],
+"'Yesterday' pede o passado."
+],
+"enfeeble": [
+"A long illness can enfeeble even strong people.",
+"Uma doença longa pode enfraquecer até pessoas fortes.",
+[
+"enfeebles",
+"enfeebling",
+"enfeebled"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"enfeebles": [
+"When it lasts for weeks, the fever enfeebles him.",
+"Quando dura semanas, a febre o enfraquece.",
+[
+"enfeeble",
+"enfeebling",
+"enfeebled"
+],
+"'Lasts' está no presente; com 'the fever', use -s."
+],
+"enfeebling": [
+"The heat is enfeebling the old dog.",
+"O calor está enfraquecendo o cachorro velho.",
+[
+"enfeeble",
+"enfeebles",
+"enfeebled"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"enfeebled": [
+"Last winter, the flu enfeebled my grandfather.",
+"No inverno passado, a gripe enfraqueceu meu avô.",
+[
+"enfeeble",
+"enfeebles",
+"enfeebling"
+],
+"'Last winter' pede o passado."
+],
+"metonym": [
+"The word 'crown' is a metonym for the king.",
+"A palavra 'coroa' é um metônimo para o rei.",
+[
+"metonymy",
+"metonymic"
+],
+"Depois de 'a', vem o nome de uma palavra, não da figura."
+],
+"metonymy": [
+"Our teacher explained metonymy using simple examples.",
+"Nossa professora explicou a metonímia usando exemplos simples.",
+[
+"metonym",
+"metonymic"
+],
+"Sem artigo, vem o nome da figura de linguagem."
+],
+"metonymic": [
+"That phrase is highly metonymic.",
+"Essa expressão é altamente metonímica.",
+[
+"metonym",
+"metonymy"
+],
+"Depois de 'highly', vem um adjetivo."
+],
+"ossify": [
+"Cartilage can ossify as we get older.",
+"A cartilagem pode ossificar à medida que envelhecemos.",
+[
+"ossification",
+"ossifies",
+"ossified"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"ossifies": [
+"As a child grows, cartilage slowly ossifies.",
+"À medida que a criança cresce, a cartilagem ossifica lentamente.",
+[
+"ossify",
+"ossification",
+"ossified"
+],
+"'Grows' está no presente; com 'cartilage', use -s."
+],
+"ossifying": [
+"The bones keep ossifying as the child grows.",
+"Os ossos continuam ossificando à medida que a criança cresce.",
+[
+"ossify",
+"ossified",
+"ossification"
+],
+"Depois de 'keep', vem a forma com -ing."
+],
+"ossified": [
+"Last year, the scan showed the cartilage had ossified.",
+"No ano passado, o exame mostrou que a cartilagem tinha ossificado.",
+[
+"ossify",
+"ossifies",
+"ossification"
+],
+"Depois de 'had', vem o particípio."
+],
+"ossification": [
+"The doctor checked the ossification of his bones.",
+"O médico verificou a ossificação dos ossos dele.",
+[
+"ossify",
+"ossifies",
+"ossified"
+],
+"Depois de 'the', vem um substantivo."
+],
+"adjure": [
+"I must adjure you to tell the truth.",
+"Preciso suplicar a você que diga a verdade.",
+[
+"adjures",
+"adjuring",
+"adjured"
+],
+"Depois de 'must', vem o verbo na forma base."
+],
+"adjures": [
+"Every time we leave, mum adjures us to drive carefully.",
+"Toda vez que saímos, a mamãe nos suplica que dirijamos com cuidado.",
+[
+"adjure",
+"adjuring",
+"adjured"
+],
+"'Leave' está no presente; com 'mum', use -s."
+],
+"adjuring": [
+"The priest is adjuring them to stop fighting.",
+"O padre está suplicando que eles parem de brigar.",
+[
+"adjure",
+"adjures",
+"adjured"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"adjured": [
+"Yesterday, she adjured her son to come home.",
+"Ontem, ela suplicou ao filho que voltasse para casa.",
+[
+"adjure",
+"adjures",
+"adjuring"
+],
+"'Yesterday' pede o passado."
+],
+"barnstorm": [
+"The band plans to barnstorm across the country this summer.",
+"A banda planeja fazer turnê pelo país neste verão.",
+[
+"barnstorms",
+"barnstorming",
+"barnstormed"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"barnstorms": [
+"When summer comes, the singer barnstorms through small towns.",
+"Quando o verão chega, o cantor faz turnê pelas cidades pequenas.",
+[
+"barnstorm",
+"barnstorming",
+"barnstormed"
+],
+"'Comes' está no presente; com 'the singer', use -s."
+],
+"barnstorming": [
+"The comedian is barnstorming around the country this year.",
+"O comediante está fazendo turnê pelo país este ano.",
+[
+"barnstorm",
+"barnstorms",
+"barnstormed"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"barnstormed": [
+"Last year, the band barnstormed through twenty towns.",
+"No ano passado, a banda fez turnê por vinte cidades.",
+[
+"barnstorm",
+"barnstorms",
+"barnstorming"
+],
+"'Last year' pede o passado."
+],
+"betoken": [
+"Dark clouds may betoken a storm tonight.",
+"Nuvens escuras podem indicar uma tempestade hoje à noite.",
+[
+"betokens",
+"betokening",
+"betokened"
+],
+"Depois de 'may', vem o verbo na forma base."
+],
+"betokens": [
+"When the sky turns red, it often betokens good weather.",
+"Quando o céu fica vermelho, isso muitas vezes indica tempo bom.",
+[
+"betoken",
+"betokening",
+"betokened"
+],
+"'Turns' está no presente; com 'it', use -s."
+],
+"betokening": [
+"The birds are betokening an early spring.",
+"Os pássaros estão indicando uma primavera precoce.",
+[
+"betoken",
+"betokens",
+"betokened"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"betokened": [
+"Last night, his silence betokened deep sadness.",
+"Ontem à noite, o silêncio dele indicou uma profunda tristeza.",
+[
+"betoken",
+"betokens",
+"betokening"
+],
+"'Last night' pede o passado."
+],
+"emblazon": [
+"They want to emblazon their logo on the shirts.",
+"Eles querem estampar o logotipo nas camisetas.",
+[
+"emblazons",
+"emblazoning",
+"emblazoned"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"emblazons": [
+"Whenever she makes a bag, she emblazons her name on it.",
+"Sempre que faz uma bolsa, ela estampa o nome dela nela.",
+[
+"emblazon",
+"emblazoning",
+"emblazoned"
+],
+"'Makes' está no presente; com 'she', use -s."
+],
+"emblazoning": [
+"The shop is emblazoning stars on every cap.",
+"A loja está estampando estrelas em todos os bonés.",
+[
+"emblazon",
+"emblazons",
+"emblazoned"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"emblazoned": [
+"Last week, the team emblazoned its badge on the bus.",
+"Na semana passada, o time estampou seu escudo no ônibus.",
+[
+"emblazon",
+"emblazons",
+"emblazoning"
+],
+"'Last week' pede o passado."
+],
+"palliate": [
+"Doctors try to palliate the pain of their patients.",
+"Os médicos tentam paliar a dor dos pacientes.",
+[
+"palliative",
+"palliates",
+"palliated"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"palliates": [
+"When the pain returns, this medicine palliates it quickly.",
+"Quando a dor volta, este remédio a palia rapidamente.",
+[
+"palliate",
+"palliative",
+"palliated"
+],
+"'Returns' está no presente; com 'this medicine', use -s."
+],
+"palliating": [
+"The nurse is palliating his symptoms with gentle care.",
+"A enfermeira está paliando os sintomas dele com cuidado delicado.",
+[
+"palliate",
+"palliates",
+"palliative"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"palliated": [
+"Last night, the drug palliated her headache.",
+"Ontem à noite, o remédio paliou a dor de cabeça dela.",
+[
+"palliate",
+"palliates",
+"palliative"
+],
+"'Last night' pede o passado."
+],
+"palliative": [
+"She works in palliative care.",
+"Ela trabalha com cuidados paliativos.",
+[
+"palliate",
+"palliates",
+"palliating"
+],
+"Antes de 'care', vem um adjetivo."
+],
+"arthroscope": [
+"The surgeon used an arthroscope to look inside the knee.",
+"O cirurgião usou um artroscópio para olhar dentro do joelho.",
+[
+"arthroscopy",
+"arthroscopic"
+],
+"'Used an' pede o nome de um instrumento."
+],
+"arthroscopy": [
+"He had an arthroscopy on his knee last month.",
+"Ele fez uma artroscopia no joelho no mês passado.",
+[
+"arthroscope",
+"arthroscopic"
+],
+"'Had an' pede o nome de um procedimento."
+],
+"arthroscopic": [
+"Her knee surgery was fully arthroscopic, so she healed fast.",
+"A cirurgia no joelho dela foi totalmente artroscópica, então ela se recuperou rápido.",
+[
+"arthroscope",
+"arthroscopy"
+],
+"Depois de 'fully', vem um adjetivo."
+],
+"descry": [
+"From the hill, we could descry a ship far away.",
+"Do alto do morro, conseguíamos avistar um navio bem longe.",
+[
+"descries",
+"descrying",
+"descried"
+],
+"Depois de 'could', vem o verbo na forma base."
+],
+"descries": [
+"Whenever the sailor climbs the mast, he descries land.",
+"Sempre que o marinheiro sobe no mastro, ele avista terra.",
+[
+"descry",
+"descrying",
+"descried"
+],
+"'Climbs' está no presente; com 'he', use -s."
+],
+"descrying": [
+"The guard is descrying a rider on the road.",
+"O guarda está avistando um cavaleiro na estrada.",
+[
+"descry",
+"descries",
+"descried"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"descried": [
+"Yesterday, the hikers descried a deer in the woods.",
+"Ontem, os trilheiros avistaram um cervo na mata.",
+[
+"descry",
+"descries",
+"descrying"
+],
+"'Yesterday' pede o passado."
+],
+"disinter": [
+"The team plans to disinter the ancient bones.",
+"A equipe planeja desenterrar os ossos antigos.",
+[
+"disinters",
+"disinterring",
+"disinterred"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"disinters": [
+"Every time it rains, the dog disinters an old bone.",
+"Toda vez que chove, o cachorro desenterra um osso velho.",
+[
+"disinter",
+"disinterring",
+"disinterred"
+],
+"'Rains' está no presente; com 'the dog', use -s."
+],
+"disinterring": [
+"The archaeologists are disinterring a buried city.",
+"Os arqueólogos estão desenterrando uma cidade soterrada.",
+[
+"disinter",
+"disinters",
+"disinterred"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"disinterred": [
+"Last month, the experts disinterred a royal tomb.",
+"No mês passado, os especialistas desenterraram um túmulo real.",
+[
+"disinter",
+"disinters",
+"disinterring"
+],
+"'Last month' pede o passado."
+],
+"acculturate": [
+"New immigrants often need time to acculturate.",
+"Novos imigrantes muitas vezes precisam de tempo para se aculturar.",
+[
+"acculturates",
+"acculturating",
+"acculturated"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"acculturates": [
+"When a family moves abroad, the child acculturates quickly.",
+"Quando uma família se muda para o exterior, a criança se acultura rápido.",
+[
+"acculturate",
+"acculturating",
+"acculturated"
+],
+"'Moves' está no presente; com 'the child', use -s."
+],
+"acculturating": [
+"The school is acculturating the new students slowly.",
+"A escola está aculturando os novos alunos aos poucos.",
+[
+"acculturate",
+"acculturates",
+"acculturated"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"acculturated": [
+"Last year, the newcomers acculturated to the city fast.",
+"No ano passado, os recém-chegados se aculturaram rápido à cidade.",
+[
+"acculturate",
+"acculturates",
+"acculturating"
+],
+"'Last year' pede o passado."
+],
+"wreath": [
+"We hung a Christmas wreath on the front door.",
+"Penduramos uma guirlanda de Natal na porta da frente.",
+[
+"wreathe",
+"wreathes",
+"wreathed"
+],
+"Depois de 'a Christmas', vem um substantivo."
+],
+"wreathe": [
+"Let's wreathe the door with holly.",
+"Vamos enfeitar a porta com azevinho.",
+[
+"wreath",
+"wreathes",
+"wreathed"
+],
+"Depois de 'Let's', vem o verbo na forma base."
+],
+"wreathes": [
+"When December comes, mum wreathes the windows with pine.",
+"Quando dezembro chega, a mamãe enfeita as janelas com pinheiro.",
+[
+"wreath",
+"wreathe",
+"wreathed"
+],
+"'Comes' está no presente; com 'mum', use -s."
+],
+"wreathing": [
+"The children are wreathing the door with flowers.",
+"As crianças estão enfeitando a porta com flores.",
+[
+"wreath",
+"wreathe",
+"wreathed"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"wreathed": [
+"Last night, we wreathed the doorway with green leaves.",
+"Ontem à noite, enfeitamos a entrada com folhas verdes.",
+[
+"wreath",
+"wreathe",
+"wreathes"
+],
+"'Last night' pede o passado."
+],
+"fictionalise": [
+"The author wants to fictionalise her own childhood.",
+"A autora quer ficcionalizar a própria infância.",
+[
+"fictionalises",
+"fictionalising",
+"fictionalised"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"fictionalising": [
+"The director is fictionalising the story of a small town.",
+"O diretor está ficcionalizando a história de uma cidade pequena.",
+[
+"fictionalise",
+"fictionalises",
+"fictionalised"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"fictionalised": [
+"Last year, the writer fictionalised his time at sea.",
+"No ano passado, o escritor ficcionalizou seu tempo no mar.",
+[
+"fictionalise",
+"fictionalises",
+"fictionalising"
+],
+"'Last year' pede o passado."
+],
+"maltreat": [
+"You must never maltreat animals.",
+"Você nunca deve maltratar animais.",
+[
+"maltreatment",
+"maltreats",
+"maltreated"
+],
+"Depois de 'must never', vem o verbo na forma base."
+],
+"maltreats": [
+"If anyone maltreats a pet, call the shelter.",
+"Se alguém maltrata um animal, ligue para o abrigo.",
+[
+"maltreat",
+"maltreatment",
+"maltreated"
+],
+"Com 'anyone' no presente, o verbo leva -s."
+],
+"maltreating": [
+"The neighbour was maltreating his dog, so we called for help.",
+"O vizinho estava maltratando o cachorro, então pedimos ajuda.",
+[
+"maltreat",
+"maltreats",
+"maltreatment"
+],
+"Depois de 'was', vem a forma com -ing."
+],
+"maltreated": [
+"Last year, the farmer maltreated his horses and was fined.",
+"No ano passado, o fazendeiro maltratou seus cavalos e foi multado.",
+[
+"maltreat",
+"maltreats",
+"maltreatment"
+],
+"'Last year' pede o passado."
+],
+"maltreatment": [
+"The charity fights the maltreatment of animals.",
+"A instituição de caridade combate os maus-tratos aos animais.",
+[
+"maltreat",
+"maltreats",
+"maltreated"
+],
+"Depois de 'the', vem um substantivo."
+],
+"mislay": [
+"Try not to mislay your keys again.",
+"Tente não extraviar suas chaves de novo.",
+[
+"mislays",
+"mislaying",
+"mislaid"
+],
+"Depois de 'not to', vem o verbo na forma base."
+],
+"mislays": [
+"Every time he travels, he mislays his passport.",
+"Toda vez que viaja, ele extravia o passaporte.",
+[
+"mislay",
+"mislaying",
+"mislaid"
+],
+"'Travels' está no presente; com 'he', use -s."
+],
+"mislaying": [
+"She keeps mislaying her glasses at work.",
+"Ela continua extraviando os óculos no trabalho.",
+[
+"mislay",
+"mislays",
+"mislaid"
+],
+"Depois de 'keeps', vem a forma com -ing."
+],
+"mislaid": [
+"Yesterday, I mislaid my phone at the station.",
+"Ontem, eu extraviei meu celular na estação.",
+[
+"mislay",
+"mislays",
+"mislaying"
+],
+"'Yesterday' pede o passado."
+],
+"affright": [
+"Loud thunder can affright small children.",
+"Trovões fortes podem assustar crianças pequenas.",
+[
+"affrights",
+"affrighting",
+"affrighted"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"affrights": [
+"Whenever it storms, the thunder affrights my dog.",
+"Sempre que tem tempestade, o trovão assusta meu cachorro.",
+[
+"affright",
+"affrighting",
+"affrighted"
+],
+"'Storms' está no presente; com 'the thunder', use -s."
+],
+"affrighting": [
+"The noise is affrighting the horses in the stable.",
+"O barulho está assustando os cavalos no estábulo.",
+[
+"affright",
+"affrights",
+"affrighted"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"affrighted": [
+"Last night, a strange sound affrighted the whole family.",
+"Ontem à noite, um som estranho assustou a família inteira.",
+[
+"affright",
+"affrights",
+"affrighting"
+],
+"'Last night' pede o passado."
+],
+"chlorine": [
+"The pool smells of chlorine.",
+"A piscina tem cheiro de cloro.",
+[
+"chlorinate",
+"chlorinates",
+"chlorinated"
+],
+"Depois de 'smells of', vem um substantivo."
+],
+"chlorinate": [
+"We need to chlorinate the pool every week.",
+"Precisamos clorar a piscina toda semana.",
+[
+"chlorine",
+"chlorinates",
+"chlorinated"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"chlorinates": [
+"When summer begins, my dad chlorinates the pool.",
+"Quando o verão começa, meu pai clora a piscina.",
+[
+"chlorine",
+"chlorinate",
+"chlorinated"
+],
+"'Begins' está no presente; com 'my dad', use -s."
+],
+"chlorinating": [
+"The workers are chlorinating the city's water today.",
+"Os trabalhadores estão clorando a água da cidade hoje.",
+[
+"chlorine",
+"chlorinate",
+"chlorinated"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"chlorinated": [
+"Yesterday, the staff chlorinated the swimming pool.",
+"Ontem, a equipe clorou a piscina.",
+[
+"chlorine",
+"chlorinate",
+"chlorinates"
+],
+"'Yesterday' pede o passado."
+],
+"insect": [
+"Ants are a kind of insect.",
+"Formigas são um tipo de inseto.",
+[
+"insecticide",
+"insectivore",
+"insectivorous"
+],
+"Pense no que a formiga é, não no que ela come."
+],
+"insecticide": [
+"Spray insecticide on the plants to kill the bugs.",
+"Borrife inseticida nas plantas para matar os bichos.",
+[
+"insect",
+"insectivore",
+"insectivorous"
+],
+"Pense em algo que se borrifa para matar bichos."
+],
+"insectivore": [
+"The bat is an insectivore that eats mosquitoes.",
+"O morcego é um insetívoro que come mosquitos.",
+[
+"insect",
+"insecticide",
+"insectivorous"
+],
+"Depois de 'an', vem um substantivo: o animal que come..."
+],
+"insectivorous": [
+"Most frogs are insectivorous, so they eat flies.",
+"A maioria dos sapos é insetívora, então eles comem moscas.",
+[
+"insect",
+"insecticide",
+"insectivore"
+],
+"Depois de 'are', sem artigo, vem um adjetivo."
+],
+"steepen": [
+"They plan to steepen the ramp for the skaters.",
+"Eles planejam tornar a rampa mais íngreme para os skatistas.",
+[
+"steepens",
+"steepening",
+"steepened"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"steepens": [
+"Be careful: the road steepens after the bridge.",
+"Cuidado: a estrada se torna mais íngreme depois da ponte.",
+[
+"steepen",
+"steepening",
+"steepened"
+],
+"'Be careful' indica o presente; com 'the road', use -s."
+],
+"steepening": [
+"The builders are steepening the bank of the river.",
+"Os construtores estão tornando a margem do rio mais íngreme.",
+[
+"steepen",
+"steepens",
+"steepened"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"steepened": [
+"Last summer, the storms steepened the cliff.",
+"No verão passado, as tempestades tornaram o penhasco mais íngreme.",
+[
+"steepen",
+"steepens",
+"steepening"
+],
+"'Last summer' pede o passado."
+],
+"vivify": [
+"Bright colours can vivify a dull room.",
+"Cores vivas podem vivificar um quarto sem graça.",
+[
+"vivifies",
+"vivifying",
+"vivified"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"vivifies": [
+"Whenever she sings, her voice vivifies the whole room.",
+"Sempre que ela canta, sua voz vivifica a sala inteira.",
+[
+"vivify",
+"vivifying",
+"vivified"
+],
+"'Sings' está no presente; com 'her voice', use -s."
+],
+"vivifying": [
+"The spring sun is vivifying the fields.",
+"O sol da primavera está vivificando os campos.",
+[
+"vivify",
+"vivifies",
+"vivified"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"vivified": [
+"Yesterday, the good news vivified the tired team.",
+"Ontem, a boa notícia vivificou a equipe cansada.",
+[
+"vivify",
+"vivifies",
+"vivifying"
+],
+"'Yesterday' pede o passado."
+],
+"decarbonise": [
+"Many countries promise to decarbonise their economies.",
+"Muitos países prometem descarbonizar suas economias.",
+[
+"decarbonisation",
+"decarbonises",
+"decarbonised"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"decarbonises": [
+"If the city decarbonises its buses, the air improves.",
+"Se a cidade descarboniza seus ônibus, o ar melhora.",
+[
+"decarbonise",
+"decarbonisation",
+"decarbonised"
+],
+"'Improves' está no presente; com 'the city', use -s."
+],
+"decarbonising": [
+"The company is decarbonising its factories this year.",
+"A empresa está descarbonizando suas fábricas este ano.",
+[
+"decarbonise",
+"decarbonises",
+"decarbonisation"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"decarbonised": [
+"Last year, the town decarbonised its power supply.",
+"No ano passado, a cidade descarbonizou seu fornecimento de energia.",
+[
+"decarbonise",
+"decarbonises",
+"decarbonisation"
+],
+"'Last year' pede o passado."
+],
+"decarbonisation": [
+"The decarbonisation of transport will take decades.",
+"A descarbonização do transporte vai levar décadas.",
+[
+"decarbonise",
+"decarbonises",
+"decarbonised"
+],
+"Depois de 'The', vem um substantivo."
+],
+"individuate": [
+"Teenagers need to individuate from their parents.",
+"Adolescentes precisam se individuar dos pais.",
+[
+"individuates",
+"individuating",
+"individuated"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"individuates": [
+"As a child grows, she individuates from her mum.",
+"À medida que a criança cresce, ela se individua da mãe.",
+[
+"individuate",
+"individuating",
+"individuated"
+],
+"'Grows' está no presente; com 'she', use -s."
+],
+"individuating": [
+"The teacher is individuating each pupil's needs.",
+"A professora está individuando as necessidades de cada aluno.",
+[
+"individuate",
+"individuates",
+"individuated"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"individuated": [
+"Last year, my son finally individuated from his parents.",
+"No ano passado, meu filho finalmente se individuou dos pais.",
+[
+"individuate",
+"individuates",
+"individuating"
+],
+"'Last year' pede o passado."
+],
+"transmogrify": [
+"The magician can transmogrify a hat into a rabbit.",
+"O mágico consegue transformar um chapéu em um coelho.",
+[
+"transmogrification",
+"transmogrifies",
+"transmogrified"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"transmogrifies": [
+"Every time she paints, she transmogrifies an old chair.",
+"Toda vez que pinta, ela transforma uma cadeira velha.",
+[
+"transmogrify",
+"transmogrification",
+"transmogrified"
+],
+"'Paints' está no presente; com 'she', use -s."
+],
+"transmogrifying": [
+"The designer is transmogrifying the old barn into a home.",
+"O designer está transformando o velho celeiro em uma casa.",
+[
+"transmogrify",
+"transmogrifies",
+"transmogrification"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"transmogrified": [
+"Last summer, we transmogrified the garage into a studio.",
+"No verão passado, transformamos a garagem em um estúdio.",
+[
+"transmogrify",
+"transmogrifies",
+"transmogrification"
+],
+"'Last summer' pede o passado."
+],
+"transmogrification": [
+"The transmogrification of the old shop amazed everyone.",
+"A transformação da loja velha impressionou todo mundo.",
+[
+"transmogrify",
+"transmogrifies",
+"transmogrified"
+],
+"Depois de 'The', vem um substantivo."
+],
+"expostulate": [
+"I had to expostulate with him about the noise.",
+"Eu tive que protestar com ele sobre o barulho.",
+[
+"expostulates",
+"expostulating",
+"expostulated"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"expostulates": [
+"Whenever we are late, the teacher expostulates with us.",
+"Sempre que nos atrasamos, a professora protesta conosco.",
+[
+"expostulate",
+"expostulating",
+"expostulated"
+],
+"'Are' está no presente; com 'the teacher', use -s."
+],
+"expostulating": [
+"She is expostulating with the waiter about the bill.",
+"Ela está protestando com o garçom sobre a conta.",
+[
+"expostulate",
+"expostulates",
+"expostulated"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"expostulated": [
+"Yesterday, my dad expostulated with the noisy neighbours.",
+"Ontem, meu pai protestou com os vizinhos barulhentos.",
+[
+"expostulate",
+"expostulates",
+"expostulating"
+],
+"'Yesterday' pede o passado."
+],
+"particular": [
+"Is there a particular book you want?",
+"Tem algum livro específico que você quer?",
+[
+"particularly",
+"particularity",
+"particularise"
+],
+"Entre 'a' e 'book', vem um adjetivo."
+],
+"particularise": [
+"Please try to particularise each item on the list.",
+"Por favor, tente particularizar cada item da lista.",
+[
+"particular",
+"particularly",
+"particularity"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"particularises": [
+"Whenever she writes a report, she particularises every cost.",
+"Sempre que escreve um relatório, ela particulariza cada custo.",
+[
+"particularise",
+"particularly",
+"particularity"
+],
+"'Writes' está no presente; com 'she', use -s."
+],
+"particularising": [
+"The lawyer is particularising each claim in the case.",
+"O advogado está particularizando cada reivindicação do caso.",
+[
+"particular",
+"particularly",
+"particularity"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"particularised": [
+"Last week, the manager particularised every expense in the report.",
+"Na semana passada, o gerente particularizou cada despesa no relatório.",
+[
+"particular",
+"particularly",
+"particularity"
+],
+"'Last week' pede o passado."
+],
+"particularity": [
+"The particularity of this cheese is its strong smell.",
+"A particularidade deste queijo é o seu cheiro forte.",
+[
+"particular",
+"particularly",
+"particularise"
+],
+"Depois de 'The', vem um substantivo."
+],
+"concretise": [
+"We need to concretise our plans for the trip.",
+"Precisamos concretizar nossos planos para a viagem.",
+[
+"concretises",
+"concretising",
+"concretised"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"concretises": [
+"Whenever she has an idea, she concretises it in a drawing.",
+"Sempre que tem uma ideia, ela a concretiza num desenho.",
+[
+"concretise",
+"concretising",
+"concretised"
+],
+"'Has' está no presente; com 'she', use -s."
+],
+"concretising": [
+"The team is concretising the project this month.",
+"A equipe está concretizando o projeto este mês.",
+[
+"concretise",
+"concretises",
+"concretised"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"concretised": [
+"Last year, they concretised their dream of opening a café.",
+"No ano passado, eles concretizaram o sonho de abrir um café.",
+[
+"concretise",
+"concretises",
+"concretising"
+],
+"'Last year' pede o passado."
+],
+"controvert": [
+"No one could controvert her strong argument.",
+"Ninguém conseguiu contestar o argumento forte dela.",
+[
+"controverts",
+"controverting",
+"controverted"
+],
+"Depois de 'could', vem o verbo na forma base."
+],
+"controverts": [
+"Whenever I speak, my brother controverts everything I say.",
+"Sempre que eu falo, meu irmão contesta tudo que eu digo.",
+[
+"controvert",
+"controverting",
+"controverted"
+],
+"'Speak' está no presente; com 'my brother', use -s."
+],
+"controverting": [
+"The lawyer is controverting the witness's story.",
+"O advogado está contestando a história da testemunha.",
+[
+"controvert",
+"controverts",
+"controverted"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"controverted": [
+"Yesterday, the scientist controverted the old theory.",
+"Ontem, o cientista contestou a velha teoria.",
+[
+"controvert",
+"controverts",
+"controverting"
+],
+"'Yesterday' pede o passado."
+],
+"subtend": [
+"Two lines can subtend an angle at the centre.",
+"Duas linhas podem subtender um ângulo no centro.",
+[
+"subtends",
+"subtending",
+"subtended"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"subtends": [
+"Look: this arc subtends an angle of sixty degrees.",
+"Veja: este arco subtende um ângulo de sessenta graus.",
+[
+"subtend",
+"subtending",
+"subtended"
+],
+"'Look' indica o presente; com 'this arc', use -s."
+],
+"subtending": [
+"Each side is subtending an angle at the centre.",
+"Cada lado está subtendendo um ângulo no centro.",
+[
+"subtend",
+"subtends",
+"subtended"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"subtended": [
+"Before we moved the point, the arc subtended a right angle.",
+"Antes de movermos o ponto, o arco subtendeu um ângulo reto.",
+[
+"subtend",
+"subtends",
+"subtending"
+],
+"'Moved' está no passado; use o passado."
+],
+"traduce": [
+"It is wrong to traduce people behind their backs.",
+"É errado difamar as pessoas pelas costas.",
+[
+"traduces",
+"traducing",
+"traduced"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"traduces": [
+"Whenever he loses, he traduces his rivals online.",
+"Sempre que perde, ele difama os rivais na internet.",
+[
+"traduce",
+"traducing",
+"traduced"
+],
+"'Loses' está no presente; com 'he', use -s."
+],
+"traducing": [
+"The newspaper is traducing an innocent man.",
+"O jornal está difamando um homem inocente.",
+[
+"traduce",
+"traduces",
+"traduced"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"traduced": [
+"Last year, a rival traduced the singer in an interview.",
+"No ano passado, um rival difamou o cantor numa entrevista.",
+[
+"traduce",
+"traduces",
+"traducing"
+],
+"'Last year' pede o passado."
+],
+"germ": [
+"A single germ can make you sick.",
+"Um único germe pode deixar você doente.",
+[
+"germicide",
+"germicidal"
+],
+"Pense no que causa doença, não no que a combate."
+],
+"germicide": [
+"This spray is a strong germicide for the kitchen.",
+"Este spray é um germicida forte para a cozinha.",
+[
+"germ",
+"germicidal"
+],
+"Depois de 'a strong', vem um substantivo: um produto de limpeza."
+],
+"germicidal": [
+"This new soap is highly germicidal.",
+"Este sabonete novo é altamente germicida.",
+[
+"germ",
+"germicide"
+],
+"Depois de 'highly', vem um adjetivo."
+],
+"idea": [
+"That's a great idea!",
+"Que ideia ótima!",
+[
+"ideate",
+"ideates",
+"ideated"
+],
+"Depois de 'a great', vem um substantivo."
+],
+"ideate": [
+"Let's ideate some new names for the shop.",
+"Vamos idear alguns nomes novos para a loja.",
+[
+"idea",
+"ideates",
+"ideation"
+],
+"Depois de 'Let's', vem o verbo na forma base."
+],
+"ideates": [
+"Whenever she gets stuck, she ideates with her team.",
+"Sempre que trava, ela ideia com a equipe.",
+[
+"idea",
+"ideate",
+"ideation"
+],
+"'Gets' está no presente; com 'she', use -s."
+],
+"ideating": [
+"The team is ideating new games for children.",
+"A equipe está ideando novos jogos para crianças.",
+[
+"idea",
+"ideate",
+"ideation"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"ideated": [
+"Last week, we ideated a plan for the party.",
+"Na semana passada, nós ideamos um plano para a festa.",
+[
+"idea",
+"ideate",
+"ideation"
+],
+"'Last week' pede o passado."
+],
+"ideation": [
+"The first stage of design is ideation.",
+"A primeira etapa do design é a ideação.",
+[
+"idea",
+"ideate",
+"ideates"
+],
+"Sem artigo, cabe um substantivo abstrato (o processo)."
+],
+"malinger": [
+"Don't malinger just to skip school.",
+"Não finja doença só para faltar à escola.",
+[
+"malingerer",
+"malingers",
+"malingered"
+],
+"Depois de 'Don't', vem o verbo na forma base."
+],
+"malingers": [
+"Every time there's a test, he malingers at home.",
+"Toda vez que tem prova, ele finge doença em casa.",
+[
+"malinger",
+"malingerer",
+"malingered"
+],
+"'There's' está no presente; com 'he', use -s."
+],
+"malingering": [
+"The boss thinks he is malingering again.",
+"O chefe acha que ele está fingindo doença de novo.",
+[
+"malinger",
+"malingers",
+"malingerer"
+],
+"Depois de 'is', sem artigo, vem a forma com -ing."
+],
+"malingered": [
+"Yesterday, he malingered to avoid the long meeting.",
+"Ontem, ele fingiu doença para evitar a reunião longa.",
+[
+"malinger",
+"malingers",
+"malingerer"
+],
+"'Yesterday' pede o passado."
+],
+"malingerer": [
+"The nurse knew he was a malingerer.",
+"A enfermeira sabia que ele era um simulador.",
+[
+"malinger",
+"malingers",
+"malingering"
+],
+"Depois de 'a', vem um substantivo."
+],
+"rhapsody": [
+"The orchestra played a beautiful rhapsody.",
+"A orquestra tocou uma bela rapsódia.",
+[
+"rhapsodise",
+"rhapsodic",
+"rhapsodised"
+],
+"Depois de 'a beautiful', vem um substantivo."
+],
+"rhapsodise": [
+"Critics love to rhapsodise about her new album.",
+"Os críticos adoram exaltar o novo álbum dela.",
+[
+"rhapsody",
+"rhapsodic",
+"rhapsodises"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"rhapsodises": [
+"Whenever he eats pizza, he rhapsodises about it.",
+"Sempre que come pizza, ele a exalta.",
+[
+"rhapsodise",
+"rhapsody",
+"rhapsodic"
+],
+"'Eats' está no presente; com 'he', use -s."
+],
+"rhapsodising": [
+"She is rhapsodising about the beach again.",
+"Ela está exaltando a praia de novo.",
+[
+"rhapsody",
+"rhapsodise",
+"rhapsodises"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"rhapsodised": [
+"Last night, he rhapsodised about his trip.",
+"Ontem à noite, ele exaltou a viagem dele.",
+[
+"rhapsody",
+"rhapsodise",
+"rhapsodic"
+],
+"'Last night' pede o passado."
+],
+"rhapsodic": [
+"The fans were very rhapsodic after the concert.",
+"Os fãs ficaram muito extasiados depois do show.",
+[
+"rhapsody",
+"rhapsodise",
+"rhapsodises"
+],
+"Depois de 'very', vem um adjetivo."
+],
+"temporise": [
+"The manager tried to temporise until help arrived.",
+"O gerente tentou contemporizar até a ajuda chegar.",
+[
+"temporises",
+"temporising",
+"temporised"
+],
+"Depois de 'to', vem o verbo na forma base."
+],
+"temporises": [
+"Whenever he faces a hard choice, he temporises.",
+"Sempre que enfrenta uma escolha difícil, ele contemporiza.",
+[
+"temporise",
+"temporising",
+"temporised"
+],
+"'Faces' está no presente; com 'he', use -s."
+],
+"temporising": [
+"Stop temporising and give me an answer.",
+"Pare de ficar contemporizando e me dê uma resposta.",
+[
+"temporise",
+"temporises",
+"temporised"
+],
+"Depois de 'Stop', vem a forma com -ing."
+],
+"temporised": [
+"Yesterday, the minister temporised instead of deciding.",
+"Ontem, o ministro contemporizou em vez de decidir.",
+[
+"temporise",
+"temporises",
+"temporising"
+],
+"'Yesterday' pede o passado."
+],
+"remould": [
+"We need to remould the clay before it dries.",
+"Precisamos remodelar a argila antes que ela seque.",
+[
+"remoulds",
+"remoulding",
+"remoulded"
+],
+"Depois de 'need to', vem o verbo na forma base."
+],
+"remoulds": [
+"Every morning now, she remoulds the clay by hand.",
+"Agora, toda manhã, ela remodela a argila à mão.",
+[
+"remould",
+"remoulding",
+"remoulded"
+],
+"'She' + 'now' pede o presente com -s."
+],
+"remoulding": [
+"He is remoulding the old vase right now.",
+"Ele está remodelando o vaso antigo agora.",
+[
+"remould",
+"remoulds",
+"remoulded"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"remoulded": [
+"Yesterday she remoulded the clay into a bowl.",
+"Ontem ela remodelou a argila em uma tigela.",
+[
+"remould",
+"remoulds",
+"remoulding"
+],
+"'Yesterday' pede o passado."
+],
+"poleaxe": [
+"The museum shows an old poleaxe from a castle.",
+"O museu mostra um antigo machado de guerra de um castelo.",
+[
+"poleaxes",
+"poleaxing",
+"poleaxed"
+],
+"Depois de 'an old', vem um substantivo no singular."
+],
+"poleaxes": [
+"Even today, a sad song poleaxes him every time.",
+"Até hoje, uma música triste o atordoa toda vez.",
+[
+"poleaxe",
+"poleaxing",
+"poleaxed"
+],
+"'Even today' e 'a sad song' pedem o presente com -s."
+],
+"poleaxing": [
+"The heat is poleaxing everyone at the bus stop.",
+"O calor está atordoando todos no ponto de ônibus.",
+[
+"poleaxe",
+"poleaxes",
+"poleaxed"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"poleaxed": [
+"Yesterday the boxer poleaxed his rival with one punch.",
+"Ontem o boxeador derrubou o rival com um soco.",
+[
+"poleaxe",
+"poleaxes",
+"poleaxing"
+],
+"'Yesterday' pede o passado."
+],
+"predecease": [
+"Parents usually expect to predecease their children.",
+"Os pais geralmente esperam morrer antes de seus filhos.",
+[
+"predeceases",
+"predeceasing",
+"predeceased"
+],
+"Depois de 'expect to', vem o verbo na forma base."
+],
+"predeceases": [
+"If he predeceases his wife, she gets the house.",
+"Se ele morrer antes de sua esposa, ela fica com a casa.",
+[
+"predecease",
+"predeceasing",
+"predeceased"
+],
+"'If he' com 'gets' pede o presente com -s."
+],
+"predeceasing": [
+"She was afraid of predeceasing her young children.",
+"Ela tinha medo de morrer antes de seus filhos pequenos.",
+[
+"predecease",
+"predeceases",
+"predeceased"
+],
+"Depois de 'of', o verbo vem com -ing."
+],
+"predeceased": [
+"Her grandfather predeceased his wife in 2010.",
+"O avô dela morreu antes de sua esposa em 2010.",
+[
+"predecease",
+"predeceases",
+"predeceasing"
+],
+"'In 2010' pede o passado."
+],
+"expectorate": [
+"The doctor told him to expectorate into the cup.",
+"O médico disse para ele expectorar no copo.",
+[
+"expectorates",
+"expectorating",
+"expectorant"
+],
+"Depois de 'told him to', vem o verbo na forma base."
+],
+"expectorates": [
+"He coughs and expectorates every morning now.",
+"Ele tosse e expectora toda manhã agora.",
+[
+"expectorate",
+"expectorating",
+"expectorated"
+],
+"Como 'coughs', o verbo também leva -s."
+],
+"expectorating": [
+"The patient is expectorating a lot today.",
+"O paciente está expectorando muito hoje.",
+[
+"expectorate",
+"expectorates",
+"expectorant"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"expectorated": [
+"Last night she expectorated a lot of mucus.",
+"Ontem à noite ela expectorou muito muco.",
+[
+"expectorate",
+"expectorates",
+"expectorating"
+],
+"'Last night' pede o passado."
+],
+"expectorant": [
+"The pharmacist sold me a cough expectorant.",
+"O farmacêutico me vendeu um expectorante para tosse.",
+[
+"expectorate",
+"expectorates",
+"expectorating"
+],
+"Depois de 'a cough', vem um substantivo."
+],
+"vitrify": [
+"High heat can vitrify sand into glass.",
+"O calor intenso pode vitrificar a areia em vidro.",
+[
+"vitrifies",
+"vitrifying",
+"vitrified"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"vitrifies": [
+"This oven vitrifies clay and costs very little.",
+"Este forno vitrifica argila e custa muito pouco.",
+[
+"vitrify",
+"vitrifying",
+"vitrified"
+],
+"Como 'costs', o verbo também leva -s."
+],
+"vitrifying": [
+"The factory is vitrifying the waste right now.",
+"A fábrica está vitrificando o lixo agora.",
+[
+"vitrify",
+"vitrifies",
+"vitrified"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"vitrified": [
+"Last week they vitrified the old tiles in the kiln.",
+"Na semana passada, eles vitrificaram os azulejos velhos no forno.",
+[
+"vitrify",
+"vitrifies",
+"vitrifying"
+],
+"'Last week' pede o passado."
+],
+"beatify": [
+"The church plans to beatify the old nun.",
+"A igreja planeja beatificar a velha freira.",
+[
+"beatifies",
+"beatifying",
+"beatification"
+],
+"Depois de 'plans to', vem o verbo na forma base."
+],
+"beatifies": [
+"When the church beatifies someone, people celebrate.",
+"Quando a igreja beatifica alguém, as pessoas comemoram.",
+[
+"beatify",
+"beatifying",
+"beatified"
+],
+"'The church' com 'celebrate' pede o presente com -s."
+],
+"beatifying": [
+"The church is beatifying two priests this year.",
+"A igreja está beatificando dois padres este ano.",
+[
+"beatify",
+"beatifies",
+"beatification"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"beatified": [
+"Last year the church beatified a local nurse.",
+"No ano passado, a igreja beatificou uma enfermeira local.",
+[
+"beatify",
+"beatifies",
+"beatifying"
+],
+"'Last year' pede o passado."
+],
+"beatification": [
+"Thousands of people came to the beatification.",
+"Milhares de pessoas vieram à beatificação.",
+[
+"beatify",
+"beatifies",
+"beatified"
+],
+"Depois de 'the', vem um substantivo."
+],
+"factor": [
+"Price is an important factor.",
+"O preço é um fator importante.",
+[
+"factorise",
+"factorises",
+"factorised"
+],
+"Depois de 'an important', vem um substantivo."
+],
+"factorise": [
+"Can you factorise this number for me?",
+"Você pode fatorar este número para mim?",
+[
+"factorises",
+"factorising",
+"factorised"
+],
+"Depois de 'Can you', vem o verbo na forma base."
+],
+"factorises": [
+"She loves maths and factorises numbers for fun.",
+"Ela adora matemática e fatora números por diversão.",
+[
+"factorise",
+"factorising",
+"factorised"
+],
+"Como 'loves', o verbo também leva -s."
+],
+"factorising": [
+"The students are factorising numbers in class now.",
+"Os alunos estão fatorando números na aula agora.",
+[
+"factor",
+"factorise",
+"factorises"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"factorised": [
+"Yesterday we factorised twenty numbers in class.",
+"Ontem nós fatoramos vinte números na aula.",
+[
+"factor",
+"factorise",
+"factorises"
+],
+"'Yesterday' pede o passado."
+],
+"domineer": [
+"Older children shouldn't domineer over the little ones.",
+"As crianças mais velhas não deveriam dominar as menores.",
+[
+"domineers",
+"domineering",
+"domineered"
+],
+"Depois de 'shouldn't', vem o verbo na forma base."
+],
+"domineers": [
+"He shouts and domineers over everyone at work.",
+"Ele grita e domina todos no trabalho.",
+[
+"domineer",
+"domineering",
+"domineered"
+],
+"Como 'shouts', o verbo também leva -s."
+],
+"domineering": [
+"She is domineering over her little brother again.",
+"Ela está dominando o irmão mais novo de novo.",
+[
+"domineer",
+"domineers",
+"domineered"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"domineered": [
+"Last year he domineered over the whole team.",
+"No ano passado, ele dominou a equipe inteira.",
+[
+"domineer",
+"domineers",
+"domineering"
+],
+"'Last year' pede o passado."
+],
+"encash": [
+"I need to encash this cheque today.",
+"Preciso descontar este cheque hoje.",
+[
+"encashes",
+"encashing",
+"encashment"
+],
+"Depois de 'need to', vem o verbo na forma base."
+],
+"encashes": [
+"My dad goes to the bank and encashes his cheque.",
+"Meu pai vai ao banco e desconta o cheque.",
+[
+"encash",
+"encashing",
+"encashed"
+],
+"Como 'goes', o verbo também leva -s."
+],
+"encashing": [
+"She is encashing a cheque at the bank now.",
+"Ela está descontando um cheque no banco agora.",
+[
+"encash",
+"encashes",
+"encashment"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"encashed": [
+"Yesterday I encashed a cheque for fifty dollars.",
+"Ontem eu descontei um cheque de cinquenta dólares.",
+[
+"encash",
+"encashes",
+"encashing"
+],
+"'Yesterday' pede o passado."
+],
+"encashment": [
+"The encashment of the bonds takes three days.",
+"O resgate dos títulos leva três dias.",
+[
+"encash",
+"encashes",
+"encashed"
+],
+"Depois de 'The' e antes de 'of', vem um substantivo."
+],
+"adumbrate": [
+"The report tries to adumbrate the new plan.",
+"O relatório tenta esboçar o novo plano.",
+[
+"adumbrates",
+"adumbrating",
+"adumbrated"
+],
+"Depois de 'tries to', vem o verbo na forma base."
+],
+"adumbrates": [
+"The first chapter adumbrates the plot and ends with a question.",
+"O primeiro capítulo esboça a trama e termina com uma pergunta.",
+[
+"adumbrate",
+"adumbrating",
+"adumbrated"
+],
+"Como 'ends', o verbo também leva -s."
+],
+"adumbrating": [
+"The manager is adumbrating her ideas on the board.",
+"A gerente está esboçando suas ideias no quadro.",
+[
+"adumbrate",
+"adumbrates",
+"adumbrated"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"adumbrated": [
+"Last week the director adumbrated a new budget.",
+"Na semana passada, o diretor esboçou um novo orçamento.",
+[
+"adumbrate",
+"adumbrates",
+"adumbrating"
+],
+"'Last week' pede o passado."
+],
+"confute": [
+"It is hard to confute his strong argument.",
+"É difícil refutar o argumento forte dele.",
+[
+"confutes",
+"confuting",
+"confuted"
+],
+"Depois de 'hard to', vem o verbo na forma base."
+],
+"confutes": [
+"She listens to the claim and confutes it at once.",
+"Ela ouve a afirmação e a refuta na hora.",
+[
+"confute",
+"confuting",
+"confuted"
+],
+"Como 'listens', o verbo também leva -s."
+],
+"confuting": [
+"The lawyer is confuting every point right now.",
+"O advogado está refutando cada ponto agora.",
+[
+"confute",
+"confutes",
+"confuted"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"confuted": [
+"Yesterday the scientist confuted the old theory.",
+"Ontem o cientista refutou a teoria antiga.",
+[
+"confute",
+"confutes",
+"confuting"
+],
+"'Yesterday' pede o passado."
+],
+"disunite": [
+"Arguments about money can disunite a family.",
+"Brigas por dinheiro podem desunir uma família.",
+[
+"disunites",
+"disuniting",
+"disunity"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"disunites": [
+"Gossip always hurts and disunites the team.",
+"A fofoca sempre machuca e desune a equipe.",
+[
+"disunite",
+"disuniting",
+"disunited"
+],
+"Como 'hurts', o verbo também leva -s."
+],
+"disuniting": [
+"This silly fight is disuniting our group.",
+"Essa briga boba está desunindo nosso grupo.",
+[
+"disunite",
+"disunites",
+"disunity"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"disunited": [
+"Last year the argument disunited the two brothers.",
+"No ano passado, a discussão desuniu os dois irmãos.",
+[
+"disunite",
+"disunites",
+"disuniting"
+],
+"'Last year' pede o passado."
+],
+"disunity": [
+"There is a lot of disunity in the team.",
+"Há muita desunião na equipe.",
+[
+"disunite",
+"disunites",
+"disunited"
+],
+"Depois de 'a lot of', vem um substantivo."
+],
+"disarrange": [
+"Please don't disarrange the books on my shelf.",
+"Por favor, não desarrume os livros da minha estante.",
+[
+"disarranges",
+"disarranging",
+"disarranged"
+],
+"Depois de 'don't', vem o verbo na forma base."
+],
+"disarranges": [
+"My cat jumps on the bed and disarranges the sheets.",
+"Meu gato pula na cama e desarruma os lençóis.",
+[
+"disarrange",
+"disarranging",
+"disarranged"
+],
+"Como 'jumps', o verbo também leva -s."
+],
+"disarranging": [
+"The wind is disarranging my hair right now.",
+"O vento está desarrumando meu cabelo agora.",
+[
+"disarrange",
+"disarranges",
+"disarranged"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"disarranged": [
+"Yesterday the kids disarranged the whole living room.",
+"Ontem as crianças desarrumaram a sala inteira.",
+[
+"disarrange",
+"disarranges",
+"disarranging"
+],
+"'Yesterday' pede o passado."
+],
+"afforest": [
+"The town wants to afforest the empty hills.",
+"A cidade quer florestar as colinas vazias.",
+[
+"afforests",
+"afforesting",
+"afforestation"
+],
+"Depois de 'wants to', vem o verbo na forma base."
+],
+"afforests": [
+"The group buys land and afforests it with oaks.",
+"O grupo compra terras e as floresta com carvalhos.",
+[
+"afforest",
+"afforesting",
+"afforested"
+],
+"Como 'buys', o verbo também leva -s."
+],
+"afforesting": [
+"Volunteers are afforesting the old farm this month.",
+"Voluntários estão florestando a antiga fazenda este mês.",
+[
+"afforest",
+"afforests",
+"afforestation"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"afforested": [
+"Last year they afforested a large area near the river.",
+"No ano passado, eles florestaram uma grande área perto do rio.",
+[
+"afforest",
+"afforests",
+"afforesting"
+],
+"'Last year' pede o passado."
+],
+"afforestation": [
+"Afforestation helps to protect the soil.",
+"O florestamento ajuda a proteger o solo.",
+[
+"afforest",
+"afforests",
+"afforested"
+],
+"O sujeito da frase precisa ser um substantivo."
+],
+"anaesthesia": [
+"The surgery was done under general anaesthesia.",
+"A cirurgia foi feita sob anestesia geral.",
+[
+"anaesthetise",
+"anaesthetises",
+"anaesthetised"
+],
+"Depois de 'under general', vem um substantivo."
+],
+"anaesthetise": [
+"The vet will anaesthetise the dog before the surgery.",
+"O veterinário vai anestesiar o cachorro antes da cirurgia.",
+[
+"anaesthesia",
+"anaesthetises",
+"anaesthetic"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"anaesthetises": [
+"The nurse checks the patient and anaesthetises her.",
+"A enfermeira examina a paciente e a anestesia.",
+[
+"anaesthesia",
+"anaesthetise",
+"anaesthetised"
+],
+"Como 'checks', o verbo também leva -s."
+],
+"anaesthetising": [
+"The doctor is anaesthetising the patient now.",
+"O médico está anestesiando o paciente agora.",
+[
+"anaesthesia",
+"anaesthetise",
+"anaesthetises"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"anaesthetised": [
+"Yesterday the vet anaesthetised our cat.",
+"Ontem o veterinário anestesiou nosso gato.",
+[
+"anaesthesia",
+"anaesthetise",
+"anaesthetises"
+],
+"'Yesterday' pede o passado."
+],
+"anaesthetic": [
+"The dentist gave me a local anaesthetic.",
+"O dentista me deu um anestésico local.",
+[
+"anaesthetise",
+"anaesthetises",
+"anaesthetised"
+],
+"Depois de 'a local', vem um substantivo."
+],
+"carburise": [
+"The workers need to carburise the steel first.",
+"Os trabalhadores precisam carburar o aço primeiro.",
+[
+"carburises",
+"carburising",
+"carburised"
+],
+"Depois de 'need to', vem o verbo na forma base."
+],
+"carburises": [
+"This machine heats the iron and carburises it.",
+"Esta máquina aquece o ferro e o carbura.",
+[
+"carburise",
+"carburising",
+"carburised"
+],
+"Como 'heats', o verbo também leva -s."
+],
+"carburising": [
+"The factory is carburising the gears today.",
+"A fábrica está carburando as engrenagens hoje.",
+[
+"carburise",
+"carburises",
+"carburised"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"carburised": [
+"Last month they carburised all the old parts.",
+"No mês passado, eles carburaram todas as peças velhas.",
+[
+"carburise",
+"carburises",
+"carburising"
+],
+"'Last month' pede o passado."
+],
+"contraindicate": [
+"Your allergy may contraindicate this medicine.",
+"Sua alergia pode contraindicar este remédio.",
+[
+"contraindicates",
+"contraindicating",
+"contraindication"
+],
+"Depois de 'may', vem o verbo na forma base."
+],
+"contraindicates": [
+"This illness weakens the heart and contraindicates the drug.",
+"Essa doença enfraquece o coração e contraindica o remédio.",
+[
+"contraindicate",
+"contraindicating",
+"contraindicated"
+],
+"Como 'weakens', o verbo também leva -s."
+],
+"contraindicating": [
+"Doctors are contraindicating this drug for children now.",
+"Os médicos estão contraindicando este remédio para crianças agora.",
+[
+"contraindicate",
+"contraindicates",
+"contraindication"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"contraindicated": [
+"This medicine is contraindicated for pregnant women.",
+"Este remédio é contraindicado para mulheres grávidas.",
+[
+"contraindicate",
+"contraindicates",
+"contraindication"
+],
+"Depois de 'is', aqui vem o particípio (voz passiva)."
+],
+"contraindication": [
+"Pregnancy is a contraindication for this medicine.",
+"A gravidez é uma contraindicação para este remédio.",
+[
+"contraindicate",
+"contraindicates",
+"contraindicated"
+],
+"Depois de 'a', vem um substantivo."
+],
+"demerge": [
+"The company plans to demerge its two divisions.",
+"A empresa planeja desmembrar suas duas divisões.",
+[
+"demerges",
+"demerging",
+"demerged"
+],
+"Depois de 'plans to', vem o verbo na forma base."
+],
+"demerges": [
+"The group sells one shop and demerges the rest.",
+"O grupo vende uma loja e desmembra o resto.",
+[
+"demerge",
+"demerging",
+"demerged"
+],
+"Como 'sells', o verbo também leva -s."
+],
+"demerging": [
+"The bank is demerging its insurance business this year.",
+"O banco está desmembrando seu negócio de seguros este ano.",
+[
+"demerge",
+"demerges",
+"demerged"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"demerged": [
+"Last year the firm demerged its food business.",
+"No ano passado, a empresa desmembrou seu negócio de alimentos.",
+[
+"demerge",
+"demerges",
+"demerging"
+],
+"'Last year' pede o passado."
+],
+"deracinate": [
+"War can deracinate whole families from their homes.",
+"A guerra pode desenraizar famílias inteiras de suas casas.",
+[
+"deracinates",
+"deracinating",
+"deracinated"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"deracinates": [
+"Every war destroys towns and deracinates people.",
+"Toda guerra destrói cidades e desenraiza pessoas.",
+[
+"deracinate",
+"deracinating",
+"deracinated"
+],
+"Como 'destroys', o verbo também leva -s."
+],
+"deracinating": [
+"The new road is deracinating the old village.",
+"A nova estrada está desenraizando a antiga vila.",
+[
+"deracinate",
+"deracinates",
+"deracinated"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"deracinated": [
+"Last century the flood deracinated many farmers.",
+"No século passado, a enchente desenraizou muitos agricultores.",
+[
+"deracinate",
+"deracinates",
+"deracinating"
+],
+"'Last century' pede o passado."
+],
+"discompose": [
+"Loud noises can discompose my little dog.",
+"Barulhos altos podem perturbar meu cachorrinho.",
+[
+"discomposes",
+"discomposing",
+"discomposure"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"discomposes": [
+"The noise wakes him and discomposes him.",
+"O barulho o acorda e o perturba.",
+[
+"discompose",
+"discomposing",
+"discomposed"
+],
+"Como 'wakes', o verbo também leva -s."
+],
+"discomposing": [
+"The loud music is discomposing the baby.",
+"A música alta está perturbando o bebê.",
+[
+"discompose",
+"discomposes",
+"discomposure"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"discomposed": [
+"Yesterday the strange call discomposed my mum.",
+"Ontem a ligação estranha perturbou minha mãe.",
+[
+"discompose",
+"discomposes",
+"discomposing"
+],
+"'Yesterday' pede o passado."
+],
+"discomposure": [
+"She hid her discomposure with a smile.",
+"Ela escondeu sua perturbação com um sorriso.",
+[
+"discompose",
+"discomposes",
+"discomposed"
+],
+"Depois de 'her', vem um substantivo."
+],
+"enamour": [
+"Her kindness will enamour everyone she meets.",
+"A gentileza dela vai enamorar todos que ela conhece.",
+[
+"enamours",
+"enamouring",
+"enamoured"
+],
+"Depois de 'will', vem o verbo na forma base."
+],
+"enamours": [
+"The village charms visitors and enamours them quickly.",
+"A vila encanta os visitantes e os enamora rapidamente.",
+[
+"enamour",
+"enamouring",
+"enamoured"
+],
+"Como 'charms', o verbo também leva -s."
+],
+"enamouring": [
+"The new singer is enamouring fans all over the country.",
+"O novo cantor está enamorando fãs pelo país todo.",
+[
+"enamour",
+"enamours",
+"enamoured"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"enamoured": [
+"He is enamoured of his new bike.",
+"Ele está enamorado da sua bicicleta nova.",
+[
+"enamour",
+"enamours",
+"enamouring"
+],
+"Entre 'is' e 'of', vem um adjetivo terminado em -ed."
+],
+"expurgate": [
+"The editor had to expurgate the rude words.",
+"O editor teve que expurgar as palavras grosseiras.",
+[
+"expurgates",
+"expurgating",
+"unexpurgated"
+],
+"Depois de 'had to', vem o verbo na forma base."
+],
+"expurgates": [
+"The teacher checks the book and expurgates the rude parts.",
+"A professora confere o livro e expurga as partes grosseiras.",
+[
+"expurgate",
+"expurgating",
+"expurgated"
+],
+"Como 'checks', o verbo também leva -s."
+],
+"expurgating": [
+"They are expurgating the film for young viewers.",
+"Eles estão expurgando o filme para o público jovem.",
+[
+"expurgate",
+"expurgates",
+"unexpurgated"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"expurgated": [
+"Last year they expurgated the old children's book.",
+"No ano passado, eles expurgaram o antigo livro infantil.",
+[
+"expurgate",
+"expurgates",
+"expurgating"
+],
+"'Last year' pede o passado."
+],
+"unexpurgated": [
+"I want the unexpurgated version, with nothing removed.",
+"Quero a versão sem cortes, sem nada removido.",
+[
+"expurgate",
+"expurgates",
+"expurgated"
+],
+"'With nothing removed' indica uma versão completa."
+],
+"focal": [
+"The fountain is the focal point of the garden.",
+"A fonte é o ponto focal do jardim.",
+[
+"focalise",
+"focalises",
+"focalisation"
+],
+"Em 'the ___ point', vem um adjetivo."
+],
+"focalise": [
+"Try to focalise your attention on one task.",
+"Tente focalizar sua atenção em uma tarefa.",
+[
+"focal",
+"focalises",
+"focalisation"
+],
+"Depois de 'Try to', vem o verbo na forma base."
+],
+"focalises": [
+"The camera finds the face and focalises it quickly.",
+"A câmera encontra o rosto e o focaliza rapidamente.",
+[
+"focal",
+"focalise",
+"focalised"
+],
+"Como 'finds', o verbo também leva -s."
+],
+"focalising": [
+"The lens is focalising the light on the paper.",
+"A lente está focalizando a luz no papel.",
+[
+"focal",
+"focalise",
+"focalises"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"focalised": [
+"Yesterday the teacher focalised the lesson on verbs.",
+"Ontem a professora focalizou a aula nos verbos.",
+[
+"focal",
+"focalise",
+"focalises"
+],
+"'Yesterday' pede o passado."
+],
+"focalisation": [
+"The focalisation of the story changes in chapter two.",
+"A focalização da história muda no capítulo dois.",
+[
+"focal",
+"focalise",
+"focalised"
+],
+"Depois de 'The' e antes de 'of', vem um substantivo."
+],
+"immure": [
+"The old king wanted to immure his enemy in the tower.",
+"O antigo rei queria emparedar seu inimigo na torre.",
+[
+"immures",
+"immuring",
+"immured"
+],
+"Depois de 'wanted to', vem o verbo na forma base."
+],
+"immures": [
+"In the story, the witch catches the girl and immures her.",
+"Na história, a bruxa pega a menina e a empareda.",
+[
+"immure",
+"immuring",
+"immured"
+],
+"Como 'catches', o verbo também leva -s."
+],
+"immuring": [
+"In the film, the villain is immuring a man in the cellar.",
+"No filme, o vilão está emparedando um homem no porão.",
+[
+"immure",
+"immures",
+"immured"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"immured": [
+"Long ago, they immured the treasure inside the wall.",
+"Há muito tempo, eles emparedaram o tesouro dentro da parede.",
+[
+"immure",
+"immures",
+"immuring"
+],
+"'Long ago' pede o passado."
+],
+"palatal": [
+"The 'y' in 'yes' is a palatal sound.",
+"O 'y' de 'yes' é um som palatal.",
+[
+"palatalise",
+"palatalises",
+"palatalising"
+],
+"Em 'a ___ sound', vem um adjetivo."
+],
+"palatalise": [
+"Try not to palatalise the 't' in this word.",
+"Tente não palatalizar o 't' nesta palavra.",
+[
+"palatal",
+"palatalises",
+"palatalised"
+],
+"Depois de 'not to', vem o verbo na forma base."
+],
+"palatalises": [
+"She speaks fast and palatalises the 'd' sound.",
+"Ela fala rápido e palataliza o som do 'd'.",
+[
+"palatal",
+"palatalise",
+"palatalised"
+],
+"Como 'speaks', o verbo também leva -s."
+],
+"palatalising": [
+"The child is palatalising the 's' sound again.",
+"A criança está palatalizando o som do 's' de novo.",
+[
+"palatal",
+"palatalise",
+"palatalises"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"palatalised": [
+"Yesterday the singer palatalised every 't' in the song.",
+"Ontem o cantor palatalizou cada 't' da música.",
+[
+"palatal",
+"palatalise",
+"palatalises"
+],
+"'Yesterday' pede o passado."
+],
+"schema": [
+"The database schema is very simple.",
+"O esquema do banco de dados é muito simples.",
+[
+"schematise",
+"schematises",
+"schematised"
+],
+"Depois de 'The database', vem um substantivo."
+],
+"schematise": [
+"Let's schematise the plan before we start.",
+"Vamos esquematizar o plano antes de começar.",
+[
+"schema",
+"schematises",
+"schematic"
+],
+"Depois de 'Let's', vem o verbo na forma base."
+],
+"schematises": [
+"She studies the text and schematises the main ideas.",
+"Ela estuda o texto e esquematiza as ideias principais.",
+[
+"schema",
+"schematise",
+"schematised"
+],
+"Como 'studies', o verbo também leva -s."
+],
+"schematising": [
+"The students are schematising the chapter now.",
+"Os alunos estão esquematizando o capítulo agora.",
+[
+"schema",
+"schematise",
+"schematic"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"schematised": [
+"Yesterday I schematised the whole history lesson.",
+"Ontem eu esquematizei toda a aula de história.",
+[
+"schema",
+"schematise",
+"schematises"
+],
+"'Yesterday' pede o passado."
+],
+"schematic": [
+"The manual has a schematic drawing of the engine.",
+"O manual tem um desenho esquemático do motor.",
+[
+"schema",
+"schematise",
+"schematises"
+],
+"Antes de 'drawing', vem um adjetivo."
+],
+"sequestrate": [
+"The court may sequestrate his house and car.",
+"O tribunal pode sequestrar a casa e o carro dele.",
+[
+"sequestrates",
+"sequestrating",
+"sequestrated"
+],
+"Depois de 'may', vem o verbo na forma base."
+],
+"sequestrates": [
+"When a debtor doesn't pay, the court sequestrates his goods.",
+"Quando um devedor não paga, o tribunal sequestra os bens dele.",
+[
+"sequestrate",
+"sequestrating",
+"sequestrated"
+],
+"'Doesn't pay' está no presente: 'the court' pede -s."
+],
+"sequestrating": [
+"The court is sequestrating the company's money now.",
+"O tribunal está sequestrando o dinheiro da empresa agora.",
+[
+"sequestrate",
+"sequestrates",
+"sequestrated"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"sequestrated": [
+"Last year the judge sequestrated all his property.",
+"No ano passado, o juiz sequestrou todos os bens dele.",
+[
+"sequestrate",
+"sequestrates",
+"sequestrating"
+],
+"'Last year' pede o passado."
+],
+"stultify": [
+"Too many rules can stultify a child's creativity.",
+"Regras demais podem embotar a criatividade de uma criança.",
+[
+"stultifies",
+"stultifying",
+"stultified"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"stultifies": [
+"This boring job tires me and stultifies my mind.",
+"Esse trabalho chato me cansa e embota minha mente.",
+[
+"stultify",
+"stultifying",
+"stultified"
+],
+"Como 'tires', o verbo também leva -s."
+],
+"stultifying": [
+"This routine is stultifying my brain.",
+"Essa rotina está embotando meu cérebro.",
+[
+"stultify",
+"stultifies",
+"stultified"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"stultified": [
+"Last year the boring job stultified his mind.",
+"No ano passado, o trabalho chato embotou a mente dele.",
+[
+"stultify",
+"stultifies",
+"stultifying"
+],
+"'Last year' pede o passado."
+],
+"tranquillise": [
+"The vet had to tranquillise the scared horse.",
+"O veterinário teve que tranquilizar o cavalo assustado.",
+[
+"tranquillises",
+"tranquillising",
+"tranquilliser"
+],
+"Depois de 'had to', vem o verbo na forma base."
+],
+"tranquillises": [
+"The vet catches the bear and tranquillises it.",
+"O veterinário pega o urso e o tranquiliza.",
+[
+"tranquillise",
+"tranquillising",
+"tranquillised"
+],
+"Como 'catches', o verbo também leva -s."
+],
+"tranquillising": [
+"The zookeeper is tranquillising the lion right now.",
+"O tratador está tranquilizando o leão agora.",
+[
+"tranquillise",
+"tranquillises",
+"tranquilliser"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"tranquillised": [
+"Yesterday the vet tranquillised our nervous dog.",
+"Ontem o veterinário tranquilizou nosso cachorro nervoso.",
+[
+"tranquillise",
+"tranquillises",
+"tranquillising"
+],
+"'Yesterday' pede o passado."
+],
+"tranquilliser": [
+"The doctor gave her a mild tranquilliser.",
+"O médico deu a ela um tranquilizante leve.",
+[
+"tranquillise",
+"tranquillises",
+"tranquillised"
+],
+"Depois de 'a mild', vem um substantivo."
+],
+"founds": [
+"The charity raises money and founds schools in poor areas.",
+"A instituição arrecada dinheiro e funda escolas em áreas pobres.",
+[
+"found",
+"founded",
+"founder"
+],
+"Como 'raises', o verbo também leva -s."
+],
+"founding": [
+"They are founding a new club this month.",
+"Eles estão fundando um clube novo este mês.",
+[
+"found",
+"founds",
+"founder"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"founded": [
+"My grandpa founded this bakery in 1970.",
+"Meu avô fundou esta padaria em 1970.",
+[
+"founding",
+"founder",
+"foundation"
+],
+"'In 1970' pede o verbo no passado."
+],
+"founder": [
+"The founder of the company is very young.",
+"O fundador da empresa é muito jovem.",
+[
+"found",
+"founds",
+"founded"
+],
+"Depois de 'The', vem um substantivo (uma pessoa)."
+],
+"foundation": [
+"She works at a foundation that helps children.",
+"Ela trabalha numa fundação que ajuda crianças.",
+[
+"founder",
+"founding",
+"founded"
+],
+"'Works at a' pede uma instituição, não uma pessoa."
+],
+"wounds": [
+"Every time he shouts, he wounds her feelings.",
+"Toda vez que ele grita, ele fere os sentimentos dela.",
+[
+"wound",
+"wounding",
+"wounded"
+],
+"'He shouts' está no presente: 'he' pede o verbo com -s."
+],
+"wounding": [
+"The thorns are wounding my hands.",
+"Os espinhos estão ferindo minhas mãos.",
+[
+"wound",
+"wounds",
+"wounded"
+],
+"Depois de 'are', vem a forma com -ing."
+],
+"wounded": [
+"Last night the attack wounded three people.",
+"Ontem à noite o ataque feriu três pessoas.",
+[
+"wound",
+"wounds",
+"wounding"
+],
+"'Last night' pede o passado."
+],
+"lays": [
+"She opens the door and lays her bag on the chair.",
+"Ela abre a porta e coloca a bolsa na cadeira.",
+[
+"lay",
+"laying",
+"laid"
+],
+"Como 'opens', o verbo também leva -s."
+],
+"laying": [
+"He is laying the plates on the table.",
+"Ele está colocando os pratos na mesa.",
+[
+"lay",
+"lays",
+"laid"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"laid": [
+"Yesterday she laid the towel on the sand.",
+"Ontem ela colocou a toalha na areia.",
+[
+"lays",
+"laying",
+"layer"
+],
+"'Yesterday' pede o passado."
+],
+"layer": [
+"There was a thin layer of dust on the table.",
+"Havia uma camada fina de poeira na mesa.",
+[
+"lay",
+"lays",
+"laid"
+],
+"Depois de 'a thin', vem um substantivo."
+],
+"bores": [
+"Maths class bores me, but I like science.",
+"A aula de matemática me entedia, mas eu gosto de ciências.",
+[
+"bore",
+"boring",
+"bored"
+],
+"'I like' está no presente: 'Maths class' pede o verbo com -s."
+],
+"boring": [
+"This long lecture is boring everyone in the room.",
+"Esta palestra longa está entediando todos na sala.",
+[
+"bore",
+"bores",
+"bored"
+],
+"Depois de 'is' e com objeto, vem a forma com -ing."
+],
+"bored": [
+"I'm so bored.",
+"Estou tão entediado.",
+[
+"bore",
+"bores",
+"boredom"
+],
+"Para dizer como você se sente, use o adjetivo em -ed."
+],
+"boredom": [
+"The children were dying of boredom on the long trip.",
+"As crianças estavam morrendo de tédio na viagem longa.",
+[
+"bore",
+"bores",
+"bored"
+],
+"Depois de 'dying of', vem um substantivo."
+],
+"overlays": [
+"The baker bakes the cake and overlays it with cream.",
+"O padeiro assa o bolo e o cobre com creme.",
+[
+"overlay",
+"overlaying",
+"overlaid"
+],
+"Como 'bakes', o verbo também leva -s."
+],
+"overlaying": [
+"She is overlaying the cake with chocolate now.",
+"Ela está cobrindo o bolo com chocolate agora.",
+[
+"overlay",
+"overlays",
+"overlaid"
+],
+"Depois de 'is', vem a forma com -ing."
+],
+"overlaid": [
+"Yesterday she overlaid a clear plastic sheet on the map.",
+"Ontem ela sobrepôs uma folha de plástico transparente ao mapa.",
+[
+"overlay",
+"overlays",
+"overlaying"
+],
+"'Yesterday' pede o passado."
+],
+"relay": [
+"Our team won the relay.",
+"Nosso time venceu o revezamento.",
+[
+"relaid",
+"relayed"
+],
+"Depois de 'won the', vem um substantivo."
+],
+"relaid": [
+"He relaid the tiles in the kitchen.",
+"Ele recolocou os azulejos da cozinha.",
+[
+"relay",
+"relayed"
+],
+"Azulejos são colocados de novo, não transmitidos."
+],
+"relayed": [
+"The station relayed the match live.",
+"A emissora retransmitiu a partida ao vivo.",
+[
+"relay",
+"relaid"
+],
+"Uma emissora transmite; pense no passado de 'passar adiante'."
+],
+"override": [
+"The manager can override your decision.",
+"O gerente pode anular sua decisão.",
+[
+"overrode",
+"overridden"
+],
+"Depois de 'can', vem o verbo na forma base."
+],
+"overrode": [
+"The judge overrode the earlier decision.",
+"O juiz anulou a decisão anterior.",
+[
+"override",
+"overridden"
+],
+"Sem auxiliar, use o passado simples."
+],
+"overridden": [
+"The decision was overridden by the board.",
+"A decisão foi anulada pela diretoria.",
+[
+"override",
+"overrode"
+],
+"Depois de 'was', na voz passiva, vem o particípio."
 ]
 }
