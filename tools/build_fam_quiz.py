@@ -3,6 +3,7 @@ every family: {word: [sentence_en, sentence_pt, [distractor, ...], hint_pt, fami
 Questions come from tools/fam_quiz_gen.json, written by an agent (reusing the list example when it
 fits) and checked by tools/fam_quiz_check.py: only the target fits the gap among the options. Usage: build_fam_quiz.py [REPO] [--todo OUT.json]"""
 import json, os, re, sys
+SKIP = re.compile(r"^(pimp|prostitut)")  # not suitable for learners, os, re, sys
 R = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "."
 F = json.load(open(f"{R}/data/families.json")); ex = json.load(open(f"{R}/data/listen/examples.json"))
 gp = f"{R}/tools/fam_quiz_gen.json"
@@ -31,6 +32,7 @@ for f in F:
         seen.add(w); uniq.append((w, g, pt))
     if len(uniq) < 3: continue
     for w, g, pt in uniq:
+        if SKIP.match(w): continue
         if w in out: continue
         if w in gen: out[w] = gen[w] + [head]; continue
         s = sentence(w)
