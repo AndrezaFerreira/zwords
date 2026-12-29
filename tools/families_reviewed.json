@@ -3086,7 +3086,7 @@
     ],
     [
      "meaningless",
-     "sem sentido"
+     "sem significado"
     ]
    ],
    "adv": [],
@@ -3852,7 +3852,7 @@
     ],
     [
      "openness",
-     "franqueza"
+     "abertura (franqueza)"
     ]
    ],
    "adj": [
@@ -3953,7 +3953,7 @@
    "adj": [
     [
      "thankful",
-     "grato"
+     "agradecido (grato)"
     ],
     [
      "thankless",
@@ -4414,7 +4414,7 @@
    "subst": [
     [
      "post",
-     "publicação"
+     "postagem (publicação)"
     ],
     [
      "poster",
@@ -4436,7 +4436,7 @@
    "adj": [
     [
      "postal",
-     "dos correios"
+     "postal (dos correios)"
     ]
    ],
    "adv": [],
@@ -4612,7 +4612,7 @@
    "adj": [
     [
      "handmade",
-     "artesanal"
+     "feito à mão (artesanal)"
     ]
    ],
    "adv": [
@@ -4914,13 +4914,13 @@
     ],
     [
      "truthful",
-     "sincero"
+     "verdadeiro (sincero)"
     ]
    ],
    "adv": [
     [
      "truly",
-     "realmente"
+     "verdadeiramente"
     ]
    ],
    "pref": []
@@ -8184,7 +8184,7 @@
    "adv": [
     [
      "similarly",
-     "da mesma forma (conector)"
+     "de forma semelhante (conector)"
     ]
    ],
    "pref": []
@@ -9007,7 +9007,7 @@
     ],
     [
      "breakable",
-     "frágil"
+     "quebrável (frágil)"
     ]
    ],
    "adv": [],
@@ -11193,7 +11193,7 @@
    "adv": [
     [
      "additionally",
-     "além disso"
+     "adicionalmente (além disso)"
     ]
    ],
    "pref": []
@@ -12349,7 +12349,7 @@
     ],
     [
      "baseless",
-     "infundado"
+     "sem base (infundado)"
     ]
    ],
    "adv": [
@@ -18165,7 +18165,7 @@
    "conj": [
     [
      "wind",
-     "dar corda"
+     "enrolar · dar corda"
     ],
     [
      "winds|s",
@@ -19834,7 +19834,7 @@
     ],
     [
      "correctness",
-     "exatidão"
+     "correção (exatidão)"
     ]
    ],
    "adj": [
@@ -20813,7 +20813,7 @@
    "adj": [
     [
      "sticky",
-     "pegajoso"
+     "grudento (pegajoso)"
     ]
    ],
    "adv": [],
@@ -21567,7 +21567,7 @@
    "adv": [
     [
      "honestly",
-     "sinceramente (francamente)"
+     "honestamente (sinceramente)"
     ]
    ],
    "pref": []
@@ -21930,7 +21930,7 @@
    "adv": [
     [
      "properly",
-     "direito (do jeito certo)"
+     "adequadamente (direito)"
     ]
    ],
    "pref": []
@@ -22070,7 +22070,7 @@
    "adv": [
     [
      "accidentally",
-     "sem querer"
+     "acidentalmente (sem querer)"
     ]
    ],
    "pref": []
@@ -23077,7 +23077,7 @@
    "adj": [
     [
      "unscheduled",
-     "não programado"
+     "não agendado"
     ]
    ],
    "adv": [],
@@ -23551,7 +23551,7 @@
     ],
     [
      "advancement",
-     "progresso"
+     "avanço (progresso)"
     ]
    ],
    "adj": [
@@ -27316,7 +27316,7 @@
    "subst": [
     [
      "management",
-     "gestão (ato de gerir)"
+     "gerenciamento (gestão)"
     ],
     [
      "manager",
@@ -27514,7 +27514,7 @@
    "subst": [
     [
      "song",
-     "música (canção)"
+     "canção (música)"
     ],
     [
      "singer",
@@ -29758,7 +29758,7 @@
    "subst": [
     [
      "moral",
-     "lição (da história)"
+     "moral (lição da história)"
     ],
     [
      "morality",
@@ -31405,7 +31405,7 @@
    "adv": [
     [
      "dramatically",
-     "drasticamente (muito)"
+     "dramaticamente (drasticamente)"
     ]
    ],
    "pref": []
@@ -32095,7 +32095,7 @@
    "subst": [
     [
      "associate",
-     "sócio (negócios)"
+     "associado (sócio)"
     ],
     [
      "association",
@@ -32175,7 +32175,7 @@
     ],
     [
      "competitor",
-     "concorrente"
+     "competidor (concorrente)"
     ]
    ],
    "adj": [
@@ -33101,7 +33101,7 @@
    "subst": [
     [
      "reverse",
-     "contrário (oposto)"
+     "inverso (contrário)"
     ],
     [
      "reversal",
@@ -34254,7 +34254,7 @@
     ],
     [
      "alertness",
-     "vigilância"
+     "estado de alerta"
     ]
    ],
    "adj": [],
@@ -35113,7 +35113,7 @@
     ],
     [
      "handcrafted",
-     "feito à mão"
+     "artesanal (feito à mão)"
     ]
    ],
    "adv": [],
@@ -36656,7 +36656,7 @@
    "adv": [
     [
      "invariably",
-     "sempre"
+     "invariavelmente (sempre)"
     ]
    ],
    "pref": []
@@ -37922,7 +37922,7 @@
     ],
     [
      "unattractive",
-     "feio (aparência)"
+     "pouco atraente (feio)"
     ]
    ],
    "adv": [],
@@ -38937,7 +38937,7 @@
    "subst": [
     [
      "exam",
-     "prova (escola)"
+     "exame (prova)"
     ],
     [
      "examination",
@@ -41455,7 +41455,7 @@
    "adj": [
     [
      "freezing",
-     "muito frio"
+     "congelante (muito frio)"
     ]
    ],
    "adv": [],
@@ -45841,7 +45841,7 @@
    "subst": [
     [
      "borrower",
-     "mutuário"
+     "quem pega emprestado"
     ]
    ],
    "adj": [],
@@ -46077,7 +46077,7 @@
    "subst": [
     [
      "evidence",
-     "prova (evidência)"
+     "evidência (prova)"
     ]
    ],
    "adj": [],
@@ -47395,7 +47395,7 @@
     ],
     [
      "employee",
-     "funcionário"
+     "empregado (funcionário)"
     ],
     [
      "employer",
@@ -48601,7 +48601,7 @@
     ],
     [
      "opponent",
-     "adversário"
+     "oponente (adversário)"
     ]
    ],
    "adj": [
@@ -49107,7 +49107,7 @@
    "adj": [
     [
      "unorthodox",
-     "pouco convencional"
+     "pouco ortodoxo (não convencional)"
     ]
    ],
    "adv": [],
@@ -50358,7 +50358,7 @@
    "subst": [
     [
      "broker",
-     "negociar (acordo)"
+     "corretor (intermediário)"
     ],
     [
      "brokerage",
@@ -51116,7 +51116,7 @@
     ],
     [
      "unregulated",
-     "desregulamentado"
+     "não regulamentado"
     ]
    ],
    "adv": [],
@@ -52769,7 +52769,7 @@
    "adv": [
     [
      "deliberately",
-     "de propósito"
+     "deliberadamente (de propósito)"
     ]
    ],
    "pref": []
@@ -53303,7 +53303,7 @@
    "adj": [
     [
      "exhausting",
-     "cansativo"
+     "exaustivo (cansativo)"
     ],
     [
      "exhaustive",
@@ -53427,7 +53427,7 @@
    "adv": [
     [
      "reluctantly",
-     "de má vontade"
+     "com relutância"
     ]
    ],
    "pref": []
@@ -54119,7 +54119,7 @@
     ],
     [
      "gambling",
-     "jogos de azar"
+     "apostas (jogos de azar)"
     ],
     [
      "gambler",
@@ -60327,7 +60327,7 @@
    "subst": [
     [
      "termination",
-     "rescisão (contrato)"
+     "término (de contrato)"
     ]
    ],
    "adj": [],
@@ -65148,7 +65148,7 @@
    "conj": [
     [
      "collaborates|s",
-     "trabalha junto"
+     "colabora"
     ],
     [
      "collaborating|ing",
@@ -65223,11 +65223,11 @@
    "conj": [
     [
      "derives|s",
-     "vem de"
+     "deriva"
     ],
     [
      "deriving|ing",
-     "vindo de"
+     "derivando"
     ],
     [
      "derived|past",
@@ -66211,7 +66211,7 @@
    "adj": [
     [
      "remorseful",
-     "arrependido"
+     "cheio de remorso"
     ],
     [
      "remorseless",
@@ -71639,7 +71639,7 @@
    "adj": [
     [
      "ornamental",
-     "decorativo"
+     "ornamental"
     ]
    ],
    "adv": [],
@@ -72634,11 +72634,11 @@
    "conj": [
     [
      "compels|s",
-     "força"
+     "obriga"
     ],
     [
      "compelling|ing",
-     "forçando"
+     "obrigando"
     ],
     [
      "compelled|past",
@@ -73062,7 +73062,7 @@
     ],
     [
      "unflattering",
-     "desfavorável"
+     "nada lisonjeiro"
     ]
    ],
    "adv": [],
@@ -73128,7 +73128,7 @@
    "subst": [
     [
      "injury",
-     "lesão"
+     "machucado (lesão)"
     ]
    ],
    "adj": [],
@@ -77292,7 +77292,7 @@
    "adj": [
     [
      "loathsome",
-     "repugnante"
+     "detestável"
     ]
    ],
    "adv": [],
@@ -80392,7 +80392,7 @@
    "subst": [
     [
      "ejection",
-     "expulsão"
+     "ejeção (expulsão)"
     ],
     [
      "ejector",
@@ -83091,7 +83091,7 @@
     ],
     [
      "precedence",
-     "prioridade"
+     "precedência (prioridade)"
     ]
    ],
    "adj": [
@@ -85634,7 +85634,7 @@
    "subst": [
     [
      "culmination",
-     "auge"
+     "ponto culminante (auge)"
     ]
    ],
    "adj": [],
@@ -89098,7 +89098,7 @@
     ],
     [
      "materialised|past",
-     "concretizou-se"
+     "materializou-se"
     ]
    ],
    "subst": [
@@ -99720,7 +99720,7 @@
    "subst": [
     [
      "periodical",
-     "revista"
+     "periódico (revista)"
     ]
    ],
    "adj": [
@@ -100293,7 +100293,7 @@
    "subst": [
     [
      "attacker",
-     "agressor"
+     "atacante (agressor)"
     ]
    ],
    "adj": [],
@@ -101147,7 +101147,7 @@
    "adv": [
     [
      "effortlessly",
-     "facilmente (sem esforço)"
+     "sem esforço"
     ]
    ],
    "pref": []
@@ -101311,7 +101311,7 @@
    "adj": [
     [
      "undamaged",
-     "intacto"
+     "sem danos (intacto)"
     ]
    ],
    "adv": [],
@@ -101635,7 +101635,7 @@
    "adj": [
     [
      "murderous",
-     "homicida"
+     "assassino (homicida)"
     ]
    ],
    "adv": [],
@@ -107692,7 +107692,7 @@
    "adj": [
     [
      "rewarding",
-     "gratificante"
+     "recompensador (gratificante)"
     ]
    ],
    "adv": [],
@@ -111407,7 +111407,7 @@
    "adv": [
     [
      "occasionally",
-     "de vez em quando"
+     "ocasionalmente (de vez em quando)"
     ]
    ],
    "pref": []
@@ -111937,15 +111937,15 @@
    "conj": [
     [
      "forecast",
-     "previr"
+     "prever"
     ],
     [
      "forecasts|s",
-     "preve"
+     "prevê"
     ],
     [
      "forecasting|ing",
-     "previndo"
+     "prevendo"
     ],
     [
      "forecasted|past",
@@ -121028,7 +121028,7 @@
    "subst": [
     [
      "neighbourhood",
-     "bairro"
+     "vizinhança (bairro)"
     ]
    ],
    "adj": [
@@ -135560,11 +135560,11 @@
    "conj": [
     [
      "renounces|s",
-     "abre mão de"
+     "renuncia"
     ],
     [
      "renouncing|ing",
-     "abrindo mão de"
+     "renunciando"
     ],
     [
      "renounced|past",
@@ -136542,7 +136542,7 @@
    "adj": [
     [
      "unsportsmanlike",
-     "antidesportivo"
+     "antiesportivo"
     ],
     [
      "sportsmanlike",
@@ -143461,7 +143461,7 @@
    "subst": [
     [
      "taint",
-     "manchar (reputação)"
+     "mancha (na reputação)"
     ]
    ],
    "adj": [],
@@ -143997,7 +143997,7 @@
    "adv": [
     [
      "incrementally",
-     "gradualmente"
+     "de forma incremental (aos poucos)"
     ]
    ],
    "pref": []
@@ -144100,7 +144100,7 @@
    "subst": [
     [
      "tether",
-     "corda (de amarrar)"
+     "amarra (corda)"
     ]
    ],
    "adj": [],
@@ -144209,7 +144209,7 @@
    "subst": [
     [
      "zap",
-     "zapear (mudar de canal)"
+     "zapeada (troca de canal)"
     ]
    ],
    "adj": [],
@@ -144399,7 +144399,7 @@
    "subst": [
     [
      "topple",
-     "tombar (cair)"
+     "tombo (queda)"
     ]
    ],
    "adj": [],
@@ -144557,7 +144557,7 @@
     ],
     [
      "mulled|past",
-     "quente"
+     "ponderou · quente (vinho)"
     ]
    ],
    "subst": [],
@@ -144733,7 +144733,7 @@
    "subst": [
     [
      "yap",
-     "latir (cão)"
+     "latido (de cão)"
     ]
    ],
    "adj": [],
@@ -145194,7 +145194,7 @@
    "subst": [
     [
      "chug",
-     "avançar fazendo barulho (motor)"
+     "gole (de uma só vez)"
     ]
    ],
    "adj": [],
@@ -176736,7 +176736,7 @@
    "subst": [
     [
      "recap",
-     "resumo"
+     "recapitulação (resumo)"
     ]
    ],
    "adj": [],
@@ -183711,7 +183711,7 @@
    "adv": [
     [
      "particularly",
-     "especialmente"
+     "particularmente (especialmente)"
     ]
    ],
    "pref": []
@@ -185138,7 +185138,7 @@
     ],
     [
      "boring",
-     "chato"
+     "entediante (chato)"
     ]
    ],
    "adv": [],
