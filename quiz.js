@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 19;
-    const FAM_VERSION = 153;
-    const EAR_VERSION = 457;
+    const DATA_VERSION = 20;
+    const FAM_VERSION = 154;
+    const EAR_VERSION = 458;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
@@ -26,14 +26,25 @@
         favs = isFav(w) ? favs.filter(x => x !== w) : [w, ...favs];
         saveFavs();
     }
-    let lastView = "stage";
-    function showFavs() {
-        lastView = !$("end").hidden ? "end" : "stage";
+    // Every sentence answered wrong at least once, newest first, kept until removed.
+    const MISS_KEY = "zw_quiz_miss";
+    let misses = (() => { try { return JSON.parse(localStorage.getItem(MISS_KEY)) || []; } catch (e) { return []; } })();
+    const saveMisses = () => { try { localStorage.setItem(MISS_KEY, JSON.stringify(misses)); } catch (e) { /* ignore */ } };
+    function addMiss(k) { misses = [k, ...misses.filter(x => x !== k)]; saveMisses(); }
+    let lastView = "stage", listKind = "";
+    function showFavs(kind = "fav") {
+        if ($("favs").hidden) lastView = !$("end").hidden ? "end" : "stage";
+        listKind = kind;
+        const miss = kind === "miss";
+        $("favsBtn").setAttribute("aria-pressed", String(!miss));
+        $("missBtn").setAttribute("aria-pressed", String(miss));
         stopAll();
         $("stage").hidden = true; $("end").hidden = true; $("favs").hidden = false;
+        $("favsTitle").textContent = miss ? "Frases que errei" : "Frases favoritas";
         const list = $("favsList"); list.replaceChildren();
-        const items = favs.filter(w => quiz[w]);
-        $("favsSub").textContent = items.length ? `${items.length} ${items.length === 1 ? "frase" : "frases"} · toque para ouvir a palavra` : "Toque na estrela de uma frase para guardá-la aqui.";
+        const items = (miss ? misses : favs).filter(w => quiz[w]);
+        const many = `${items.length} ${items.length === 1 ? "frase" : "frases"} · toque para ouvir a palavra`;
+        $("favsSub").textContent = items.length ? many : miss ? "As frases que você errar no jogo ficam guardadas aqui." : "Toque na estrela de uma frase para guardá-la aqui.";
         for (const k of items) {
             const w = base(k), [en, pt] = quiz[k];
             const row = document.createElement("div"); row.className = "q-fav";
@@ -43,8 +54,14 @@
             if (m) { const cut = m.index + m[1].length; const b = document.createElement("b"); b.textContent = m[2]; e.append(en.slice(0, cut), b, en.slice(cut + m[2].length)); } else e.textContent = en;
             const t = document.createElement("p"); t.className = "pt"; t.textContent = pt;
             box.append(e, t); box.addEventListener("click", () => say(w));
-            const x = document.createElement("button"); x.type = "button"; x.textContent = "★"; x.setAttribute("aria-label", "Tirar dos favoritos");
-            x.addEventListener("click", () => { toggleFav(k); showFavs(); });
+            const x = document.createElement("button"); x.type = "button";
+            if (miss) {
+                x.className = "x"; x.textContent = "✕"; x.setAttribute("aria-label", "Tirar da lista de erros");
+                x.addEventListener("click", () => { misses = misses.filter(m => m !== k); saveMisses(); showFavs("miss"); });
+            } else {
+                x.textContent = "★"; x.setAttribute("aria-label", "Tirar dos favoritos");
+                x.addEventListener("click", () => { toggleFav(k); showFavs(); });
+            }
             row.append(box, x); list.append(row);
         }
     }
@@ -201,6 +218,7 @@
         } else {
             btn.classList.add("bad"); btn.disabled = true;
             lives = Math.max(0, lives - 1);
+            addMiss(key);
             if (!results.some(r => r[0] === key)) { results.push([key, false]); round.push(key); }
             paintTop();
             if (lives === 0) setTimeout(() => finish(false), 700);
@@ -239,8 +257,15 @@
     }
 
     $("qStar").addEventListener("click", () => { toggleFav(round[at]); paintStar(); });
-    $("favsBtn").addEventListener("click", () => { if ($("favs").hidden) showFavs(); else $("favsBack").click(); });
-    $("favsBack").addEventListener("click", () => { $("favs").hidden = true; $(lastView).hidden = false; if (lastView === "stage") paintStar(); });
+    // Each icon opens its list; tapping the open one again goes back to the game.
+    const openList = kind => { if (!$("favs").hidden && listKind === kind) $("favsBack").click(); else showFavs(kind); };
+    $("favsBtn").addEventListener("click", () => openList("fav"));
+    $("missBtn").addEventListener("click", () => openList("miss"));
+    $("favsBack").addEventListener("click", () => {
+        $("favs").hidden = true; $(lastView).hidden = false; listKind = "";
+        $("favsBtn").setAttribute("aria-pressed", "false"); $("missBtn").setAttribute("aria-pressed", "false");
+        if (lastView === "stage") paintStar();
+    });
     $("qHint").addEventListener("click", () => { $("qHintText").hidden = false; $("qHint").hidden = true; });
     $("qNext").addEventListener("click", next);
     $("endNext").addEventListener("click", startRound);

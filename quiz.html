@@ -26,8 +26,11 @@
                 <span class="count" id="where">…</span>
             </div>
             <span class="hearts" id="hearts" aria-label="Vidas"></span>
-            <button type="button" class="round q-favs-btn" id="favsBtn" aria-label="Frases favoritas">
+            <button type="button" class="q-mini" id="favsBtn" aria-label="Frases favoritas">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
+            </button>
+            <button type="button" class="q-mini" id="missBtn" aria-label="Frases que errei">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.7h3.7"/><path d="M12 8.2v4l2.6 1.6"/></svg>
             </button>
         </header>
 
@@ -54,7 +57,7 @@
         </section>
 
         <section class="q-favs" id="favs" hidden>
-            <p class="q-end-big">Frases favoritas</p>
+            <p class="q-end-big" id="favsTitle">Frases favoritas</p>
             <p class="q-end-sub" id="favsSub"></p>
             <div class="q-end-list" id="favsList"></div>
             <button type="button" class="q-next" id="favsBack">Voltar ao jogo</button>
@@ -63,7 +66,7 @@
         <div class="bar"><i id="bar"></i></div>
         <footer class="q-foot"><span id="round"></span><button type="button" class="q-reset" id="reset">Recomeçar</button></footer>
     </main>
-    <script src="quiz.js?v=19"></script>
+    <script src="quiz.js?v=20"></script>
 </body>
 
 </html>
