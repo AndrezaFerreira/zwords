@@ -249665,5 +249665,389 @@
 "soother"
 ],
 "Depois de 'very' vem um adjetivo."
+],
+"working|a": [
+"Our working hours are from nine to five.",
+"Nosso horário de trabalho é das nove às cinco.",
+[
+"works",
+"worker",
+"overwork"
+],
+"Palavra que descreve as horas do emprego."
+],
+"lasting|a": [
+"Their trip left a lasting memory.",
+"A viagem deles deixou uma lembrança duradoura.",
+[
+"lastly",
+"lasts",
+"lasted"
+],
+"Adjetivo entre 'a' e 'memory'."
+],
+"use|s": [
+"What is the use of this button?",
+"Qual é o uso deste botão?",
+[
+"useful",
+"useless",
+"unused"
+],
+"Substantivo depois de 'the'."
+],
+"housing|s": [
+"The city needs more cheap housing.",
+"A cidade precisa de mais moradia barata.",
+[
+"housed",
+"household",
+"house"
+],
+"Substantivo: lugares para as pessoas morarem."
+],
+"show|s": [
+"My favourite TV show starts at eight.",
+"Meu programa de TV favorito começa às oito.",
+[
+"showed",
+"shown",
+"showy"
+],
+"Substantivo: o que passa na TV."
+],
+"pleasing|a": [
+"The garden has a very pleasing design.",
+"O jardim tem um design muito agradável.",
+[
+"pleasure",
+"pleasantly",
+"pleases"
+],
+"Adjetivo depois de 'very'."
+],
+"talk|s": [
+"The teacher gave a talk about space.",
+"O professor deu uma palestra sobre o espaço.",
+[
+"talker",
+"talkative",
+"talked"
+],
+"Substantivo depois de 'a'."
+],
+"pretty|d": [
+"The test was pretty easy.",
+"A prova foi bem fácil.",
+[
+"prettily",
+"prettiness"
+],
+"Advérbio que intensifica 'easy'."
+],
+"testing|s": [
+"Testing is an important part of the job.",
+"Os testes são uma parte importante do trabalho.",
+[
+"tested",
+"testable",
+"tests"
+],
+"Substantivo como sujeito, com 'is'."
+],
+"walking|s": [
+"Walking is good for your health.",
+"A caminhada faz bem à saúde.",
+[
+"walked",
+"walker",
+"walks"
+],
+"Substantivo como sujeito, com 'is'."
+],
+"marking|s": [
+"The dog has a white marking on its nose.",
+"O cachorro tem uma marca branca no focinho.",
+[
+"marked",
+"marks"
+],
+"Substantivo singular depois de 'a white'."
+],
+"straight|d": [
+"Go straight home after school.",
+"Vá direto para casa depois da aula.",
+[
+"straighten",
+"straightforward",
+"straightened"
+],
+"Advérbio: sem parar em outro lugar."
+],
+"fishing|s": [
+"Fishing is my grandad's favourite hobby.",
+"A pesca é o passatempo favorito do meu avô.",
+[
+"fisherman",
+"fished",
+"fishy"
+],
+"Substantivo: o nome de um passatempo."
+],
+"growing|a": [
+"There is a growing interest in electric cars.",
+"Há um interesse crescente por carros elétricos.",
+[
+"growth",
+"grew",
+"grows"
+],
+"Adjetivo antes de 'interest'."
+],
+"slow|d": [
+"Please drive slow near the school.",
+"Por favor, dirija devagar perto da escola.",
+[
+"slowdown",
+"slowed",
+"slows"
+],
+"Advérbio que modifica 'drive'."
+],
+"camping|s": [
+"Camping is cheaper than staying in a hotel.",
+"O camping é mais barato do que ficar num hotel.",
+[
+"camper",
+"camped",
+"campfire"
+],
+"Substantivo: um tipo de férias."
+],
+"farming|s": [
+"Farming is hard work in the dry season.",
+"A agricultura é um trabalho duro na estação seca.",
+[
+"farmer",
+"farmed",
+"farms"
+],
+"Substantivo como sujeito, com 'is'."
+],
+"flying|s": [
+"Flying is the fastest way to travel.",
+"O voo é a forma mais rápida de viajar.",
+[
+"flew",
+"flown",
+"flyer"
+],
+"Substantivo: o ato de viajar pelo ar."
+],
+"teaching|s": [
+"Teaching is a very rewarding job.",
+"O ensino é um trabalho muito gratificante.",
+[
+"taught",
+"teaches",
+"teacher"
+],
+"Substantivo: o nome de uma profissão."
+],
+"switch|s": [
+"The light switch is next to the door.",
+"O interruptor de luz fica ao lado da porta.",
+[
+"switched",
+"switching",
+"switches"
+],
+"Substantivo singular depois de 'The light'."
+],
+"lift|s": [
+"Let's take the lift to the tenth floor.",
+"Vamos pegar o elevador até o décimo andar.",
+[
+"lifted",
+"lifting",
+"uplift"
+],
+"Substantivo: sobe e desce num prédio."
+],
+"wiring|s": [
+"The old wiring in this house is dangerous.",
+"A fiação antiga desta casa é perigosa.",
+[
+"wireless",
+"wired",
+"wires"
+],
+"Substantivo: o conjunto de fios da casa."
+],
+"sink|s": [
+"The dirty plates are in the sink.",
+"Os pratos sujos estão na pia.",
+[
+"sank",
+"sunk",
+"sunken"
+],
+"Substantivo depois de 'the'."
+],
+"approximate|v": [
+"Scientists use models to approximate real life.",
+"Os cientistas usam modelos para aproximar a vida real.",
+[
+"approximately",
+"approximation",
+"approximated"
+],
+"Verbo depois de 'to'."
+],
+"clothes|s": [
+"I need to buy new clothes for winter.",
+"Preciso comprar roupas novas para o inverno.",
+[
+"clothe",
+"clothed"
+],
+"Substantivo plural depois de 'new'."
+],
+"clothing|s": [
+"Warm clothing is essential in winter.",
+"Roupa quente é essencial no inverno.",
+[
+"clothes",
+"clothed",
+"clothe"
+],
+"Substantivo singular, com 'is'."
+],
+"mottling|s": [
+"The mottling on this cat's fur is beautiful.",
+"As manchas no pelo deste gato são lindas.",
+[
+"mottled",
+"mottles"
+],
+"Substantivo depois de 'The', com 'is'."
+],
+"rousing|a": [
+"The coach gave a rousing speech before the game.",
+"O treinador fez um discurso empolgante antes do jogo.",
+[
+"roused",
+"rouses",
+"rouse"
+],
+"Adjetivo antes de 'speech'."
+],
+"prying|a": [
+"Keep your diary away from prying eyes.",
+"Guarde seu diário longe de olhos intrometidos.",
+[
+"pried",
+"pries",
+"pry"
+],
+"Adjetivo antes de 'eyes'."
+],
+"dazzling|a": [
+"She wore a dazzling dress to the party.",
+"Ela usou um vestido deslumbrante na festa.",
+[
+"dazzled",
+"dazzles",
+"dazzle"
+],
+"Adjetivo antes de 'dress'."
+],
+"stifling|a": [
+"It was a stifling summer day.",
+"Era um dia de verão sufocante.",
+[
+"stifled",
+"stifles",
+"stifle"
+],
+"Adjetivo que descreve o dia quente."
+],
+"sprawling|a": [
+"They live in a sprawling house with ten rooms.",
+"Eles moram numa casa extensa com dez quartos.",
+[
+"sprawled",
+"sprawls",
+"sprawl"
+],
+"Adjetivo antes de 'house'."
+],
+"bustling|a": [
+"We had lunch in a bustling market.",
+"Almoçamos num mercado movimentado.",
+[
+"bustled",
+"bustles",
+"bustle"
+],
+"Adjetivo antes de 'market'."
+],
+"staggering|a": [
+"They spent a staggering amount of money.",
+"Eles gastaram uma quantia impressionante de dinheiro.",
+[
+"staggers",
+"stagger"
+],
+"Adjetivo antes de 'amount'."
+],
+"searing|a": [
+"We walked in the searing heat of the desert.",
+"Caminhamos no calor abrasador do deserto.",
+[
+"seared",
+"sears",
+"sear"
+],
+"Adjetivo antes de 'heat'."
+],
+"riveting|a": [
+"It was a riveting film from start to finish.",
+"Foi um filme fascinante do começo ao fim.",
+[
+"riveted",
+"rivets",
+"rivet"
+],
+"Adjetivo antes de 'film'."
+],
+"fumes|s": [
+"The car fumes made me feel sick.",
+"Os gases do carro me deixaram enjoado.",
+[
+"fumed",
+"fuming",
+"fume"
+],
+"Substantivo plural depois de 'car'."
+],
+"demeaning|a": [
+"Cleaning toilets is not a demeaning job.",
+"Limpar banheiros não é um trabalho humilhante.",
+[
+"demeaned",
+"demeans",
+"demean"
+],
+"Adjetivo antes de 'job'."
+],
+"shelves|s": [
+"The books are on the top shelves.",
+"Os livros estão nas prateleiras de cima.",
+[
+"shelve",
+"shelved"
+],
+"Substantivo plural depois de 'the top'."
 ]
 }
