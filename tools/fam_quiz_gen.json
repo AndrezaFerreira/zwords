@@ -264900,5 +264900,1812 @@
 "pegged"
 ],
 "Depois de 'more' vem um substantivo no plural."
+],
+"badgers|s": [
+"Badgers sleep during the day and come out at night.",
+"Os texugos dormem durante o dia e saem à noite.",
+[
+"badger",
+"badgering",
+"badgered"
+],
+"Procure um substantivo no plural: são animais."
+],
+"paws|s": [
+"The puppy has white paws and a black tail.",
+"O filhote tem patas brancas e um rabo preto.",
+[
+"paw",
+"pawing",
+"pawed"
+],
+"Falta um substantivo no plural depois de \"white\"."
+],
+"rinse|s": [
+"Give the cup a quick rinse before you use it.",
+"Dê uma enxaguada rápida no copo antes de usá-lo.",
+[
+"rinses",
+"rinsed"
+],
+"Um substantivo depois de \"a quick\"."
+],
+"stews|s": [
+"Both of these stews are really delicious.",
+"Os dois ensopados estão realmente deliciosos.",
+[
+"stew",
+"stewing",
+"stewed"
+],
+"Um substantivo no plural depois de \"these\"."
+],
+"stewed|a": [
+"For dessert, we had stewed apples with cream.",
+"De sobremesa, comemos maçãs cozidas com creme.",
+[
+"stew",
+"stews"
+],
+"Um adjetivo que descreve as maçãs."
+],
+"cascades|s": [
+"Cascades of water fell from the roof during the storm.",
+"Cascatas de água caíam do telhado durante a tempestade.",
+[
+"cascade",
+"cascading",
+"cascaded"
+],
+"Um substantivo no plural no início da frase."
+],
+"crates|s": [
+"We carried three heavy crates into the kitchen.",
+"Carregamos três caixotes pesados para a cozinha.",
+[
+"crate",
+"crating",
+"crated"
+],
+"Um substantivo no plural depois de \"three\"."
+],
+"funnels|s": [
+"We bought two plastic funnels for the kitchen.",
+"Compramos dois funis de plástico para a cozinha.",
+[
+"funnel",
+"funnelling",
+"funnelled"
+],
+"Um substantivo no plural depois de \"two\"."
+],
+"grafts|s": [
+"She needed two skin grafts after the fire.",
+"Ela precisou de dois enxertos de pele depois do incêndio.",
+[
+"graft",
+"grafting",
+"grafted"
+],
+"Um substantivo no plural depois de \"two skin\"."
+],
+"hushed|a": [
+"They spoke in hushed voices in the library.",
+"Eles falavam em voz baixa na biblioteca.",
+[
+"hush",
+"hushes",
+"hushing"
+],
+"Um adjetivo que descreve as vozes."
+],
+"rejoicing|s": [
+"There was great rejoicing when our team won.",
+"Houve grande alegria quando nosso time venceu.",
+[
+"rejoice",
+"rejoices",
+"rejoiced"
+],
+"Um substantivo depois de \"great\"."
+],
+"smear|s": [
+"There is a smear of paint on your cheek.",
+"Tem uma mancha de tinta na sua bochecha.",
+[
+"smears",
+"smearing",
+"smeared"
+],
+"Um substantivo no singular depois de \"a\"."
+],
+"smears|s": [
+"The window was full of dirty smears.",
+"A janela estava cheia de manchas sujas.",
+[
+"smear",
+"smearing",
+"smeared"
+],
+"Um substantivo no plural depois de \"dirty\"."
+],
+"bunks|s": [
+"The two bunks in our room are very small.",
+"Os dois beliches do nosso quarto são muito pequenos.",
+[
+"bunk",
+"bunking",
+"bunked"
+],
+"Um substantivo no plural depois de \"two\"."
+],
+"clamps|s": [
+"I need two clamps to hold the wood still.",
+"Preciso de dois grampos para segurar a madeira firme.",
+[
+"clamp",
+"clamping",
+"clamped"
+],
+"Um substantivo no plural depois de \"two\"."
+],
+"endeavour|s": [
+"Climbing the mountain was a difficult endeavour.",
+"Escalar a montanha foi um empreendimento difícil.",
+[
+"endeavours",
+"endeavouring",
+"endeavoured"
+],
+"Um substantivo no singular depois de \"a difficult\"."
+],
+"endeavours|s": [
+"Good luck in all your future endeavours!",
+"Boa sorte em todos os seus projetos futuros!",
+[
+"endeavour",
+"endeavouring",
+"endeavoured"
+],
+"Um substantivo no plural depois de \"all your future\"."
+],
+"stumps|s": [
+"There are three old tree stumps in our garden.",
+"Há três tocos de árvore velhos no nosso jardim.",
+[
+"stump",
+"stumping",
+"stumped"
+],
+"Um substantivo no plural depois de \"three old tree\"."
+],
+"subordinate|a": [
+"She does not want a subordinate role in the company.",
+"Ela não quer um papel subordinado na empresa.",
+[
+"subordinates",
+"subordinating",
+"insubordinate"
+],
+"Um adjetivo que descreve o papel."
+],
+"swarms|s": [
+"Swarms of bees flew around the old tree.",
+"Enxames de abelhas voavam em volta da árvore velha.",
+[
+"swarm",
+"swarming",
+"swarmed"
+],
+"Um substantivo no plural no início da frase."
+],
+"aches|s": [
+"Grandpa always complains about his aches and pains.",
+"O vovô sempre reclama das suas dores e achaques.",
+[
+"ache",
+"aching",
+"ached"
+],
+"Um substantivo no plural depois de \"his\"."
+],
+"aching|a": [
+"After the race, I had aching legs for days.",
+"Depois da corrida, fiquei com as pernas doloridas por dias.",
+[
+"ache",
+"aches",
+"ached"
+],
+"Um adjetivo que descreve as pernas."
+],
+"hounds|s": [
+"The hunter walked into the forest with his hounds.",
+"O caçador entrou na floresta com seus cães de caça.",
+[
+"hound",
+"hounding",
+"hounded"
+],
+"Um substantivo no plural depois de \"his\"."
+],
+"limp|a": [
+"He gave me a weak and limp handshake.",
+"Ele me deu um aperto de mão fraco e mole.",
+[
+"limps",
+"limping",
+"limped"
+],
+"Um adjetivo que descreve o aperto de mão."
+],
+"limp|s": [
+"After the accident, he walked with a limp.",
+"Depois do acidente, ele andava mancando.",
+[
+"limps",
+"limping",
+"limped"
+],
+"Um substantivo depois de \"with a\"."
+],
+"rumble|s": [
+"We heard a low rumble of thunder.",
+"Ouvimos um estrondo baixo de trovão.",
+[
+"rumbles",
+"rumbled"
+],
+"Um substantivo no singular depois de \"a low\"."
+],
+"rumbling|a": [
+"I could hear a rumbling noise under the floor.",
+"Eu ouvia um barulho estrondoso debaixo do chão.",
+[
+"rumble",
+"rumbles",
+"rumbled"
+],
+"Um adjetivo que descreve o barulho."
+],
+"camouflaged|a": [
+"Look at that camouflaged lizard on the branch!",
+"Olhe aquele lagarto camuflado no galho!",
+[
+"camouflages",
+"camouflaging"
+],
+"Um adjetivo que descreve o lagarto."
+],
+"hurdles|s": [
+"We had to overcome many hurdles to open the shop.",
+"Tivemos que superar muitos obstáculos para abrir a loja.",
+[
+"hurdle",
+"hurdling",
+"hurdled"
+],
+"Um substantivo no plural depois de \"many\"."
+],
+"harps|s": [
+"The music shop sells pianos, guitars and harps.",
+"A loja de música vende pianos, violões e harpas.",
+[
+"harp",
+"harping",
+"harpist"
+],
+"Um substantivo no plural, como \"pianos\" e \"guitars\"."
+],
+"peep|s": [
+"I have not heard a peep from my son all day.",
+"Não ouvi um pio do meu filho o dia todo.",
+[
+"peeps",
+"peeping",
+"peephole"
+],
+"Um substantivo no singular: um som bem baixinho."
+],
+"chatter|s": [
+"The chatter of the children filled the room.",
+"A tagarelice das crianças enchia a sala.",
+[
+"chatters",
+"chatterbox"
+],
+"Um substantivo: o som de muita conversa."
+],
+"maroon|s": [
+"Maroon is my favourite colour.",
+"Bordô é a minha cor favorita.",
+[
+"maroons",
+"marooning",
+"marooned"
+],
+"Um substantivo: o nome de uma cor."
+],
+"rattling|a": [
+"The car makes a rattling noise when I drive fast.",
+"O carro faz um barulho chacoalhante quando dirijo rápido.",
+[
+"rattle",
+"rattles",
+"rattlesnake"
+],
+"Um adjetivo que descreve o barulho."
+],
+"rattled|a": [
+"She looked rattled after the difficult interview.",
+"Ela parecia abalada depois da entrevista difícil.",
+[
+"rattle",
+"rattling",
+"rattlesnake"
+],
+"Um adjetivo depois de \"looked\"."
+],
+"fling|s": [
+"It was just a summer fling, nothing serious.",
+"Foi só um caso de verão, nada sério.",
+[
+"flings",
+"flinging",
+"flung"
+],
+"Um substantivo depois de \"a summer\"."
+],
+"dab|s": [
+"Put a dab of cream on the burn.",
+"Coloque um pouquinho de creme na queimadura.",
+[
+"dabs",
+"dabbing",
+"dabbed"
+],
+"Um substantivo no singular depois de \"a\"."
+],
+"relish|s": [
+"The children ate their dinner with great relish.",
+"As crianças comeram o jantar com muito gosto.",
+[
+"relishes",
+"relishing",
+"relished"
+],
+"Um substantivo depois de \"with great\"."
+],
+"bolster|s": [
+"She put a long bolster at the head of the bed.",
+"Ela colocou um travesseiro comprido na cabeceira da cama.",
+[
+"bolsters",
+"bolstering",
+"bolstered"
+],
+"Depois de \"a long\" vem um substantivo."
+],
+"crease|s": [
+"There is a crease in your new shirt.",
+"Há um vinco na sua camisa nova.",
+[
+"creases",
+"creasing",
+"creased"
+],
+"Depois de \"a\" vem um substantivo no singular."
+],
+"muzzles|s": [
+"All dogs on the bus must wear muzzles.",
+"Todos os cães no ônibus devem usar focinheiras.",
+[
+"muzzle",
+"muzzling",
+"muzzled"
+],
+"Procure um substantivo no plural."
+],
+"quarrelling|s": [
+"I'm really tired of all this quarrelling.",
+"Estou muito cansado de toda essa briga.",
+[
+"quarrel",
+"quarrels",
+"quarrelled"
+],
+"Depois de \"all this\" vem um substantivo."
+],
+"shrug|s": [
+"He just gave a shrug and walked away.",
+"Ele apenas deu de ombros e foi embora.",
+[
+"shrugs",
+"shrugging",
+"shrugged"
+],
+"Depois de \"gave a\" vem um substantivo."
+],
+"waffle|s": [
+"I had a waffle with honey for breakfast.",
+"Comi um waffle com mel no café da manhã.",
+[
+"waffles",
+"waffling",
+"waffled"
+],
+"Depois de \"a\" vem um substantivo no singular."
+],
+"doodling|s": [
+"Doodling helps me concentrate in long meetings.",
+"Rabiscar me ajuda a me concentrar em reuniões longas.",
+[
+"doodle",
+"doodles",
+"doodled"
+],
+"O sujeito da frase é um substantivo."
+],
+"frayed|a": [
+"The cuffs on his old shirt look frayed.",
+"Os punhos da camisa velha dele parecem desfiados.",
+[
+"fray",
+"frays",
+"fraying"
+],
+"Depois de \"look\" vem um adjetivo."
+],
+"glazing|s": [
+"We need double glazing in this cold house.",
+"Precisamos de vidros duplos nesta casa fria.",
+[
+"glaze",
+"glazes",
+"glazed"
+],
+"Depois de \"double\" vem um substantivo."
+],
+"glazed|a": [
+"I bought a glazed doughnut at the bakery.",
+"Comprei um donut com cobertura na padaria.",
+[
+"glaze",
+"glazes",
+"glazing"
+],
+"Falta um adjetivo antes de \"doughnut\"."
+],
+"puke|s": [
+"There is puke all over the back seat.",
+"Tem vômito por todo o banco de trás.",
+[
+"pukes",
+"puking",
+"puked"
+],
+"Depois de \"There is\" vem um substantivo."
+],
+"ruptured|a": [
+"He went to hospital with a ruptured appendix.",
+"Ele foi ao hospital com o apêndice rompido.",
+[
+"rupture",
+"ruptures",
+"rupturing"
+],
+"Falta um adjetivo antes de \"appendix\"."
+],
+"skid|s": [
+"The car went into a skid on the ice.",
+"O carro entrou numa derrapagem no gelo.",
+[
+"skids",
+"skidding",
+"skidded"
+],
+"Depois de \"a\" vem um substantivo no singular."
+],
+"splinters|s": [
+"I got two splinters from that old fence.",
+"Peguei duas farpas daquela cerca velha.",
+[
+"splinter",
+"splintering",
+"splintered"
+],
+"Depois de \"two\" vem um substantivo no plural."
+],
+"invoices|s": [
+"Please pay all invoices within thirty days.",
+"Por favor, pague todas as faturas em trinta dias.",
+[
+"invoice",
+"invoicing",
+"invoiced"
+],
+"Depois de \"all\" vem um substantivo no plural."
+],
+"invoicing|s": [
+"Invoicing takes up most of my Monday.",
+"O faturamento ocupa a maior parte da minha segunda-feira.",
+[
+"invoice",
+"invoices",
+"invoiced"
+],
+"O sujeito da frase é um substantivo."
+],
+"simmer|s": [
+"Bring the soup to a simmer, then add salt.",
+"Deixe a sopa ferver em fogo baixo e depois adicione sal.",
+[
+"simmers",
+"simmering",
+"simmered"
+],
+"Depois de \"to a\" vem um substantivo."
+],
+"snags|s": [
+"We hit a few snags with the new system.",
+"Encontramos alguns problemas com o novo sistema.",
+[
+"snag",
+"snagging",
+"snagged"
+],
+"Depois de \"a few\" vem um substantivo no plural."
+],
+"frown|s": [
+"She had a worried frown on her face.",
+"Ela tinha uma expressão franzida e preocupada no rosto.",
+[
+"frowns",
+"frowning",
+"frowned"
+],
+"Depois de \"a worried\" vem um substantivo."
+],
+"hamper|s": [
+"We packed a picnic hamper with sandwiches and fruit.",
+"Arrumamos uma cesta de piquenique com sanduíches e frutas.",
+[
+"hampers",
+"hampering",
+"hampered"
+],
+"Depois de \"a picnic\" vem um substantivo."
+],
+"prod|s": [
+"Give him a gentle prod if he falls asleep.",
+"Dê um cutucão leve nele se ele dormir.",
+[
+"prods",
+"prodding",
+"prodded"
+],
+"Depois de \"a gentle\" vem um substantivo."
+],
+"trickle|s": [
+"Only a trickle of water came out of the tap.",
+"Só saiu um fio de água da torneira.",
+[
+"trickles",
+"trickling",
+"trickled"
+],
+"Depois de \"a\" vem um substantivo no singular."
+],
+"bandaged|a": [
+"He waved his bandaged hand at us.",
+"Ele acenou para nós com a mão enfaixada.",
+[
+"bandage",
+"bandages",
+"bandaging"
+],
+"Falta um adjetivo antes de \"hand\"."
+],
+"braided|a": [
+"She has long braided hair.",
+"Ela tem cabelo comprido trançado.",
+[
+"braid",
+"braids",
+"braiding"
+],
+"Falta um adjetivo antes de \"hair\"."
+],
+"bulging|a": [
+"He carried a bulging bag of shopping.",
+"Ele carregava uma sacola de compras abarrotada.",
+[
+"bulge",
+"bulges",
+"bulged"
+],
+"Falta um adjetivo antes de \"bag\"."
+],
+"tickle|s": [
+"I have a tickle in my throat.",
+"Estou com uma coceira na garganta.",
+[
+"tickles",
+"tickled",
+"ticklish"
+],
+"Depois de \"a\" vem um substantivo no singular."
+],
+"punctured|a": [
+"I can't ride my bike with a punctured tyre.",
+"Não posso andar de bicicleta com o pneu furado.",
+[
+"puncture",
+"punctures",
+"puncturing"
+],
+"Falta um adjetivo antes de \"tyre\"."
+],
+"clams|s": [
+"We ate a plate of fresh clams by the sea.",
+"Comemos um prato de mariscos frescos à beira-mar.",
+[
+"clam",
+"clamming",
+"clammed"
+],
+"Procure um substantivo no plural."
+],
+"crippling|a": [
+"He suffers from crippling back pain.",
+"Ele sofre de uma dor nas costas incapacitante.",
+[
+"cripple",
+"cripples",
+"crippled"
+],
+"Falta um adjetivo antes de \"back pain\"."
+],
+"nudge|s": [
+"She gave her brother a nudge under the table.",
+"Ela deu uma cutucada no irmão debaixo da mesa.",
+[
+"nudges",
+"nudging",
+"nudged"
+],
+"Depois de \"a\" vem um substantivo no singular."
+],
+"squirt|s": [
+"Add a squirt of lemon juice to the salad.",
+"Coloque um esguicho de suco de limão na salada.",
+[
+"squirts",
+"squirting",
+"squirted"
+],
+"Depois de \"a\" vem um substantivo no singular."
+],
+"tinted|a": [
+"The car has tinted windows.",
+"O carro tem vidros escurecidos.",
+[
+"tint",
+"tints",
+"tinting"
+],
+"Falta um adjetivo antes de \"windows\"."
+],
+"prolonged|a": [
+"Avoid prolonged exposure to the sun.",
+"Evite exposição prolongada ao sol.",
+[
+"prolong",
+"prolongs",
+"prolonging"
+],
+"Falta um adjetivo antes de \"exposure\"."
+],
+"swoop|s": [
+"The eagle caught the fish in one swoop.",
+"A águia pegou o peixe num só mergulho.",
+[
+"swoops",
+"swooping",
+"swooped"
+],
+"Depois de \"one\" vem um substantivo no singular."
+],
+"whooping|a": [
+"Whooping cough is dangerous for babies.",
+"A coqueluche é perigosa para bebês.",
+[
+"whoop",
+"whoops",
+"whooped"
+],
+"Falta um adjetivo antes de \"cough\"."
+],
+"augmented|a": [
+"This game uses augmented reality on your phone.",
+"Este jogo usa realidade aumentada no seu celular.",
+[
+"augment",
+"augments",
+"augmenting"
+],
+"Falta um adjetivo antes de \"reality\"."
+],
+"raffles|s": [
+"Our school holds two raffles every year.",
+"Nossa escola faz duas rifas todo ano.",
+[
+"raffle",
+"raffling",
+"raffled"
+],
+"Depois de \"two\" vem um substantivo no plural."
+],
+"diluted|a": [
+"The baby drinks diluted apple juice.",
+"O bebê bebe suco de maçã diluído.",
+[
+"dilutes",
+"diluting",
+"dilution"
+],
+"Falta um adjetivo antes de \"apple juice\"."
+],
+"flossing|s": [
+"Regular flossing is important for healthy gums.",
+"Usar fio dental regularmente é importante para gengivas saudáveis.",
+[
+"flosses",
+"flossed"
+],
+"Depois de \"Regular\" vem um substantivo."
+],
+"pants|s": [
+"These pants are too long for me.",
+"Estas calças são compridas demais para mim.",
+[
+"pant",
+"panting",
+"panted"
+],
+"Depois de \"These\" vem um substantivo no plural."
+],
+"slurred|a": [
+"The doctor noticed his slurred speech.",
+"O médico notou a fala arrastada dele.",
+[
+"slur",
+"slurs"
+],
+"Falta um adjetivo antes de \"speech\"."
+],
+"streamlined|a": [
+"We now have a much more streamlined process.",
+"Agora temos um processo muito mais simplificado.",
+[
+"streamline",
+"streamlines",
+"streamlining"
+],
+"Adjetivo: descreve o processo depois de \"more\"."
+],
+"thaw|s": [
+"A sudden thaw turned the snow into slush.",
+"Um degelo repentino transformou a neve em lama.",
+[
+"thaws",
+"thawed"
+],
+"Substantivo depois de \"A sudden\"."
+],
+"thawed|a": [
+"The chicken is fully thawed, so we can cook it.",
+"O frango está totalmente descongelado, então podemos cozinhá-lo.",
+[
+"thaw",
+"thaws",
+"thawing"
+],
+"Adjetivo: descreve o estado do frango."
+],
+"tout|s": [
+"A ticket tout sold us fake tickets outside the stadium.",
+"Um cambista nos vendeu ingressos falsos na frente do estádio.",
+[
+"touts",
+"touting",
+"touted"
+],
+"Substantivo: a pessoa que vende ingressos, depois de \"A ticket\"."
+],
+"twinkle|s": [
+"Grandpa always had a twinkle in his eye.",
+"O vovô sempre tinha um brilho no olhar.",
+[
+"twinkles",
+"twinkling",
+"twinkled"
+],
+"Substantivo depois de \"a\"."
+],
+"twinkling|a": [
+"Her twinkling eyes made everyone smile.",
+"Os olhos cintilantes dela faziam todos sorrirem.",
+[
+"twinkle",
+"twinkles",
+"twinkled"
+],
+"Adjetivo: descreve os olhos."
+],
+"swirling|a": [
+"We watched the swirling snow from the window.",
+"Observamos a neve rodopiante pela janela.",
+[
+"swirl",
+"swirls",
+"swirled"
+],
+"Adjetivo: descreve a neve em movimento."
+],
+"grunt|s": [
+"He answered my question with a grunt.",
+"Ele respondeu à minha pergunta com um grunhido.",
+[
+"grunts",
+"grunting",
+"grunted"
+],
+"Substantivo depois de \"with a\"."
+],
+"moo|s": [
+"The cow gave a loud moo.",
+"A vaca deu um mugido alto.",
+[
+"moos",
+"mooing",
+"mooed"
+],
+"Substantivo depois de \"a loud\"."
+],
+"thrashing|s": [
+"Our team got a real thrashing on Saturday.",
+"Nosso time levou uma verdadeira surra no sábado.",
+[
+"thrash",
+"thrashes",
+"thrashed"
+],
+"Substantivo depois de \"a real\"."
+],
+"chime|s": [
+"The doorbell made a soft chime.",
+"A campainha fez um toque suave.",
+[
+"chimes",
+"chiming",
+"chimed"
+],
+"Substantivo depois de \"a soft\"."
+],
+"grouse|s": [
+"My only grouse is that the room was too small.",
+"Minha única reclamação é que o quarto era pequeno demais.",
+[
+"grouses",
+"grousing",
+"groused"
+],
+"Substantivo depois de \"My only\", no singular."
+],
+"growl|s": [
+"The dog gave a low growl.",
+"O cachorro deu um rosnado baixo.",
+[
+"growls",
+"growling",
+"growled"
+],
+"Substantivo depois de \"a low\"."
+],
+"jinxed|a": [
+"I think this old house is jinxed.",
+"Acho que esta casa velha é azarada.",
+[
+"jinx",
+"jinxes",
+"jinxing"
+],
+"Adjetivo depois de \"is\": descreve a casa."
+],
+"stoop|s": [
+"My grandfather walks with a slight stoop.",
+"Meu avô anda com a postura levemente curvada.",
+[
+"stoops",
+"stooping",
+"stooped"
+],
+"Substantivo depois de \"with a slight\"."
+],
+"groan|s": [
+"She let out a loud groan.",
+"Ela soltou um gemido alto.",
+[
+"groans",
+"groaning",
+"groaned"
+],
+"Substantivo depois de \"a loud\"."
+],
+"wrinkled|a": [
+"She ironed her wrinkled shirt before work.",
+"Ela passou a camisa amassada antes do trabalho.",
+[
+"wrinkle",
+"wrinkles",
+"wrinkling"
+],
+"Adjetivo: descreve a camisa."
+],
+"shudder|s": [
+"A shudder went through her body.",
+"Um arrepio percorreu o corpo dela.",
+[
+"shudders",
+"shuddering",
+"shuddered"
+],
+"Substantivo depois de \"A\", no singular."
+],
+"cordial|s": [
+"The kids drank orange cordial at the party.",
+"As crianças beberam refresco de laranja na festa.",
+[
+"cordiality",
+"cordially"
+],
+"Substantivo: uma bebida."
+],
+"flicker|s": [
+"There is still a flicker of hope.",
+"Ainda há um lampejo de esperança.",
+[
+"flickers",
+"flickering",
+"flickered"
+],
+"Substantivo depois de \"a\"."
+],
+"flickering|a": [
+"We read by the flickering light of a candle.",
+"Lemos à luz trêmula de uma vela.",
+[
+"flicker",
+"flickers",
+"flickered"
+],
+"Adjetivo: descreve a luz."
+],
+"ploughed|a": [
+"The tractor left deep tracks in the ploughed field.",
+"O trator deixou marcas fundas no campo arado.",
+[
+"plough",
+"ploughs",
+"ploughing"
+],
+"Adjetivo: descreve o campo."
+],
+"automated|a": [
+"I got an automated message from the bank.",
+"Recebi uma mensagem automática do banco.",
+[
+"automate",
+"automates",
+"automation"
+],
+"Adjetivo: descreve a mensagem."
+],
+"huddle|s": [
+"The players formed a huddle before the game.",
+"Os jogadores formaram uma roda antes do jogo.",
+[
+"huddles",
+"huddling",
+"huddled"
+],
+"Substantivo depois de \"a\"."
+],
+"lull|s": [
+"There was a short lull in the conversation.",
+"Houve uma breve pausa na conversa.",
+[
+"lulls",
+"lulled",
+"lullaby"
+],
+"Substantivo: um momento de calma."
+],
+"hunched|v": [
+"Yesterday he hunched his shoulders against the cold wind.",
+"Ontem ele curvou os ombros contra o vento frio.",
+[
+"hunch",
+"hunches",
+"hunchback"
+],
+"Verbo no passado: veja \"Yesterday\"."
+],
+"paraphrase|s": [
+"Write a short paraphrase of the poem.",
+"Escreva uma paráfrase curta do poema.",
+[
+"paraphrases",
+"paraphrasing",
+"paraphrased"
+],
+"Substantivo depois de \"a short\"."
+],
+"sledge|v": [
+"The kids love to sledge down this hill.",
+"As crianças adoram andar de trenó nesta ladeira.",
+[
+"sledged",
+"sledgehammer"
+],
+"Verbo depois de \"love to\"."
+],
+"dribbling|s": [
+"Dribbling is the hardest skill in football.",
+"O drible é a habilidade mais difícil do futebol.",
+[
+"dribble",
+"dribbles",
+"dribbled"
+],
+"Substantivo como sujeito da frase."
+],
+"wads|s": [
+"He carried wads of cash in his pocket.",
+"Ele levava maços de dinheiro no bolso.",
+[
+"wad",
+"wadding",
+"wadded"
+],
+"Substantivo no plural antes de \"of cash\"."
+],
+"hiss|s": [
+"The cat gave an angry hiss.",
+"O gato deu um chiado bravo.",
+[
+"hisses",
+"hissed"
+],
+"Substantivo depois de \"an angry\"."
+],
+"garnish|s": [
+"The chef added a lemon garnish to each plate.",
+"O chef colocou uma guarnição de limão em cada prato.",
+[
+"garnishes",
+"garnishing",
+"garnished"
+],
+"Depois de 'a lemon' vem um substantivo no singular."
+],
+"snuggle|s": [
+"Come here and give your grandma a big snuggle.",
+"Venha aqui e dê um abraço apertado na sua avó.",
+[
+"snuggles",
+"snuggled",
+"snug"
+],
+"Depois de 'a big' vem um substantivo no singular."
+],
+"foreboding|a": [
+"The old castle looked dark and foreboding at night.",
+"O velho castelo parecia escuro e ameaçador à noite.",
+[
+"bode",
+"bodes",
+"boded"
+],
+"Falta um adjetivo ligado a 'dark' por 'and'."
+],
+"gallop|s": [
+"The horse suddenly broke into a gallop.",
+"O cavalo de repente começou a galopar.",
+[
+"gallops",
+"galloping",
+"galloped"
+],
+"Depois de 'into a' vem um substantivo no singular."
+],
+"modernised|a": [
+"We love cooking in our newly modernised kitchen.",
+"Adoramos cozinhar na nossa cozinha recém-modernizada.",
+[
+"modernise",
+"modernises",
+"modernisation"
+],
+"Falta um adjetivo depois de 'newly'."
+],
+"varnish|s": [
+"Give the old door a fresh coat of varnish.",
+"Dê uma nova demão de verniz na porta velha.",
+[
+"varnishes",
+"varnishing",
+"varnished"
+],
+"Depois de 'a coat of' vem um substantivo."
+],
+"varnished|a": [
+"The varnished floor shone in the morning sun.",
+"O piso envernizado brilhava ao sol da manhã.",
+[
+"varnish",
+"varnishes",
+"varnishing"
+],
+"Falta um adjetivo que descreve o piso já tratado."
+],
+"jolts|s": [
+"The bus ride was full of jolts and bumps.",
+"A viagem de ônibus foi cheia de solavancos e trancos.",
+[
+"jolt",
+"jolting",
+"jolted"
+],
+"Falta um substantivo no plural, como 'bumps'."
+],
+"noble|s": [
+"The king gave the land to a rich noble.",
+"O rei deu as terras a um nobre rico.",
+[
+"nobility",
+"noblemen",
+"ignoble"
+],
+"Depois de 'a rich' vem um substantivo no singular."
+],
+"overused|a": [
+"That is a very overused phrase in songs.",
+"Essa é uma frase muito batida nas músicas.",
+[
+"overuse",
+"overuses",
+"overusing"
+],
+"Falta um adjetivo depois de 'very'."
+],
+"sutures|s": [
+"The doctor removed the six sutures from my arm.",
+"O médico tirou os seis pontos do meu braço.",
+[
+"suture",
+"suturing",
+"sutured"
+],
+"Depois de 'six' vem um substantivo no plural."
+],
+"withering|a": [
+"She gave him a withering look and left.",
+"Ela lançou a ele um olhar fulminante e saiu.",
+[
+"wither",
+"withers",
+"withered"
+],
+"Falta um adjetivo que descreve o olhar dela."
+],
+"withered|a": [
+"The old man had thin, withered hands.",
+"O velho tinha mãos finas e enrugadas.",
+[
+"wither",
+"withers",
+"withering"
+],
+"Falta um adjetivo ao lado de 'thin' descrevendo as mãos."
+],
+"catapults|s": [
+"The soldiers built two huge catapults near the wall.",
+"Os soldados construíram duas catapultas enormes perto do muro.",
+[
+"catapult",
+"catapulting",
+"catapulted"
+],
+"Depois de 'two huge' vem um substantivo no plural."
+],
+"evaporated|a": [
+"Add a can of evaporated milk to the sauce.",
+"Acrescente uma lata de leite evaporado ao molho.",
+[
+"evaporate",
+"evaporates",
+"evaporation"
+],
+"Falta um adjetivo que descreve o leite."
+],
+"pitchforks|s": [
+"The farmers carried their pitchforks to the barn.",
+"Os fazendeiros levaram seus forcados para o celeiro.",
+[
+"pitchfork",
+"pitchforking",
+"pitchforked"
+],
+"Depois de 'their' vem um substantivo no plural."
+],
+"snort|s": [
+"He gave a loud snort of laughter.",
+"Ele deu uma bufada alta de riso.",
+[
+"snorts",
+"snorting",
+"snorted"
+],
+"Depois de 'a loud' vem um substantivo no singular."
+],
+"alight|a": [
+"The whole barn was alight with flames.",
+"O celeiro inteiro estava em chamas.",
+[
+"alights",
+"alighting",
+"alighted"
+],
+"Falta um adjetivo depois de 'was': o celeiro pegava fogo."
+],
+"mew|s": [
+"The kitten gave a soft little mew.",
+"O gatinho deu um miado baixinho.",
+[
+"mews",
+"mewing",
+"mewed"
+],
+"Depois de 'a soft little' vem um substantivo no singular."
+],
+"stifled|a": [
+"She let out a stifled laugh in class.",
+"Ela soltou uma risada abafada na aula.",
+[
+"stifle",
+"stifles",
+"stifling"
+],
+"Falta um adjetivo que descreve a risada contida."
+],
+"yank|s": [
+"Give the rope a hard yank to open it.",
+"Dê um puxão forte na corda para abrir.",
+[
+"yanks",
+"yanking",
+"yanked"
+],
+"Depois de 'a hard' vem um substantivo no singular."
+],
+"clog|s": [
+"There is a clog in the kitchen pipe.",
+"Há um entupimento no cano da cozinha.",
+[
+"clogs",
+"clogging",
+"clogged"
+],
+"Depois de 'a' vem um substantivo no singular."
+],
+"clogged|a": [
+"We called a plumber about the clogged drain.",
+"Chamamos um encanador por causa do ralo entupido.",
+[
+"clog",
+"clogs",
+"unclog"
+],
+"Falta um adjetivo que descreve o ralo."
+],
+"daydreaming|s": [
+"Too much daydreaming can hurt your school grades.",
+"Sonhar acordado demais pode prejudicar suas notas na escola.",
+[
+"daydream",
+"daydreams",
+"daydreamed"
+],
+"Depois de 'too much' vem um substantivo incontável."
+],
+"lob|s": [
+"She won the point with a perfect lob.",
+"Ela ganhou o ponto com um balão perfeito.",
+[
+"lobs",
+"lobbing",
+"lobbed"
+],
+"Depois de 'a perfect' vem um substantivo no singular."
+],
+"shimmer|s": [
+"There was a shimmer of light on the lake.",
+"Havia um brilho suave de luz no lago.",
+[
+"shimmers",
+"shimmering",
+"shimmered"
+],
+"Depois de 'a' vem um substantivo no singular."
+],
+"tainted|a": [
+"Several people got sick from the tainted meat.",
+"Várias pessoas passaram mal com a carne contaminada.",
+[
+"taint",
+"taints",
+"tainting"
+],
+"Falta um adjetivo que descreve a carne."
+],
+"bumbling|a": [
+"The film is about a bumbling but lovable detective.",
+"O filme é sobre um detetive atrapalhado, mas adorável.",
+[
+"bumble",
+"bumbles",
+"bumbled"
+],
+"Falta um adjetivo que descreve o detetive."
+],
+"deadlocked|a": [
+"The judge sent the deadlocked jury home.",
+"O juiz mandou para casa o júri em impasse.",
+[
+"deadlock",
+"deadlocks",
+"deadlocking"
+],
+"Falta um adjetivo que descreve o júri."
+],
+"thumping|a": [
+"I woke up with a thumping headache.",
+"Acordei com uma dor de cabeça latejante.",
+[
+"thump",
+"thumps",
+"thumped"
+],
+"Falta um adjetivo que descreve a dor de cabeça."
+],
+"chiselled|v": [
+"Yesterday he chiselled a small bird from the wood.",
+"Ontem ele esculpiu um passarinho na madeira.",
+[
+"chisel",
+"chisels",
+"chiselling"
+],
+"'Yesterday' pede o verbo no passado."
+],
+"coaxing|s": [
+"After a lot of coaxing, the cat came down.",
+"Depois de muita persuasão, o gato desceu.",
+[
+"coax",
+"coaxes",
+"coaxed"
+],
+"Depois de 'a lot of' vem um substantivo."
+],
+"whirl|s": [
+"I've never tried skiing, but I'll give it a whirl.",
+"Nunca esquiei, mas vou dar uma chance.",
+[
+"whirls",
+"whirled",
+"whirlpool"
+],
+"Expressão 'give it a ...': falta um substantivo."
+],
+"mulled|v": [
+"Yesterday she mulled over the job offer for hours.",
+"Ontem ela refletiu sobre a oferta de emprego por horas.",
+[
+"mull",
+"mulls",
+"mulling"
+],
+"'Yesterday' pede o verbo no passado."
+],
+"yapping|a": [
+"The yapping dog next door kept me awake.",
+"O cachorro do vizinho, sempre latindo, não me deixou dormir.",
+[
+"yap",
+"yaps",
+"yapped"
+],
+"Falta um adjetivo que descreve o cachorro."
+],
+"subsidised|a": [
+"Students can buy cheap, subsidised meals at the canteen.",
+"Os alunos podem comprar refeições baratas e subsidiadas na cantina.",
+[
+"subsidise",
+"subsidising",
+"subsidy"
+],
+"Falta um adjetivo ao lado de 'cheap' descrevendo as refeições."
+],
+"trifling|a": [
+"The repair only cost a trifling amount of money.",
+"O conserto custou só uma quantia insignificante.",
+[
+"trifle",
+"trifles",
+"trifled"
+],
+"Falta um adjetivo que descreve a quantia."
+],
+"mumble|s": [
+"He gave a quiet mumble instead of a real answer.",
+"Ele deu um murmúrio baixo em vez de uma resposta de verdade.",
+[
+"mumbles",
+"mumbling",
+"mumbled"
+],
+"Depois de 'a quiet' vem um substantivo singular."
+],
+"mumbling|s": [
+"Stop all that mumbling and speak clearly!",
+"Pare com todo esse resmungo e fale claramente!",
+[
+"mumble",
+"mumbles",
+"mumbled"
+],
+"Depois de 'all that' vem um substantivo."
+],
+"snub|s": [
+"Not inviting her to the party was a clear snub.",
+"Não convidá-la para a festa foi uma clara desfeita.",
+[
+"snubs",
+"snubbed"
+],
+"Depois de 'a clear' vem um substantivo singular."
+],
+"pelting|a": [
+"We ran home through the pelting rain.",
+"Corremos para casa debaixo da chuva torrencial.",
+[
+"pelt",
+"pelts",
+"pelted"
+],
+"Um adjetivo em -ing descreve a chuva."
+],
+"swish|s": [
+"With one swish of its tail, the horse chased the fly.",
+"Com um balanço do rabo, o cavalo espantou a mosca.",
+[
+"swishes",
+"swishing",
+"swished"
+],
+"Depois de 'one' vem um substantivo singular."
+],
+"neutering|s": [
+"Neutering helps to control the number of stray cats.",
+"A castração ajuda a controlar o número de gatos de rua.",
+[
+"neuter",
+"neuters",
+"neutered"
+],
+"O sujeito da frase é um substantivo em -ing."
+],
+"neutered|a": [
+"We adopted a neutered male cat from the shelter.",
+"Adotamos um gato macho castrado do abrigo.",
+[
+"neuters",
+"neutering"
+],
+"Um adjetivo descreve o gato."
+],
+"screeching|a": [
+"The car came to a screeching halt at the lights.",
+"O carro parou cantando pneu no semáforo.",
+[
+"screech",
+"screeches",
+"screeched"
+],
+"Um adjetivo em -ing descreve a parada."
+],
+"pureed|a": [
+"The baby loves pureed carrots for lunch.",
+"O bebê adora purê de cenoura no almoço.",
+[
+"puree",
+"purees",
+"pureeing"
+],
+"Um adjetivo descreve as cenouras."
+],
+"sopping|d": [
+"My shoes are sopping wet after the walk.",
+"Meus sapatos estão encharcados depois da caminhada.",
+[
+"sop",
+"sops",
+"sopped"
+],
+"Um advérbio reforça a palavra 'wet'."
+],
+"belittling|a": [
+"His belittling comments made her feel small.",
+"Os comentários depreciativos dele a fizeram se sentir pequena.",
+[
+"belittle",
+"belittles",
+"belittled"
+],
+"Um adjetivo em -ing descreve os comentários."
+],
+"belittled|v": [
+"Yesterday he belittled her work in front of everyone.",
+"Ontem ele menosprezou o trabalho dela na frente de todos.",
+[
+"belittle",
+"belittles",
+"belittling"
+],
+"'Yesterday' pede um verbo no passado."
+],
+"tingling|a": [
+"I had a strange tingling feeling in my feet.",
+"Eu tive uma estranha sensação de formigamento nos pés.",
+[
+"tingle",
+"tingles",
+"tingled"
+],
+"Um adjetivo em -ing descreve a sensação."
+],
+"blemished|a": [
+"She puts a special cream on her blemished skin.",
+"Ela passa um creme especial na pele manchada.",
+[
+"blemish",
+"blemishes",
+"blemishing"
+],
+"Um adjetivo descreve a pele."
+],
+"nibble|s": [
+"Can I have a nibble of your biscuit?",
+"Posso dar uma mordiscada no seu biscoito?",
+[
+"nibbles",
+"nibbling",
+"nibbled"
+],
+"Depois de 'a' vem um substantivo singular."
+],
+"sprains|s": [
+"Ankle sprains are very common in football.",
+"Entorses de tornozelo são muito comuns no futebol.",
+[
+"sprain",
+"spraining",
+"sprained"
+],
+"Um substantivo no plural concorda com 'are'."
+],
+"sprained|a": [
+"He came home from the match with a sprained ankle.",
+"Ele voltou do jogo com o tornozelo torcido.",
+[
+"sprain",
+"sprains",
+"spraining"
+],
+"Um adjetivo descreve o tornozelo."
+],
+"tarnished|a": [
+"She polished the old tarnished spoons until they shone.",
+"Ela poliu as velhas colheres manchadas até brilharem.",
+[
+"tarnish",
+"tarnishes",
+"tarnishing"
+],
+"Um adjetivo descreve as colheres."
+],
+"holler|s": [
+"Give me a holler when dinner is ready.",
+"Me dá um grito quando o jantar estiver pronto.",
+[
+"hollers",
+"hollering",
+"hollered"
+],
+"Depois de 'a' vem um substantivo singular."
+],
+"husks|s": [
+"The corn husks are in the bin.",
+"As palhas do milho estão no lixo.",
+[
+"husk",
+"husking",
+"husked"
+],
+"Um substantivo no plural concorda com 'are'."
+],
+"imploring|a": [
+"The dog gave me an imploring look at dinner.",
+"O cachorro me deu um olhar suplicante no jantar.",
+[
+"implore",
+"implores",
+"implored"
+],
+"Um adjetivo em -ing descreve o olhar."
+],
+"quiver|s": [
+"The archer took an arrow from his quiver.",
+"O arqueiro tirou uma flecha da sua aljava.",
+[
+"quivers",
+"quivering",
+"quivered"
+],
+"Depois de 'his' vem um substantivo singular."
+],
+"quivering|a": [
+"With quivering lips, she said goodbye to her friend.",
+"Com os lábios trêmulos, ela se despediu da amiga.",
+[
+"quiver",
+"quivers",
+"quivered"
+],
+"Um adjetivo em -ing descreve os lábios."
+],
+"spurt|s": [
+"My son had a growth spurt this summer.",
+"Meu filho deu um estirão de crescimento neste verão.",
+[
+"spurts",
+"spurting",
+"spurted"
+],
+"Depois de 'a growth' vem um substantivo singular."
+],
+"spurts|s": [
+"She works in short spurts and then rests.",
+"Ela trabalha em curtos surtos de energia e depois descansa.",
+[
+"spurt",
+"spurting",
+"spurted"
+],
+"Depois de 'short' vem um substantivo no plural."
+],
+"stencils|s": [
+"These plastic stencils are great for kids.",
+"Estes moldes de plástico são ótimos para crianças.",
+[
+"stencil",
+"stencilling",
+"stencilled"
+],
+"Um substantivo no plural concorda com 'are'."
+],
+"contaminated|v": [
+"Last year the oil spill contaminated the whole beach.",
+"No ano passado, o derramamento de óleo contaminou a praia toda.",
+[
+"contaminate",
+"contaminates",
+"contamination"
+],
+"'Last year' pede um verbo no passado."
+],
+"foals|s": [
+"Two little foals are playing in the field.",
+"Dois potrinhos estão brincando no campo.",
+[
+"foal",
+"foaling",
+"foaled"
+],
+"Depois de 'Two little' vem um substantivo no plural."
+],
+"harpoons|s": [
+"The old whalers carried sharp harpoons on their boats.",
+"Os antigos baleeiros levavam arpões afiados nos barcos.",
+[
+"harpoon",
+"harpooning",
+"harpooned"
+],
+"Depois de 'sharp' vem um substantivo no plural."
+],
+"pout|s": [
+"She gave a little pout when we said no.",
+"Ela fez um biquinho quando dissemos não.",
+[
+"pouts",
+"pouting",
+"pouty"
+],
+"Depois de 'a little' vem um substantivo singular."
+],
+"squeal|s": [
+"She let out a squeal of delight.",
+"Ela soltou um gritinho de alegria.",
+[
+"squeals",
+"squealing",
+"squealed"
+],
+"Depois de 'a' vem um substantivo singular."
+],
+"squeals|s": [
+"There were loud squeals from the pigs in the barn.",
+"Havia guinchos altos dos porcos no celeiro.",
+[
+"squeal",
+"squealing",
+"squealed"
+],
+"Depois de 'There were loud' vem um substantivo no plural."
+],
+"swabs|s": [
+"These cotton swabs are very soft.",
+"Estes cotonetes são muito macios.",
+[
+"swab",
+"swabbing",
+"swabbed"
+],
+"Um substantivo no plural concorda com 'are'."
+],
+"bunting|s": [
+"The street was covered in colourful bunting for the festival.",
+"A rua estava coberta de bandeirinhas coloridas para a festa.",
+[
+"bunt",
+"bunts",
+"bunted"
+],
+"Depois de 'colourful' vem um substantivo."
+],
+"coveted|v": [
+"He had always coveted his boss's big office.",
+"Ele sempre tinha cobiçado o escritório grande do chefe.",
+[
+"covet",
+"covets",
+"coveting"
+],
+"Depois de 'had always' vem um verbo no particípio."
 ]
 }
