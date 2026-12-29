@@ -58,6 +58,9 @@ def audio(key, pt, needed):
         n = het_variant(base, pt)
         if os.path.exists(os.path.join(repo, "data", "game", "het", f"{base}_{n}.m4a")):
             return f"het:{base}_{n}"
+    if "|" not in key and key not in rows:  # e.g. "shaven" moved to adjectives: same sound as "shaven|past"
+        for tag in ("past", "s", "ing"):
+            if f"{key}|{tag}" in rows: return rows[f"{key}|{tag}"]
     if key.endswith("|ing") or key not in rows:
         needed.add(base)
         return base

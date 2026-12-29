@@ -268977,5 +268977,408 @@
 "relayed"
 ],
 "Depois de 'Please' vem o verbo na forma básica."
+],
+"joyful": [
+"Christmas is a joyful time for children.",
+"O Natal é uma época alegre para as crianças.",
+[
+"joy"
+],
+"Antes de 'time', vem um adjetivo."
+],
+"joyous": [
+"The wedding was a joyous occasion for everyone.",
+"O casamento foi uma ocasião alegre para todos.",
+[
+"joy"
+],
+"Antes de 'occasion', vem um adjetivo."
+],
+"recipient": [
+"The recipient of the letter lives next door.",
+"O destinatário da carta mora na casa ao lado.",
+[
+"receive",
+"receptive",
+"received"
+],
+"Quem recebe a carta? Falta um substantivo."
+],
+"left|v": [
+"Yesterday she left the office at six.",
+"Ontem ela saiu do escritório às seis.",
+[
+"leaves",
+"leaving",
+"leave"
+],
+"verbo no passado"
+],
+"expected|v": [
+"We expected rain, but the sun came out.",
+"Nós esperávamos chuva, mas o sol apareceu.",
+[
+"expects",
+"expecting",
+"expectation"
+],
+"verbo no passado"
+],
+"barefoot|a": [
+"The barefoot children ran across the beach.",
+"As crianças descalças correram pela praia.",
+[
+"footer",
+"footing",
+"foots"
+],
+"Aqui cabe um adjetivo."
+],
+"qualified|v": [
+"Last year our team qualified for the final.",
+"No ano passado, nosso time se classificou para a final.",
+[
+"qualifies",
+"qualifying",
+"qualification"
+],
+"verbo no passado"
+],
+"convertible|a": [
+"We bought a convertible sofa for the guest room.",
+"Compramos um sofá conversível para o quarto de hóspedes.",
+[
+"conversion",
+"converter",
+"converts"
+],
+"Aqui cabe um adjetivo."
+],
+"bound|v": [
+"Yesterday she bound the old letters with a ribbon.",
+"Ontem ela amarrou as cartas antigas com uma fita.",
+[
+"binds",
+"binding",
+"binder"
+],
+"verbo no passado"
+],
+"organised|v": [
+"Last week she organised a party for her sister.",
+"Na semana passada, ela organizou uma festa para a irmã.",
+[
+"organises",
+"organising",
+"organiser"
+],
+"verbo no passado"
+],
+"quake|v": [
+"The children began to quake with fear in the dark.",
+"As crianças começaram a tremer de medo no escuro.",
+[
+"quakes",
+"quaked",
+"earthquake"
+],
+"verbo no infinitivo"
+],
+"crumpled|v": [
+"Yesterday he crumpled the letter and threw it away.",
+"Ontem ele amassou a carta e a jogou fora.",
+[
+"crumples",
+"crumpling",
+"crumple"
+],
+"verbo no passado"
+],
+"sure|d": [
+"Sure enough, the bus was late again this morning.",
+"Com certeza, como esperado, o ônibus atrasou de novo hoje de manhã.",
+[
+"unsure",
+"surely"
+],
+"Expressão fixa: '___ enough' = como era de se esperar."
+],
+"profits|s": [
+"The company's profits were higher than ever this year.",
+"Os lucros da empresa foram maiores do que nunca este ano.",
+[
+"profit",
+"profitability",
+"profitable"
+],
+"Substantivo no plural: combina com 'were'."
+],
+"switches|s": [
+"Turn off all the light switches before you leave.",
+"Desligue todos os interruptores de luz antes de sair.",
+[
+"switch",
+"switching",
+"switched"
+],
+"Plural depois de 'all the': os botões na parede."
+],
+"rents|s": [
+"Rents in the city centre are very high now.",
+"Os aluguéis no centro da cidade estão muito altos agora.",
+[
+"rent",
+"renting",
+"rental"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"diets|s": [
+"My sister has tried many diets this year.",
+"Minha irmã já tentou muitas dietas este ano.",
+[
+"diet",
+"dieting",
+"dietary"
+],
+"Depois de 'many', use o substantivo no plural."
+],
+"choking|s": [
+"Choking is a common danger for small children.",
+"O engasgo é um perigo comum para crianças pequenas.",
+[
+"choke",
+"chokes",
+"choked"
+],
+"Sujeito da frase: o ato de engasgar."
+],
+"less|d": [
+"You should eat less and sleep more.",
+"Você deveria comer menos e dormir mais.",
+[
+"lesser",
+"unless"
+],
+"Modifica 'eat': o contrário de 'more'."
+],
+"fires|s": [
+"The campers lit two fires to keep warm.",
+"Os campistas acenderam dois fogos para se aquecer.",
+[
+"fire",
+"firing",
+"fired"
+],
+"Depois de 'two', use o substantivo no plural."
+],
+"averages|s": [
+"Our class averages are better than last year.",
+"As médias da nossa turma estão melhores do que no ano passado.",
+[
+"average",
+"averaging",
+"averaged"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"figures|s": [
+"The children drew little figures on the wall.",
+"As crianças desenharam pequenas figuras na parede.",
+[
+"figure",
+"figuring",
+"figured"
+],
+"Depois de 'little', desenhos no plural."
+],
+"bonds|s": [
+"Family bonds are very important to my grandmother.",
+"Os vínculos familiares são muito importantes para minha avó.",
+[
+"bond",
+"bonding",
+"bonded"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"monitor|s": [
+"I bought a new monitor for my computer.",
+"Comprei um monitor novo para o meu computador.",
+[
+"monitors",
+"monitoring",
+"monitored"
+],
+"Depois de 'a new': o nome da tela, no singular."
+],
+"straps|s": [
+"The straps on my backpack are broken.",
+"As correias da minha mochila estão quebradas.",
+[
+"strap",
+"strapping",
+"strapped"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"auditions|s": [
+"The auditions for the school play start tomorrow.",
+"As audições para a peça da escola começam amanhã.",
+[
+"audition",
+"auditioning",
+"auditioned"
+],
+"Substantivo no plural: combina com 'start'."
+],
+"twitches|s": [
+"Nervous twitches are common when you are stressed.",
+"Tiques nervosos são comuns quando você está estressado.",
+[
+"twitch",
+"twitched",
+"twitchy"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"captions|s": [
+"The captions on this video are too small.",
+"As legendas deste vídeo estão pequenas demais.",
+[
+"caption",
+"captioning",
+"captioned"
+],
+"O texto na tela, no plural: concorda com 'are'."
+],
+"rants|s": [
+"His rants about the weather are really funny.",
+"Os desabafos dele sobre o tempo são muito engraçados.",
+[
+"rant",
+"ranting",
+"ranted"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"blossom|s": [
+"There is a pink blossom on this branch.",
+"Há uma flor cor-de-rosa neste galho.",
+[
+"blossoms",
+"blossoming",
+"blossomed"
+],
+"Depois de 'a pink': o nome da flor, no singular."
+],
+"tailors|s": [
+"The tailors in this shop make beautiful suits.",
+"Os alfaiates desta loja fazem ternos lindos.",
+[
+"tailor",
+"tailoring",
+"tailored"
+],
+"Plural: as pessoas que fazem os ternos."
+],
+"cuffs|s": [
+"The cuffs of my shirt are dirty.",
+"Os punhos da minha camisa estão sujos.",
+[
+"cuff",
+"cuffing",
+"cufflink"
+],
+"Partes da manga, no plural: concorda com 'are'."
+],
+"timetables|s": [
+"The new bus timetables are on the website.",
+"Os novos horários de ônibus estão no site.",
+[
+"timetable",
+"timetabling",
+"timetabled"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"quarrels|s": [
+"My brothers have small quarrels almost every day.",
+"Meus irmãos têm pequenas brigas quase todo dia.",
+[
+"quarrel",
+"quarrelling",
+"quarrelsome"
+],
+"Depois de 'small', use o substantivo no plural."
+],
+"knuckles|s": [
+"My knuckles are red from the cold.",
+"As juntas dos meus dedos estão vermelhas por causa do frio.",
+[
+"knuckle",
+"knuckling",
+"knuckled"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"gripes|s": [
+"His gripes about the food are endless.",
+"As queixas dele sobre a comida não têm fim.",
+[
+"gripe",
+"griping",
+"griped"
+],
+"Substantivo no plural: concorda com 'are'."
+],
+"bridles|s": [
+"The bridles for the horses hang in the barn.",
+"Os freios dos cavalos ficam pendurados no celeiro.",
+[
+"bridle",
+"bridling",
+"bridled"
+],
+"Substantivo no plural: concorda com 'hang'."
+],
+"shelving|s": [
+"We need more shelving for all these books.",
+"Precisamos de mais prateleiras para todos estes livros.",
+[
+"shelf",
+"shelve",
+"shelved"
+],
+"Depois de 'more': o conjunto de prateleiras."
+],
+"crowdsourced|a": [
+"This is a crowdsourced film made by its fans.",
+"Este é um filme financiado coletivamente pelos fãs.",
+[
+"crowdsource",
+"crowdsources"
+],
+"Descreve o filme: pago pelos próprios fãs."
+],
+"calving|s": [
+"Calving is hard work for the farmer.",
+"O parto das vacas dá muito trabalho para o fazendeiro.",
+[
+"calf",
+"calve",
+"calves"
+],
+"Sujeito da frase: o ato de a vaca dar à luz."
+],
+"catcalling|s": [
+"Catcalling at players is not allowed in this stadium.",
+"A vaia aos jogadores não é permitida neste estádio.",
+[
+"catcall",
+"catcalls",
+"catcalled"
+],
+"Sujeito da frase: o ato de vaiar."
 ]
 }
