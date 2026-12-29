@@ -30,9 +30,13 @@
 .q-end-list p { margin: 8px 0; font-size: 15px; }
 .q-end-list b { color: var(--accent); }
 .q-end-list .miss b { color: #d70015; }
-.quiz .hearts { margin-left: auto; }
-.q-favs-btn { margin-left: 10px; }
-.q-favs-btn svg, .q-star svg { width: 20px; height: 20px; fill: currentColor; }
+.quiz .hearts { margin-left: auto; white-space: nowrap; }
+/* the two lists (favourites, mistakes): small, plain icons, no button shape */
+.q-mini { width: 30px; height: 30px; margin-left: 6px; border: 0; background: none; padding: 0; color: var(--text-3); display: grid; place-items: center; cursor: pointer; }
+.q-mini + .q-mini { margin-left: 0; }
+.q-mini svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.q-mini[aria-pressed="true"] { color: var(--accent); }
+.q-star svg { width: 20px; height: 20px; fill: currentColor; }
 .q-card { position: relative; }
 .q-star { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--text-3); display: grid; place-items: center; cursor: pointer; }
 .q-star svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
@@ -46,6 +50,7 @@
 .q-fav .en { margin: 0; font-size: 16px; } .q-fav .en b { color: var(--accent); }
 .q-fav .pt { margin: 3px 0 0; font-size: 14px; color: var(--text-2); }
 .q-fav button { border: 0; background: none; color: #f5a623; font-size: 18px; cursor: pointer; padding: 2px 4px; }
+.q-fav button.x { color: var(--text-3); font-size: 15px; }
 .quiz .top-title strong { white-space: nowrap; font-size: 17px; }
 .quiz .hearts { font-size: 15px; letter-spacing: 1px; }
 
