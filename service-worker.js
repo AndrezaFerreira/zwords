@@ -3,7 +3,7 @@
 // ============================================================
 
 const STATIC_CACHE =
-    "zwords-static-v20261128-listen685";
+    "zwords-static-v20261128-listen686";
 
 // v2: a small cache of the last ~2,000 files used. The old v1 (the full
 // 8 GB download, ~300,000 files) is deleted on activate for everyone: it made
@@ -393,7 +393,7 @@ async function fetchWithin(url, ms, init = {}) {
 function mediaIndex() {
 
     if (!mediaIndexPromise) {
-        mediaIndexPromise = fetch(new URL("data/media-index.json?v=26", self.location.href))
+        mediaIndexPromise = fetch(new URL("data/media-index.json?v=27", self.location.href))
             .then(response => {
                 if (!response.ok) throw new Error("media index " + response.status);
                 return response.json();
