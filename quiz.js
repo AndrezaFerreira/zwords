@@ -1,13 +1,32 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 20;
-    const FAM_VERSION = 154;
-    const EAR_VERSION = 458;
+    const DATA_VERSION = 21;
+    const FAM_VERSION = 155;
+    const EAR_VERSION = 459;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
     const GROUP = { conj: "v", subst: "s", adj: "a", adv: "d" };
     const SHORT = { v: "verbo", s: "subst.", a: "adj.", d: "adv." };
+    const GROUP_NAME = { v: "Verbo", s: "Substantivos", a: "Adjetivos", d: "Advérbios" };
+    const famByHead = {};
+    /** The family's words by class, without translations (it must not give the answer away). */
+    function paintFamily(head) {
+        const box = $("qFamily"); box.replaceChildren();
+        const f = famByHead[head];
+        if (!f) return;
+        const by = { v: [], s: [], a: [], d: [] };
+        for (const [g, items] of f.g) { const c = GROUP[g]; if (c) for (const it of items) { const w = String(it[0]).split("|")[0]; if (!by[c].includes(w)) by[c].push(w); } }
+        // the head word goes first in its own class, as on the word card
+        if (by[f.pos] && !by[f.pos].includes(head)) by[f.pos].unshift(head);
+        for (const c of "vsad") {
+            if (!by[c].length) continue;
+            const d = document.createElement("div"); d.className = `g-${c}`;
+            const b = document.createElement("b"); b.textContent = GROUP_NAME[c];
+            d.append(b, by[c].join(" · "));
+            box.append(d);
+        }
+    }
     const classesOf = {};  // every class a word has in the game's sentences, e.g. love: v, s
 
     let quiz = {}, order = [], info = {}, state, round = [], at = 0, lives = LIVES, results = [];
@@ -171,6 +190,7 @@
         const key = round[at], word = base(key), q = quiz[key];
         const [en, pt, opts, hint, head, tcls] = q;
         $("qFam").textContent = `família ${head}`;
+        paintFamily(head);
         const re = new RegExp(`(^|[^\\w'-])(${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\w'-])`, "i");
         const m = en.match(re);
         const cut = m ? m.index + m[1].length : -1;
@@ -289,6 +309,7 @@
         const seen = new Set();
         for (const f of fams) {
             const head = String(f.h).split("|")[0];
+            famByHead[head] = f;
             const words = [[head, f.pos, f.a], ...f.g.flatMap(([g, items]) => items.map(it => [String(it[0]).split("|")[0], g === "pref" ? (pos[String(it[0]).split("|")[0]] || "") : GROUP[g], it[2]]))];
             for (const [w, cls, ref] of words) {
                 if (!info[w]) info[w] = { cls: ["v", "s", "a", "d"].includes(cls) ? cls : "", ref };
