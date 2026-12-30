@@ -38,12 +38,15 @@
 .q-mini[aria-pressed="true"] { color: var(--accent); }
 .q-star svg { width: 20px; height: 20px; fill: currentColor; }
 .q-card { position: relative; }
-/* the family under the hint: words only (no translation), small, coloured by class */
-.q-family { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 2px 6px; font-size: 13px; line-height: 1.35; text-align: left; color: var(--text-2); }
-.q-family div { min-width: 0; }
-.q-family b { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
-.q-family .g-v b { color: var(--pos-v); } .q-family .g-s b { color: var(--pos-s); }
-.q-family .g-a b { color: var(--pos-a); } .q-family .g-d b { color: var(--pos-d); }
+/* the family under the hint: same boxes as the word card's family, smaller, without the
+   translations (they would give the answer away) */
+.q-family { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px; text-align: left; }
+.q-family:empty { display: none; }
+.q-family div { --c: var(--accent); min-width: 0; padding: 6px 9px 7px; border-radius: 11px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.q-family b { display: block; margin-bottom: 2px; color: var(--c); font-size: 11px; font-weight: 700; }
+.q-family span { display: inline-block; margin-right: 9px; color: var(--text); font-weight: 600; line-height: 1.35; white-space: nowrap; }
+.q-family .g-v { --c: var(--pos-v); } .q-family .g-s { --c: var(--pos-s); }
+.q-family .g-a { --c: var(--pos-a); } .q-family .g-d { --c: var(--pos-d); }
 .q-star { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--text-3); display: grid; place-items: center; cursor: pointer; }
 .q-star svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .q-star[aria-pressed="true"] { color: #f5a623; }
