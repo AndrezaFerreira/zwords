@@ -40,11 +40,13 @@
 .q-card { position: relative; }
 /* the family under the hint: same boxes as the word card's family, smaller, without the
    translations (they would give the answer away) */
-.q-family { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px; text-align: left; }
+.q-family { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); align-items: start; gap: 5px; font-size: 12px; text-align: left; flex: 0 1 auto; min-height: 0; overflow: auto; }
+/* the page itself never scrolls: a very big family scrolls inside its own area */
+.quiz .q-stage { min-height: 0; }
 .q-family:empty { display: none; }
-.q-family div { --c: var(--accent); min-width: 0; padding: 6px 9px 7px; border-radius: 11px; background: color-mix(in srgb, var(--c) 10%, transparent); }
-.q-family b { display: block; margin-bottom: 2px; color: var(--c); font-size: 11px; font-weight: 700; }
-.q-family span { display: block; color: var(--text); font-weight: 600; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-family div { --c: var(--accent); min-width: 0; padding: 4px 8px 5px; border-radius: 10px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.q-family b { display: block; margin-bottom: 1px; color: var(--c); font-size: 10px; font-weight: 700; }
+.q-family span { display: block; color: var(--text); font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .q-family .g-v { --c: var(--pos-v); } .q-family .g-s { --c: var(--pos-s); }
 .q-family .g-a { --c: var(--pos-a); } .q-family .g-d { --c: var(--pos-d); }
 .q-star { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--text-3); display: grid; place-items: center; cursor: pointer; }
