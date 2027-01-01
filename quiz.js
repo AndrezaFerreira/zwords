@@ -1,25 +1,25 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 25;
-    const FAM_VERSION = 159;
-    const EAR_VERSION = 463;
+    const DATA_VERSION = 26;
+    const FAM_VERSION = 160;
+    const EAR_VERSION = 464;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
     const GROUP = { conj: "v", subst: "s", adj: "a", adv: "d" };
     const SHORT = { v: "verbo", s: "subst.", a: "adj.", d: "adv." };
-    const GROUP_NAME = { v: "Verbo", s: "Substantivos", a: "Adjetivos", d: "Advérbios" };
+    const GROUP_NAME = { v: "Verbo", s: "Substantivos", a: "Adjetivos", d: "Advérbios", p: "Prefixos" };
     const famByHead = {};
     /** The family's words by class, without translations (it must not give the answer away). */
     function paintFamily(head) {
         const box = $("qFamily"); box.replaceChildren();
         const f = famByHead[head];
         if (!f) return;
-        const by = { v: [], s: [], a: [], d: [] };
-        for (const [g, items] of f.g) { const c = GROUP[g]; if (c) for (const it of items) { const w = String(it[0]).split("|")[0]; if (!by[c].includes(w)) by[c].push(w); } }
+        const by = { v: [], s: [], a: [], d: [], p: [] };
+        for (const [g, items] of f.g) { const c = g === "pref" ? "p" : GROUP[g]; if (c) for (const it of items) { const w = String(it[0]).split("|")[0]; if (!by[c].includes(w)) by[c].push(w); } }
         // the head word goes first in its own class, as on the word card
         if (by[f.pos] && !by[f.pos].includes(head)) by[f.pos].unshift(head);
-        for (const c of "vsad") {
+        for (const c of "vsadp") {
             if (!by[c].length) continue;
             const d = document.createElement("div"); d.className = `g-${c}`;
             const b = document.createElement("b"); b.textContent = GROUP_NAME[c];
