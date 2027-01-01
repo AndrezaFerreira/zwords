@@ -1,8 +1,8 @@
 /* "Qual forma completa?": a sentence with a gap and words of the same family as options. */
 (() => {
-    const DATA_VERSION = 28;
-    const FAM_VERSION = 162;
-    const EAR_VERSION = 466;
+    const DATA_VERSION = 29;
+    const FAM_VERSION = 163;
+    const EAR_VERSION = 467;
     const ROUND = 10, LIVES = 3, KEY = "zw_quiz";
     const $ = id => document.getElementById(id);
     const CLASS = { v: "verbo", s: "substantivo", a: "adjetivo", d: "advérbio" };
@@ -186,6 +186,36 @@
         $("bar").style.width = `${(at / round.length) * 100}%`;
     }
 
+    // Every English word of the sentence can be tapped to hear it (data/game/sent_clips.json:
+    // word -> its clip in ear_w/, or "f" for the family clip).
+    let sentClips = null;
+    const loadSentClips = () => sentClips || (sentClips = fetch(`data/game/sent_clips.json?v=${DATA_VERSION}`).then(r => r.json()).catch(() => ({})));
+    const TOKEN = /[A-Za-zÀ-ÿ](?:[A-Za-zÀ-ÿ'’-]*[A-Za-zÀ-ÿ])?/g;
+    function tapWords(text) {
+        const out = []; let last = 0;
+        for (const m of text.matchAll(TOKEN)) {
+            if (m.index > last) out.push(text.slice(last, m.index));
+            const s = document.createElement("span"); s.className = "w"; s.textContent = m[0];
+            out.push(s); last = m.index + m[0].length;
+        }
+        if (last < text.length) out.push(text.slice(last));
+        return out;
+    }
+    async function sayAny(raw, el) {
+        const w = raw.replace(/’/g, "'").toLowerCase();
+        stopAll();
+        const my = token;
+        if (!own.dataset.unlocked) { own.dataset.unlocked = "1"; own.muted = true; own.play().then(() => { if (own.muted) own.pause(); }).catch(() => {}); }  // iPhone: start inside the tap
+        const map = await loadSentClips();
+        if (my !== token) return;
+        const h = map[w];
+        if (el) { el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 450); }
+        if (h === "f") playClip(`media/families/${encodeURIComponent(w)}.aac?v=${FAM_VERSION}`);
+        else if (h) playOwn(clipUrl(h));
+        else if (info[w]) say(w);
+    }
+    $("qEn").addEventListener("click", e => { const s = e.target.closest(".w"); if (s) sayAny(s.textContent, s); });
+
     function show() {
         const key = round[at], word = base(key), q = quiz[key];
         const [en, pt, opts, hint, head, tcls] = q;
@@ -196,7 +226,7 @@
         const cut = m ? m.index + m[1].length : -1;
         const q1 = $("qEn"); q1.replaceChildren();
         const gap = document.createElement("span"); gap.className = "gap"; gap.textContent = "\u00a0";
-        if (cut >= 0) q1.append(en.slice(0, cut), gap, en.slice(cut + m[2].length)); else q1.append(en);
+        if (cut >= 0) q1.append(...tapWords(en.slice(0, cut)), gap, ...tapWords(en.slice(cut + m[2].length))); else q1.append(...tapWords(en));
         $("qPt").textContent = pt;
         $("qHintText").hidden = true; $("qHintText").textContent = hint; $("qHint").hidden = false;
         $("qNext").hidden = true;
@@ -318,5 +348,6 @@
         }
         state = load();
         startRound();
+        setTimeout(loadSentClips, 1500);
     });
 })();
